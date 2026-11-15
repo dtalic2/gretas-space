@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["flood-survival-3d/serve.py", "8124"],
       "port": 8124
+    },
+    {
+      "name": "egg-heist",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["3x3-eggs-3d/serve.py", "8136"],
+      "port": 8136
     }
   ]
 }
