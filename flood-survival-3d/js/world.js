@@ -9,7 +9,8 @@
 // an altitude.
 import * as THREE from 'three';
 import { height, normalAt, riverX, SITES, DEPOT, WORLD, RIM_Y } from './terrain.js';
-import { NODES, PROJECTS, TIERS } from './econ.js';
+import { NODES, PROJECTS } from './econ.js';
+import { LEVEE } from './water.js';
 
 const lam = (color, flat = true) => new THREE.MeshLambertMaterial({ color, flatShading: flat });
 
@@ -126,6 +127,7 @@ export class WorldProps {
 
     this._materials();
     this._homestead();
+    this._levee();
     this._depot();
     this._nodes();
     this._scenery();
@@ -495,6 +497,64 @@ export class WorldProps {
     // trade through the floorboards from underneath.
     st.vertical = onDeck ? 1.8 : undefined;
     st.onDeck = onDeck;
+  }
+
+  // -------------------------------------------------------------- levee
+  /**
+   * A ring of sandbag wall around the homestead. Each stage adds a course, and
+   * the top of the built wall matches PROJECTS.levee.stages[].holds so what you
+   * see is what the water is actually tested against.
+   */
+  _levee(){
+    const g = new THREE.Group();
+    this.scene.add(g);
+    this.leveeParts = [];
+
+    const bagMats = [lam(0xb9a878), lam(0xa89768), lam(0xc4b489)];
+    const SEGMENTS = 74;
+
+    PROJECTS.levee.stages.forEach((stage, k) => {
+      const course = new THREE.Group();
+      const prev = k === 0 ? null : PROJECTS.levee.stages[k - 1].holds;
+
+      for (let i = 0; i < SEGMENTS; i++){
+        const a = (i / SEGMENTS) * Math.PI * 2;
+        const x = LEVEE.x + Math.cos(a) * LEVEE.radius;
+        const z = LEVEE.z + Math.sin(a) * LEVEE.radius;
+        const ground = height(x, z);
+        // Each course runs from the previous top (or the ground) up to this one,
+        // so the wall is only as tall as the ground under it needs.
+        const from = Math.max(ground, prev ?? ground);
+        const to = stage.holds;
+        if (to <= from + 0.15) continue;
+
+        const bags = new THREE.Group();
+        const rows = Math.min(7, Math.ceil((to - from) / 0.42));
+        for (let r = 0; r < rows; r++){
+          const y = from + (r + 0.5) * ((to - from) / rows);
+          const bag = box(1.9, (to - from) / rows + 0.06, 1.5, bagMats[(i + r) % 3], 0, y - ground, 0);
+          bag.position.x += ((r % 2) - 0.5) * 0.16;
+          bag.rotation.y = (i % 5 - 2) * 0.04;
+          bags.add(bag);
+        }
+        bags.position.set(x, ground, z);
+        bags.rotation.y = -a;
+        course.add(bags);
+      }
+
+      course.visible = false;
+      g.add(course);
+      this.leveeParts.push(course);
+    });
+
+    // The gap you walk through, on the road side, with a board you drop in last.
+    this._station('levee', LEVEE.x - 3, LEVEE.z - LEVEE.radius + 2.4, 3.6,
+      PROJECTS.levee.name, { project: 'levee' });
+    g.add(signpost('Levee', 'sandbags, not dollars', LEVEE.x - 6.2, LEVEE.z - LEVEE.radius + 2.0));
+  }
+
+  setLeveeStage(n){
+    this.leveeParts.forEach((p, i) => { p.visible = i < n; });
   }
 
   // -------------------------------------------------------------- depot barge

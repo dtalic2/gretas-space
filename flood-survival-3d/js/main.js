@@ -6,16 +6,18 @@
 import * as THREE from 'three';
 
 import { buildTerrain, height, SITES } from './terrain.js';
-import { Flood, DAYS, SAFE_LINE, floodAt } from './water.js';
+import { Flood, DAYS, SAFE_LINE, floodAt, LEVEE } from './water.js';
 import { Weather } from './weather.js';
 import { WorldProps } from './world.js';
 import { Player } from './player.js';
 import { GameState } from './state.js';
 import { Business } from './business.js';
+import { Rescues } from './rescue.js';
 import { Audio } from './audio.js';
 import { UI } from './ui.js';
 import {
   DAY_SECONDS, GATHER_SECONDS, NODES, RES, MATERIALS, PRODUCTS, PROJECTS, STAMINA,
+  RESCUE, leveeHolds,
 } from './econ.js';
 
 const canvas = document.getElementById('scene');
@@ -44,7 +46,7 @@ addEventListener('resize', () => {
 });
 
 // ---------------------------------------------------------------- world
-let flood, weather, props, player, business;
+let flood, weather, props, player, business, rescues;
 
 // House geometry the interaction rules need to know about.
 const HOUSE = { x: 2, z: 17, half: 5.2 };
@@ -69,7 +71,14 @@ const session = {
 const clock = new THREE.Clock();
 
 // ---------------------------------------------------------------- boot
-const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
+// Yield so the loading bar can paint between the heavy build steps. Racing a
+// timer against the frame matters: rAF never fires in a background tab, and a
+// game loaded in one should still finish booting rather than sit on "Carving
+// the valley…" until somebody happens to look at it.
+const nextFrame = () => new Promise((r) => {
+  requestAnimationFrame(() => r());
+  setTimeout(r, 60);
+});
 
 async function boot(){
   ui.boot(0.08, 'Carving the valley…');
@@ -94,6 +103,7 @@ async function boot(){
   await nextFrame();
   player = new Player(scene, canvas, camera, audio);
   business = new Business(scene, state, audio);
+  rescues = new Rescues(scene, audio);
 
   // The house is the one thing big enough to swallow the camera.
   const houseMin = new THREE.Vector3(), houseMax = new THREE.Vector3();
@@ -135,9 +145,16 @@ function start(){
 function syncBuilt(){
   props.setHouseStage(state.houseStage);
   props.setBoatStage(state.boatStage);
+  props.setLeveeStage(state.leveeStage);
   props.setBusinessTier(state.tier);
   props.liftStall(state.houseStage >= 2);
 }
+
+/** How high the levee is holding right now — 0 once the flood tops it. */
+const holdsNow = () => leveeHolds(state.leveeStage);
+
+/** Water level where the player is standing, which the levee can change. */
+const waterHere = () => flood.levelAt(player.position.x, player.position.z);
 
 // ---------------------------------------------------------------- helpers
 // Platform heights come from PROJECTS.house — see the note there. The meshes in
@@ -152,19 +169,39 @@ const refugeHeight = () => state.refugeHeight(houseGroundY);
 const insideHouse = () => Math.abs(player.position.x - HOUSE.x) < HOUSE.half
   && Math.abs(player.position.z - HOUSE.z) < HOUSE.half;
 
-const boatFloatY = () => (state.boatStage >= 3 ? Math.max(slipGroundY, flood.level - 0.75) : slipGroundY);
+// The slip sits inside the levee ring, so a standing levee keeps the boat on
+// dry land — which is a real trade-off, not an oversight: it means a levee-first
+// player has to let the ring be overtopped before the boat will float.
+const boatFloatY = () => (state.boatStage >= 3
+  ? Math.max(slipGroundY, flood.levelAt(BOAT.x, BOAT.z) - 0.75)
+  : slipGroundY);
 const insideBoat = () => Math.abs(player.position.x - BOAT.x) < BOAT.half
   && Math.abs(player.position.z - BOAT.z) < 4.6;
 
 /** The stall is shut when the water is over the counter and the deck isn't up. */
 function stallOpen(){
   if (state.houseStage >= 2) return true;
-  return flood.level < height(-9, 12) + 0.9;
+  return flood.levelAt(-9, 12) < height(-9, 12) + 0.9;
 }
 
 /** A gather site works until the water is over your waist. */
 function nodeUsable(site){
-  return flood.level < SITES[site].y + 1.0;
+  return flood.levelAt(SITES[site].x, SITES[site].z) < SITES[site].y + 1.0;
+}
+
+/** How many people can follow you at once. */
+const leadCapacity = () => (state.boatDone ? RESCUE.leadByBoat : RESCUE.leadOnFoot);
+
+/**
+ * Somewhere you can safely hand people over: your own yard, on dry-ish footing.
+ * Reads the terrain rather than player.groundY, which is a side effect of the
+ * player update and is therefore not set on the very first tick.
+ */
+function atMuster(){
+  const p = player.position;
+  if (Math.hypot(p.x - LEVEE.x, p.z - LEVEE.z) > 13) return false;
+  const ground = player.platformY ?? height(p.x, p.z);
+  return ground > flood.levelAt(p.x, p.z) - 0.6;
 }
 
 // ---------------------------------------------------------------- stations
@@ -187,6 +224,18 @@ function nearestStation(){
  * Returning a label for each keeps the prompt and the handlers in step.
  */
 function actionsFor(st){
+  // Somebody waving beats anything else nearby — you are standing next to them
+  // in rising water and the stall can wait.
+  const near = rescues.pickupCandidate(player.position);
+  if (near){
+    return rescues.following >= leadCapacity()
+      ? { label: `You have ${rescues.following} with you — take them home first` }
+      : { tap: 'pickup', person: near, label: `E · Take them along  ·  $${near.reward} when home` };
+  }
+  if (rescues.following > 0 && atMuster()){
+    return { tap: 'dropoff', label: `E · Hand over ${rescues.following} · they pay up` };
+  }
+
   if (!st) return null;
 
   if (st.node){
@@ -238,6 +287,22 @@ function actionsFor(st){
       };
     }
 
+    case 'levee': {
+      const done = state.leveeDone;
+      const ready = !done && state.canStart('levee');
+      const parts = ['E · Levee plans'];
+      if (ready) parts.push(`hold E · ${state.nextStage('levee').name}`);
+      else if (!done){
+        const bags = state.bagsShortFor('levee');
+        if (bags) parts.push(`needs ${bags} more sandbag${bags === 1 ? '' : 's'}`);
+      }
+      return {
+        tap: 'levee', work: ready ? 'levee' : null,
+        workLabel: ready ? `Building the ${state.nextStage('levee').name}` : null,
+        label: parts.join('  ·  '),
+      };
+    }
+
     default:
       return { label: st.label };
   }
@@ -254,6 +319,23 @@ const camDir = new THREE.Vector3();
 function updateGuide(goto){
   let st = null;
 
+  // Somebody waving outranks the objective — the flares are on a timer and
+  // everything else is not.
+  if (rescues.following > 0){
+    const dx = LEVEE.x - player.position.x, dz = LEVEE.z - player.position.z;
+    if (Math.hypot(dx, dz) > 13) return pointAt(dx, dz, 'Your yard');
+    ui.guide(0, null);
+    return;
+  }
+  const wave = rescues.nearestStranded(player.position);
+  if (wave && wave.dist > RESCUE.pickupRadius){
+    return pointAt(
+      wave.person.fig.position.x - player.position.x,
+      wave.person.fig.position.z - player.position.z,
+      `🔥 Neighbour · $${wave.person.reward}`,
+    );
+  }
+
   if (goto === 'node'){
     let bestD = Infinity;
     for (const s of props.stations){
@@ -266,16 +348,18 @@ function updateGuide(goto){
   }
 
   if (!st || st === session.station){ ui.guide(0, null); return; }
+  pointAt(st.pos.x - player.position.x, st.pos.z - player.position.z, st.label);
+}
 
-  const dx = st.pos.x - player.position.x, dz = st.pos.z - player.position.z;
+/** Aim the arrow along a world-space offset from the player. */
+function pointAt(dx, dz, label){
   camera.getWorldDirection(camDir);
   // atan2(x, z) for both, so the difference is a rotation about the vertical.
   // Screen-clockwise is the negative of that, which is what CSS rotate wants.
   let rel = Math.atan2(dx, dz) - Math.atan2(camDir.x, camDir.z);
   while (rel > Math.PI) rel -= Math.PI * 2;
   while (rel < -Math.PI) rel += Math.PI * 2;
-
-  ui.guide(-rel * (180 / Math.PI), st.label, Math.hypot(dx, dz));
+  ui.guide(-rel * (180 / Math.PI), label, Math.hypot(dx, dz));
 }
 
 // ---------------------------------------------------------------- panels
@@ -360,11 +444,33 @@ ui.onClose = () => { if (!session.ended) session.paused = false; };
 // ---------------------------------------------------------------- actions
 function doTap(st, act){
   if (!act) return;
+
+  if (act.tap === 'pickup'){
+    if (rescues.take(act.person, leadCapacity())){
+      ui.toast(`They're with you — get them to your yard for $${act.person.reward}`, 'good');
+    }
+    return;
+  }
+  if (act.tap === 'dropoff'){
+    const { paid, n } = rescues.deliver();
+    if (!n) return;
+    state.money += paid;
+    state.earned += paid;
+    state.rescued += n;
+    state.rescueMoney += paid;
+    audio.cash();
+    audio.done();
+    ui.toast(`${n} safe. They paid $${paid}.`, 'money');
+    state.save();
+    return;
+  }
+
   if (act.tap === 'stall') return openStall();
   if (act.tap === 'depot') return openDepot();
   if (act.tap === 'bed') return openBed();
   if (act.tap === 'house') return openProject('house');
   if (act.tap === 'boat') return openProject('boat');
+  if (act.tap === 'levee') return openProject('levee');
   void st;
 }
 
@@ -437,6 +543,10 @@ function doWork(st, act, dt){
     }
     if (state.houseDone) ui.toast('The house clears the surge. Climb it on the last night.', 'money');
     if (state.boatDone) ui.toast('The boat is finished. She will float.', 'money');
+    if (which === 'levee'){
+      ui.toast(`The ring holds to ${holdsNow().toFixed(1)}m`, 'money');
+      if (state.leveeDone) ui.toast('As high as bags go. It will still be overtopped at the end.', 'bad');
+    }
     state.save();
   }
 }
@@ -463,12 +573,24 @@ function dawn(){
   const level = floodAt(state.day);
   const tomorrow = floodAt(dayIndex + 1);
   const refuge = refugeHeight();
+  const holds = holdsNow();
+
+  // Overnight, more of the valley goes under and more people are caught on it.
+  let stranded = 0;
+  if (dayIndex >= RESCUE.firstDay){
+    const want = Math.min(4, 1 + Math.floor((dayIndex - RESCUE.firstDay) / 3));
+    for (let i = 0; i < want; i++) if (rescues.strand(level, dayIndex)) stranded++;
+  }
+
   const rows = [
     `<div class="row"><span>Water this morning</span><b>${level.toFixed(1)} m</b></div>`,
     `<div class="row"><span>By this time tomorrow</span><b>${tomorrow.toFixed(1)} m</b></div>`,
     `<div class="row ${refuge >= SAFE_LINE ? 'good' : 'bad'}"><span>Highest you can stand</span><b>${refuge.toFixed(1)} m</b></div>`,
+    holds ? `<div class="row ${level > holds ? 'bad' : 'good'}"><span>Levee</span><b>${
+      level > holds ? 'overtopped' : `holding to ${holds.toFixed(1)} m`}</b></div>` : '',
     `<div class="row"><span>Money</span><b>$${state.money}</b></div>`,
-    `<div class="row"><span>Sold yesterday</span><b>${state.sales} total for $${state.earned}</b></div>`,
+    `<div class="row"><span>Sold so far</span><b>${state.sales} for $${state.earned}</b></div>`,
+    state.rescued ? `<div class="row good"><span>Neighbours brought home</span><b>${state.rescued} for $${state.rescueMoney}</b></div>` : '',
   ].join('');
 
   const drowned = Object.keys(NODES).filter((s) => !nodeUsable(s))
@@ -476,6 +598,9 @@ function dawn(){
   let note = drowned.length
     ? `Under water now: <b>${drowned.join(', ')}</b>. Whatever you did not carry out is gone.`
     : 'Everything is still reachable. It will not stay that way.';
+  if (stranded){
+    note += ` <b>${rescues.waiting} ${rescues.waiting === 1 ? 'neighbour is' : 'neighbours are'} cut off</b> — follow the flares before the water gets to them.`;
+  }
   if (dayIndex === DAYS - 1){
     note = 'Last day. The evacuation horn has been going since dawn — the surge comes tonight.';
     audio.siren();
@@ -601,7 +726,13 @@ function frame(){
 
   // --- world ---
   weather.update(running ? dt : 0, state.day, camera, audio);
-  flood.update(dt, state.day, camera, weather);
+  const wasHolding = flood.holds > 0 && !flood.overtopped;
+  flood.update(dt, state.day, camera, weather, holdsNow());
+  if (wasHolding && flood.overtopped){
+    ui.toast('The levee is over. Water is coming into the yard.', 'bad');
+    audio.splash();
+  }
+  const localLevel = waterHere();
 
   // Standing on the deck, the roof, or the boat overrides the ground.
   let platformY = null;
@@ -613,7 +744,7 @@ function frame(){
 
   player.platformY = platformY;
   props.setCutaway(session.climb > 0 || insideHouse());
-  player.update(running ? dt : 0, flood.level, !running, working, Math.max(weather.night, weather.rain * 0.35));
+  player.update(running ? dt : 0, localLevel, !running, working, Math.max(weather.night, weather.rain * 0.35));
   props.update(running ? dt : 0, flood.level, weather, player.position);
 
   // The boat rides the water once the hull is sealed.
@@ -631,6 +762,11 @@ function frame(){
       }
       ui.toast(`Sold a ${p.name} for $${sale.paid}`, 'money');
     }, (p) => ui.toast(`${p.name} ready on the shelf`, 'good'));
+
+    rescues.update(dt, props.t, player.position, (x, z) => flood.levelAt(x, z), (p) => {
+      ui.toast(`The county boat reached them first — $${p.reward} gone`, 'bad');
+      state.lostToCounty++;
+    });
   }
 
   // --- getting into trouble ---
@@ -654,7 +790,7 @@ function frame(){
   ui.el.btnClimb.classList.toggle('hidden', !(act?.climb || act?.board));
   ui.el.btnClimb.textContent = (session.climb || session.aboard) ? '⬇' : '⬆';
 
-  ui.submerged(camera.position.y < flood.level - 0.05);
+  ui.submerged(camera.position.y < flood.levelAt(camera.position.x, camera.position.z) - 0.05);
   ui.flash(weather.flash);
 
   // Countdown on the last night, so the surge is never a surprise.
@@ -671,7 +807,13 @@ function frame(){
 setInterval(() => { if (state.seenIntro && !session.ended) state.save(); }, 8000);
 addEventListener('pagehide', () => { if (state.seenIntro) state.save(); });
 
-boot().then(() => player.setCarried(state.carried));
+// A boot that dies silently just sits on the loading screen forever, which is
+// indistinguishable from a slow machine. Say what went wrong instead.
+boot().then(() => player.setCarried(state.carried)).catch((err) => {
+  console.error(err);
+  ui.el.bootMsg.innerHTML = `Something broke while building the valley.<br>
+    <span style="opacity:.7">${String(err && err.message || err)}</span>`;
+});
 
 // A little handle for poking at things from the console: __hw.state.day = 9.9
 // is the fastest way to see the end of the game.
@@ -682,5 +824,6 @@ Object.assign(window, {
     get player(){ return player; },
     get weather(){ return weather; },
     get props(){ return props; },
+    get rescues(){ return rescues; },
   },
 });

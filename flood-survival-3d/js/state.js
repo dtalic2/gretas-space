@@ -27,9 +27,13 @@ export class GameState {
     this.shelf = {};                  // finished goods waiting for a customer
     this.houseStage = 0;
     this.boatStage = 0;
+    this.leveeStage = 0;
     this.nodeLeft = Object.fromEntries(Object.keys(NODES).map((k) => [k, NODES[k].perDay]));
     this.sales = 0;
     this.earned = 0;
+    this.rescued = 0;
+    this.rescueMoney = 0;
+    this.lostToCounty = 0;
     this.sweptAway = 0;
     this.seenIntro = false;
     this.ended = null;                // 'boat' | 'house' | 'wet' | 'lost'
@@ -130,7 +134,11 @@ export class GameState {
   }
 
   // ------------------------------------------------------------------ projects
-  stageOf(which){ return which === 'house' ? this.houseStage : this.boatStage; }
+  stageOf(which){
+    return which === 'house' ? this.houseStage
+      : which === 'boat' ? this.boatStage
+      : this.leveeStage;
+  }
 
   nextStage(which){
     const p = PROJECTS[which];
@@ -150,21 +158,34 @@ export class GameState {
     return out;
   }
 
+  /** Sandbags the next levee stage still needs off your shelf. */
+  bagsShortFor(which){
+    const stage = this.nextStage(which);
+    if (!stage?.bags) return 0;
+    return Math.max(0, stage.bags - (this.shelf.sandbag || 0));
+  }
+
   canStart(which){
     const m = this.missingFor(which);
-    return m !== null && Object.keys(m).length === 0;
+    return m !== null && Object.keys(m).length === 0 && this.bagsShortFor(which) === 0;
   }
 
   completeStage(which){
     const stage = this.nextStage(which);
     if (!stage) return false;
     for (const [id, qty] of Object.entries(stage.need)) this.stock[id] -= qty;
-    if (which === 'house') this.houseStage++; else this.boatStage++;
+    // The levee eats sandbags straight off the shelf — the ones you would
+    // otherwise have sold.
+    if (stage.bags) this.shelf.sandbag = (this.shelf.sandbag || 0) - stage.bags;
+    if (which === 'house') this.houseStage++;
+    else if (which === 'boat') this.boatStage++;
+    else this.leveeStage++;
     return true;
   }
 
   get houseDone(){ return this.houseStage >= PROJECTS.house.stages.length; }
   get boatDone(){ return this.boatStage >= PROJECTS.boat.stages.length; }
+  get leveeDone(){ return this.leveeStage >= PROJECTS.levee.stages.length; }
 
   /**
    * Highest thing you can stand on when the surge comes, in metres.

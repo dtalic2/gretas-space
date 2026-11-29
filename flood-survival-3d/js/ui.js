@@ -39,6 +39,12 @@ export class UI {
     };
 
     this.el.introSafe.textContent = SAFE_LINE.toFixed(1);
+    // Written out from DAYS so the story and the clock can't drift apart.
+    const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
+      'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
+    const ORDINAL = { 10: 'tenth', 11: 'eleventh', 12: 'twelfth', 13: 'thirteenth', 14: 'fourteenth', 15: 'fifteenth' };
+    $('introDays').textContent = WORDS[DAYS - 1] ?? String(DAYS - 1);
+    $('introNight').textContent = ORDINAL[DAYS] ?? `${DAYS}th`;
     this.el.introControls.textContent = matchMedia('(hover:hover) and (pointer:fine)').matches
       ? 'WASD to move · drag to look · Shift to run · E to use · Tab for your plan'
       : 'Left stick to move · drag the world to look · E button to use';
@@ -144,9 +150,11 @@ export class UI {
     }
 
     if (state.houseStage === 0 && state.boatStage === 0){
-      return say(`Day ${Math.floor(day) + 1} of ${DAYS} and nothing built. <b>Pick the house or the boat</b>, then buy the timber for stage 1.`, 'house');
+      return say(`Day ${Math.floor(day) + 1} of ${DAYS} and nothing that floats or stands. <b>Pick the house, the boat or the levee</b> — the plans are on the 📋 button.`, 'house');
     }
     if (refuge < SAFE_LINE){
+      // Whichever escape route has actually been started; the levee is never it,
+      // since it cannot clear the surge on its own.
       const which = state.boatStage > 0 ? 'boat' : 'house';
       const short = Object.entries(state.missingFor(which) || {})
         .map(([id, n]) => `${n}× ${MATERIALS[id].name}`);
@@ -344,17 +352,25 @@ export class UI {
     const stands = (s) => (s.stand ? ` — stands ${(padY + s.stand).toFixed(1)}m` : '');
 
     const stages = proj.stages.map((s, k) => {
-      const state_ = k < i ? 'built' : k === i ? 'next' : 'later';
+      const later = k > i;
       const need = Object.entries(s.need).map(([id, q]) => {
         const have = state.stock[id];
-        const cls = k < i ? 'have' : have >= q ? 'have' : 'short';
+        const cls = (k < i || have >= q) ? 'have' : 'short';
         return `<span class="tag ${cls}">${MATERIALS[id].ico} ${MATERIALS[id].name} ${k < i ? q : `${have}/${q}`}</span>`;
-      }).join('');
-      return `<div class="item ${state_ === 'later' ? 'dim' : ''}">
+      });
+      // The levee is paid for in sandbags off your own shelf, so it gets its own
+      // tag reading from the shelf rather than the build-site stock.
+      if (s.bags){
+        const have = state.shelf.sandbag || 0;
+        const cls = (k < i || have >= s.bags) ? 'have' : 'short';
+        need.unshift(`<span class="tag ${cls}">🧺 Sandbags ${k < i ? s.bags : `${have}/${s.bags}`}</span>`);
+      }
+      const holds = s.holds ? ` — holds ${s.holds.toFixed(1)}m` : '';
+      return `<div class="item ${later ? 'dim' : ''}">
         <div class="ico">${k < i ? '✅' : k === i ? '🔨' : '▫️'}</div>
-        <div><div class="name">${k + 1}. ${s.name}${stands(s)}</div>
+        <div><div class="name">${k + 1}. ${s.name}${stands(s)}${holds}</div>
           <div class="sub">${s.note} · ${s.work}s of work</div>
-          <div class="tally">${need}</div></div>
+          <div class="tally">${need.join('')}</div></div>
         <div class="act"></div>
       </div>`;
     }).join('');
@@ -363,14 +379,20 @@ export class UI {
     if (done){
       footer = which === 'boat'
         ? '<p class="blurb">Finished. She sits on the slip and will lift the moment the water reaches her.</p>'
-        : `<p class="blurb">Finished. The roof platform stands at
-           ${(padY + proj.stages[3].stand).toFixed(1)}m — clear of the ${SAFE_LINE.toFixed(1)}m surge.</p>`;
+        : which === 'levee'
+          ? `<p class="blurb">The ring is as high as bags will take it —
+             <b>${proj.stages[3].holds.toFixed(1)}m</b>. Your yard stays dry until the flood
+             passes that, and then it does not. This was always time, not safety.</p>`
+          : `<p class="blurb">Finished. The roof platform stands at
+             ${(padY + proj.stages[3].stand).toFixed(1)}m — clear of the ${SAFE_LINE.toFixed(1)}m surge.</p>`;
     } else {
-      const missing = state.missingFor(which);
-      const short = Object.entries(missing).map(([id, n]) =>
+      const short = Object.entries(state.missingFor(which)).map(([id, n]) =>
         `${n}× ${MATERIALS[id].name} (${money(n * matPrice(id, day))})`);
+      const bags = state.bagsShortFor(which);
+      if (bags) short.unshift(`${bags}× Sandbag — make them at your stall`);
       footer = short.length
-        ? `<p class="blurb">Still short: <b>${short.join(', ')}</b>. Buy it from Marv's barge on the river.</p>`
+        ? `<p class="blurb">Still short: <b>${short.join(', ')}</b>.${
+            proj.sandbagged ? '' : " Buy it from Marv's barge on the river."}</p>`
         : `<p class="blurb">Everything is here. <b>Hold E at the site</b> to put in the
            ${proj.stages[i].work} seconds of work.</p>`;
     }
@@ -382,6 +404,10 @@ export class UI {
   planHtml(state, day, level, refuge){
     const houseLeft = state.houseDone ? 0 : this._cost('house', state, day);
     const boatLeft = state.boatDone ? 0 : this._cost('boat', state, day);
+    const leveeLeft = state.leveeDone ? 0 : this._cost('levee', state, day);
+    const bagsLeft = PROJECTS.levee.stages
+      .slice(state.leveeStage)
+      .reduce((n, s) => n + s.bags, 0);
     const daysLeft = (DAYS - day).toFixed(1);
 
     // Read the altitudes straight off the terrain, so this table can never lie
@@ -401,11 +427,14 @@ export class UI {
         <div class="row ${refuge >= SAFE_LINE ? 'good' : 'bad'}">
           <span>Highest you can stand</span><b>${refuge.toFixed(1)} m</b></div>
         <div class="row bad"><span>The surge, end of day ${DAYS}</span><b>${SAFE_LINE.toFixed(1)} m</b></div>
+        ${state.leveeStage ? `<div class="row ${level > PROJECTS.levee.stages[state.leveeStage - 1].holds ? 'bad' : 'good'}">
+          <span>Your levee</span><b>${level > PROJECTS.levee.stages[state.leveeStage - 1].holds
+            ? 'overtopped' : `holding to ${PROJECTS.levee.stages[state.leveeStage - 1].holds.toFixed(1)} m`}</b></div>` : ''}
         <div class="row"><span>Time left</span><b>${daysLeft} days</b></div>
         <div class="row"><span>Money</span><b>${money(state.money)}</b></div>
       </div>
 
-      <div class="section">Two ways out</div>
+      <div class="section">Two ways out, and one way to buy time</div>
       <div class="choice">
         <div><h3>🏠 ${PROJECTS.house.name}</h3>
           <p>${PROJECTS.house.blurb}<br><br>Stage ${state.houseStage}/4 ·
@@ -413,6 +442,18 @@ export class UI {
         <div><h3>⛵ ${PROJECTS.boat.name}</h3>
           <p>${PROJECTS.boat.blurb}<br><br>Stage ${state.boatStage}/4 ·
           <b>${state.boatDone ? 'done' : `${money(boatLeft)} of timber to go`}</b></p></div>
+      </div>
+      <div class="choice" style="margin-top:10px">
+        <div><h3>🧱 ${PROJECTS.levee.name}</h3>
+          <p>${PROJECTS.levee.blurb}<br><br>Stage ${state.leveeStage}/4 ·
+          <b>${state.leveeDone
+            ? `holding to ${PROJECTS.levee.stages[3].holds.toFixed(1)}m`
+            : `${bagsLeft} sandbags + ${money(leveeLeft)} to go`}</b></p></div>
+        <div><h3>🔥 Neighbours</h3>
+          <p>Flares mean somebody is cut off on ground that is about to go under.
+          Bring them to your yard and they pay — more the later it gets.<br><br>
+          <b>${state.rescued} brought home for ${money(state.rescueMoney)}</b>${
+            state.lostToCounty ? ` · ${state.lostToCounty} reached by the county boat first` : ''}</p></div>
       </div>
 
       <div class="section">What the water takes next</div>
@@ -458,14 +499,36 @@ export class UI {
         <div class="row"><span>Your plan and the flood table</span><b>${touch ? '📋 button' : 'Tab'}</b></div>
       </div>
 
-      <div class="section">The five places</div>
+      <div class="section">The places</div>
       <div class="rows">
-        <div class="row"><span>🪧 Your stall</span><b>make and sell — your only income</b></div>
+        <div class="row"><span>🪧 Your stall</span><b>make and sell — your main income</b></div>
         <div class="row"><span>🛒 Marv's depot, on the river</span><b>buy timber</b></div>
-        <div class="row"><span>🏠 House site · ⛵ Boat slip</span><b>hold E to build</b></div>
+        <div class="row"><span>🏠 House site · ⛵ Boat slip · 🧱 Levee</span><b>hold E to build</b></div>
         <div class="row"><span>🌾🧱🔩🪵 Four gather sites</span><b>free, until they flood</b></div>
         <div class="row"><span>⛺ Tent</span><b>sleep to dawn, if you are spent</b></div>
       </div>
+
+      <div class="section">Three things to build</div>
+      <div class="rows">
+        <div class="row"><span>🏠 <b>Raise the House</b></span><b>roof platform clears the surge</b></div>
+        <div class="row"><span>⛵ <b>Build a Boat</b></span><b>cheaper, you float out</b></div>
+        <div class="row"><span>🧱 <b>Ring the Levee</b></span><b>sandbags, not money</b></div>
+      </div>
+      <p class="blurb">The house and the boat are the two ways to live through the
+        last night. <b>The levee is not</b> — it tops out below the surge. What it
+        buys you is time: while the ring holds, your yard stays dry and your stall
+        keeps trading long after the rest of the valley is under. And it is paid
+        for in sandbags off your own shelf, so it is the route for a player with a
+        good business and no cash.</p>
+
+      <div class="section">🔥 Neighbours</div>
+      <p class="blurb">From day ${3} on, people get caught out on ground that is
+        about to go under — look for the orange flares. Get close and press E to
+        have them follow you, then bring them back to your yard to be paid. They
+        are worth more the later it gets, so a rescue on day 12 is real money.
+        Leave one too long and the county boat gets there first: you lose the fee,
+        not the person. You can lead <b>two</b> at a time on foot, <b>four</b> once
+        the boat is built.</p>
 
       <div class="section">Things worth knowing</div>
       <p class="blurb">
@@ -541,14 +604,25 @@ export class UI {
 
     this.el.endMark.textContent = E.mark;
     this.el.endTitle.textContent = E.title;
+    // What you did for other people gets its own line, above the ledger.
+    const kindness = state.rescued
+      ? `<p class="lede">You also went back for <b>${state.rescued}</b>
+         ${state.rescued === 1 ? 'neighbour' : 'neighbours'}, which nobody was paying you
+         enough to do.</p>`
+      : '';
+
     this.el.endBody.innerHTML = `
       <p class="lede">${E.body}</p>
+      ${kindness}
       <div class="rows">
         <div class="row"><span>Business</span><b>${state.tierInfo.name}</b></div>
-        <div class="row good"><span>Sales</span><b>${state.sales} for ${money(state.earned)}</b></div>
+        <div class="row good"><span>Sales</span><b>${state.sales} for ${money(state.earned - state.rescueMoney)}</b></div>
+        ${state.rescued ? `<div class="row good"><span>Neighbours brought home</span><b>${state.rescued} for ${money(state.rescueMoney)}</b></div>` : ''}
         <div class="row"><span>House</span><b>stage ${state.houseStage} of 4</b></div>
         <div class="row"><span>Boat</span><b>stage ${state.boatStage} of 4</b></div>
+        <div class="row"><span>Levee</span><b>stage ${state.leveeStage} of 4</b></div>
         <div class="row"><span>Money left</span><b>${money(state.money)}</b></div>
+        ${state.lostToCounty ? `<div class="row bad"><span>Reached by the county boat first</span><b>${state.lostToCounty}</b></div>` : ''}
         ${state.sweptAway ? `<div class="row bad"><span>Lost to the current</span><b>${state.sweptAway} materials</b></div>` : ''}
       </div>`;
     this.el.ending.classList.remove('hidden');

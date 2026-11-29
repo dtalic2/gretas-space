@@ -44,6 +44,7 @@ export class Player {
     this.walkPhase = 0;
     this.stamina = STAMINA.max;
     this.depth = 0;
+    this.groundY = 0;
     this.swimming = false;
     this.wading = false;
     this.sprinting = false;
