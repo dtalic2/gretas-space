@@ -8,7 +8,8 @@ number themselves. When a book is finished, tap **✓ Done** and it goes on the
 shelf in the **Library** — where **🔊 Read Aloud** reads it to you, and you can
 open it up and **✏️ Edit** it again whenever you like. Record yourself reading
 it with **🎙️ Soundtrack**, and it's in **🎧 Soundtracks** to listen to when
-there isn't time to read.
+there isn't time to read. And every day there's a new comic, made by the
+milbils, in the **📰 Stream**.
 
 **▶ Play it: https://dtalic2.github.io/gretas-space/milbil-books/**
 
@@ -20,12 +21,13 @@ python3 milbil-books/serve.py      # http://localhost:8135
 
 ---
 
-## Three tabs
+## Four tabs
 
 | | | |
 | --- | --- | --- |
 | ✏️ | **Create** | Start a new book, or carry on with one you're making. |
 | 📚 | **Library** | Every finished book, on a shelf. Tap one to read it, 🔊 Read Aloud to have it read to you, ✏️ Edit to change it. |
+| 📰 | **Stream** | A new comic every day, made by the milbils. Read it, have it read to you, or make your own copy to change. |
 | 🎧 | **Soundtracks** | Every book somebody has recorded themselves reading, to listen to — or 📖 read along, with the pages turning by themselves. |
 
 ## Making a book
@@ -304,6 +306,32 @@ while you change it, and ✓ Done puts it back.
 
 Books you haven't finished wait in Create under **Books you're making**.
 
+## 📰 The Stream
+
+A new comic comes out every day in the **📰 Stream**, made by the milbils —
+Chomp's very big pancake, a game of hide-and-seek that Snooze wins by falling
+asleep up a tree, Brainy's snow machine that makes ice cream instead. Today's is
+at the top, with **📖 Read it** and **🔊 Read Aloud**, and every one before it
+is underneath. A comic you haven't opened yet says **NEW**, and a pink dot on
+the 📰 tab means there's a new one to read.
+
+They read just like your own books — swipe through, 🔊 Read Aloud reads them in
+everybody's voices, The End at the end — but they aren't yours to change or
+throw away, so instead of ✏️ Edit there's **✏️ Make my own copy**: it puts a copy
+in Create as a book of your own, to change however you like.
+
+Each comic is a short script in [`stream/comics/`](stream/), named after the
+day it comes out. The game puts it together on the device reading it, exactly
+the way the editor lays out a book you make: milbils spread out in their panels,
+every bubble as near as it'll go to just above whoever is talking (and always
+where it reads after what was said before it), captions along the edges. A
+comic appears on its day by the device's own clock, so they can be written a
+few days ahead and wait. A new one is written every day by a scheduled job;
+[`stream/README.md`](stream/README.md) is how — the script's format, who's who,
+what makes a good one, and the checks every comic has to pass before it goes
+out. The comics come over the internet, so the Stream says so if it can't
+reach them.
+
 ## 💾 Keeping the books safe
 
 The books are kept by the browser, on the device — nothing is sent anywhere —
@@ -389,12 +417,18 @@ milbil-books/
 ├── art/                 Greta's drawings: Chomp, Petal, Sunny, Hattie, Scoop
 ├── fonts/               the text styles' fonts, each with its licence
 ├── css/style.css
+├── stream/              📰 the Stream: a comic a day — see stream/README.md
+│   ├── comics/          one script each, named after the day it comes out
+│   ├── index.json       the list of them (written by check.js)
+│   └── check.js         checks a comic, draws its pages, writes index.json
 └── js/
     ├── cast.js          the 36 milbils
     ├── milbil.js        drawing milbils (shared with MilMATHS and Milbil Café)
     ├── model.js         books, pages, panels: the grid, growing, making room,
     │                    where bubbles go, caption strips, copying between panels
     ├── bubbles.js       measuring words, and drawing the bubbles and captions
+    ├── sizing.js        how big words come out, and how big they may get
+    ├── stream.js        📰 the Stream: putting a day's comic together, and checking it
     ├── styles.js        the nine text styles, and loading their fonts
     ├── ink.js           pen, glow pen and rubber
     ├── view.js          drawing a page, at any size
@@ -408,7 +442,7 @@ milbil-books/
     ├── store.js         where books (and soundtracks) are kept, and finding them again
     ├── backup.js        💾 Save a copy and 📂 Bring books back
     ├── ui.js            sheets, cards, toasts, sound, confetti
-    └── main.js          the three tabs, new books, Done
+    └── main.js          the four tabs, new books, Done
 ```
 
 **One page, every size.** A page is 1200 × 1600 units and everything on it is

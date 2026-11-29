@@ -479,9 +479,12 @@ export function keepWordsOnPage(t, B = null){
  * Somewhere sensible for a new bubble: as close as it can be to just above
  * the head of whoever is saying it (the top left of the panel, for a caption
  * box), without covering other bubbles, anybody's face, or a caption strip.
- * Every spot on a grid across the panel is tried and the best one kept.
+ * Every spot on a grid across the panel is tried and the best one kept. `ok`,
+ * if given, says whether a spot will do at all (the Stream uses it to keep a
+ * conversation reading in order); a spot it turns down is only used if
+ * nowhere else would do.
  */
-export function placeWords(p, t, m){
+export function placeWords(p, t, m, { ok = null } = {}){
   const B = box(p);
   const { rx, ry } = extent(t);
   const strip = (at) => p.words.reduce((n, o) => n + (isStrip(o) && o.at === at && o !== t ? o.sh || 0 : 0), 0);
@@ -511,6 +514,7 @@ export function placeWords(p, t, m){
     for (const o of others) cost += area(r, o) / 20;
     for (const f of faces) cost += area(r, f) / 30;
     for (const b of bodies) cost += area(r, b) / 120;
+    if (ok && !ok(x, y)) cost += 1e7;
     if (cost < bestCost){ bestCost = cost; best = { x, y }; }
   }
   t.x = Math.round(best.x);

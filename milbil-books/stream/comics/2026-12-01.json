@@ -1,0 +1,114 @@
+{
+  "title": "Brainy's Brilliant Snow Machine",
+  "color": "#2fc4a0",
+  "titleFont": "blocky",
+  "cover": {
+    "cast": ["brainy", "scoop"],
+    "line": { "who": "brainy", "says": "Stand back, everybody!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "It was a very, very, VERY hot day.",
+          "cast": ["scoop", "sunny"],
+          "lines": [
+            { "who": "scoop", "says": "I'm melting like an ice cream!" },
+            { "who": "sunny", "says": "I love hot days!" }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Brainy had been busy building something.",
+          "cast": ["brainy"],
+          "lines": [{ "who": "brainy", "says": "My Snow Machine is ready!" }]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "sun",
+          "cast": ["brainy", "scoop", "sunny"],
+          "lines": [
+            { "who": "brainy", "says": "Just press the big red button…" },
+            { "who": "scoop", "says": "Ooh! Can I?" }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": { "text": "BEEP! BOOP! WHIRRR!", "at": "free", "font": "blocky" },
+          "cast": ["scoop"],
+          "lines": [{ "who": "scoop", "thinks": "Uh oh." }]
+        },
+        {
+          "bg": "snow",
+          "cast": ["sunny"],
+          "lines": [{ "who": "sunny", "shouts": "It's snowing!" }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "snow",
+          "caption": "But it wasn't snow…",
+          "cast": ["scoop"],
+          "lines": [{ "who": "scoop", "shouts": "ICE CREAM!", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "snow",
+          "cast": ["scoop"],
+          "lines": [{ "who": "scoop", "says": "Vanilla snowflakes!" }]
+        },
+        {
+          "bg": "snow",
+          "cast": ["sunny"],
+          "lines": [{ "who": "sunny", "says": "Strawberry snowballs!" }]
+        },
+        {
+          "bg": "snow",
+          "cast": ["brainy"],
+          "lines": [{ "who": "brainy", "thinks": "That's not what I meant to make…" }]
+        },
+        {
+          "bg": "snow",
+          "cast": [{ "who": "scoop", "size": 0.8 }, { "who": "brainy", "size": 0.8 }],
+          "lines": [
+            { "who": "scoop", "says": "You're a GENIUS!" },
+            { "who": "brainy", "thinks": "Am I?" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "snow",
+          "caption": "Everybody in Milbil Town came to cool down.",
+          "cast": ["giggle", "petal", "chomp"],
+          "lines": [
+            { "who": "giggle", "says": "Hee hee! Brain freeze!" },
+            { "who": "chomp", "says": "Can I eat the snowman?" }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": "That night, Brainy had a new idea.",
+          "cast": ["brainy"],
+          "lines": [{ "who": "brainy", "thinks": "A machine that makes it rain pancakes!" }]
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,8 @@
 // turning the pages itself; 🎧 Soundtrack, if somebody has recorded themselves
 // reading it (see tracks.js), which plays that and turns the pages along with
 // it; and ✏️ Edit, which opens the book straight back up in Create, whenever
-// you like.
+// you like. A comic from the 📰 Stream (see stream.js) isn't yours to change or
+// throw away, so ✏️ makes your own copy of it instead, and there's no 🗑️.
 
 import { allPages } from './model.js';
 import { PageView } from './view.js';
@@ -59,6 +60,8 @@ export class Reader {
     this.readBtn = $('[data-act="read"]', root);
     this.listenBtn = $('[data-act="listen"]', root);
     this.editBtn = $('[data-act="edit"]', root);
+    this.binBtn = $('[data-act="bin"]', root);
+    this.closeBtn = $('[data-act="close"]', root);
     if (!canSpeak()) this.readBtn.hidden = true;
     this.player = new Player();
 
@@ -133,6 +136,8 @@ export class Reader {
     this.subEl.textContent = `${book.author ? `by ${book.author} · ` : ''}${plural(book.pages.length, 'page')}`;
     // with a soundtrack there are three buttons, so they say less
     this.listenBtn.hidden = !book.track;
+    this.binBtn.hidden = !!book.stream;
+    this.closeBtn.setAttribute('aria-label', book.stream ? 'Back to the Stream' : 'Back to the library');
     this.root.classList.toggle('three', !!book.track);
     this.player.unload();
     if (book.track) this.player.load(book.id);      // ready for the first tap
@@ -193,7 +198,7 @@ export class Reader {
         <p>${esc(this.book.title || 'My Book')}${this.book.author ? `<br>by ${esc(this.book.author)}` : ''}</p>
         <div class="end-btns">
           <button type="button" class="btn ghost" data-act="again">📖 Read it again</button>
-          <button type="button" class="btn go" data-act="edit">✏️ Edit this book</button>
+          <button type="button" class="btn go" data-act="edit">${this.book.stream ? '✏️ Make my own copy' : '✏️ Edit this book'}</button>
         </div></div>`;
     } else {
       this.view.render(pages[this.at], { book: this.book, num: this.at });
@@ -232,7 +237,7 @@ export class Reader {
     const three = !!this.book?.track;
     this.readBtn.classList.toggle('on', !!this.reading);
     this.readBtn.textContent = this.reading ? (three ? '⏹ Stop' : '⏹ Stop reading') : three ? '🔊 Read' : '🔊 Read Aloud';
-    this.editBtn.textContent = three ? '✏️ Edit' : '✏️ Edit this book';
+    this.editBtn.textContent = this.book?.stream ? (three ? '✏️ Copy' : '✏️ Make my own copy') : three ? '✏️ Edit' : '✏️ Edit this book';
   }
 
   /** Read from this page to the end — or from the cover, if it's already The End. */

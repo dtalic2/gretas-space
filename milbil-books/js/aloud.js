@@ -47,7 +47,7 @@ export function sayable(text){
  * left to right along each row. Bubbles a little higher or lower than each
  * other still count as one row, so a conversation reads across.
  */
-function readingOrder(words){
+export function readingOrder(words){
   const rows = [];
   for (const t of [...words].sort((a, b) => a.y - b.y)){
     const row = rows[rows.length - 1];
@@ -67,7 +67,9 @@ export function linesFor(book, i){
   if (!page) return [];
   const out = [];
   if (page.kind === 'cover'){
-    out.push({ title: true, text: `${book.title || 'My Book'}.${book.author ? ` By ${book.author}.` : ''}` });
+    const title = book.title || 'My Book';
+    // "Where Did Snooze Go?" needs no full stop after it
+    out.push({ title: true, text: `${title}${/[.!?…]$/.test(title) ? '' : '.'}${book.author ? ` By ${book.author}.` : ''}` });
   }
   for (const p of [...page.panels].sort((a, b) => a.y - b.y || a.x - b.x)){
     const top = p.words.filter(t => isStrip(t) && t.at === 'top').sort((a, b) => a.y - b.y);
