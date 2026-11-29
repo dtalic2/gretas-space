@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#02030a">
+<title>Alien</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+
+<!-- ============ LOADING ============ -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-mark">👽</div>
+    <div class="boot-title">ALIEN</div>
+    <div class="boot-sub">expand across the stars</div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <div class="boot-msg" id="bootMsg">Starting…</div>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="chips">
+      <div class="chip coin" title="Coins"><span>🪙</span><b id="hCoins">0</b></div>
+      <button class="chip" id="hFuel" title="Fuel (tap to buy more)"><span>⛽</span><b>0</b></button>
+      <button class="chip" id="hCrew" title="Astronauts at home / everyone (tap to hire)"><span>🧑‍🚀</span><b>0</b></button>
+      <button class="chip cargo" id="hCargo" title="Cargo hold value (tap to sell)"><span>📦</span><b id="hCargoVal">0</b></button>
+      <button class="chip" id="hEl" title="Elements collected"><span>⚛️</span><b id="hElements">0/118</b></button>
+    </div>
+    <div class="chips right">
+      <button class="chip sys" id="hSys" title="Star map"></button>
+      <button class="chip icon" id="btnHome" title="See the whole system (H)">🔭</button>
+      <button class="chip icon" id="btnSound" title="Sound">🔊</button>
+      <button class="chip icon" id="btnHelp" title="How to play">❔</button>
+    </div>
+  </div>
+
+  <button id="guide" class="guide"></button>
+  <div id="toasts"></div>
+
+  <nav class="dock">
+    <button data-panel="shop"><i>🛒</i><span>Shop</span></button>
+    <button data-panel="market"><i>💰</i><span>Market</span></button>
+    <button data-panel="fleet"><i>🚀</i><span>Fleet</span></button>
+    <button data-panel="explore"><i>🔭</i><span>Explore</span></button>
+    <button data-panel="table"><i>⚛️</i><span>Elements</span></button>
+    <button data-panel="goals"><i>🎯</i><span>Goals</span></button>
+    <button data-panel="stars"><i>🌌</i><span>Stars</span></button>
+  </nav>
+</div>
+
+<aside id="drawer" class="hidden">
+  <header><h2 id="dTitle"></h2><button id="dClose" title="Close (Esc)">✕</button></header>
+  <div id="dBody" class="dbody"></div>
+</aside>
+
+<div id="modal" class="hidden">
+  <div class="modal-card"><button class="mclose" title="Close">✕</button><div id="mBody"></div></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
