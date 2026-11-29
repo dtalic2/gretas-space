@@ -1,0 +1,102 @@
+{
+  "title": "Who Took Hattie's Hat?",
+  "color": "#ff5fa2",
+  "titleFont": "storybook",
+  "cover": {
+    "cast": ["hattie", "freckles"],
+    "line": { "who": "hattie", "says": "Where is my hat?" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Hattie had a hat for every day of the week.",
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "says": "It's Tuesday! I love my Tuesday hat." }]
+        },
+        {
+          "bg": "room",
+          "caption": { "text": "But the Tuesday hat wasn't on its hook.", "at": "bottom" },
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "shouts": "My hat is GONE!" }]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "cast": ["freckles"],
+          "lines": [{ "who": "freckles", "says": "Don't worry. I notice EVERYTHING." }]
+        },
+        {
+          "bg": "grass",
+          "cast": ["sporty"],
+          "lines": [{ "who": "sporty", "says": "I'll run and look! I'm super fast!" }]
+        },
+        {
+          "bg": "grass",
+          "cast": ["freckles"],
+          "lines": [{ "who": "freckles", "thinks": "Little wet footprints…" }]
+        },
+        {
+          "bg": "grass",
+          "cast": [{ "who": "hattie", "size": 0.8 }, { "who": "freckles", "size": 0.8 }],
+          "lines": [
+            { "who": "hattie", "says": "Footprints?" },
+            { "who": "freckles", "says": "DUCK prints!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "The footprints went all the way to the pond.",
+          "cast": ["hattie", "freckles", "puddle"],
+          "lines": [{ "who": "puddle", "says": "Oh! Hello, everybody!" }]
+        },
+        {
+          "bg": "beach",
+          "cast": ["puddle"],
+          "lines": [{ "who": "puddle", "says": "Are you looking for a hat?" }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "There it was, floating on the pond. Full of ducks.",
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "shouts": "My hat is a BOAT!", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "cast": ["puddle", "hattie"],
+          "lines": [
+            { "who": "puddle", "says": "The ducks love it. Can they keep it?" },
+            { "who": "hattie", "thinks": "Hmm…" }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "So the ducks kept the Tuesday hat.",
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "says": "Good thing I've got a Wednesday hat!" }]
+        }
+      ]
+    }
+  ]
+}
