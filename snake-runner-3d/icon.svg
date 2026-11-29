@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3aa9f5"/>
+      <stop offset="1" stop-color="#cdeeff"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fe053"/>
+      <stop offset="1" stop-color="#3f9c1f"/>
+    </linearGradient>
+    <radialGradient id="coin" cx="38%" cy="34%">
+      <stop offset="0" stop-color="#ffe487"/>
+      <stop offset="1" stop-color="#e39c05"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="108" fill="url(#sky)"/>
+
+  <!-- grass -->
+  <path d="M0 330h512v182H0z" fill="#69c45a"/>
+
+  <!-- the road, narrowing to the horizon -->
+  <path d="M188 330h136l104 182H84z" fill="#e3c489"/>
+  <path d="M236 330h12l14 182h-30zM274 330h12l24 182h-30z" fill="#fff6e2" opacity=".85"/>
+
+  <!-- coins -->
+  <circle cx="150" cy="446" r="30" fill="url(#coin)" stroke="#b97d06" stroke-width="7"/>
+  <circle cx="368" cy="404" r="22" fill="url(#coin)" stroke="#b97d06" stroke-width="6"/>
+
+  <!-- snake: beads down the road, then the head -->
+  <circle cx="268" cy="352" r="20" fill="url(#body)"/>
+  <circle cx="252" cy="382" r="27" fill="url(#body)"/>
+  <circle cx="268" cy="416" r="33" fill="url(#body)"/>
+
+  <!-- head -->
+  <ellipse cx="252" cy="272" rx="86" ry="74" fill="url(#body)"/>
+  <ellipse cx="230" cy="246" rx="30" ry="24" fill="#8ceb62" opacity=".55"/>
+
+  <!-- eyes, high on the skull so they read from behind -->
+  <circle cx="212" cy="234" r="27" fill="#fff"/>
+  <circle cx="292" cy="234" r="27" fill="#fff"/>
+  <circle cx="216" cy="238" r="13" fill="#14161c"/>
+  <circle cx="296" cy="238" r="13" fill="#14161c"/>
+  <circle cx="210" cy="230" r="5" fill="#fff"/>
+  <circle cx="290" cy="230" r="5" fill="#fff"/>
+
+  <!-- tongue -->
+  <path d="M252 330v34m0 0l-13 15m13-15l13 15" stroke="#ff4d6d" stroke-width="11"
+        stroke-linecap="round" fill="none"/>
+</svg>
