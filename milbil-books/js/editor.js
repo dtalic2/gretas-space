@@ -30,10 +30,11 @@ import {
   spotForPanel, firstFit, resizeTarget, moveTarget, growToFit, roomFor, addMilbil, fitContents,
   shiftContents, moveToPanel, placeWords, keepWordsOnPage, extent, pageIsEmpty,
   isStrip, stripTextWidth, layoutCaptions, makeRoomForCaption, fontSize, FS_MIN, FS_MAX, TEXT_SIZE,
-  inkIn, hasDrawing, copyAcross, isSound, voiceOnly, soundSize, fitsOnPage, textRoom, FRAME, CAP_PADY,
+  inkIn, hasDrawing, copyAcross, isSound, voiceOnly,
 } from './model.js';
 import { CAST, who, castHTML } from './cast.js';
-import { measure, longestWord, KINDS, MAX_W } from './bubbles.js';
+import { KINDS } from './bubbles.js';
+import * as sizing from './sizing.js';
 import { simplify, drawStroke } from './ink.js';
 import { PageView } from './view.js';
 import { $, esc, toast, card, sfx } from './ui.js';
@@ -60,9 +61,6 @@ function sizeRow(fs){
     `<button type="button" class="chip sz sz-${z}${TEXT_SIZE[z] === fs ? ' on' : ''}" data-size="${z}" aria-label="${names[z]} words">A</button>`).join('')}
     <span class="wc-note">or drag the pink dot — as big as you like</span></div>`;
 }
-
-/** How wide the longest word is with writing this size, and a little to spare. */
-const wordWidth = (long, fs) => (long ? Math.ceil(long * fs / TEXT_SIZE.m * 1.02) + 2 : 0);
 
 /** The Style row: every text style there is, each one's name written in itself. */
 function styleRow(font, { label = 'Style', base = 15, cls = '' } = {}){
@@ -455,105 +453,10 @@ export class Editor {
     }
   }
 
-  measureCaption(p, t){
-    Object.assign(t, this.dims(p, t), { mw: stripTextWidth(p) });
-  }
+  measureCaption(p, t){ sizing.measureCaption(p, t); }
 
-  /** Measure some words again — after their writing changed size, say. `fit`: see shrinkToFit. */
-  remeasure(p, t, { fit = false, long } = {}){
-    if (fit) this.shrinkToFit(p, t);
-    if (isStrip(t)){ this.measureCaption(p, t); return; }
-    Object.assign(t, this.dims(p, t, fontSize(t), long));
-    keepWordsOnPage(t);
-  }
-
-  /** How big some words come out with their writing this size: { w, h }, in page units. */
-  dims(p, t, fs = fontSize(t), long){
-    // a strip that's all voice is one line deep, with its 🔊 in the middle
-    if (isStrip(t)) return measure(voiceOnly(t) ? ' ' : t.text, 'caption', fs, stripTextWidth(p), t.font);
-    // a sound button is round; a bubble that's all voice is just big enough for its 🔊
-    if (isSound(t)){ const d = soundSize(fs); return { w: d, h: d }; }
-    if (voiceOnly(t)) return { w: Math.round(fs * 2), h: Math.round(fs * 1.35) };
-    return measure(t.text, t.kind, fs, this.wrapAt(p, t, fs, long ?? this.longest(t)), t.font);
-  }
-
-  /**
-   * How long a line of words can be before it wraps. Bigger writing has longer
-   * lines, in step, so a bubble made bigger keeps the same words on each line;
-   * a caption box keeps inside its panel; a line is always long enough for the
-   * longest word, so no word is broken in two; and nothing is too wide to fit
-   * across the page.
-   */
-  wrapAt(p, t, fs, long){
-    let max = (MAX_W[t.kind] || MAX_W.say) * fs / TEXT_SIZE.m;
-    if (t.kind === 'caption') max = Math.min(max, Math.max(120, box(p).w - 80));
-    return Math.round(Math.min(textRoom(t.kind), Math.max(max, wordWidth(long, fs))));
-  }
-
-  /** How wide the longest word in some words is, at the middle size. */
-  longest(t){
-    if (isSound(t) || voiceOnly(t)) return 0;
-    return longestWord(t.text, isStrip(t) ? 'caption' : t.kind, t.font);
-  }
-
-  /** How tall a caption strip can be: as tall as its panel, less the other strips in it. */
-  stripRoom(p, t){
-    return box(p).h - 2 * FRAME - p.words.reduce((n, o) => n + (isStrip(o) && o !== t ? o.sh || 0 : 0), 0);
-  }
-
-  /** The longest a line of some words can ever be: across their strip, or across the page. */
-  lineRoom(p, t){ return isStrip(t) ? stripTextWidth(p) : textRoom(t.kind); }
-
-  /**
-   * Would some words fit with their writing this size? All of them on the page
-   * — a caption strip, inside its panel — and, if `whole`, every word in one
-   * piece.
-   */
-  fits(p, t, fs, long, whole = false){
-    if (whole && wordWidth(long, fs) > this.lineRoom(p, t)) return false;
-    if (isStrip(t)) return this.dims(p, t, fs).h + 2 * CAP_PADY <= this.stripRoom(p, t);
-    return fitsOnPage({ ...t, fs, ...this.dims(p, t, fs, long) });
-  }
-
-  /**
-   * The biggest some words' writing can be: as big as anybody likes, so long
-   * as they still fit, and without breaking a word in two that isn't broken
-   * already. Never smaller than it is now.
-   */
-  biggest(p, t){
-    const now = fontSize(t), long = this.longest(t);
-    const whole = wordWidth(long, now) <= this.lineRoom(p, t);
-    const ok = (fs) => this.fits(p, t, fs, long, whole);
-    if (!ok(now + 1)) return now;
-    if (ok(FS_MAX)) return FS_MAX;
-    let lo = now + 1, hi = FS_MAX;
-    while (hi - lo > 1){
-      const mid = (lo + hi) >> 1;
-      if (ok(mid)) lo = mid; else hi = mid;
-    }
-    return lo;
-  }
-
-  /**
-   * Big writing that doesn't fit any more — more words in it, a spikier
-   * bubble, or copied into a bigger panel — is made as big as does fit, with
-   * every word in one piece if they can be. Writing no bigger than Big is left
-   * alone, as it always was.
-   */
-  shrinkToFit(p, t){
-    const now = fontSize(t), floor = Math.min(now, TEXT_SIZE.l);
-    if (now <= floor) return;
-    const long = this.longest(t);
-    const whole = wordWidth(long, floor) <= this.lineRoom(p, t);
-    const ok = (fs) => this.fits(p, t, fs, long, whole);
-    if (ok(now)) return;
-    let lo = floor, hi = now;
-    while (hi - lo > 1){
-      const mid = (lo + hi) >> 1;
-      if (ok(mid)) lo = mid; else hi = mid;
-    }
-    t.fs = lo;
-  }
+  /** Measure some words again — after their writing changed size, say (see sizing.js). */
+  remeasure(p, t, opts){ sizing.remeasure(p, t, opts); }
 
   /** What ➕ (or the pink dot) says when something is as big as it can go. */
   tooBig(t){
@@ -568,7 +471,7 @@ export class Editor {
     const before = this.snap();
     const now = fontSize(f.t);
     let fs = Math.round(clamp(now * k, FS_MIN, FS_MAX));
-    if (k > 1) fs = Math.min(fs, this.biggest(f.panel, f.t));
+    if (k > 1) fs = Math.min(fs, sizing.biggest(f.panel, f.t));
     if (fs === now){
       toast(k > 1 ? this.tooBig(f.t) : "That's as small as words go.");
       sfx('nope');
@@ -1733,7 +1636,7 @@ export class Editor {
         if (t){
           const c = { x: t.x, y: t.y };
           // as big as they'll go, worked out now rather than at every move of the finger
-          Object.assign(d, { kind: 'w-size', id: t.id, fs0: fontSize(t), c, max: this.biggest(f.panel, t), long: this.longest(t),
+          Object.assign(d, { kind: 'w-size', id: t.id, fs0: fontSize(t), c, max: sizing.biggest(f.panel, t), long: sizing.longest(t),
             d0: Math.max(30, Math.hypot(u.x - c.x, u.y - c.y)) });
         }
       } else if (this.sel?.type === 'panel'){

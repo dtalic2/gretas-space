@@ -1,9 +1,10 @@
 // ---------- Milbil Books ----------
 //
-// Wires the whole thing together. Three tabs along the bottom:
+// Wires the whole thing together. Four tabs along the bottom:
 //
 //   ✏️ Create        start a new book, or carry on with one you're making
 //   📚 Library       every finished book, on a shelf, to read — and ✏️ Edit
+//   📰 Stream        a new comic every day, made by the milbils (see stream.js)
 //   🎧 Soundtracks   books somebody has recorded themselves reading, to listen to
 //
 // Over the top of those there can be the editor (making a book), the studio
@@ -24,6 +25,7 @@ import { trackName, clock, seenIn, missingNote, Player } from './tracks.js';
 import { tidyClips } from './voice.js';
 import { PageView } from './view.js';
 import { canSpeak, SPEEDS, say, wake } from './aloud.js';
+import * as stream from './stream.js';
 import { $, $$, esc, Sheet, card, toast, sfx, setSound, confetti, ago, plural } from './ui.js';
 
 const NAMES = ['Greta', 'Milly', 'Bil', 'Pip', 'Sprout', 'Nugget', 'Pickle', 'Bean', 'Tilly', 'Ro', 'Mo', 'Dot'];
@@ -51,7 +53,7 @@ async function save(book){
 
 // ==================================================================== tabs ===
 
-const TABS = ['create', 'library', 'sounds'];
+const TABS = ['create', 'library', 'stream', 'sounds'];
 
 function setTab(name){
   if (!TABS.includes(name)) name = 'create';
@@ -67,6 +69,7 @@ function paint(){
   covers = [];
   tunes.unload();
   if (settings.tab === 'library') paintLibrary();
+  else if (settings.tab === 'stream') paintStream();
   else if (settings.tab === 'sounds') paintSounds();
   else paintCreate();
 }
@@ -145,6 +148,125 @@ function paintLibrary(){
         </span>
       </div>`).join('')}</div>`;
   for (const b of done) coverInto($(`[data-cover-of="${b.id}"]`, view), b);
+}
+
+// ----------------------------------------------------------------- stream ---
+
+let streamList = null;            // every comic in the Stream, once it's been fetched
+const streamBooks = new Map();    // comics put together already, by date
+
+async function paintStream(){
+  if (!streamList) view.innerHTML = '<p class="finding">📰 Getting the comics…</p>';
+  try { streamList = await stream.loadIndex(); }
+  catch {
+    if (settings.tab !== 'stream') return;
+    if (!streamList){
+      view.innerHTML = `
+        <section class="empty card">
+          <div class="empty-pic">${castHTML('sunny')}</div>
+          <h2>The Stream can't be reached</h2>
+          <p>The comics come over the internet. Check it's on, and try again.</p>
+          <button type="button" class="btn go big" data-act="stream-again">🔄 Try again</button>
+        </section>`;
+      return;
+    }
+  }
+  if (settings.tab !== 'stream') return;
+  const day = stream.today();
+  const out = stream.outNow(streamList, day);
+  markStream(out);
+  if (!out.length){
+    view.innerHTML = `
+      <section class="empty card">
+        <div class="empty-pic">${castHTML('chomp')}</div>
+        <h2>The first comic is nearly ready</h2>
+        <p>A new comic comes out here every day, made by the milbils. Come back tomorrow!</p>
+      </section>`;
+    return;
+  }
+  const read = new Set(settings.streamRead);
+  const isNew = (c) => (read.has(c.date) ? '' : ' unread');
+  const newTag = (c) => (read.has(c.date) ? '' : '<span class="st-new">NEW</span>');
+  const [top, ...rest] = out;
+  view.innerHTML = `
+    <section class="lib-top">
+      <h2>📰 The Stream</h2>
+      <p>A new comic every day, made by the milbils. Tap one to read it.</p>
+    </section>
+    <article class="st-today card${isNew(top)}" data-day="${top.date}">
+      <button type="button" class="book-open" data-act="stream-read" data-date="${top.date}" aria-label="Read ${esc(top.title)}">
+        <span class="book-cover" data-stream-cover="${top.date}"></span>${newTag(top)}
+      </button>
+      <div class="st-txt">
+        <small class="st-day">${top.date === day ? "✨ Today's comic"
+          : stream.dayName(top.date, day) === 'Yesterday' ? "Yesterday's comic" : `The newest comic · ${esc(stream.dayName(top.date, day))}`}</small>
+        <b>${esc(top.title)}</b>
+        <small>by ${esc(top.author || stream.AUTHOR)} · ${plural(Number(top.pages) || 0, 'page')}</small>
+        <span class="st-btns">
+          <button type="button" class="btn go" data-act="stream-read" data-date="${top.date}">📖 Read it</button>
+          ${canSpeak() ? `<button type="button" class="btn ghost" data-act="stream-aloud" data-date="${top.date}">🔊 Read Aloud</button>` : ''}
+        </span>
+      </div>
+    </article>
+    ${rest.length ? `<h3 class="list-h">Earlier</h3>
+    <div class="shelf">${rest.map(c => `
+      <div class="book${isNew(c)}" data-day="${c.date}">
+        <button type="button" class="book-open" data-act="stream-read" data-date="${c.date}" aria-label="Read ${esc(c.title)}">
+          <span class="book-cover" data-stream-cover="${c.date}"></span>${newTag(c)}
+        </button>
+        <span class="book-txt"><b>${esc(c.title)}</b>
+          <small>${esc(stream.dayName(c.date, day))} · ${plural(Number(c.pages) || 0, 'page')}</small></span>
+        ${canSpeak() ? `<span class="book-btns"><button type="button" class="book-act" data-act="stream-aloud" data-date="${c.date}">🔊 Read Aloud</button></span>` : ''}
+      </div>`).join('')}</div>` : ''}`;
+  // the covers, put together from the index one at a time
+  for (const c of out){
+    const host = $(`[data-stream-cover="${c.date}"]`, view);
+    if (!host) continue;
+    let b;
+    try { b = await stream.buildCover(c); } catch { continue; }
+    if (!host.isConnected) return;
+    coverInto(host, b);
+  }
+}
+
+/** A dot on 📰 Stream when its newest comic hasn't been read yet. */
+function markStream(out = stream.outNow(streamList || [])){
+  const unread = !!out[0] && !settings.streamRead.includes(out[0].date);
+  $('#tabbar .tab[data-tab="stream"]')?.classList.toggle('dot', unread);
+}
+
+/** Look for a new comic: when the game starts, and whenever it comes back into view. */
+async function checkStream(){
+  try { streamList = await stream.loadIndex(); } catch { return; }
+  markStream();
+  if (settings.tab === 'stream' && !reader.isOpen && !editor.isOpen) paint();
+}
+
+async function openStreamComic(date, { aloud = false } = {}){
+  if (aloud) wake();                  // from the tap, so the device will let it talk
+  let book = streamBooks.get(date);
+  if (!book){
+    try { book = await stream.loadComic(date); }
+    catch { toast("📰 That comic wouldn't open. Check the internet, and try again."); sfx('nope'); return; }
+    streamBooks.set(date, book);
+  }
+  if (!settings.streamRead.includes(date)){
+    settings.streamRead = [...settings.streamRead, date].slice(-200);
+    saveSettings();
+  }
+  for (const el of $$(`[data-day="${date}"]`, view)){ el.classList.remove('unread'); el.querySelector('.st-new')?.remove(); }
+  markStream();
+  openReader(book);
+  if (aloud) reader.startReading();
+}
+
+/** ✏️ Make my own copy: a comic from the Stream, as a book of your own to change. */
+async function makeOwnCopy(src){
+  const b = stream.ownCopy(src);
+  books.push(b);
+  await save(b);
+  openEditor(b, 'create');
+  toast(`✏️ Your own copy of “${esc(b.title)}”. Change anything you like — it's yours now.`, { ms: 5000 });
 }
 
 // ------------------------------------------------------------ soundtracks ---
@@ -250,6 +372,9 @@ view.addEventListener('click', (e) => {
     case 'play': if (book?.track) playTune(book); break;
     case 'along': if (book?.track){ openReader(book); reader.listen(); } break;
     case 'rerecord': if (book){ tunes.pause(); sheet.close(); studio.open(book); } break;
+    case 'stream-read': openStreamComic(b.dataset.date); break;
+    case 'stream-aloud': openStreamComic(b.dataset.date, { aloud: true }); break;
+    case 'stream-again': paint(); break;
   }
 });
 
@@ -503,6 +628,9 @@ function helpSheet(){
         If the browser ever loses them, <b>📂 Bring books back</b> from that file — on this device or another.</li>
       <li><b>✓ Done</b> puts your book in the 📚 Library. Open it there and tap <b>✏️ Edit</b> at the bottom to
         change it whenever you like.</li>
+      <li><b>📰 Stream</b>: a new comic every day, made by the milbils — a dot on the tab means there's one you
+        haven't read. Read it, have it read to you, or tap <b>✏️ Make my own copy</b> to change it into a book
+        of your own.</li>
       <li><b>🔊 Read Aloud</b> reads your book to you: the captions and the words in every bubble, each
         milbil in their own voice, turning the pages as it goes. It's under every book on the shelf, and at
         the bottom of a book you're reading.</li>
@@ -641,8 +769,8 @@ async function boot(){
   editor = new Editor($('#editor'), sheet, { save, back, done, studio: (book) => { sheet.close(); studio.open(book); } });
   reader = new Reader($('#reader'), {
     close: () => reader.close(),
-    edit: (book) => openEditor(book, 'library'),
-    bin: (book) => binBook(book),
+    edit: (book) => (book.stream ? makeOwnCopy(book) : openEditor(book, 'library')),
+    bin: (book) => { if (!book.stream) binBook(book); },
   });
 
   $('#brandCast').innerHTML = castHTML('chomp');
@@ -677,11 +805,12 @@ async function boot(){
   }
 
   tidy();
+  checkStream();
 
-  // Save on the way out, whatever way out it is.
+  // Save on the way out, whatever way out it is — and coming back, there may be a new comic.
   const flush = () => { if (editor.isOpen) editor.flush(); };
   addEventListener('pagehide', flush);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else checkStream(); });
 }
 
 boot();

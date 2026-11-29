@@ -51,7 +51,7 @@ let meter = null;
  */
 export function measure(text, kind = 'say', size = 'm', max = null, font = null){
   const px = typeof size === 'number' ? size : (TEXT_SIZE[size] || TEXT_SIZE.m);
-  if (!meter){
+  if (!meter?.isConnected){             // made once — and again, if something has thrown it away
     meter = document.createElement('div');
     meter.className = 'meter';
     meter.setAttribute('aria-hidden', 'true');

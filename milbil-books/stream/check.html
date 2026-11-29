@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <!-- Puts a Stream comic together the way the game does, checks it, and draws
+       every page, for stream/check.js. Not part of the game itself. -->
+  <meta charset="UTF-8">
+  <base href="../">
+  <title>Stream check</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { margin: 0; padding: 16px; background: #fff; }
+    #pages { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+    .one { width: 600px; flex: none; }
+  </style>
+</head>
+<body>
+  <div id="pages"></div>
+  <script type="module">
+    import { buildComic, checkComic } from './js/stream.js';
+    import { PageView } from './js/view.js';
+    import { allPages } from './js/model.js';
+    import { linesFor } from './js/aloud.js';
+
+    // Returns what's wrong with one comic, and what Read Aloud would read on each page.
+    window.checkComic = async (date) => {
+      const r = await fetch(`stream/comics/${date}.json`, { cache: 'no-store' });
+      if (!r.ok) return { problems: [{ level: 'error', where: 'comic', msg: `stream/comics/${date}.json isn't there` }], pages: 0, lines: [] };
+      const script = await r.json();
+      const problems = [];
+      const book = await buildComic(script, date, problems);
+      checkComic(book, script, problems);
+      const pages = document.getElementById('pages');
+      pages.innerHTML = '';
+      allPages(book).forEach((pg, i) => {
+        const box = document.createElement('div');
+        box.className = 'one';
+        box.dataset.i = i;
+        pages.appendChild(box);
+        new PageView(box).render(pg, { book, num: i });
+      });
+      await document.fonts.ready;
+      return { problems, pages: allPages(book).length, lines: allPages(book).map((_, i) => linesFor(book, i).map(l => l.text)) };
+    };
+    window.ready = true;
+  </script>
+</body>
+</html>

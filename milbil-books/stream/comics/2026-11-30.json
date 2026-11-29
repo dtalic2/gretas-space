@@ -1,0 +1,109 @@
+{
+  "title": "Where Did Snooze Go?",
+  "color": "#38b6ff",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["petal", "snooze"],
+    "line": { "who": "petal", "says": "Ready or not, here I come!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "It was hide-and-seek day in Milbil Park.",
+          "cast": ["petal"],
+          "lines": [{ "who": "petal", "says": "I'll count to ten. Everybody hide!" }]
+        },
+        {
+          "bg": "grass",
+          "cast": ["giggle", "tumble", "snooze"],
+          "lines": [
+            { "who": "giggle", "says": "Hee hee! I know the BEST spot." },
+            { "who": "snooze", "thinks": "Somewhere comfy…" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "cast": ["petal"],
+          "lines": [{ "who": "petal", "shouts": "…eight, nine, TEN!" }]
+        },
+        {
+          "bg": "grass",
+          "cast": ["giggle"],
+          "caption": { "text": "Giggle was behind a tree. Giggling.", "at": "bottom" },
+          "lines": [{ "who": "giggle", "says": "Hee hee hee…" }]
+        },
+        {
+          "bg": "grass",
+          "cast": ["tumble"],
+          "caption": { "text": "Tumble fell out of a bush.", "at": "bottom" },
+          "lines": [{ "who": "tumble", "shouts": "WHOOPS!" }]
+        },
+        {
+          "bg": "grass",
+          "cast": [{ "who": "petal", "size": 0.8 }, { "who": "giggle", "size": 0.8 }],
+          "lines": [
+            { "who": "petal", "says": "Found you both!" },
+            { "who": "giggle", "says": "Hee hee!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "cast": ["petal", "giggle", "tumble"],
+          "lines": [
+            { "who": "petal", "says": "Now, where is Snooze?" },
+            { "who": "tumble", "thinks": "Hmm…" }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "They looked under the slide. In the sandpit. Even in the pond.",
+          "cast": ["petal"],
+          "lines": [{ "who": "petal", "says": "Snooze? Snoooooze?" }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "Then they heard a funny noise, high up in the old tree…",
+          "cast": ["snooze"],
+          "lines": [{ "who": "snooze", "thinks": "Zzz…", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "cast": ["petal", "giggle", "tumble"],
+          "lines": [
+            { "who": "petal", "says": "Snooze fell asleep up the tree!" },
+            { "who": "giggle", "says": "Best hiding spot EVER." }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": { "text": "Snooze always wins hide-and-seek. Nobody knows how.", "at": "bottom" },
+          "cast": ["snooze"],
+          "lines": [{ "who": "snooze", "thinks": "Zzz… I win… zzz…" }]
+        }
+      ]
+    }
+  ]
+}

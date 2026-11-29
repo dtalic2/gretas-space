@@ -280,6 +280,7 @@ const DEFAULTS = () => ({
   savedCopy: 0,               // when 💾 Save a copy was last used
   wordsFont: 'comic',         // the text style new bubbles start in: the last one picked
   captionFont: 'comic',       // ...and new captions
+  streamRead: [],             // the dates of the Stream's comics that have been opened
   recent: ['#2b2233', '#e5484d', '#2f6fe0', '#4cbb4a', '#ffc531'],
 });
 
@@ -291,7 +292,9 @@ export function loadSettings(){
     if (raw && typeof raw === 'object') Object.assign(settings, DEFAULTS(), raw);
   } catch {}
   settings.name = String(settings.name || '').slice(0, 30);
-  if (!['create', 'library', 'sounds'].includes(settings.tab)) settings.tab = 'create';
+  if (!['create', 'library', 'stream', 'sounds'].includes(settings.tab)) settings.tab = 'create';
+  if (!Array.isArray(settings.streamRead)) settings.streamRead = [];
+  settings.streamRead = settings.streamRead.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-200);
   settings.pen = { ...DEFAULTS().pen, ...(settings.pen || {}) };
   settings.pen.w = Math.max(3, Math.min(90, Number(settings.pen.w) || 14));
   settings.rubber = Math.max(10, Math.min(140, Number(settings.rubber) || 44));

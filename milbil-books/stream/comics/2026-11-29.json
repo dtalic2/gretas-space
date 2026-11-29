@@ -1,0 +1,107 @@
+{
+  "title": "Chomp and the Very Big Pancake",
+  "color": "#ffc531",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["chef", "chomp"],
+    "line": { "who": "chomp", "shouts": "Pancakes!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Saturday morning, Chef Bil was making breakfast.",
+          "cast": ["chef"],
+          "lines": [{ "who": "chef", "says": "Who wants pancakes?" }]
+        },
+        {
+          "bg": "room",
+          "cast": ["chomp", "sunny"],
+          "lines": [
+            { "who": "chomp", "shouts": "ME!" },
+            { "who": "sunny", "says": "Me too, please!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "cast": ["chef", "chomp"],
+          "lines": [
+            { "who": "chef", "says": "This is the biggest pancake I've ever made." },
+            { "who": "chomp", "thinks": "I could eat ALL of it." }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "says": "Can I flip it?" }]
+        },
+        {
+          "bg": "room",
+          "cast": ["chef"],
+          "lines": [{ "who": "chef", "says": "Gently, Chomp. GENTLY." }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sun",
+          "cast": ["chomp"],
+          "caption": { "text": "Chomp did not flip it gently.", "at": "bottom" },
+          "lines": [{ "who": "chomp", "shouts": "FLIP!", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "The pancake flew out of the window, over the garden…",
+          "cast": ["sunny"],
+          "lines": [{ "who": "sunny", "thinks": "Was that a pancake?" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "…and landed on Hattie's head.",
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "says": "Ooh! A lovely new hat!" }]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "says": "Sorry, Hattie!" }]
+        },
+        {
+          "bg": "grass",
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "says": "Don't be sorry. It's warm, and it smells nice!" }]
+        },
+        {
+          "bg": "room",
+          "cast": ["chef"],
+          "lines": [{ "who": "chef", "says": "Shall I make some more?" }]
+        },
+        {
+          "bg": "room",
+          "caption": "So they had lots of little ones instead.",
+          "cast": [{ "who": "chomp", "size": 0.8 }, { "who": "sunny", "size": 0.8 }],
+          "lines": [{ "who": "chomp", "says": "Little pancakes are the BEST!" }]
+        }
+      ]
+    }
+  ]
+}
