@@ -2,16 +2,76 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "garden",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "3x3-garden-3d/serve.py",
+        "8123"
+      ],
+      "port": 8123
+    },
+    {
       "name": "high-water",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["flood-survival-3d/serve.py", "8124"],
+      "runtimeArgs": [
+        "flood-survival-3d/serve.py",
+        "8124"
+      ],
       "port": 8124
+    },
+    {
+      "name": "meadowvale",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "meadowvale-3d/serve.py",
+        "8126"
+      ],
+      "port": 8126
+    },
+    {
+      "name": "snake-runner",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "snake-runner-3d/serve.py",
+        "8127"
+      ],
+      "port": 8127
     },
     {
       "name": "egg-heist",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["3x3-eggs-3d/serve.py", "8136"],
+      "runtimeArgs": [
+        "3x3-eggs-3d/serve.py",
+        "8136"
+      ],
       "port": 8136
+    },
+    {
+      "name": "point-keeper",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "point-keeper/serve.py",
+        "8140"
+      ],
+      "port": 8140
+    },
+    {
+      "name": "nest-raiders",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "nest-raiders-3d/serve.py",
+        "8138"
+      ],
+      "port": 8138
+    },
+    {
+      "name": "alien",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "alien-3d/serve.py",
+        "8142"
+      ],
+      "port": 8142
     }
   ]
 }
