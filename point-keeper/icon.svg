@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#ffc83d"/>
+
+  <!-- an account: a coloured circle with its hard sticker shadow -->
+  <circle cx="274" cy="280" r="158" fill="#221c35"/>
+  <circle cx="256" cy="262" r="158" fill="#6741d9" stroke="#221c35" stroke-width="18"/>
+
+  <!-- and the points it is collecting -->
+  <path d="M256.0 164.0 L280.7 228.0 L349.2 231.7 L295.9 275.0 L313.6 341.3 L256.0 304.0 L198.4 341.3 L216.1 275.0 L162.8 231.7 L231.3 228.0Z"
+        fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
+</svg>

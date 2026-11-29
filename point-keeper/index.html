@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbf5ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17141f" media="(prefers-color-scheme: dark)">
+<title>Point Keeper</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ EVERYONE ============ -->
+  <main id="home" class="view">
+    <header class="top">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="mark-shade" cx="33" cy="35" r="26"/>
+          <circle class="mark-disc" cx="29" cy="31" r="26"/>
+          <path class="mark-star" d="M29 15.5 L32.82 25.74 L43.74 26.21 L35.18 33.01 L38.11 43.54 L29 37.5 L19.89 43.54 L22.82 33.01 L14.26 26.21 L25.18 25.74Z"/>
+        </svg>
+        <div>
+          <h1>Point Keeper</h1>
+          <p class="tagline" id="tagline"></p>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-big" id="addAccount" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add account
+      </button>
+    </header>
+
+    <ul class="grid" id="grid"></ul>
+
+    <section class="empty" id="empty" hidden>
+      <div class="empty-art" aria-hidden="true">
+        <span class="avatar" style="--c:#d6336c"><span class="avatar-letter">A</span></span>
+        <span class="avatar" style="--c:#1971c2"><span class="avatar-letter">B</span></span>
+        <span class="avatar" style="--c:#1f7a37"><span class="avatar-letter">C</span></span>
+      </div>
+      <h2>No accounts yet</h2>
+      <p>Add one for each person. Everyone starts as their first letter in a coloured circle, and unlocks pictures as their points grow.</p>
+      <button class="btn btn-primary btn-big" id="addFirst" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add account
+      </button>
+    </section>
+
+    <p class="notice" id="unsaved" hidden>This browser is not letting the page save anything, so points will be forgotten when it closes.</p>
+  </main>
+
+  <!-- ============ ONE ACCOUNT ============ -->
+  <main id="account" class="view" hidden>
+    <div class="sheet">
+      <div class="sheet-bar">
+        <a class="btn btn-ghost" id="back" href="#/">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          Everyone
+        </a>
+        <button class="btn btn-ghost" id="editBtn" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+          Edit
+        </button>
+      </div>
+
+      <div class="who">
+        <button class="who-pic" id="picBtn" type="button" aria-label="Change picture">
+          <span id="whoPic"></span>
+          <span class="who-pic-badge" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.4"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>
+          </span>
+        </button>
+        <h1 class="who-name" id="whoName" tabindex="-1"></h1>
+        <button class="chip-btn" id="picsChip" type="button"></button>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-add" id="addBtn" type="button" aria-expanded="false" aria-controls="amount">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add
+        </button>
+        <button class="btn btn-sub" id="subBtn" type="button" aria-expanded="false" aria-controls="amount">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          Subtract
+        </button>
+      </div>
+
+      <!-- On this screen the little messages (and Undo) dock here, so they never cover a button. -->
+      <div class="note-slot" id="noteSlot"></div>
+
+      <form class="amount" id="amount" hidden novalidate autocomplete="off">
+        <label for="amountInput" id="amountLabel">How many points to add?</label>
+        <div class="amount-row">
+          <input id="amountInput" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" placeholder="0" aria-describedby="amountMath amountHint">
+          <button class="btn btn-go" id="amountGo" type="submit">Add points</button>
+        </div>
+        <p class="amount-math" id="amountMath"></p>
+        <p class="amount-hint" id="amountHint" role="alert"></p>
+        <button class="icon-btn amount-close" id="amountClose" type="button" aria-label="Cancel">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </form>
+
+      <div class="score" id="score">
+        <div class="score-label">Points</div>
+        <div class="score-num" id="scoreNum">0</div>
+        <div class="score-name" id="scoreName"></div>
+        <div class="goal">
+          <div class="goal-bar"><i id="goalFill"></i></div>
+          <div class="goal-text" id="goalText"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- ============ NEW / EDIT ACCOUNT ============ -->
+<dialog class="dialog dialog-top" id="editor" aria-labelledby="editorTitle">
+  <form id="editorForm" novalidate autocomplete="off">
+    <header class="dialog-head">
+      <h2 id="editorTitle">New account</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <div class="namer">
+        <div class="namer-pic">
+          <span id="preview"></span>
+          <button class="reroll" id="reroll" type="button" aria-label="Try another colour" title="Try another colour">🎲</button>
+        </div>
+        <div class="namer-field">
+          <label for="nameInput">Name</label>
+          <input class="text-input" id="nameInput" type="text" maxlength="30" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type a name" aria-describedby="nameHint">
+          <p class="field-hint" id="nameHint"></p>
+        </div>
+      </div>
+      <p class="starter-note" id="starterNote"></p>
+    </div>
+    <footer class="dialog-foot">
+      <button class="btn btn-danger" id="deleteBtn" type="button" hidden>Delete</button>
+      <span class="grow"></span>
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" id="saveBtn" type="submit">Add account</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- ============ PICTURES ============ -->
+<dialog class="dialog dialog-sheet" id="pictures" aria-labelledby="picturesTitle">
+  <header class="dialog-head">
+    <h2 id="picturesTitle">Pictures</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="dialog-body">
+    <div class="pics-top">
+      <span id="picsPreview"></span>
+      <div>
+        <p class="pics-count" id="picsCount"></p>
+        <p class="pics-next" id="picsNext"></p>
+      </div>
+    </div>
+    <form id="picsForm" autocomplete="off"></form>
+  </div>
+  <footer class="dialog-foot">
+    <span class="grow"></span>
+    <button class="btn btn-primary" type="button" data-close>Done</button>
+  </footer>
+</dialog>
+
+<!-- ============ UNLOCKED! ============ -->
+<dialog class="dialog-party" id="unlocked" aria-labelledby="unlockedTitle">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="party" id="partyCard" tabindex="-1">
+    <div class="party-burst" aria-hidden="true">🎉</div>
+    <h2 id="unlockedTitle"></h2>
+    <p class="party-body" id="unlockedBody"></p>
+    <div class="party-pics" id="unlockedPics"></div>
+    <p class="party-tip">Tap one to put it on the profile.</p>
+    <button class="btn" type="button" data-close>Not now</button>
+  </div>
+</dialog>
+
+<!-- ============ ARE YOU SURE? ============ -->
+<dialog class="dialog dialog-small" id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+  <form method="dialog" class="confirm">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmBody"></p>
+    <div class="confirm-buttons">
+      <button class="btn" id="confirmNo" value="no">Keep</button>
+      <button class="btn btn-sub" id="confirmYes" value="yes">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/numbers.js"></script>
+<script src="js/pictures.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Point Keeper",
+  "short_name": "Points",
+  "description": "Keep points for everyone, one account each, and unlock rarer profile pictures as the points climb.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf5ea",
+  "theme_color": "#fbf5ea",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
