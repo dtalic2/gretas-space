@@ -1,7 +1,7 @@
 // ---------- The comic books ----------
 //
 // Forty comics, ten to a stage, sitting in front of every other lesson — so
-// each one sets up the two lessons that follow it.
+// each one sets up the two Year 6 lessons that follow it.
 // Every one is a scene from somewhere else on this account — the Milbil Café,
 // the Lunchbox, the Garden, Ningy-Ningy's truck — with milbils you have met
 // before working the idea out loud before you are asked to use it.
@@ -58,15 +58,6 @@ const label = (x, y, text, size = 11, fill = MUTE) =>
 
 export const ART = {
 
-  // Three columns with 4, 7 and 2 in them, and what each one is worth.
-  placevalue: () => box(`
-    ${[0, 1, 2].map(i => `<rect x="${60 + i * 70}" y="26" width="60" height="52" rx="8"
-        fill="var(--tint)" stroke="${INK}" stroke-width="2"/>`).join('')}
-    ${['4', '7', '2'].map((d, i) => `<text x="${90 + i * 70}" y="62" font-size="27" fill="${INK}"
-        text-anchor="middle" font-weight="900">${d}</text>`).join('')}
-    ${['hundreds', 'tens', 'ones'].map((t, i) => label(90 + i * 70, 20, t)).join('')}
-    ${['400', '70', '2'].map((v, i) => label(90 + i * 70, 96, v, 13, INK)).join('')}
-    <text x="160" y="114" font-size="12" fill="${MUTE}" text-anchor="middle">400 + 70 + 2 = 472</text>`),
 
   // 40 to 50, with 47 sitting much nearer the 50 end.
   numberline: () => box(`
@@ -79,13 +70,6 @@ export const ART = {
     <text x="120" y="112" font-size="11" fill="${MUTE}" text-anchor="middle">7 steps</text>
     <text x="251" y="112" font-size="11" fill="${MUTE}" text-anchor="middle">3 steps</text>`),
 
-  // Six rows of four dots: the same rectangle whichever way you read it.
-  array: () => box(`
-    ${Array.from({ length: 6 }, (_, r) => Array.from({ length: 4 }, (_, c) =>
-      `<circle cx="${112 + c * 24}" cy="${22 + r * 16}" r="6" fill="var(--accent)"/>`).join('')).join('')}
-    <text x="96" y="62" font-size="13" fill="${INK}" text-anchor="end" font-weight="800">6 rows</text>
-    <text x="216" y="14" font-size="13" fill="${INK}" text-anchor="start" font-weight="800">4 each</text>
-    <text x="160" y="116" font-size="13" fill="${INK}" text-anchor="middle" font-weight="800">6 × 4 = 24</text>`, 320, 124),
 
   // A bar in four parts with three of them filled.
   fraction: () => box(`
@@ -144,14 +128,6 @@ export const ART = {
     <text x="106" y="60" font-size="12" fill="${MUTE}" text-anchor="end" font-weight="700">5 down</text>
     <text x="159" y="139" font-size="14" fill="${INK}" text-anchor="middle" font-weight="900">5 × 5 = 5² = 25</text>`, 320, 146),
 
-  // $20 cut into four parts, one and three.
-  ratio: () => box(`
-    ${[0, 1, 2, 3].map(i => `<rect x="${50 + i * 56}" y="30" width="52" height="40" rx="6"
-        fill="${i === 0 ? 'var(--gold)' : 'var(--accent)'}" stroke="${INK}" stroke-width="2"/>
-      <text x="${76 + i * 56}" y="56" font-size="13" fill="${i === 0 ? INK : '#fff'}" text-anchor="middle" font-weight="900">$5</text>`).join('')}
-    <text x="76" y="22" font-size="12" fill="${INK}" text-anchor="middle" font-weight="800">1 part</text>
-    <text x="216" y="22" font-size="12" fill="${INK}" text-anchor="middle" font-weight="800">3 parts</text>
-    <text x="160" y="92" font-size="13" fill="${INK}" text-anchor="middle" font-weight="800">$20 shared 1:3 is $5 and $15</text>`),
 };
 
 export const artFor = (name) => (name && ART[name]) ? ART[name]() : '';
@@ -199,300 +175,42 @@ Object.assign(ART, {
 export const BOOKS = [
 
 // ---------------------------------------------------------------- stage 1 ---
-{ id:'s1b1', stage:1, before:1, icon:'📗', name:'How Many Sheep?',
-  teaches:'Counting on and back', where:'Snooze’s bedroom, half past nine',
+{ id:'s1b1', stage:1, before:1, icon:'📗', name:'Below Zero',
+  teaches:'Integers', where:'The freezer room behind the café',
   pages:[
-    { scene:'Snooze cannot sleep. Sprouty has been dragged in to help.', panels:[
-      { who:'snooze', say:'Fifty-seven sheep. Fifty-eight. Fifty-nine. …Then what?' },
-      { who:'sprouty', say:'Sixty. The ones column was full, so it rolls over and the tens tick up.' },
-      { who:'snooze', say:'And after ninety-nine?' },
-      { who:'sprouty', say:'Both columns are full, so BOTH roll over and a hundreds column opens. A hundred.' },
+    { scene:'Cosy is reading the thermometer and is not happy about it.', panels:[
+      { who:'cosy', say:'Minus twelve. That is below nothing. How can there be less than nothing?' },
+      { who:'snooze', say:'The number line does not stop at zero. It carries straight on underneath.' },
+      { art:'numberline', cap:'Keep walking left past the nought and the numbers go negative.' },
+      { who:'snooze', say:'Minus twelve is twelve steps below zero. Minus five is only five.' },
     ]},
-    { scene:'Sprouty turns the light off. Snooze turns it back on.', panels:[
-      { who:'snooze', say:'What if I count backwards instead?' },
-      { who:'sprouty', say:'Same thing in reverse. Before 40 is 39 — the tens drop one and the ones fill back up to 9.' },
-      { who:'snooze', say:'Three hundred… two hundred and ninety-nine… two hundred and ninety-eight…' },
-      { cap:'Snooze was asleep by two hundred and ninety-one.' },
+    { scene:'Cosy works out which is colder and gets it backwards first.', panels:[
+      { who:'cosy', say:'So minus twelve is BIGGER than minus five, because twelve is bigger.' },
+      { who:'snooze', say:'Other way. The further below zero, the smaller — and the colder.' },
+      { who:'cosy', say:'So minus one is nearly warm, and minus nine is miserable.' },
+      { who:'snooze', say:'And if it rises five degrees from minus three, you land on two. Up through the nought.' },
     ]},
   ]},
 
-{ id:'s1b2', stage:1, before:3, icon:'📙', name:'The Biscuit Jar',
-  teaches:'Place value', where:'Milbil Café, a Tuesday morning',
+{ id:'s1b2', stage:1, before:3, icon:'📙', name:'Twelve Dollars Overdrawn',
+  teaches:'Integers in real life', where:'Milbil Town, the cash machine',
   pages:[
-    { scene:'Chomp has been staring at the jar on the counter for some time.', panels:[
-      { who:'chomp', say:'Four hundred and seventy-two biscuits. I counted.' },
-      { who:'sprouty', say:'Four hundred and seventy-two? There is only ONE four in that number.' },
-      { who:'chomp', say:'And it is the biggest thing in it. That four is worth four HUNDRED.' },
-      { who:'sprouty', say:'How can a four be worth four hundred?' },
+    { scene:'Chomp has just checked a balance and is staring at it.', panels:[
+      { who:'chomp', say:'It says minus twelve dollars. I cannot have minus money.' },
+      { who:'scoop', say:'You can owe it. Minus twelve means twelve dollars short of nothing.' },
+      { who:'chomp', say:'So if I put thirty in, I do not have thirty.' },
+      { who:'scoop', say:'No — you climb out of the hole first. −12 + 30 = 18.' },
     ]},
-    { scene:'Chomp draws three boxes on the steamy window.', panels:[
-      { art:'placevalue', cap:'A digit is worth whatever column it is standing in.' },
-      { who:'chomp', say:'The 4 is standing in the hundreds. The 7 is in the tens. The 2 is in the ones.' },
-      { who:'sprouty', say:'So it is 400 and 70 and 2, all pushed together.' },
-      { who:'chomp', say:'Exactly. Move a digit one column left and it is worth ten times more.' },
-    ]},
-    { scene:'Sprouty writes 309 in the steam. Chomp eats a biscuit.', panels:[
-      { who:'sprouty', say:'Then what is the nought in 309 for? It is worth nothing!' },
-      { who:'chomp', say:'It is holding the tens column open. Take it out and you get 39.' },
-      { who:'sprouty', say:'Thirty-nine biscuits is a completely different afternoon.' },
-      { cap:'Zero is the bouncer. It is worth nothing and it is doing the most important job on the door.' },
+    { scene:'Scoop lists the other places negatives turn up.', panels:[
+      { cap:'Below zero on a thermometer. Below ground in a lift. Below sea level. Overdrawn at the bank.' },
+      { who:'scoop', say:'A diver 12 m down is at −12. Rise 7 m and they are at −5, still underwater.' },
+      { who:'chomp', say:'And falling from 4°C to −6°C is a drop of ten, not two.' },
+      { who:'scoop', say:'Count down to zero, then keep counting. That is the whole trick.' },
     ]},
   ]},
 
-{ id:'s1b3', stage:1, before:5, icon:'📘', name:'Who Has More?',
-  teaches:'Comparing numbers', where:'The Milbil Café counter, both tills open',
-  pages:[
-    { scene:'Chomp and Giggle have counted their coins and disagree.', panels:[
-      { who:'giggle', say:'I have 508. You have 580. Mine looks longer!' },
-      { who:'chomp', say:'They are the same length. Start at the LEFT and compare.' },
-      { who:'chomp', say:'Five hundreds each — a draw. Next column: you have 0 tens, I have 8.' },
-      { who:'giggle', say:'Oh. You win on the tens, so you win. Bother.' },
-    ]},
-    { scene:'Hattie arrives with 805 and ends the argument.', panels:[
-      { who:'hattie', say:'Eight hundreds. I do not even need to look at the rest.' },
-      { who:'chomp', say:'That is the trick — the leftmost column that differs decides it.' },
-      { who:'giggle', say:'And if the hundreds tie, you move to the tens. Then the ones.' },
-      { cap:'Left to right, column by column, stop at the first difference.' },
-    ]},
-  ]},
-
-{ id:'s1b4', stage:1, before:7, icon:'📕', name:'Too Many in the Box',
-  teaches:'Adding, and carrying', where:'Milbil Lunchbox, 7:40 in the morning',
-  pages:[
-    { scene:'Toothy is counting crackers into a lunchbox and has run out of room.', panels:[
-      { who:'toothy', say:'Forty-seven in this bag, thirty-eight in that one. Seven and eight is fifteen.' },
-      { who:'hattie', say:'You cannot write fifteen in the ones column. A column only holds 0 to 9.' },
-      { who:'toothy', say:'So where do the other ones go?' },
-      { who:'hattie', say:'You trade. Fifteen ones is one ten and five ones. Write the 5, carry the ten next door.' },
-    ]},
-    { scene:'Hattie writes it out on the back of the note from home.', panels:[
-      { cap:'47 + 38.  Ones: 7 + 8 = 15, so write 5 and carry 1.' },
-      { cap:'Tens: 4 + 3 + the carried 1 = 8.  Answer: 85.' },
-      { who:'toothy', say:'Eighty-five crackers. That is a lot of crackers.' },
-      { who:'hattie', say:'It is the same trick every time. A full column trades upwards.' },
-    ]},
-  ]},
-
-{ id:'s1b5', stage:1, before:9, icon:'📗', name:'The Disappearing Lollies',
-  teaches:'Subtracting', where:'The school playground, first break',
-  pages:[
-    { scene:'Freckles started with a full bag. Toothy has been helping.', panels:[
-      { who:'freckles', say:'I had fifteen. Now I have eight. How many did you eat?' },
-      { who:'toothy', say:'Work it out. Fifteen take away eight.' },
-      { who:'freckles', say:'Fifteen take five is ten, then two more is eight. So… seven.' },
-      { who:'toothy', say:'Correct. Hopping to the nearest ten first makes it much easier.' },
-    ]},
-    { scene:'Freckles checks the answer rather than trusting it.', panels:[
-      { who:'freckles', say:'Seven plus eight should come back to fifteen. It does.' },
-      { who:'toothy', say:'Subtracting is only adding backwards. Every take-away can be checked that way.' },
-      { who:'freckles', say:'And fifteen take away fifteen would be nothing at all.' },
-      { cap:'Take a number away from itself and nothing is left. Including lollies.' },
-    ]},
-  ]},
-
-{ id:'s1b6', stage:1, before:11, icon:'📙', name:'Next Door Will Lend You One',
-  teaches:'Borrowing', where:'Milbil Town, the corner shop',
-  pages:[
-    { scene:'Scoop is working out the change and has hit a wall.', panels:[
-      { who:'scoop', say:'Seventy-one take forty-six. But one take six is… not allowed.' },
-      { who:'hattie', say:'Not allowed in that column, no. So go next door and borrow.' },
-      { who:'hattie', say:'Break one of the seven tens into ten ones. Now the ones column holds eleven.' },
-      { who:'scoop', say:'Eleven take six is five. And the tens are down to six, take four, is two.' },
-    ]},
-    { scene:'Scoop writes 25 on the receipt and stares at it suspiciously.', panels:[
-      { who:'scoop', say:'Twenty-five. Are you sure?' },
-      { who:'hattie', say:'Add it back. Twenty-five and forty-six.' },
-      { who:'scoop', say:'…Seventy-one. All right, I believe you.' },
-      { cap:'Borrowing is just place value being helpful. A ten is always ten ones if you need it to be.' },
-    ]},
-  ]},
-
-{ id:'s1b7', stage:1, before:13, icon:'📘', name:'Hopping Along',
-  teaches:'Number patterns', where:'The hopscotch grid behind the school',
-  pages:[
-    { scene:'Sporty is hopping. Sprouty is keeping score.', panels:[
-      { who:'sporty', say:'Twelve! Fifteen! Eighteen! …What comes next?' },
-      { art:'hops', cap:'Every hop is the same size, so the pattern does the work.' },
-      { who:'sprouty', say:'Twenty-one. You are adding three every time.' },
-      { who:'sporty', say:'I did not even have to think about it.' },
-    ]},
-    { scene:'Sprouty draws a second grid, going the other way.', panels:[
-      { who:'sprouty', say:'Now hop BACK by fours. Forty, thirty-six, thirty-two…' },
-      { who:'sporty', say:'Twenty-eight. Backwards is the same hop, in reverse.' },
-      { who:'sprouty', say:'Counting by 25s is my favourite. Twenty-five, fifty, seventy-five…' },
-      { who:'sporty', say:'A hundred! That is four 25c coins. A whole dollar of hopping.' },
-    ]},
-  ]},
-
-{ id:'s1b8', stage:1, before:15, icon:'📕', name:'Which Signpost is Nearer?',
-  teaches:'Rounding', where:'The road into Milbil Town',
-  pages:[
-    { scene:'Sporty and Snooze are walking. There is a signpost each way.', panels:[
-      { who:'sporty', say:'We have gone 47 steps. How far is that, roughly?' },
-      { who:'snooze', say:'Roughly? About fifty. Can we stop?' },
-      { who:'sporty', say:'Why fifty and not forty?' },
-      { art:'numberline', cap:'47 is seven steps past 40, and only three short of 50.' },
-    ]},
-    { scene:'Snooze sits down on the 50 signpost.', panels:[
-      { who:'snooze', say:'Fifty is nearer. That is the whole rule. Pick the nearer signpost.' },
-      { who:'sporty', say:'What if we were on exactly 45? Dead in the middle?' },
-      { who:'snooze', say:'Then maths picks for you. A half always rounds up. 45 goes to 50.' },
-      { who:'sporty', say:'So 85 goes to 90 and 250 goes to 300.' },
-    ]},
-    { scene:'Sporty jogs ahead. Snooze does not.', panels:[
-      { who:'snooze', say:'Shortcut: for the nearest ten, look at the ones digit. 0 to 4 down, 5 to 9 up.' },
-      { who:'sporty', say:'And for the nearest hundred?' },
-      { who:'snooze', say:'Look at the tens digit instead. 238 has a 3, so down to 200.' },
-      { who:'snooze', say:'371 has a 7, so up to 400. Now please stop walking.' },
-    ]},
-  ]},
-
-{ id:'s1b9', stage:1, before:17, icon:'📗', name:'The Queue at Billy’s',
-  teaches:'Australian money', where:"Billy's, lunchtime, a long queue",
-  pages:[
-    { scene:'Giggle is at the front with a handful of coins.', panels:[
-      { who:'giggle', say:'I have four fifty-cent coins. Is that enough for a two dollar roll?' },
-      { who:'scoop', say:'Two fifties make a dollar. Four make two dollars. Exactly enough.' },
-      { who:'giggle', say:'And if I had twenty-cent coins instead?' },
-      { who:'scoop', say:'Five twenties to the dollar, so ten of them. A hundred cents is a dollar, always.' },
-    ]},
-    { scene:'Scoop writes the prices up on the board.', panels:[
-      { cap:'Coins: 5c · 10c · 20c · 50c · $1 · $2.  Notes: $5 · $10 · $20 · $50 · $100.' },
-      { who:'scoop', say:'$3.50 means three dollars and fifty cents. The dot is the fence between them.' },
-      { who:'giggle', say:'So $3.50 and $1.20 is $4.70. Dollars with dollars, cents with cents.' },
-      { who:'scoop', say:'And change from a five for a $3.50 book? Count up. 50c to four, one more to five.' },
-      { who:'giggle', say:'$1.50!' },
-    ]},
-  ]},
-
-{ id:'s1b10', stage:1, before:19, icon:'📙', name:'Fair Shares',
-  teaches:'Odd, even, doubles and halves', where:'The park, one bag of grapes',
-  pages:[
-    { scene:'Giggle and Toothy are splitting a bag down the middle.', panels:[
-      { who:'giggle', say:'Thirty-six grapes, two of us. Does that work?' },
-      { who:'toothy', say:'It ends in a six, so it is even. Even numbers always split in two.' },
-      { who:'giggle', say:'Eighteen each. And if there had been thirty-seven?' },
-      { who:'toothy', say:'Odd. One left over, and an argument.' },
-    ]},
-    { scene:'Toothy explains the only digit that matters.', panels:[
-      { who:'toothy', say:'You only ever look at the LAST digit. 0, 2, 4, 6, 8 is even. Everything else is odd.' },
-      { who:'giggle', say:'So 471 is odd, even though it is enormous?' },
-      { who:'toothy', say:'Enormous and odd. Doubling is the opposite job — 45 and 45 makes 90.' },
-      { cap:'Doubling puts two together. Halving cuts one in two. They undo each other.' },
-    ]},
-  ]},
-
-// ---------------------------------------------------------------- stage 2 ---
-{ id:'s2b1', stage:2, before:1, icon:'📘', name:'Rows of Carrots',
-  teaches:'Why times tables exist', where:'Milbil Garden, planting day',
-  pages:[
-    { scene:'Sprouty is planting. Chomp is watching, eating a carrot.', panels:[
-      { who:'sprouty', say:'Six rows. Four carrots in each row. How many carrots did I plant?' },
-      { who:'chomp', say:'Four plus four plus four plus four plus four plus four…' },
-      { who:'sprouty', say:'Or you could know that six fours are twenty-four and go and sit down.' },
-      { art:'array', cap:'That is all a times table is: adding somebody has already done for you.' },
-    ]},
-    { scene:'Chomp turns the drawing sideways.', panels:[
-      { who:'chomp', say:'Hang on. Turn it round and it is four rows of six. Same carrots.' },
-      { who:'sprouty', say:'Which means 6 × 4 and 4 × 6 are the same answer.' },
-      { who:'chomp', say:'So learning one of them gets you the other free. Half the work.' },
-      { who:'sprouty', say:'Suddenly I like times tables slightly more.' },
-    ]},
-  ]},
-
-{ id:'s2b2', stage:2, before:3, icon:'📗', name:'The Free Ones',
-  teaches:'The 5 and 10 times tables', where:'Milbil Café, counting the till',
-  pages:[
-    { scene:'Royal is stacking coins. Giggle is meant to be helping.', panels:[
-      { who:'royal', say:'Seven piles of ten. How much is that?' },
-      { who:'giggle', say:'Seventy. You just stick a zero on.' },
-      { who:'royal', say:'Correct, and that is the whole ten times table. It never gets harder.' },
-      { who:'giggle', say:'What about the fives? Those are harder.' },
-    ]},
-    { scene:'Royal splits each pile of ten in half.', panels:[
-      { who:'royal', say:'A five is half a ten. So do the ten first, then halve it.' },
-      { who:'royal', say:'Nine fives? Nine tens is ninety. Half of ninety is forty-five.' },
-      { who:'giggle', say:'Twelve fives — a hundred and twenty, halved — sixty!' },
-      { cap:'Two tables learned, and only one of them needed learning.' },
-    ]},
-  ]},
-
-{ id:'s2b3', stage:2, before:5, icon:'📙', name:'Double, Double',
-  teaches:'The 4 times table', where:'Milbil Cooking, a very large batch',
-  pages:[
-    { scene:'Chef Bil is quadrupling a recipe. Freckles is lost.', panels:[
-      { who:'freckles', say:'Four times six. I do not know my fours.' },
-      { who:'chef', say:'Then do not use them. Double six.' },
-      { who:'freckles', say:'Twelve.' },
-      { who:'chef', say:'Double it again.' },
-    ]},
-    { scene:'Freckles looks at the answer with some suspicion.', panels:[
-      { who:'freckles', say:'Twenty-four. …That is four sixes?' },
-      { who:'chef', say:'Doubling twice IS multiplying by four. Two twos make a four.' },
-      { who:'freckles', say:'Then eights would be doubling three times. 7 → 14 → 28 → 56.' },
-      { cap:'×2 is double. ×4 is double twice. ×8 is double three times. No tables required.' },
-    ]},
-  ]},
-
-{ id:'s2b4', stage:2, before:7, icon:'📕', name:'The Hard One',
-  teaches:'The 7 times table', where:'The library, revision club',
-  pages:[
-    { scene:'Brainy has written the seven times table on the board. Toothy is appalled.', panels:[
-      { who:'toothy', say:'The sevens have no tricks at all. None.' },
-      { who:'brainy', say:'They have fewer than most. But you already know most of them.' },
-      { who:'brainy', say:'7 × 2, 7 × 5, 7 × 10 came free with the easy tables. 7 × 3 and 7 × 4 you have done.' },
-      { who:'toothy', say:'So what is actually left?' },
-    ]},
-    { scene:'Brainy rubs out everything already known.', panels:[
-      { who:'brainy', say:'7 × 6, 7 × 7, 7 × 8, 7 × 9. Four facts. That is the whole problem.' },
-      { who:'toothy', say:'Four! I was expecting twelve.' },
-      { who:'brainy', say:'And 7 × 8 is 56 — five, six, seven, eight. The answer comes in order.' },
-      { cap:'Most of any times table is already learned by the time you get to it.' },
-    ]},
-  ]},
-
-{ id:'s2b5', stage:2, before:9, icon:'📗', name:'The Nine Trick',
-  teaches:'The 9 times table', where:'Milbil Go, outside the animal shop',
-  pages:[
-    { scene:'Starry is buying nine of something and refuses to use a calculator.', panels:[
-      { who:'starry', say:'Nine lots of seven. Watch this.' },
-      { who:'sunny', say:'You do not know it, do you.' },
-      { who:'starry', say:'I do not need to. TEN lots of seven is seventy. Easy.' },
-      { who:'starry', say:'Then take one seven back off. Sixty-three.' },
-    ]},
-    { scene:'Sunny tries it and is annoyed at how well it works.', panels:[
-      { who:'sunny', say:'Nine nines. Ninety take nine… eighty-one.' },
-      { who:'starry', say:'Nine twelves. A hundred and twenty take twelve.' },
-      { who:'sunny', say:'A hundred and eight. This is cheating.' },
-      { cap:'A nine is always a ten with one lot handed back. Every single time.' },
-    ]},
-  ]},
-
-{ id:'s2b6', stage:2, before:11, icon:'📘', name:'Thirteen Spring Rolls',
-  teaches:'Dividing, and remainders', where:'The Ningy-Ningy Canteen truck',
-  pages:[
-    { scene:'Four milbils and one paper bag.', panels:[
-      { who:'chef', say:'Twenty-four spring rolls, four of you. Work it out.' },
-      { who:'freckles', say:'Twenty-four shared between four… six each.' },
-      { who:'chef', say:'How did you know that so fast?' },
-      { who:'freckles', say:'Because 6 × 4 is 24. Dividing is the times table running backwards.' },
-    ]},
-    { scene:'Chef Bil holds up a smaller bag.', panels:[
-      { who:'chef', say:'Right. This bag has thirteen. Still four of you.' },
-      { who:'freckles', say:'Three each… and one left over in the bag.' },
-      { who:'chef', say:'That leftover has a name. It is the remainder.' },
-      { cap:'13 ÷ 4 = 3 remainder 1.' },
-    ]},
-    { scene:'Toothy eyes the last one.', panels:[
-      { who:'toothy', say:'Could the remainder ever be four?' },
-      { who:'freckles', say:'No — if there were four left you could hand out one more each.' },
-      { who:'freckles', say:'The remainder is always smaller than the number you divided by.' },
-      { who:'chef', say:'Correct. And the last one is mine.' },
-    ]},
-  ]},
-
-{ id:'s2b7', stage:2, before:13, icon:'📕', name:'Rows That Work',
-  teaches:'Factors', where:'Milbil Café, laying out the chairs',
+{ id:'s1b3', stage:1, before:5, icon:'📘', name:'Rows That Work',
+  teaches:'Factors and multiples', where:'Milbil Café, laying out the chairs',
   pages:[
     { scene:'Twelve chairs and a floor plan.', panels:[
       { who:'cosy', say:'Twelve chairs. I want them in equal rows. What are my options?' },
@@ -502,53 +220,139 @@ export const BOOKS = [
     ]},
     { scene:'Cosy tries five rows and it does not work.', panels:[
       { who:'cosy', say:'Five rows leaves two chairs over.' },
-      { who:'brainy', say:'Then 5 is not a factor of 12. A factor has to divide in exactly, with nothing left.' },
-      { who:'cosy', say:'So 24 would have 1, 2, 3, 4, 6, 8, 12 and 24. Eight of them.' },
-      { cap:'Factors always come in pairs — one short row and one long one.' },
+      { who:'brainy', say:'Then 5 is not a factor of 12. A factor divides in exactly, with nothing left.' },
+      { who:'brainy', say:'A MULTIPLE is the other way round — anything in a number’s times table.' },
+      { who:'cosy', say:'So 12 is a multiple of 3, and 3 is a factor of 12. Same fact, read both ways.' },
     ]},
   ]},
 
-{ id:'s2b8', stage:2, before:15, icon:'📗', name:'Where the Tables Meet',
-  teaches:'Multiples', where:'Milbil Town, two bus stops',
+{ id:'s1b4', stage:1, before:7, icon:'📕', name:'The Numbers That Will Not Split',
+  teaches:'Prime and composite numbers', where:'Milbil Café, dividing up the biscuits',
   pages:[
-    { scene:'Two buses. One comes every three minutes, one every four.', panels:[
-      { who:'scoop', say:'The green bus is at 3, 6, 9, 12, 15 minutes…' },
-      { who:'hattie', say:'And the red one at 4, 8, 12, 16…' },
-      { who:'scoop', say:'They both turn up at twelve minutes. Together.' },
-      { who:'hattie', say:'Because 12 is in both times tables. It is a multiple of 3 AND of 4.' },
+    { scene:'Brainy has seven biscuits and a problem.', panels:[
+      { who:'brainy', say:'Seven biscuits. Share them into equal rows. Go on.' },
+      { who:'giggle', say:'Seven rows of one. Or one row of seven.' },
+      { who:'brainy', say:'And nothing else. Seven has exactly two factors, so it is PRIME.' },
+      { who:'giggle', say:'What about twelve? That split half a dozen ways.' },
     ]},
-    { scene:'They wait. The buses arrive together, as predicted.', panels:[
-      { who:'scoop', say:'So a multiple is anything IN a times table.' },
-      { who:'hattie', say:'And a factor is a number that divides into it. Same facts, opposite way round.' },
-      { who:'scoop', say:'42 is a multiple of 7, and 7 is a factor of 42.' },
-      { cap:'Twelve is the first place the 3s and the 4s ever meet.' },
+    { scene:'Brainy lines up the first few numbers.', panels:[
+      { who:'brainy', say:'Twelve has lots of factors, so it is COMPOSITE. Primes have exactly two.' },
+      { cap:'Primes below 20: 2, 3, 5, 7, 11, 13, 17, 19.' },
+      { who:'giggle', say:'Two is in there, and two is even!' },
+      { who:'brainy', say:'The only even one. Every other even number has 2 as a factor, so it splits.' },
+    ]},
+    { scene:'Giggle points at the 1.', panels:[
+      { who:'giggle', say:'Is one prime? It only divides by itself.' },
+      { who:'brainy', say:'One has only ONE factor, not two. So it is neither prime nor composite.' },
+      { who:'giggle', say:'That feels like a loophole.' },
+      { cap:'It is a rule worth remembering, because it catches people out.' },
     ]},
   ]},
 
-{ id:'s2b9', stage:2, before:17, icon:'📙', name:'Cutting Up the Pizza',
-  teaches:'What a fraction is', where:'Milbil Café, Friday night',
+{ id:'s1b5', stage:1, before:9, icon:'📗', name:'A Perfectly Square Patio',
+  teaches:'Square numbers', where:'Milbil Town 3D, a building site',
   pages:[
-    { scene:'One pizza. Several opinions.', panels:[
-      { who:'petal', say:'Cut it into four equal pieces. Each one is a quarter — one fourth.' },
-      { who:'giggle', say:'Why does the bottom number say four when I only want one piece?' },
-      { who:'petal', say:'The bottom says how many pieces the whole thing was cut into.' },
-      { art:'fraction', cap:'The top says how many of them you have got.' },
+    { scene:'Sunny is laying tiles. Starry is supervising from a deckchair.', panels:[
+      { who:'sunny', say:'Five tiles across and five tiles down. How many tiles is that?' },
+      { who:'starry', say:'Five squared. Twenty-five.' },
+      { who:'sunny', say:'Squared?' },
+      { art:'square', cap:'Five across, five down — it makes a perfect square.' },
     ]},
-    { scene:'Giggle tries to take the biggest slice.', panels:[
-      { who:'giggle', say:'I will have an eighth. Eight is bigger than four, so it must be a bigger slice.' },
-      { who:'petal', say:'Other way round. Cut it into eight and every slice is tiny.' },
-      { who:'giggle', say:'The more milbils sharing, the less each one gets. Oh no.' },
-      { cap:'A bigger bottom number means a smaller piece. This catches everybody out once.' },
-    ]},
-    { scene:'Petal counts out twenty olives instead.', panels:[
-      { who:'petal', say:'One quarter of 20 olives: share them into four piles. Five each.' },
-      { who:'petal', say:'Three quarters? Find one quarter, then take three of those piles. Fifteen.' },
-      { cap:'Divide by the bottom, multiply by the top. That is the whole rule.' },
-      { who:'giggle', say:'And the pizza has gone cold.' },
+    { scene:'Starry does not get up.', panels:[
+      { who:'starry', say:'5² means 5 × 5. The little 2 counts how many fives you multiply together.' },
+      { who:'sunny', say:'So 5² is twenty-five, not ten. The little number is a count, not a times.' },
+      { cap:'Square numbers: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.' },
+      { who:'starry', say:'And the square ROOT runs it backwards. What times itself gives 49? Seven.' },
     ]},
   ]},
 
-{ id:'s2b10', stage:2, before:19, icon:'📕', name:'Same Thing, Different Name',
+{ id:'s1b6', stage:1, before:11, icon:'📙', name:'Stacking Triangles',
+  teaches:'Triangular numbers', where:'Milbil Café, a pyramid of oranges',
+  pages:[
+    { scene:'Petal is building a stack on the counter.', panels:[
+      { who:'petal', say:'One on top. Two under that. Three under that. It keeps making a triangle.' },
+      { who:'chomp', say:'How many oranges altogether so far?' },
+      { who:'petal', say:'One, then three, then six, then ten. Each row adds one more than the last.' },
+      { cap:'1, 3, 6, 10, 15, 21, 28 — the triangular numbers.' },
+    ]},
+    { scene:'Chomp works out the next one without counting.', panels:[
+      { who:'chomp', say:'So from ten, the next row has five, making fifteen.' },
+      { who:'petal', say:'And the one after adds six: twenty-one.' },
+      { who:'chomp', say:'You never have to recount. You just add the next counting number.' },
+      { who:'petal', say:'Please do not eat the bottom row.' },
+    ]},
+  ]},
+
+{ id:'s1b7', stage:1, before:13, icon:'📘', name:'The Dot',
+  teaches:'Decimal place value', where:'Milbil Town, measuring up for a shelf',
+  pages:[
+    { scene:'Scoop has a tape measure. Sunny has a plank.', panels:[
+      { who:'scoop', say:'Three point four seven metres.' },
+      { who:'sunny', say:'What are the numbers after the dot even for?' },
+      { who:'scoop', say:'The columns keep going. They just get ten times smaller each time.' },
+      { art:'decimal', cap:'Ones, then tenths, then hundredths — and thousandths after that.' },
+    ]},
+    { scene:'Scoop cuts the plank.', panels:[
+      { who:'scoop', say:'A decimal is only a fraction with the line taken out.' },
+      { cap:'0.1 = 1/10 · 0.25 = 1/4 · 0.5 = 1/2 · 0.75 = 3/4' },
+      { who:'sunny', say:'So three thousandths is 0.003, with two noughts holding the columns open.' },
+      { who:'scoop', say:'Now hold the other end.' },
+    ]},
+  ]},
+
+{ id:'s1b8', stage:1, before:15, icon:'📕', name:'Everything Slides Over',
+  teaches:'Multiplying and dividing by powers of 10', where:'Milbil Garden, the seed scales',
+  pages:[
+    { scene:'Sprouty is weighing out seed and needs a hundred times as much.', panels:[
+      { who:'sprouty', say:'Point six of a kilo, times a hundred. Do I add two noughts?' },
+      { who:'brainy', say:'Careful. The DIGITS move, not the dot. Everything slides two columns left.' },
+      { who:'brainy', say:'0.6 → 6 → 60.' },
+      { who:'sprouty', say:'Sixty kilos. That is a great deal of seed.' },
+    ]},
+    { scene:'Brainy takes the bag back off Sprouty.', panels:[
+      { who:'brainy', say:'Dividing slides them the other way. 72 ÷ 10 is 7.2.' },
+      { who:'sprouty', say:'And 9 ÷ 1000? Three columns right — 0.9, 0.09, 0.009.' },
+      { who:'brainy', say:'And times twenty is just times two, then times ten. Two easy steps.' },
+      { cap:'Never "add a nought". Slide the digits and let the columns do the work.' },
+    ]},
+  ]},
+
+{ id:'s1b9', stage:1, before:17, icon:'📗', name:'Which Signpost is Nearer?',
+  teaches:'Rounding', where:'The road into Milbil Town',
+  pages:[
+    { scene:'Sporty and Snooze are walking. There is a signpost each way.', panels:[
+      { who:'sporty', say:'We have gone 47 steps. How far is that, roughly?' },
+      { who:'snooze', say:'Roughly? About fifty. Can we stop?' },
+      { art:'numberline', cap:'47 is seven steps past 40, and only three short of 50.' },
+      { who:'snooze', say:'Fifty is nearer. That is the whole rule. Pick the nearer signpost.' },
+    ]},
+    { scene:'Snooze sits down on the 50 signpost.', panels:[
+      { who:'sporty', say:'What if we were on exactly 45? Dead in the middle?' },
+      { who:'snooze', say:'Then maths picks for you. A half always rounds up.' },
+      { who:'sporty', say:'Does it work on decimals too?' },
+      { who:'snooze', say:'Same rule, one column along. 3.46 to one decimal place is 3.5, because the 6 pushes it up.' },
+    ]},
+  ]},
+
+{ id:'s1b10', stage:1, before:19, icon:'📙', name:'Is That Even Sensible?',
+  teaches:'Estimation', where:'The Ningy-Ningy till, a long queue',
+  pages:[
+    { scene:'Chef Bil has just typed something into the till.', panels:[
+      { who:'chef', say:'Three point two kilos at four dollars. The till says one hundred and twenty-eight.' },
+      { who:'freckles', say:'That cannot be right. Three times four is about twelve.' },
+      { who:'chef', say:'So the answer should be around twelve, not a hundred and twenty-eight.' },
+      { who:'freckles', say:'The dot went missing somewhere.' },
+    ]},
+    { scene:'Freckles shows the trick.', panels:[
+      { who:'freckles', say:'Round everything to easy numbers FIRST, and keep that figure in your head.' },
+      { who:'freckles', say:'4.9 × 21? Call it 5 × 20 — about a hundred.' },
+      { who:'chef', say:'And 403 ÷ 19 is about 400 ÷ 20, which is twenty.' },
+      { cap:'An estimate will not give you the answer. It will tell you when the answer is nonsense.' },
+    ]},
+  ]},
+
+// ---------------------------------------------------------------- stage 2 ---
+{ id:'s2b1', stage:2, before:1, icon:'📘', name:'Same Thing, Different Name',
   teaches:'Equivalent fractions', where:'The library, revising',
   pages:[
     { scene:'Brainy has written four fractions on the board and is pleased about it.', panels:[
@@ -560,48 +364,81 @@ export const BOOKS = [
     { scene:'Brainy doubles everything.', panels:[
       { who:'brainy', say:'Multiply the top and the bottom by the same number and nothing changes.' },
       { who:'brainy', say:'1/2, double both, 2/4. Double again, 4/8. Same slice of pizza every time.' },
-      { who:'brainy', say:'Go the other way and you are simplifying. 6/9 both divide by 3, so it is 2/3.' },
-      { who:'snooze', say:'Fine. It is the same amount. I am still not impressed.' },
+      { who:'brainy', say:'Go the other way and you are SIMPLIFYING. 6/9 both divide by 3, so it is 2/3.' },
+      { who:'snooze', say:'And you stop when nothing divides both any more.' },
     ]},
   ]},
 
-// ---------------------------------------------------------------- stage 3 ---
-{ id:'s3b1', stage:3, before:1, icon:'📗', name:'The Dot',
-  teaches:'Decimals', where:'Milbil Town, measuring up for a shelf',
+{ id:'s2b2', stage:2, before:3, icon:'📗', name:'Cutting Up the Pizza',
+  teaches:'Comparing and ordering fractions', where:'Milbil Café, Friday night',
   pages:[
-    { scene:'Scoop has a tape measure. Sunny has a plank.', panels:[
-      { who:'scoop', say:'Three point four seven metres.' },
-      { who:'sunny', say:'What are the numbers after the dot even for?' },
-      { who:'scoop', say:'The columns keep going. They just get ten times smaller each time.' },
-      { art:'decimal', cap:'Ones, then tenths, then hundredths.' },
+    { scene:'One pizza. Several opinions.', panels:[
+      { who:'petal', say:'Cut it into four equal pieces. Each one is a quarter.' },
+      { who:'giggle', say:'I will have an eighth. Eight is bigger than four, so it must be a bigger slice.' },
+      { who:'petal', say:'Other way round. Cut it into eight and every slice is tiny.' },
+      { art:'fraction', cap:'A bigger bottom number means a smaller piece.' },
     ]},
-    { scene:'Scoop cuts the plank.', panels:[
-      { who:'scoop', say:'A decimal is only a fraction with the line taken out.' },
-      { cap:'0.1 = 1/10 · 0.25 = 1/4 · 0.5 = 1/2 · 0.75 = 3/4' },
-      { who:'sunny', say:'So three hundredths is 0.03, with a nought holding the tenths open.' },
-      { who:'scoop', say:'Now hold the other end.' },
+    { scene:'Petal has to settle an argument about 3/4 against 2/3.', panels:[
+      { who:'giggle', say:'Which is bigger, three quarters or two thirds? They look close.' },
+      { who:'petal', say:'You cannot compare them until the bottoms match. Make them both twelfths.' },
+      { who:'petal', say:'3/4 is 9/12. 2/3 is 8/12. Now it is obvious.' },
+      { who:'giggle', say:'Nine pieces beats eight. Three quarters wins.' },
     ]},
   ]},
 
-{ id:'s3b2', stage:3, before:3, icon:'📘', name:'Longer Is Not Bigger',
-  teaches:'Comparing decimals', where:'Milbil Go, the long jump pit',
+{ id:'s2b3', stage:2, before:5, icon:'📙', name:'More Than a Whole',
+  teaches:'Improper fractions and mixed numbers', where:'Milbil Cooking, counting out butter',
   pages:[
-    { scene:'Two jumps have been measured and there is a dispute.', panels:[
-      { who:'sporty', say:'I jumped 0.45 metres. You jumped 0.5. Mine has more numbers, so I win.' },
-      { who:'starry', say:'That is not how it works. Line the dots up.' },
-      { who:'starry', say:'Write mine as 0.50. Now compare the first column after the dot.' },
-      { who:'sporty', say:'…Five tenths against four tenths. You win.' },
+    { scene:'Chef Bil needs seven quarters of a block.', panels:[
+      { who:'chef', say:'Seven quarters. Fetch me seven quarters.' },
+      { who:'toothy', say:'But a block only HAS four quarters.' },
+      { who:'chef', say:'Then fetch one whole block and three quarters of another.' },
+      { cap:'7/4 = 4/4 + 3/4 = 1 and 3/4.' },
     ]},
-    { scene:'Starry writes both on the board with matching lengths.', panels:[
-      { cap:'0.50   ← five tenths' },
-      { cap:'0.45   ← four tenths' },
-      { who:'starry', say:'Adding noughts on the end changes nothing, and makes it obvious.' },
-      { who:'sporty', say:'So 0.09 is the smallest of all, because it has no tenths whatsoever.' },
+    { scene:'Toothy works it the other way.', panels:[
+      { who:'toothy', say:'So two and a half blocks is… two wholes is four halves, plus one more.' },
+      { who:'chef', say:'Five halves. 5/2. That is an IMPROPER fraction — top heavier than the bottom.' },
+      { who:'toothy', say:'And 9/3 is just three whole blocks, with nothing left over.' },
+      { who:'chef', say:'Exactly. Now please stop and start the pastry.' },
     ]},
   ]},
 
-{ id:'s3b3', stage:3, before:5, icon:'📙', name:'Line Up the Dots',
-  teaches:'Adding and subtracting decimals', where:'The Ningy-Ningy till, end of the day',
+{ id:'s2b4', stage:2, before:7, icon:'📕', name:'Make the Bottoms Match',
+  teaches:'Adding and subtracting fractions', where:'The Ningy-Ningy truck, two half-empty jugs',
+  pages:[
+    { scene:'Chef Bil is pouring one jug into another.', panels:[
+      { who:'chef', say:'Half a jug and a quarter of a jug. How much is that?' },
+      { who:'freckles', say:'Three quarters. But I cannot see how to write it.' },
+      { who:'chef', say:'You cannot add halves to quarters while they are different sizes.' },
+      { who:'chef', say:'So turn the half into quarters first: 1/2 is 2/4.' },
+    ]},
+    { scene:'Freckles writes it out along the side of the truck.', panels:[
+      { cap:'1/2 + 1/4 → 2/4 + 1/4 = 3/4.  Match the bottoms, then add the tops.' },
+      { who:'freckles', say:'And taking away is the same. 5/6 − 1/3 → 5/6 − 2/6 = 3/6.' },
+      { who:'chef', say:'Right. And never add the bottoms. The bottom only names the piece size.' },
+      { who:'freckles', say:'Half plus a quarter is three quarters, not two sixths. That would be smaller!' },
+    ]},
+  ]},
+
+{ id:'s2b5', stage:2, before:9, icon:'📗', name:'Lots of a Bit',
+  teaches:'Multiplying fractions by whole numbers', where:'Milbil Café, five orders of cake',
+  pages:[
+    { scene:'Five milbils have each ordered a third of a cake.', panels:[
+      { who:'royal', say:'Five orders, a third each. How many cakes do I cut?' },
+      { who:'giggle', say:'Five thirds. 5 × 1/3 = 5/3.' },
+      { who:'royal', say:'And how many whole cakes is five thirds?' },
+      { who:'giggle', say:'Three thirds make one, so one whole cake and two thirds left over.' },
+    ]},
+    { scene:'Royal takes another order.', panels:[
+      { who:'royal', say:'Now four orders of three eighths each.' },
+      { who:'giggle', say:'Four lots of three eighths — that is twelve eighths.' },
+      { who:'royal', say:'You multiplied the top and left the bottom alone. Which is the rule.' },
+      { cap:'A whole number times a fraction: multiply the top, keep the bottom.' },
+    ]},
+  ]},
+
+{ id:'s2b6', stage:2, before:11, icon:'📘', name:'Line Up the Dots',
+  teaches:'Decimals and operations', where:'The Ningy-Ningy till, end of the day',
   pages:[
     { scene:'Chef Bil is adding up takings and has written the numbers crookedly.', panels:[
       { who:'chef', say:'Three twenty-five and one fifty. I keep getting different answers.' },
@@ -611,30 +448,13 @@ export const BOOKS = [
     ]},
     { scene:'Scoop rules a vertical line straight through both dots.', panels:[
       { who:'scoop', say:'Hundredths under hundredths, tenths under tenths, ones under ones.' },
-      { who:'chef', say:'And taking away? Ten take two thirty-five.' },
-      { who:'scoop', say:'Same rule. 7.65. Check it by adding back — 7.65 and 2.35 makes ten.' },
-      { cap:'Line up the dots and a decimal sum is an ordinary sum.' },
+      { who:'chef', say:'And ten take two thirty-five?' },
+      { who:'scoop', say:'7.65. Check by adding back — 7.65 and 2.35 makes ten.' },
+      { cap:'A decimal is a fraction in disguise: 0.25 is 25/100, which is a quarter.' },
     ]},
   ]},
 
-{ id:'s3b4', stage:3, before:7, icon:'📕', name:'Everything Slides Over',
-  teaches:'Multiplying and dividing by 10, 100 and 1000', where:'Milbil Garden, the seed scales',
-  pages:[
-    { scene:'Sprouty is weighing out seed and needs a hundred times as much.', panels:[
-      { who:'sprouty', say:'Point six of a kilo, times a hundred. Do I add two noughts?' },
-      { who:'brainy', say:'Careful. The DIGITS move, not the dot. Everything slides two columns left.' },
-      { who:'brainy', say:'0.6 → 6 → 60.' },
-      { who:'sprouty', say:'Sixty kilos. That is a great deal of seed.' },
-    ]},
-    { scene:'Brainy takes the bag back off Sprouty.', panels:[
-      { who:'brainy', say:'Dividing slides them the other way. 72 ÷ 10 is 7.2.' },
-      { who:'sprouty', say:'And 9 ÷ 1000? Three columns right — 0.9, 0.09, 0.009.' },
-      { who:'brainy', say:'Exactly. The noughts are just holding the empty columns open.' },
-      { cap:'Never "add a nought". Slide the digits and let the columns do the work.' },
-    ]},
-  ]},
-
-{ id:'s3b5', stage:3, before:9, icon:'📗', name:'Everything Half Price',
+{ id:'s2b7', stage:2, before:13, icon:'📙', name:'Everything Half Price',
   teaches:'Percentages', where:'Milbil Café, the end-of-day sale',
   pages:[
     { scene:'A big handwritten sign in the window: 50% OFF.', panels:[
@@ -647,17 +467,63 @@ export const BOOKS = [
       { who:'royal', say:'Four to know by heart. 50% halve it. 25% halve it twice.' },
       { who:'royal', say:'10% divide by ten. 1% divide by a hundred.' },
       { who:'giggle', say:'Then 30% is three lots of 10%, and 75% is 50% plus 25%.' },
-      { who:'royal', say:'And 5% is half of 10%. You can build nearly anything from those four.' },
-    ]},
-    { scene:'Royal writes the conversion table on the sign.', panels:[
-      { cap:'1/2 is 0.5 is 50%  ·  1/4 is 0.25 is 25%  ·  3/4 is 0.75 is 75%' },
-      { cap:'1/10 is 0.1 is 10%  ·  1/5 is 0.2 is 20%' },
-      { who:'royal', say:'Decimal to percentage, multiply by a hundred. Back again, divide by a hundred.' },
-      { who:'giggle', say:'Three outfits, same milbil underneath.' },
+      { who:'royal', say:'And 45% is 40% plus 5%. You can build nearly anything from those four.' },
     ]},
   ]},
 
-{ id:'s3b6', stage:3, before:11, icon:'📘', name:'How Long Is a Milbil?',
+{ id:'s2b8', stage:2, before:15, icon:'📕', name:'Twenty Per Cent Off',
+  teaches:'Percentage discounts', where:'Milbil Town, the sales',
+  pages:[
+    { scene:'Cosy is holding a coat with a big orange sticker on it.', panels:[
+      { who:'cosy', say:'Seventy-five dollars, twenty per cent off. So I pay fifteen?' },
+      { who:'scoop', say:'No — fifteen is what comes OFF. You still pay the rest.' },
+      { who:'cosy', say:'Oh. Seventy-five take fifteen. Sixty dollars.' },
+      { who:'scoop', say:'That is the bit everybody gets wrong. Two steps, not one.' },
+    ]},
+    { scene:'Scoop writes the two steps on the receipt.', panels:[
+      { cap:'1. Work out the discount.   2. Take it off the price.' },
+      { who:'scoop', say:'Or do it in one: 20% off means you pay 80% of it.' },
+      { who:'cosy', say:'80% of seventy-five… 10% is 7.50, so 80% is sixty. Same answer.' },
+      { who:'scoop', say:'Both work. Use whichever you trust more at the till.' },
+    ]},
+  ]},
+
+{ id:'s2b9', stage:2, before:17, icon:'📗', name:'Which One Is Cheaper?',
+  teaches:'Best buys and change', where:"Billy's, in front of the drinks fridge",
+  pages:[
+    { scene:'Two bottles, two prices, one undecided milbil.', panels:[
+      { who:'giggle', say:'500 mL for two dollars, or a whole litre for three fifty. Which is better?' },
+      { who:'scoop', say:'Put them on the same footing. Two of the small ones is a litre — for four dollars.' },
+      { who:'giggle', say:'And the big one is three fifty for the same amount. So the big one wins.' },
+      { who:'scoop', say:'Always compare the same quantity. Otherwise you are guessing.' },
+    ]},
+    { scene:'Giggle pays and waits for change.', panels:[
+      { who:'giggle', say:'Three fifty from a ten. How much back?' },
+      { who:'scoop', say:'Count UP. $3.50 and 50c is $4, and six more is $10.' },
+      { who:'giggle', say:'Six dollars fifty.' },
+      { cap:'Counting up beats taking away, every time, at a till.' },
+    ]},
+  ]},
+
+{ id:'s2b10', stage:2, before:19, icon:'📙', name:'Close Enough in the Shop',
+  teaches:'Estimating with fractions and percentages', where:'Milbil Town, a very long receipt',
+  pages:[
+    { scene:'Chomp is checking a bill in the doorway.', panels:[
+      { who:'chomp', say:'Forty-eight per cent off two hundred dollars. I need a calculator.' },
+      { who:'hattie', say:'You need a rough answer. 48% is nearly a half.' },
+      { who:'chomp', say:'Half of two hundred is a hundred. So about a hundred off.' },
+      { who:'hattie', say:'And now you would notice instantly if the till said twenty.' },
+    ]},
+    { scene:'Hattie keeps going while the queue builds.', panels:[
+      { who:'hattie', say:'9% of 300? Call it 10% — thirty. The real answer is just under.' },
+      { who:'chomp', say:'And $39.95 at half price is about twenty dollars.' },
+      { who:'hattie', say:'Round to something friendly, work it out, then check the real answer is near it.' },
+      { cap:'Estimating is not being lazy. It is how you catch a wrong answer.' },
+    ]},
+  ]},
+
+// ---------------------------------------------------------------- stage 3 ---
+{ id:'s3b1', stage:3, before:1, icon:'📗', name:'How Long Is a Milbil?',
   teaches:'Metric units', where:'The school hall, measuring everybody',
   pages:[
     { scene:'Scoop has a tape and a clipboard. Chomp is standing very straight.', panels:[
@@ -668,13 +534,13 @@ export const BOOKS = [
     ]},
     { scene:'Chomp checks it against the bag of flour in the kitchen.', panels:[
       { who:'chomp', say:'So a KILOgram is a thousand grams. And a MILLIlitre is a thousandth of a litre.' },
-      { who:'scoop', say:'Which makes 1.5 litres 1500 mL, and 2.4 km 2400 m.' },
-      { who:'chomp', say:'Three prefixes and I never have to memorise a conversion again.' },
+      { who:'scoop', say:'Which makes 1.5 L 1500 mL, and 750 g 0.75 kg.' },
+      { who:'chomp', say:'And you pick whichever one makes the number tidy.' },
       { cap:'milli = a thousandth · centi = a hundredth · kilo = a thousand' },
     ]},
   ]},
 
-{ id:'s3b7', stage:3, before:13, icon:'📕', name:'Fence It or Turf It',
+{ id:'s3b2', stage:3, before:3, icon:'📘', name:'Fence It or Turf It',
   teaches:'Perimeter and area', where:'Milbil Garden, a new vegetable patch',
   pages:[
     { scene:'Sprouty has a roll of fencing and a roll of turf and one rectangle of dirt.', panels:[
@@ -686,12 +552,63 @@ export const BOOKS = [
     { scene:'Scoop unrolls the turf.', panels:[
       { who:'scoop', say:'Turf is different. That is the space inside — long times short.' },
       { who:'scoop', say:'6 × 4 = 24 square metres. That little 2 means squares, not a line.' },
-      { who:'sprouty', say:'Twenty metres of fence and twenty-four square metres of turf. Different numbers.' },
+      { who:'sprouty', say:'Twenty metres of fence and twenty-four square metres of turf.' },
       { who:'scoop', say:'Different KINDS of number. One is a line, one is a surface.' },
     ]},
   ]},
 
-{ id:'s3b8', stage:3, before:15, icon:'📗', name:'The Corner of the Page',
+{ id:'s3b3', stage:3, before:5, icon:'📙', name:'Cut It Into Rectangles',
+  teaches:'Area of compound shapes', where:'Milbil Town, carpeting an L-shaped room',
+  pages:[
+    { scene:'Hattie is staring at a floor plan shaped like an L.', panels:[
+      { who:'hattie', say:'It is not a rectangle. There is no formula for whatever this is.' },
+      { who:'scoop', say:'Then draw a line and make it two rectangles.' },
+      { who:'hattie', say:'Four by three, and two by three. Twelve and six.' },
+      { who:'scoop', say:'Eighteen square metres. Work out each piece and add them.' },
+    ]},
+    { scene:'Scoop shows the other way round.', panels:[
+      { who:'scoop', say:'Or take the big rectangle and cut a bite out of it.' },
+      { who:'scoop', say:'Six by five is thirty, take away the two-by-two corner — twenty-six.' },
+      { who:'hattie', say:'So either add the pieces, or subtract the missing bit.' },
+      { cap:'Any straight-sided shape can be chopped into rectangles. Then it is just times and add.' },
+    ]},
+  ]},
+
+{ id:'s3b4', stage:3, before:7, icon:'📕', name:'Same Fence, Different Garden',
+  teaches:'Comparing lengths and areas', where:'Milbil Garden, two plots and one roll of fence',
+  pages:[
+    { scene:'Sprouty has sixteen metres of fencing and a decision to make.', panels:[
+      { who:'sprouty', say:'Sixteen metres of fence. I could do six by two, or four by four.' },
+      { who:'brainy', say:'Both have a perimeter of sixteen. But work out the areas.' },
+      { who:'sprouty', say:'Six by two is twelve. Four by four is… sixteen!' },
+      { who:'brainy', say:'Same fence, four extra square metres of garden.' },
+    ]},
+    { scene:'Sprouty starts pacing out the square.', panels:[
+      { who:'sprouty', say:'So equal perimeters do NOT mean equal areas.' },
+      { who:'brainy', say:'Not even close. The squarer you make it, the more you fit inside.' },
+      { who:'sprouty', say:'And a long skinny one wastes the fence.' },
+      { cap:'Perimeter and area are different measurements. One does not fix the other.' },
+    ]},
+  ]},
+
+{ id:'s3b5', stage:3, before:9, icon:'📗', name:'A Thousand Little Cubes',
+  teaches:'Volume and capacity', where:'Milbil Cooking, a square plastic tub',
+  pages:[
+    { scene:'Chef Bil is filling a tub with centimetre cubes.', panels:[
+      { who:'chef', say:'Ten across, ten back, ten up. How many cubes have I used?' },
+      { who:'toothy', say:'Ten times ten times one hundred… no. Ten times ten is a hundred, times ten is a thousand.' },
+      { who:'chef', say:'A thousand cubic centimetres. Long times wide times tall.' },
+      { who:'toothy', say:'Three measurements instead of two, because it is a solid.' },
+    ]},
+    { scene:'Chef Bil tips the cubes out and pours water in instead.', panels:[
+      { who:'chef', say:'Now guess how much water it holds.' },
+      { who:'toothy', say:'…A thousand millilitres? A whole litre?' },
+      { who:'chef', say:'Exactly one litre. One cubic centimetre holds exactly one millilitre.' },
+      { cap:'1 cm³ = 1 mL, so 1000 cm³ = 1 litre. Volume and capacity are the same thing measured twice.' },
+    ]},
+  ]},
+
+{ id:'s3b6', stage:3, before:11, icon:'📘', name:'The Corner of the Page',
   teaches:'Angles', where:'The art room, one very wonky shelf',
   pages:[
     { scene:'Cosy is holding a shelf up. Hattie is holding a piece of paper against it.', panels:[
@@ -700,33 +617,67 @@ export const BOOKS = [
       { who:'hattie', say:'Then it is a right angle. Four of them make a full turn — three hundred and sixty.' },
       { art:'angles', cap:'A right angle is 90°. A straight line is two of them: 180°.' },
     ]},
-    { scene:'Hattie names the other kinds while Cosy holds the shelf.', panels:[
-      { who:'hattie', say:'Under ninety is ACUTE — a sharp little angle.' },
-      { who:'hattie', say:'Between ninety and a hundred and eighty is OBTUSE — wide open.' },
-      { who:'cosy', say:'And this shelf is about a hundred and ten, which is obtuse and also wrong.' },
-      { cap:'Right 90° · straight line 180° · all the way round 360°.' },
+    { scene:'Hattie explains what that buys you.', panels:[
+      { who:'hattie', say:'Two angles on a straight line must add to 180. So if one is 128, the other is 52.' },
+      { who:'cosy', say:'And all the way round a point adds to 360.' },
+      { who:'hattie', say:'Which means you can always find the missing one by taking the others away.' },
+      { cap:'Straight line 180° · all the way round 360° · a triangle 180°.' },
     ]},
   ]},
 
-{ id:'s3b9', stage:3, before:17, icon:'📙', name:'Half Past What?',
-  teaches:'Telling the time', where:'The kitchen, waiting for a cake',
+{ id:'s3b7', stage:3, before:13, icon:'📙', name:'Crossed Lines',
+  teaches:'Vertically opposite angles', where:'Milbil Town, a crossroads',
   pages:[
-    { scene:'Chef Bil has put a cake in. Giggle is already asking.', panels:[
-      { who:'giggle', say:'It went in at ten to eleven. It takes forty-five minutes. When is it out?' },
-      { who:'chef', say:'Hop to the next whole hour first. Ten-forty to eleven is twenty minutes.' },
-      { who:'giggle', say:'So twenty-five minutes left over. Eleven twenty-five.' },
-      { who:'chef', say:'Hopping to the hour makes every one of these easy.' },
+    { scene:'Two roads crossing, and Scoop with a protractor.', panels:[
+      { who:'scoop', say:'This corner is seventy degrees. What is the one straight across from it?' },
+      { who:'sunny', say:'I would have to measure it.' },
+      { who:'scoop', say:'You would not. Opposite corners are always equal. It is seventy too.' },
+      { who:'sunny', say:'Why?' },
     ]},
-    { scene:'Giggle sits down in front of the oven to wait.', panels:[
-      { who:'giggle', say:'Forty-five minutes is a very long time.' },
-      { who:'chef', say:'Sixty minutes to an hour, sixty seconds to a minute, twenty-four hours to a day.' },
-      { who:'giggle', say:'So five minutes is three hundred seconds. I shall count them.' },
-      { cap:'Giggle got to forty-one.' },
+    { scene:'Scoop draws the straight line through it.', panels:[
+      { who:'scoop', say:'This one and that one sit on a straight line, so they add to 180.' },
+      { who:'scoop', say:'So the next one is 110. And the one after THAT is back to 70.' },
+      { who:'sunny', say:'So it goes 70, 110, 70, 110 all the way round. Adding to 360.' },
+      { cap:'Cross two lines and you only ever need one angle. The rest follow.' },
     ]},
   ]},
 
-{ id:'s3b10', stage:3, before:19, icon:'📕', name:'The 15:45 Train',
-  teaches:'24-hour time', where:'Milbil Town station',
+{ id:'s3b8', stage:3, before:15, icon:'📕', name:'Across Then Up',
+  teaches:'The Cartesian plane', where:'Milbil Go, reading the map',
+  pages:[
+    { scene:'Sporty is lost. Brainy has the map.', panels:[
+      { who:'brainy', say:'The café is at (3, 5). Across three, up five.' },
+      { who:'sporty', say:'Or up three and across five?' },
+      { who:'brainy', say:'No — ACROSS always comes first. x then y. Get it backwards and you end up in the lake.' },
+      { who:'sporty', say:'Across the hall, then up the stairs. I can remember that.' },
+    ]},
+    { scene:'Brainy unfolds the rest of the map, which goes negative.', panels:[
+      { who:'brainy', say:'The map carries on left and down too. That is where negatives come in.' },
+      { who:'brainy', say:'(−3, 4) is three LEFT and four up. (2, −5) is two right and five DOWN.' },
+      { who:'sporty', say:'And moving a point just changes the numbers. Five right adds five to x.' },
+      { who:'brainy', say:'Four down takes four off y — and y can drop below zero.' },
+    ]},
+  ]},
+
+{ id:'s3b9', stage:3, before:17, icon:'📗', name:'Slice It And See',
+  teaches:'Cross-sections and transformations', where:'Milbil Cooking, a very long carrot',
+  pages:[
+    { scene:'Chef Bil is chopping. Petal is watching the cut faces.', panels:[
+      { who:'petal', say:'Every slice is the same circle, all the way along.' },
+      { who:'chef', say:'Because it is a prism. A prism has the same cross-section from end to end.' },
+      { who:'petal', say:'So a triangular prism slices into triangles, and a cube into squares.' },
+      { who:'chef', say:'Slice it parallel to the end and you get the end shape, every time.' },
+    ]},
+    { scene:'Petal starts arranging the slices on the board.', panels:[
+      { who:'petal', say:'If I slide them along without turning them — is that a special word?' },
+      { who:'chef', say:'A translation. Flip one over and it is a reflection. Spin it and it is a rotation.' },
+      { who:'petal', say:'None of which change the size. Just where it is and which way it faces.' },
+      { who:'chef', say:'And if they fit together with no gaps, you have made a tessellation. Like tiles.' },
+    ]},
+  ]},
+
+{ id:'s3b10', stage:3, before:19, icon:'📙', name:'The 15:45 Train',
+  teaches:'Timetables and duration', where:'Milbil Town station',
   pages:[
     { scene:'Cosy is reading the departures board. It is all 24-hour time.', panels:[
       { who:'cosy', say:'Fifteen forty-five. There is no such time as quarter to sixteen.' },
@@ -735,16 +686,10 @@ export const BOOKS = [
       { who:'brainy', say:'The morning stays the same, with a nought in front. 9:20 am is 09:20.' },
     ]},
     { scene:'They work out how long the wait is.', panels:[
-      { who:'cosy', say:'It is 10:40 now. How long until 11:25?' },
-      { who:'brainy', say:'Hop to the next whole hour first. 10:40 to 11:00 is twenty minutes.' },
-      { who:'brainy', say:'Then 11:00 to 11:25 is twenty-five more. Forty-five minutes.' },
-      { who:'cosy', say:'Forty-five minutes on a cold platform. Marvellous.' },
-    ]},
-    { scene:'Brainy revises the measuring half of the stage. Cosy pulls the scarf up.', panels:[
-      { cap:'Perimeter = all the way round. Area = long × short, in square units.' },
-      { cap:'A right angle is 90°, a straight line 180°, a full turn 360°.' },
-      { cap:'milli = a thousandth · centi = a hundredth · kilo = a thousand' },
-      { who:'brainy', say:'And the train is late, which is a measurement nobody enjoys.' },
+      { who:'cosy', say:'It is 08:45 now and the train gets in at 10:20. How long is that?' },
+      { who:'brainy', say:'Hop to the next whole hour first. 08:45 to 09:00 is fifteen minutes.' },
+      { who:'brainy', say:'Then a full hour to 10:00, and twenty more. Ninety-five minutes.' },
+      { cap:'Hop to the hour, count the whole hours, then add the leftover minutes.' },
     ]},
   ]},
 
@@ -762,92 +707,12 @@ export const BOOKS = [
       { art:'bidmas', cap:'Brackets, Indices, Divide and Multiply, Add and Subtract.' },
       { who:'wizzle', say:'Multiplying happens before adding. 4 × 2 = 8, then 3 + 8 = 11.' },
       { who:'chomp', say:'So I went left to right and that was the mistake.' },
-      { who:'wizzle', say:'Divide and multiply are equal partners — do whichever comes first.' },
-    ]},
-    { scene:'Chomp writes it again, with brackets this time.', panels:[
-      { who:'chomp', say:'(3 + 4) × 2. Now it IS fourteen.' },
-      { who:'wizzle', say:'Because brackets mean "do this bit first, no arguments".' },
-      { cap:'If you are not sure somebody will read your sum the way you meant it, put brackets in.' },
-      { who:'chomp', say:'Eleven dollars, then. I am paying in coins.' },
+      { who:'wizzle', say:'And brackets beat everything. (3 + 4) × 2 really is fourteen.' },
     ]},
   ]},
 
-{ id:'s4b2', stage:4, before:3, icon:'📗', name:'Below Zero',
-  teaches:'Negative numbers', where:'The freezer room behind the café',
-  pages:[
-    { scene:'Cosy is reading the thermometer and is not happy about it.', panels:[
-      { who:'cosy', say:'Minus twelve. That is below nothing. How can there be less than nothing?' },
-      { who:'snooze', say:'The number line does not stop at zero. It carries straight on underneath.' },
-      { art:'numberline', cap:'Keep walking left past the nought and the numbers go negative.' },
-      { who:'snooze', say:'Minus twelve is twelve steps below zero. Minus five is only five.' },
-    ]},
-    { scene:'Cosy works out which is colder and gets it backwards first.', panels:[
-      { who:'cosy', say:'So minus twelve is BIGGER than minus five, because twelve is bigger.' },
-      { who:'snooze', say:'Other way. The further below zero, the smaller — and the colder.' },
-      { who:'cosy', say:'So minus one is nearly warm, and minus nine is miserable.' },
-      { who:'snooze', say:'And if it rises five degrees from minus three, you land on two. Up through the nought.' },
-    ]},
-  ]},
-
-{ id:'s4b3', stage:4, before:5, icon:'📙', name:'A Perfectly Square Patio',
-  teaches:'Squares, cubes and roots', where:'Milbil Town 3D, a building site',
-  pages:[
-    { scene:'Sunny is laying tiles. Starry is supervising from a deckchair.', panels:[
-      { who:'sunny', say:'Five tiles across and five tiles down. How many tiles is that?' },
-      { who:'starry', say:'Five squared. Twenty-five.' },
-      { who:'sunny', say:'Squared?' },
-      { art:'square', cap:'Five across, five down — it makes a perfect square.' },
-    ]},
-    { scene:'Starry does not get up.', panels:[
-      { who:'starry', say:'5² means 5 × 5. The little 2 counts how many fives you multiply together.' },
-      { who:'starry', say:'2³ means 2 × 2 × 2, which is eight. Two cubed, because it makes a cube.' },
-      { who:'sunny', say:'So 5² is twenty-five, not ten. The little number is a count, not a times.' },
-      { cap:'Square numbers: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.' },
-    ]},
-    { scene:'Sunny has forty-nine tiles left over.', panels:[
-      { who:'sunny', say:'Forty-nine tiles. Can I make another square out of exactly those?' },
-      { who:'starry', say:'What times itself gives 49?' },
-      { who:'sunny', say:'Seven. Seven by seven.' },
-      { who:'starry', say:'Then the square root of 49 is 7. Same facts, read the other way round.' },
-    ]},
-  ]},
-
-{ id:'s4b4', stage:4, before:7, icon:'📕', name:'A Letter in a Hat',
-  teaches:'Letters for numbers', where:'Milbil Café, a very mysterious order',
-  pages:[
-    { scene:'Wizzle has ordered something but will not say how many.', panels:[
-      { who:'wizzle', say:'I want some cakes. They are four dollars each. How much will it be?' },
-      { who:'royal', say:'How many cakes?' },
-      { who:'wizzle', say:'I shall not say. Call it n.' },
-      { who:'royal', say:'Then it costs 4n dollars. Four times n, whatever n turns out to be.' },
-    ]},
-    { scene:'Wizzle is slightly disappointed to have been outmanoeuvred.', panels:[
-      { who:'royal', say:'A letter is just a number wearing a hat. You can do arithmetic with it anyway.' },
-      { who:'wizzle', say:'And if I tell you n is five?' },
-      { who:'royal', say:'Then swap the letter out: 4 × 5 = 20. Twenty dollars.' },
-      { cap:'4n always means 4 × n. The times sign is left out to keep it tidy.' },
-    ]},
-  ]},
-
-{ id:'s4b5', stage:4, before:9, icon:'📗', name:'Swapping the Letter Out',
-  teaches:'Substituting and simplifying', where:'The library, homework club',
-  pages:[
-    { scene:'Brainy has written 2x − 4 on the board and will not explain it.', panels:[
-      { who:'toothy', say:'What is 2x − 4? I cannot do it, there is a letter in it.' },
-      { who:'brainy', say:'You can once you know what x is. Say x is ten.' },
-      { who:'toothy', say:'Then 2x is twenty. Twenty take four is sixteen.' },
-      { who:'brainy', say:'That is substituting. The letter leaves, the number arrives, and it is ordinary maths.' },
-    ]},
-    { scene:'Brainy writes 3n + 2n underneath.', panels:[
-      { who:'toothy', say:'Three ns and two ns. Can I add those without knowing n?' },
-      { who:'brainy', say:'Yes — you are counting ns, not multiplying them. Five ns. 5n.' },
-      { who:'toothy', say:'But 3n + 2a I could not touch.' },
-      { cap:'Only matching letters add up. Three apples and two apples is five apples; three apples and two pears is not.' },
-    ]},
-  ]},
-
-{ id:'s4b6', stage:4, before:11, icon:'📘', name:'Keep Both Sides Equal',
-  teaches:'Solving equations', where:'The science room, one pair of scales',
+{ id:'s4b2', stage:4, before:3, icon:'📗', name:'Keep Both Sides Equal',
+  teaches:'Finding the unknown', where:'The science room, one pair of scales',
   pages:[
     { scene:'Scoop has balanced a mystery parcel and seven weights against twelve weights.', panels:[
       { who:'scoop', say:'The parcel plus seven balances twelve. How heavy is the parcel?' },
@@ -855,86 +720,147 @@ export const BOOKS = [
       { art:'balance', cap:'Whatever you do to one side, do to the other.' },
       { who:'scoop', say:'Twelve take seven is five. The parcel is five.' },
     ]},
-    { scene:'Starry sets up a harder one.', panels:[
-      { who:'starry', say:'Now: 2x + 1 = 11. Two parcels and a weight against eleven.' },
-      { who:'scoop', say:'Take the one off both sides — 2x = 10.' },
-      { who:'scoop', say:'Then halve both sides. x = 5.' },
-      { who:'starry', say:'Undo the adding first, the multiplying second. Backwards through the sum.' },
+    { scene:'Starry sets up the times-table version.', panels:[
+      { who:'starry', say:'Now three identical parcels balance twenty-one.' },
+      { who:'scoop', say:'Then one parcel is twenty-one divided by three. Seven.' },
+      { who:'starry', say:'Adding is undone by subtracting. Times is undone by dividing.' },
+      { cap:'Find the missing number by doing the opposite — to both sides.' },
     ]},
   ]},
 
-{ id:'s4b7', stage:4, before:13, icon:'📙', name:'One Part Cordial',
-  teaches:'Ratio', where:'The Ningy-Ningy Canteen truck, a hot day',
+{ id:'s4b3', stage:4, before:5, icon:'📙', name:'Undo It Backwards',
+  teaches:'Two-step unknowns', where:'Milbil Town, a parcel and a puzzle',
   pages:[
-    { scene:'Chef Bil is making a very large jug of cordial.', panels:[
-      { who:'chef', say:'One part cordial to four parts water. One to four.' },
-      { who:'toothy', say:'So one cup of cordial and four cups of water. Five cups in all.' },
-      { who:'chef', say:'Right. Now do two cups of cordial.' },
-      { who:'toothy', say:'Eight cups of water. Four times as much water, always.' },
+    { scene:'Starry has written 2 × ? + 1 = 11 on the board.', panels:[
+      { who:'toothy', say:'Two steps. I do not know which to undo first.' },
+      { who:'starry', say:'Walk the sum forwards: you doubled it, THEN added one.' },
+      { who:'starry', say:'So undo it backwards. Take the one off first.' },
+      { who:'toothy', say:'Eleven take one is ten. Then halve it. Five!' },
     ]},
-    { scene:'Chef Bil tidies the recipe card.', panels:[
-      { who:'chef', say:'A ratio simplifies like a fraction. 4:8 both divide by four — that is 1:2.' },
-      { who:'chef', say:'10:15 both divide by five. 2:3. Same mix, smaller numbers.' },
-      { who:'toothy', say:'So the numbers can change as long as the mix does not.' },
-      { cap:'A ratio is about the relationship, not the amount.' },
+    { scene:'Starry adds a bracket to make it harder.', panels:[
+      { who:'starry', say:'Now 2 × (? + 5) = 18.' },
+      { who:'toothy', say:'The bracket is being doubled, so the bracket must be nine.' },
+      { who:'toothy', say:'And if ? + 5 is nine, then ? is four.' },
+      { cap:'Last thing done, first thing undone. Backwards through the sum.' },
     ]},
   ]},
 
-{ id:'s4b8', stage:4, before:15, icon:'📕', name:'Add the Parts First',
-  teaches:'Sharing in a ratio, and rate', where:'Outside the truck, with twenty dollars',
+{ id:'s4b4', stage:4, before:7, icon:'📕', name:'Hopping Along',
+  teaches:'Growing patterns', where:'The hopscotch grid behind the school',
   pages:[
-    { scene:'Royal has money to split and is enjoying the suspense.', panels:[
-      { who:'royal', say:'Share this twenty dollars between the two of you, one to three.' },
-      { who:'toothy', say:'One dollar and three dollars?' },
-      { who:'royal', say:'No. Add the numbers FIRST: 1 + 3 is four parts. Each part is $20 ÷ 4 = $5.' },
-      { art:'ratio', cap:'One gets one part. The other gets three. $5 and $15.' },
+    { scene:'Sporty is hopping. Sprouty is keeping score.', panels:[
+      { who:'sporty', say:'Twelve! Fifteen! Eighteen! …What comes next?' },
+      { art:'hops', cap:'Every hop is the same size, so the pattern does the work.' },
+      { who:'sprouty', say:'Twenty-one. You are adding three every time.' },
+      { who:'sporty', say:'I did not even have to think about it.' },
     ]},
-    { scene:'The truck drives off and Royal changes the subject.', panels:[
-      { who:'royal', say:'That truck did 120 km in two hours. How fast?' },
-      { who:'toothy', say:'Sixty kilometres every hour.' },
-      { who:'royal', say:'Which is a RATE — a ratio where the two sides measure different things.' },
-      { cap:'The slash means "per". Per hour, per cake, per kilogram.' },
+    { scene:'Sprouty lays out matchsticks in a growing pattern instead.', panels:[
+      { who:'sprouty', say:'Three sticks, then five, then seven. How many in the next?' },
+      { who:'sporty', say:'Nine. Two more each time.' },
+      { who:'sprouty', say:'That is a GROWING pattern — it is made of shapes, but it is still a rule.' },
+      { who:'sporty', say:'And 1, 4, 9, 16 grows by a different amount each time. Those are squares.' },
     ]},
   ]},
 
-{ id:'s4b9', stage:4, before:17, icon:'📗', name:'What Are the Odds?',
+{ id:'s4b5', stage:4, before:9, icon:'📗', name:'What Is the Rule?',
+  teaches:'Describing rules', where:'The library, a sequence on the board',
+  pages:[
+    { scene:'Brainy has written 2, 5, 11, 23 and is saying nothing.', panels:[
+      { who:'snooze', say:'Add three. …No. Add six. …No.' },
+      { who:'brainy', say:'The gaps are 3, 6, 12. They are doubling, so it is not a plain "add".' },
+      { who:'snooze', say:'Then what IS it?' },
+      { who:'brainy', say:'Double it and add one. 2×2+1 = 5. 5×2+1 = 11. 11×2+1 = 23.' },
+    ]},
+    { scene:'Brainy writes an easier one underneath.', panels:[
+      { who:'brainy', say:'Always check the gaps first. Same gap every time means "add something".' },
+      { who:'snooze', say:'80, 40, 20, 10 — the gaps shrink, so it must be halving.' },
+      { who:'brainy', say:'And rules work on decimals and fractions too. 0.5, 1.0, 1.5 is "add a half".' },
+      { cap:'Find the rule, then you can carry on for ever without drawing anything.' },
+    ]},
+  ]},
+
+{ id:'s4b6', stage:4, before:11, icon:'📘', name:'The Digit Trick',
+  teaches:'Divisibility', where:'Milbil Café, splitting a very large bill',
+  pages:[
+    { scene:'A bill for $234 and three milbils looking at it.', panels:[
+      { who:'royal', say:'Two hundred and thirty-four. Does that split three ways?' },
+      { who:'brainy', say:'Add the digits. Two, three, four — that is nine.' },
+      { who:'brainy', say:'Nine divides by three, so 234 does too.' },
+      { who:'royal', say:'You did not divide anything!' },
+    ]},
+    { scene:'Brainy lists the rest of the shortcuts.', panels:[
+      { cap:'÷2 — ends in an even digit.   ÷5 — ends in 0 or 5.   ÷10 — ends in 0.' },
+      { cap:'÷3 — the digits add to a multiple of 3.   ÷9 — the digits add to a multiple of 9.' },
+      { who:'brainy', say:'And nine divides by nine as well, so 234 splits nine ways too.' },
+      { who:'royal', say:'It does not help me pay it, but it is very satisfying.' },
+    ]},
+  ]},
+
+{ id:'s4b7', stage:4, before:13, icon:'📕', name:'Two Classes, One Graph',
+  teaches:'Comparing data sets', where:'The school hall, results on the wall',
+  pages:[
+    { scene:'Two sets of scores pinned side by side.', panels:[
+      { who:'freckles', say:'Class A scored 5, 6, 7. Class B scored 4, 6, 8. Both add to eighteen.' },
+      { who:'brainy', say:'Same total. So are they the same?' },
+      { who:'freckles', say:'…No. Class B is more spread out. Four to eight, not five to seven.' },
+      { who:'brainy', say:'That spread has a name: the RANGE. Biggest take smallest.' },
+    ]},
+    { scene:'Brainy writes both ranges underneath.', panels:[
+      { cap:'Class A: range 2.   Class B: range 4.   Same total, very different classes.' },
+      { who:'freckles', say:'So a total on its own does not tell you much.' },
+      { who:'brainy', say:'Nor does one number of any kind. You need the middle AND the spread.' },
+      { who:'freckles', say:'And the MODE — whichever score turned up most often.' },
+    ]},
+  ]},
+
+{ id:'s4b8', stage:4, before:15, icon:'📗', name:'Nine Out of Ten Milbils',
+  teaches:'Reading statistics critically', where:'Milbil Town, a very large billboard',
+  pages:[
+    { scene:'A poster reads: NINE OUT OF TEN MILBILS PREFER IT.', panels:[
+      { who:'giggle', say:'Nine out of ten! That is almost everybody.' },
+      { who:'brainy', say:'Out of how many, though? They asked ten milbils.' },
+      { who:'giggle', say:'Ten? Out of the whole town?' },
+      { who:'brainy', say:'And we do not know WHICH ten, or who paid for the poster.' },
+    ]},
+    { scene:'Brainy points at the graph in the corner.', panels:[
+      { who:'brainy', say:'Look at the scale. It starts at ninety, not nought.' },
+      { who:'giggle', say:'So that enormous bar is actually only a bit taller than the other one.' },
+      { who:'brainy', say:'Cut the bottom off a graph and you can make anything look dramatic.' },
+      { cap:'Ask: how many were asked, who were they, and where does the scale start?' },
+    ]},
+  ]},
+
+{ id:'s4b9', stage:4, before:17, icon:'📙', name:'What Are the Odds?',
   teaches:'Probability', where:'The school fete, the lucky dip',
   pages:[
     { scene:'A bucket, five tickets, and a queue.', panels:[
       { who:'sporty', say:'Two red tickets and three blue. What is my chance of a red?' },
       { who:'brainy', say:'The ones you want over all the ones there are. Two out of five. 2/5.' },
-      { who:'sporty', say:'And a coin? Heads?' },
-      { who:'brainy', say:'One face out of two. A half. Which is also fifty per cent.' },
+      { who:'sporty', say:'And as a percentage?' },
+      { who:'brainy', say:'2/5 is 0.4, which is forty per cent. Same chance, three ways of saying it.' },
     ]},
     { scene:'Sporty tries to find the limits.', panels:[
       { who:'sporty', say:'What is the chance of rolling a seven on a normal dice?' },
       { who:'brainy', say:'Nought. There is no seven, so it cannot happen.' },
       { who:'sporty', say:'And something certain?' },
-      { who:'brainy', say:'One. Chance runs from 0 to 1 and never leaves that stretch.' },
+      { who:'brainy', say:'One. Chance runs from 0 to 1 — or 0% to 100% — and never leaves that stretch.' },
     ]},
   ]},
 
-{ id:'s4b10', stage:4, before:19, icon:'📙', name:'The Last Book',
-  teaches:'Averages, and everything in Stage 4', where:'Milbil Café, one dice and five scores',
+{ id:'s4b10', stage:4, before:19, icon:'📕', name:'A Hundred Flips',
+  teaches:'Chance experiments', where:'The classroom, one coin and a tally chart',
   pages:[
-    { scene:'Starry rolls a dice. Brainy writes everything down.', panels:[
-      { who:'brainy', say:'Five scores on the board: 3, 7, 7, 9 and 14.' },
-      { who:'starry', say:'And four different ways to sum them up, apparently.' },
-      { who:'brainy', say:'Mean: add them all, divide by how many. Forty over five is eight.' },
-      { who:'brainy', say:'Median: put them in order, take the middle one. Seven.' },
+    { scene:'Starry has flipped a coin ten times and got seven heads.', panels:[
+      { who:'starry', say:'Seven heads out of ten. This coin is bent.' },
+      { who:'brainy', say:'Ten flips is nothing. Short runs are lumpy — that is normal.' },
+      { who:'starry', say:'But I EXPECTED five.' },
+      { who:'brainy', say:'Expected is what you get on average, not what you get every time.' },
     ]},
-    { scene:'Brainy will not stop.', panels:[
-      { who:'brainy', say:'Mode: the one that turns up most often. Also seven.' },
-      { who:'brainy', say:'Range: biggest take smallest. Fourteen take three is eleven.' },
-      { who:'starry', say:'Mean, median, mode, range. Four answers to one pile of numbers.' },
-      { who:'brainy', say:'Because they answer four different questions about it.' },
-    ]},
-    { scene:'Last page of the last book.', panels:[
-      { cap:'BIDMAS: brackets, indices, divide and multiply, add and subtract.' },
-      { cap:'Negative numbers carry on below zero. −9 is smaller than −1.' },
-      { cap:'In algebra 4n means 4 × n, and only matching letters add up.' },
-      { cap:'To solve an equation, undo what was done to x — on both sides.' },
-      { who:'starry', say:'That is the lot. Go and sit the test.' },
+    { scene:'They flip it another ninety times.', panels:[
+      { who:'starry', say:'Fifty-four heads out of a hundred. Much closer.' },
+      { who:'brainy', say:'And it would be closer still after a thousand. More trials, less wobble.' },
+      { who:'starry', say:'So you can never prove a coin is fair from ten flips.' },
+      { cap:'Expected tells you where results settle. It does not promise any single run.' },
     ]},
   ]},
 

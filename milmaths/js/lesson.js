@@ -69,7 +69,10 @@ export class Lesson {
     this.marked = null;           // null while answering, then 'right'|'wrong'|'shown'
     this.earnedTotal = 0;
     this.hinted = false;
-    this.minus = lesson.stage === 4;   // negative answers only live in Stage 4
+    // Year 6 has integers in it from Stage 1 onwards, and coordinates go
+    // negative in Stage 3, so the minus key is always on the pad. Showing it
+    // everywhere also stops its presence hinting that an answer is negative.
+    this.minus = true;
     host.innerHTML = '';
     host.hidden = false;
     this.build();

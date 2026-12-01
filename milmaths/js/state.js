@@ -23,7 +23,10 @@ import { ALL_BOOKS, getBook, bookBefore, booksOf } from './books.js';
 import { MILBIL, FEATURE, PART, FREE_PARTS, lookFromParts, rankFor, nextRank } from './shop.js';
 import { ymd } from './clock.js';
 
-const KEY = 'milmaths-v1';
+// v2: the whole course was rewritten from a Year 3–7 ramp to Year 6 only, so a
+// v1 save's finished-lesson flags point at lessons that no longer exist. A new
+// key starts everyone cleanly rather than marking the wrong work as done.
+const KEY = 'milmaths-v2';
 
 // What a question is worth. See README for where these numbers came from.
 export const XP = {
