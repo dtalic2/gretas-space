@@ -881,10 +881,9 @@ function openHelp(){
     key:'help', icon:'❓', title:'How MilMATHS works', sub:'The whole thing on one page',
     render: () => `
       <h4 class="sheet-h">Four stages, four tests</h4>
-      <p class="sheet-note">Each stage is a harder slice of the Australian Curriculum than the
-        one before. Twenty lessons with a comic in front of every other one, then a test — and
-        you cannot touch the next stage until you
-        pass that test.</p>
+      <p class="sheet-note">The whole game is <b>Year 6</b> of the Australian Curriculum, split
+        across four stages — one per corner of it. Twenty lessons with a comic in front of every
+        other one, then a test, and you cannot touch the next stage until you pass that test.</p>
       <div class="list tight">${STAGES.map(st => `<article class="buy wide${stageOpen(st.id) ? '' : ' shut'}">
         <span class="buy-icon">${stageOpen(st.id) ? st.icon : '🔒'}</span>
         <div class="buy-txt"><b>Stage ${st.id} · ${esc(st.name)}</b><small>${esc(st.year)}</small></div>
