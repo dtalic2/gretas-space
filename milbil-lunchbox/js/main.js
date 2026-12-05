@@ -35,17 +35,34 @@ const hearts = (n) => `<span class="hearts h${n >= 4 ? 'g' : n >= 2 ? 'a' : 'r'}
 const markClass = (n) => n >= 9 ? 'm10' : n >= 6 ? 'm7' : n >= 3 ? 'm4' : 'm0';
 
 /**
- * Half a main, a quarter fruit or veg, a quarter sweet — how far along you are.
- * The target shown is for the whole box, so you can see what you're aiming at
- * before you've packed a thing.
+ * A drink, a snack if it fits, then half a main and a quarter each of fruit or
+ * veg and sweet — how far along you are. The target shown is for the whole box,
+ * so you can see what you're aiming at before you've packed a thing, and a bar
+ * this box has no room for isn't shown at all.
  */
-function mixChips(items, spaces, short = false){
+function mixChips(items, spaces){
   const goal = mixGoal(spaces);
   const packed = items.filter(Boolean);
-  return MIX.map(m => {
+  return MIX.filter(m => goal[m.id] > 0).map(m => {
     const have = packed.filter(it => m.groups.includes(FOOD[it.food]?.group)).length;
-    return `<span class="chip ${have >= goal[m.id] ? 'ok' : ''}">${m.icon}${short ? '' : ` ${m.name}`}<i><b>${have}</b>/${goal[m.id]}</i></span>`;
+    const how = have === goal[m.id] ? 'ok' : have > goal[m.id] ? 'over' : '';
+    return `<span class="chip ${how}">${m.icon} ${m.name}<i><b>${have}</b>/${goal[m.id]}</i></span>`;
   }).join('');
+}
+
+/**
+ * The same thing for the bar at the bottom, where there's only room for a
+ * shopping list: what's still missing, and nothing you've already got.
+ */
+function mixNeeds(items, spaces){
+  const goal = mixGoal(spaces);
+  const packed = items.filter(Boolean);
+  const left = MIX.filter(m => goal[m.id] > 0).map(m => ({ m,
+    n: goal[m.id] - packed.filter(it => m.groups.includes(FOOD[it.food]?.group)).length }))
+    .filter(x => x.n > 0);
+  if (!left.length) return `<span class="chip ok">🍱 mix done!</span>`;
+  return left.map(({ m, n }) =>
+    `<span class="chip" title="${m.name}">${m.icon}${n > 1 ? `<b>${n}</b>` : ''}</span>`).join('');
 }
 
 /** Can anything you're allowed to pack today satisfy this wish? */
@@ -159,7 +176,7 @@ function renderPack(popSlot = -1){
     </div>
     ${boxHTML(m, t.items, { stickers: S.wearing, tappable: true })}
     <div class="mix-goal">
-      <small>Milbils like about <b>half a main</b>, <b>a quarter fruit or veg</b> and <b>a quarter sweet</b>:</small>
+      <small>Milbils want <b>a drink</b>, <b>a snack</b> if it fits, and the rest mostly <b>main</b>:</small>
       <div class="chips">${mixChips(t.items, m.box.spaces)}</div>
     </div>
     <p class="muted" style="font-size:12.5px;text-align:center">Tap something in the box to put it back and get the money back.</p>`;
@@ -315,10 +332,11 @@ function renderBar(){
     ? `<span class="over">💰 <b>−${fmt(p.over)}</b> of your own</span>`
     : `💰 <b>${fmt(p.left)}</b> left`;
   $('#barMoney').innerHTML = `${money} · 🎒 ${n}/${m.box.spaces}
-    <span class="chips">${mixChips(t.items, m.box.spaces, true)}</span>`;
+    <span class="chips">${mixNeeds(t.items, m.box.spaces)}</span>`;
   const lid = $('#lidBtn');
   lid.disabled = n === 0;
-  lid.textContent = n === 0 ? '🎒 Pack something first' : '🎒 Close the lid';
+  lid.textContent = n === 0 ? '🎒 Pack something' : '🎒 Close the lid';
+  measureHud();   // the shopping list makes the bar taller or shorter as it goes
 }
 
 function refresh(popSlot = -1){
@@ -600,7 +618,7 @@ function openHelp(){
       ['🛍️', 'Shop around', "Bill's, Billy's and Lebelibs all sell the same food at different prices, and the prices move every single day. Look for the BEST badge and the 🏷️ half-price deals."],
       ['🏷️', "Cheap isn't always best", "Bill's food is less healthy and milbils can tell. Lebelibs costs nearly double but it's fresher, and some milbils only want the posh stuff."],
       ['🎒', 'Pack the box', 'Tap a price to buy it and drop it in. Tap anything in the box to put it back and get the money back.'],
-      ['🍱', 'Get the mix right', 'Whoever it is for, a milbil wants about half a main, about a quarter fruit or veg and about a quarter something sweet. The little 🥪 🍎 🍪 counters under the box show how far along you are. Snacks and drinks fill no counter, so too many of them spoil the mix.'],
+      ['🍱', 'Get the mix right', 'Every milbil wants a 🧃 drink in there, and a 🧀 snack too once their box is big enough. The spaces left over are the proper food: about half a 🥪 main, about a quarter 🍎 fruit or veg and about a quarter something 🍪 sweet. The little counters under the box show what this lunchbox wants and how far along you are.'],
       ['👩‍⚖️', 'Three judges', `Munch, Nurse Pip and Tidy each mark the box out of ten, so you walk home with up to ${MAX_POINTS} points. Points are what unlock new milbils.`],
       ['🪙', 'Keep the change', "Whatever lunch money you didn't spend is yours, as long as the lunchbox earned at least one star. Plus a tip from the milbil."],
       ['🤝', 'Stay or swap', 'Pack for the same milbil again and their tip grows every day. Swap and you get a different lunchbox, different likes, and the run starts again.'],
@@ -648,7 +666,9 @@ function renderAll(){
 
 /** The sticky shop strip sits just under the header, whatever height it is. */
 function measureHud(){
-  document.documentElement.style.setProperty('--hud-h', `${$('.hud').offsetHeight}px`);
+  const css = document.documentElement.style;
+  css.setProperty('--hud-h', `${$('.hud').offsetHeight}px`);
+  css.setProperty('--bar-h', `${$('#bar').offsetHeight}px`);
 }
 addEventListener('resize', measureHud);
 

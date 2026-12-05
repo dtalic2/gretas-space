@@ -28,7 +28,7 @@ body {
   overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none; user-select: none;
-  padding-bottom: calc(var(--safe-b) + 76px);
+  padding-bottom: calc(var(--safe-b) + var(--bar-h, 76px) + 6px);
 }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; border: 0; background: none; }
 h1, h2, h3, h4, p, ul, ol { margin: 0; }
@@ -151,8 +151,11 @@ main { max-width: 560px; margin: 0 auto; padding: 10px; display: grid; grid-temp
 .chip i { font-style: normal; }
 .chip b { font-weight: 900; }
 .chip.ok { background: #e3f6e4; color: var(--green-d); }
-.bar-money .chips { justify-content: flex-start; margin-top: 3px; }
-.bar-money .chip { font-size: 11px; padding: 2px 6px; gap: 2px; }
+.chip.over { background: #ffeedd; color: #a1600c; }
+/* The bar's version is a shopping list of what's still missing, so it has to
+   fit on one line even when the box wants one of everything. */
+.bar-money .chips { justify-content: flex-start; margin-top: 3px; gap: 2px; flex-wrap: nowrap; }
+.bar-money .chip { font-size: 10.5px; padding: 2px 3px; gap: 1px; }
 
 .box-mini {
   display: inline-grid; place-items: center; width: 30px; height: 24px; border-radius: 6px;
@@ -227,6 +230,8 @@ main { max-width: 560px; margin: 0 auto; padding: 10px; display: grid; grid-temp
   background: #fff; border-radius: 14px; padding: 7px 11px; box-shadow: 0 2px 6px #00000014;
 }
 .bar-money b { font-size: 16px; font-weight: 900; }
+/* On a small phone the button gives the shopping list room to breathe. */
+@media (max-width: 400px){ .bar .btn { padding: 11px 12px; font-size: 14px; } }
 .btn {
   border-radius: 15px; padding: 11px 18px; font-weight: 900; font-size: 15px;
   background: #f0ebf6; box-shadow: 0 3px 0 #00000016;

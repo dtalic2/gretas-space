@@ -69,9 +69,10 @@ export function healthOf(items){
 }
 
 /**
- * How close the box is to half main, a quarter fruit or veg, a quarter sweet.
- * The plan is worked out for however many things are actually in there, so a
- * half-packed box isn't punished twice — Tidy marks emptiness separately.
+ * How close the box is to what a milbil wants in there: a drink, a snack if it
+ * fits, then half main, a quarter fruit or veg, a quarter sweet. The plan is
+ * worked out for however many things are actually in there, so a half-packed
+ * box isn't punished twice — Tidy marks emptiness separately.
  */
 export function mixOf(items){
   const packed = items.filter(Boolean);
@@ -156,10 +157,14 @@ function markTidy(milbil, packed, allergy){
   const mixPts = Math.round(TIDY.mix * mix.score);
   const fullPts = share(n, spaces, TIDY.full);
   const dupePts = n && !dupes ? TIDY.nodupes : 0;
-  const mixNotes = MIX.map(m => ({
-    ok: mix.have[m.id] >= mix.plan[m.id],
-    text: `${m.icon} ${m.name}: ${mix.have[m.id]} of ${mix.plan[m.id]} wanted`,
-  }));
+  // Only the bars this box has room for, plus any group packed that it hasn't.
+  const mixNotes = MIX.filter(m => mix.plan[m.id] || mix.have[m.id]).map(m => {
+    const want = mix.plan[m.id], got = mix.have[m.id];
+    if (got === want) return { ok:true,  text:`${m.icon} ${m.name}: ${got} of ${want} wanted` };
+    if (got < want)   return { ok:false, text:`${m.icon} ${m.name}: only ${got} of ${want} wanted` };
+    if (want)         return { ok:false, text:`${m.icon} ${m.name}: ${got} in there, ${want} wanted` };
+    return { ok:false, text:`${m.icon} ${m.name}: ${got} in there, none wanted today` };
+  });
   return { judge: judge('tidy'), score: mixPts + fullPts + dupePts, notes: [
     ...mixNotes,
     { ok: n === spaces, text: n === spaces ? `All ${spaces} spaces used` : `${n} of ${spaces} spaces used` },
