@@ -67,31 +67,38 @@ They never get spent.
 
 ## The mix
 
-Whoever it's for, every milbil wants a lunchbox made up of roughly:
+Whoever it's for, every milbil wants the same sort of lunchbox. A 🧃 **drink**
+goes in first, because nobody wants a dry lunch, and a 🧀 **snack** as well as
+soon as the box is big enough to hold one. Whatever spaces are left over are
+the proper food, split roughly:
 
 - **half** a proper 🥪 **main**
 - **a quarter** 🍎 **fruit or veg**
 - **a quarter** something 🍪 **sweet**
 
-Snacks and drinks fill none of those three, so a box of crackers and juice
-marks badly however much the milbil likes crackers. The shares rarely divide
-evenly, so the spare places go wherever they're closest to another whole item:
+The shares rarely divide evenly, so the spare places go wherever they're
+closest to another whole item. All together that works out as:
 
-| Spaces in the box | 🥪 Main | 🍎 Fruit or veg | 🍪 Sweet |
-| --- | --- | --- | --- |
-| 3 | 1 | 1 | 1 |
-| 4 | 2 | 1 | 1 |
-| 5 | 3 | 1 | 1 |
-| 6 | 3 | 2 | 1 |
+| Spaces in the box | 🥪 Main | 🍎 Fruit or veg | 🍪 Sweet | 🧀 Snack | 🧃 Drink |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 1 | 1 | — | — | 1 |
+| 4 | 1 | 1 | 1 | — | 1 |
+| 5 | 1 | 1 | 1 | 1 | 1 |
+| 6 | 2 | 1 | 1 | 1 | 1 |
 
-The three counters under the lunchbox, and the small ones in the bar at the
-bottom of the screen, turn green as each one is filled. Tidy marks you on how
-much of the box ended up in the right place, so a box that's 3 out of 4 right
-gets 3 quarters of her six marks.
+A five-space lunchbox wants exactly one of everything. A smaller box leaves out
+whatever there isn't room for, and its counters only show the ones it can
+actually hold.
 
-The mix and the health score pull against each other on purpose. A quarter of
-the box has to be sweet, so the trick is picking a *healthy* sweet: a yogurt pot
-is ♥♥♥♥ and a brownie is nothing at all.
+The counters under the lunchbox, and the small ones in the bar at the bottom of
+the screen, turn green as each one is filled. Tidy marks you on how much of the
+box ended up in the right place, so a box that's 3 out of 4 right gets 3
+quarters of her six marks.
+
+The mix and the health score pull against each other on purpose. Every box but
+the smallest wants something sweet in it, so the trick is picking a *healthy*
+sweet: a yogurt pot is ♥♥♥♥ and a brownie is nothing at all. The drink is the
+same — water is ♥♥♥♥♥, hot chocolate is ♥.
 
 ## Coins
 

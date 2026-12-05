@@ -331,27 +331,41 @@ export const LIKING = { love:3, avoid:2, ask:4 };
 // And Tidy's ten. Most of them are for the mix below.
 export const TIDY = { mix:6, full:2, nodupes:2 };
 
-// What every milbil thinks a lunchbox ought to look like: about half of it a
-// proper main, about a quarter fruit or veg, about a quarter something sweet.
-// Snacks and drinks belong to no bar — they're extras, and they eat into the
-// shares, so a lunchbox of nothing but crackers and juice marks badly.
+// What every milbil thinks a lunchbox ought to look like. A 🧃 drink goes in
+// first, because nobody wants a dry lunch, and a 🧀 snack as well as soon as
+// the box is big enough to hold one. Whatever spaces are left are the proper
+// food: about half of them a 🥪 main, about a quarter 🍎 fruit or veg, about a
+// quarter something 🍪 sweet.
+//
+//   one    one of these, as soon as the box holds this many things
+//   share  how much of whatever is left over this group should fill
 export const MIX = [
   { id:'main',  icon:'🥪', name:'Main',         share:0.5,  groups:['main'] },
   { id:'fresh', icon:'🍎', name:'Fruit or veg', share:0.25, groups:['fruit', 'veg'] },
   { id:'sweet', icon:'🍪', name:'Sweet',        share:0.25, groups:['treat'] },
+  { id:'snack', icon:'🧀', name:'Snack',        one:5,      groups:['snack'] },
+  { id:'drink', icon:'🧃', name:'Drink',        one:3,      groups:['drink'] },
 ];
 
 /**
- * How many of each a box of `n` things ought to hold. Shares rarely divide
- * evenly, so the spare places go to whoever came closest to another whole one:
- * 3 → one of each, 4 → 2/1/1, 5 → 3/1/1, 6 → 3/2/1.
+ * How many of each a box of `n` things ought to hold. The drink and the snack
+ * take their one place first; the shares then divide up whatever is left, and
+ * since they rarely divide evenly, the spare places go to whoever came closest
+ * to another whole one:
+ *
+ *   3 → a main, a fruit or veg, a drink
+ *   4 → a main, a fruit or veg, a sweet, a drink
+ *   5 → one of every single thing
+ *   6 → two mains, and one of everything else
  */
 export function mixPlan(n){
   const plan = Object.fromEntries(MIX.map(m => [m.id, 0]));
   if (n <= 0) return plan;
-  const want = MIX.map(m => ({ id: m.id, want: n * m.share }));
+  let left = n;
+  for (const m of MIX) if (m.one && n >= m.one){ plan[m.id] = 1; left--; }
+  const want = MIX.filter(m => m.share).map(m => ({ id: m.id, want: left * m.share }));
   for (const w of want) plan[w.id] = Math.floor(w.want);
-  let spare = n - Object.values(plan).reduce((a, b) => a + b, 0);
+  let spare = left - want.reduce((s, w) => s + plan[w.id], 0);
   const closest = [...want].sort((a, b) => (b.want % 1) - (a.want % 1));
   for (let i = 0; spare > 0; i++, spare--) plan[closest[i % closest.length].id]++;
   return plan;
@@ -372,7 +386,7 @@ export const SUPER_HEALTHY = 88;
 export const BONUS = {
   healthy: 0.15,
   super:   0.35,
-  mix:     0.20,   // the half / quarter / quarter mix, exactly right
+  mix:     0.20,   // the drink, the snack and the shares, all exactly right
   full:    0.10,
   record:  0.25,
 };
