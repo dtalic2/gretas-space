@@ -25,6 +25,7 @@ import {
 import { Countdown, recommend, dayLine, dayShape, nextHoliday, mmss, STATES } from './clock.js';
 import { drawLook, artHTML } from './milbil.js';
 import { pageHTML, castHTML } from './books.js';
+import { placeOf, stopAfter, glyphFor } from './places.js';
 import { Lesson, buddyHTML } from './lesson.js';
 import { $, esc, Sheet, card, toast, floatText, sfx, setSound, buzz, setBuzz, confetti } from './ui.js';
 
@@ -205,14 +206,26 @@ function gaugeHTML(){
   </section>`;
 }
 
+/** A landmark you pass between two lessons. */
+function stopHTML(stop){
+  return `<li class="stop">
+    <span class="stop-pic">${glyphFor(stop.icon)}</span>
+    <p class="stop-say">${esc(stop.say)}</p>
+  </li>`;
+}
+
 function stageHTML(st, cur){
   const open = stageOpen(st.id);
   const done = lessonsDone(st.id);
+  const place = placeOf(st.id);
   const rows = [];
   for (const l of st.lessons){
     const bk = bookBefore(st.id, l.n);
     if (bk) rows.push(bookRowHTML(bk));
     rows.push(lessonRowHTML(st, l, cur));
+    // The walk carries on between the lessons.
+    const stop = stopAfter(st.id, l.n);
+    if (stop) rows.push(stopHTML(stop));
   }
   rows.push(testRowHTML(st, cur));
   return `
@@ -221,13 +234,19 @@ function stageHTML(st, cur){
         <span class="stage-icon">${open ? st.icon : '🔒'}</span>
         <div class="stage-txt">
           <b>Stage ${st.id} · ${esc(st.name)}</b>
-          <small>${esc(st.year)}</small>
+          <small>${esc(st.shownYear)}</small>
         </div>
         <span class="stage-score">${testPassed(st.id) ? '✓' : `${done}/${st.lessons.length}`}</span>
       </header>
+      ${open && place ? `<figure class="place">
+        ${place.scene()}
+        <figcaption><b>${esc(place.name)}</b><span>${esc(place.walk)}</span></figcaption>
+      </figure>` : ''}
       <p class="stage-blurb">${open ? esc(st.blurb)
         : `Pass the Stage ${st.id - 1} test and this opens up.`}</p>
-      ${open ? `<ol class="rows">${rows.join('')}</ol>` : ''}
+      ${open && place ? `<p class="place-arrive">${esc(place.arrive)}</p>` : ''}
+      ${open ? `<ol class="rows trail">${rows.join('')}</ol>` : ''}
+      ${open && place && testPassed(st.id) ? `<p class="place-leave">${esc(place.leave)}</p>` : ''}
     </section>`;
 }
 
@@ -304,7 +323,7 @@ function paintLibrary(){
       return `<section class="stage${open ? '' : ' shut'}" style="--accent:${st.colour};--tint:${st.tint}">
         <header class="stage-top">
           <span class="stage-icon">${open ? st.icon : '🔒'}</span>
-          <div class="stage-txt"><b>Stage ${st.id} · ${esc(st.short)}</b><small>${esc(st.year)}</small></div>
+          <div class="stage-txt"><b>Stage ${st.id} · ${esc(st.short)}</b><small>${esc(st.shownYear)}</small></div>
           <span class="stage-score">${booksOf(st.id).filter(b => S.read.includes(b.id)).length}/${booksOf(st.id).length}</span>
         </header>
         <div class="shelf">${booksOf(st.id).map(b => {
@@ -881,12 +900,15 @@ function openHelp(){
     key:'help', icon:'❓', title:'How MilMATHS works', sub:'The whole thing on one page',
     render: () => `
       <h4 class="sheet-h">Four stages, four tests</h4>
-      <p class="sheet-note">The whole game is <b>Year 6</b> of the Australian Curriculum, split
+      <p class="sheet-note">The whole game is <b>Year 4</b> of the Australian Curriculum, split
         across four stages — one per corner of it. Twenty lessons with a comic in front of every
         other one, then a test, and you cannot touch the next stage until you pass that test.</p>
+      <p class="sheet-note">Each stage is also a walk. Stage 1 goes through the park, Stage 2
+        along the beach, Stage 3 over the swamp boardwalk and Stage 4 up the mountain — every
+        lesson takes you a bit further, and you pass things on the way.</p>
       <div class="list tight">${STAGES.map(st => `<article class="buy wide${stageOpen(st.id) ? '' : ' shut'}">
         <span class="buy-icon">${stageOpen(st.id) ? st.icon : '🔒'}</span>
-        <div class="buy-txt"><b>Stage ${st.id} · ${esc(st.name)}</b><small>${esc(st.year)}</small></div>
+        <div class="buy-txt"><b>Stage ${st.id} · ${esc(st.name)}</b><small>${esc(st.shownYear)}</small></div>
       </article>`).join('')}</div>
       <h4 class="sheet-h">Stars</h4>
       <ul class="tally flat">

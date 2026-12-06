@@ -1,7 +1,9 @@
 # 🧮 MilMATHS
 
-All of **Year 6** of the Australian Curriculum, as a game. Four stages, thirty
-rows and a test each, and one milbil who sits beside you the whole way through.
+Four stages of Australian Curriculum maths, thirty rows and a test each, and
+one milbil who walks beside you the whole way. Each stage is a journey — the
+park, the beach, the swamp, the mountain — and every lesson takes you further
+along it.
 Every question you answer earns **XP**, and XP buys milbils in the shop — or the
 parts to build one of your own.
 
@@ -23,6 +25,24 @@ python3 milmaths/serve.py      # http://localhost:8134
 | 📚 | **Library** | All forty comics. Anything you have unlocked can be read again whenever you like. |
 | 👾 | **Milbils** | The shop, the workshop where you build your own, and the features. |
 
+## Four walks
+
+Each stage is a journey somewhere, and every lesson takes you a bit further
+along it. Between the lessons you pass things — a noticeboard, the duck pond,
+the Ningy-Ningy canteen parked up where it has no business being — each drawn
+in SVG against the theme's colours, with a dashed trail running down the page
+behind the rows.
+
+| Stage | Walk | Some of what you pass |
+| --- | --- | --- |
+| 1 | **The Park** | the iron gates, a noticeboard, the duck pond, the bandstand, the café, the big oak |
+| 2 | **The Beach** | a gull on the railing, the pier, the ice-cream van, rock pools, the lighthouse |
+| 3 | **The Swamp** | the boardwalk, head-high reeds, a very large frog, the ranger's hut, a rope bridge |
+| 4 | **The Mountain** | the pines, a trail marker, the falls, a plank bridge, a cairn, the summit |
+
+The Ningy-Ningy canteen turns up once in every stage, including at nine hundred
+metres up a mountain. The driver refuses to explain.
+
 ## The four stages
 
 The whole game is Year 6. The four stages are the strands of it, grouped so each
@@ -39,6 +59,15 @@ else in the game is reachable.
 **Every stage is thirty rows: twenty lessons with a comic in front of every
 other one.** The stage test sits at the end, after all thirty. That is 80
 lessons, 40 comics and 4 tests across the game — **463 questions**.
+
+### What the game says, and what the questions are
+
+**The game labels itself Year 4. The questions are written to Year 6.** That is
+deliberate and it is the owner's choice: the work is pitched a couple of years
+up, but presented to the player as their own year level so it does not look
+daunting. In the source, each stage carries both — `year` is the level the
+questions are really written to, and `shownYear` is the label that gets
+printed. `year` is the honest record; do not change it to match the display.
 
 ### A note on the curriculum codes
 
@@ -261,6 +290,7 @@ milmaths/
 └── js/
     ├── curriculum.js    4 stages, 80 lessons, 4 tests, 463 questions
     ├── books.js         the 40 comics, their cast and their pictures
+    ├── places.js        the four walks: scenes, landmarks and where they sit
     ├── shop.js          18 milbils, 39 workshop parts, 12 features, 8 ranks
     ├── clock.js         holidays, recommendations and the countdown
     ├── state.js         everything saved, and all the locking rules
