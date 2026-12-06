@@ -15,6 +15,12 @@
 // other one — and a test at the end. Lessons are five or six questions, since
 // a lesson is failed by getting three wrong.
 //
+//
+// `year` is the year level the questions are actually written to. `shownYear`
+// is the label the game prints on screen. They differ on purpose: the owner of
+// this game wants the work pitched at Year 6 but presented to the player as
+// Year 4. Keep `year` honest — it is the only record of what the questions
+// really are.
 // `strand` names the Year 6 strand and topic a lesson comes from. It does not
 // print the AC content-description code: the official codes could not be
 // checked against ACARA from here and the secondary sources disagree on the
@@ -41,6 +47,7 @@ export const STAGES = [
   name: 'Integers, Primes and Place Value',
   short: 'Number',
   year: 'Year 6 · Number',
+  shownYear: 'Year 4 · Number',
   icon: '🔢',
   colour: '#3fae4a',
   tint: '#e3f6e4',
@@ -201,6 +208,7 @@ export const STAGES = [
   name: 'Fractions, Decimals and Percentages',
   short: 'Fractions',
   year: 'Year 6 · Number',
+  shownYear: 'Year 4 · Number',
   icon: '🍕',
   colour: '#2f80ed',
   tint: '#e4efff',
@@ -360,6 +368,7 @@ export const STAGES = [
   name: 'Measurement and Space',
   short: 'Measuring',
   year: 'Year 6 · Measurement and Space',
+  shownYear: 'Year 4 · Measurement and Space',
   icon: '📐',
   colour: '#9b5de5',
   tint: '#f1e8ff',
@@ -518,6 +527,7 @@ export const STAGES = [
   name: 'Algebra, Statistics and Chance',
   short: 'Algebra',
   year: 'Year 6 · Algebra, Statistics and Probability',
+  shownYear: 'Year 4 · Algebra, Statistics and Probability',
   icon: '🧮',
   colour: '#e5484d',
   tint: '#ffe6e6',
