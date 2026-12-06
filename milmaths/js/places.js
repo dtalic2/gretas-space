@@ -245,7 +245,7 @@ export const PLACES = {
     leave: 'The summit cairn, the whole walk laid out below you, and nothing left to climb.',
     scene: () => scene(`
       <rect width="320" height="96" fill="var(--tint)"/>
-      <path d="M-10 96 L70 30 L120 68 L180 12 L250 62 L300 34 L330 96 Z" fill="var(--accent)" opacity=".3" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-10 96 L70 30 L120 68 L180 12 L250 62 L300 34 L330 96 Z" fill="${MUTE}" opacity=".32" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
       <path d="M180 12 L198 30 H162 Z" fill="#fff" opacity=".85" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M70 30 L82 44 H58 Z" fill="#fff" opacity=".7" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>
       ${[24, 44, 64, 258, 280, 300].map((x, i) => `<path d="M${x} 92 L${x - 7} 92 L${x} ${70 - (i % 3) * 5} L${x + 7} 92 Z" fill="var(--accent)" opacity=".55" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`).join('')}
