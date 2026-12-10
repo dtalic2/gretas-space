@@ -33,9 +33,21 @@ the Ningy-Ningy canteen parked up where it has no business being — each drawn
 in SVG against the theme's colours, with a dashed trail running down the page
 behind the rows.
 
+**Stage 1's park is in 3D.** It is a real park built with three.js that you can
+drag to turn and pinch to zoom, with your own milbil standing on a **START
+pedestal** at the near end of the path. Ten things stand in it: the iron gates,
+the winding path, the duck pond with two ducks on it, the bandstand, the café,
+the noticeboard, two statues with sums carved on their plinths (`7 × 8 = 56`
+and `½ = 0.5 = 50%`), the Ningy-Ningy canteen, the benches and oaks, and four
+milbils wandering about. If the browser cannot do WebGL it quietly falls back to
+the flat drawing.
+
+three.js is vendored in `vendor/`, the same copy and the same import map as the
+other 3D games on this account. Nothing is fetched from anywhere.
+
 | Stage | Walk | Some of what you pass |
 | --- | --- | --- |
-| 1 | **The Park** | the iron gates, a noticeboard, the duck pond, the bandstand, the café, the big oak |
+| 1 | **The Park** (in 3D) | the iron gates, a noticeboard, the duck pond, the bandstand, the café, two statues with sums on them |
 | 2 | **The Beach** | a gull on the railing, the pier, the ice-cream van, rock pools, the lighthouse |
 | 3 | **The Swamp** | the boardwalk, head-high reeds, a very large frog, the ranger's hut, a rope bridge |
 | 4 | **The Mountain** | the pines, a trail marker, the falls, a plank bridge, a cairn, the summit |
@@ -84,6 +96,8 @@ reachable.
 - Each lesson has **five or six questions** — short on purpose, because a
   lesson is failed by getting three wrong and because fifteen minutes after
   school does not stretch far.
+- Every lesson row says which lesson it is as well as what it is called —
+  "Lesson 7 · Prime Numbers".
 - The lesson you are on is the green one. Everything below it is locked.
 - Every question gives you **two goes**. Get it wrong twice and MilMATHS shows
   you the answer and explains it, which still earns a little.
@@ -169,11 +183,14 @@ this account — Milbil Café, Milbil Lunchbox, Milbil Town 3D, Milbil Go,
 Milbil.io, Milbil Garden, the Ningy-Ningy Canteen — and each card says where.
 Five of them (Chomp, Petal, Sunny, Hattie and Scoop) are Greta's own drawings.
 
-**The workshop** sells the pieces separately: thirty-nine parts across colour,
-hat, eyes, mouth, one extra thing and a badge. Buy a part once and it is yours
-to use in any combination for ever. Nine of them are free from the start, so you
-can build something the moment you arrive. Name it, save it, and it sits with
-you like any of the others.
+**The workshop** sells the pieces separately: **fifty-one parts** across eight
+tabs — colour, hat, eyes, mouth, **outfit**, **shoes**, accessories and a badge.
+Outfits run from stripes and overalls up to a raincoat, a party dress and a
+tutu; shoes from trainers and sandals to boots, wellies and ballet shoes. Buy a
+part once and it is yours to use in any combination for ever. Eleven are free
+from the start, so you can build something the moment you arrive. Name it, save
+it, and it sits with you like any of the others — and stands on the START
+pedestal in the park, in your colour.
 
 **Twelve features**, which actually change the game:
 
@@ -286,11 +303,13 @@ milmaths/
 ├── icon.svg
 ├── serve.py             local server with no-cache headers
 ├── art/                 Greta's drawings: Chomp, Petal, Sunny, Hattie, Scoop
+├── vendor/              three.js r160, vendored — nothing is fetched
 ├── css/style.css        three themes out of one set of variables
 └── js/
     ├── curriculum.js    4 stages, 80 lessons, 4 tests, 463 questions
     ├── books.js         the 40 comics, their cast and their pictures
     ├── places.js        the four walks: scenes, landmarks and where they sit
+    ├── park3d.js        Stage 1's park as a three.js scene
     ├── shop.js          18 milbils, 39 workshop parts, 12 features, 8 ranks
     ├── clock.js         holidays, recommendations and the countdown
     ├── state.js         everything saved, and all the locking rules

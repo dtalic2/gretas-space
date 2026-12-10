@@ -108,6 +108,42 @@ function held(kind){
   }
 }
 
+// Shoes go on the ends of the two stick legs, at about (25,94) and (55,94).
+function shoes(kind){
+  if (!kind) return '';
+  const pair = (draw) => [25, 55].map((x, i) => draw(x, i)).join('');
+  switch (kind){
+    case 'boots':    return pair((x) => `<path d="M${x - 7} 88 h7 v6 h4 a2 2 0 0 1 0 4 h-11 Z" fill="#7a4a2b" ${EDGE} stroke-width="1.8" stroke-linejoin="round"/>`);
+    case 'trainers': return pair((x) => `<path d="M${x - 8} 94 q0 -5 5 -5 h3 q4 0 7 4 q1 2 -1 2 h-13 Z" fill="#fff" ${EDGE} stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M${x - 7} 92 h8" stroke="#e5484d" stroke-width="1.6"/>`);
+    case 'sandals':  return pair((x) => `<path d="M${x - 7} 95 h12 a1.5 1.5 0 0 0 0 -3 h-12 Z" fill="#c98f2c" ${EDGE} stroke-width="1.5"/>
+      <path d="M${x - 4} 92 l3 -4 M${x + 1} 92 l-2 -4" stroke="#c98f2c" stroke-width="1.6" fill="none"/>`);
+    case 'ballet':   return pair((x) => `<ellipse cx="${x - 1}" cy="93.5" rx="7" ry="3" fill="#ff9ec4" ${EDGE} stroke-width="1.5"/>
+      <path d="M${x - 5} 90 q4 -3 8 0" stroke="#e0729f" stroke-width="1.4" fill="none"/>`);
+    case 'wellies':  return pair((x) => `<path d="M${x - 6} 84 h6 v8 h4 a2 2 0 0 1 0 4 h-10 Z" fill="#3f9a2a" ${EDGE} stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M${x - 6} 88 h6" stroke="#2a7a1a" stroke-width="1.4"/>`);
+    default: return '';
+  }
+}
+
+// An outfit covers the tummy half, below the line across the middle at y=50.
+function outfit(kind){
+  switch (kind){
+    case 'dress':    return `<path d="M20 52 H60 L67 80 H13 Z" fill="#ff6fae" ${EDGE} stroke-width="2" stroke-linejoin="round" opacity=".92"/>
+      <path d="M13 80 q7 4 13.5 0 q7 4 13.5 0 q7 4 13.5 0 q6 4 12.5 0" fill="none" ${EDGE} stroke-width="1.6"/>`;
+    case 'tutu':     return `<path d="M18 56 H62 L70 72 H10 Z" fill="#ffc0dd" ${EDGE} stroke-width="1.8" stroke-linejoin="round" opacity=".92"/>
+      <path d="M26 56 L22 72 M34 56 L32 72 M46 56 L48 72 M54 56 L58 72" stroke="#e0729f" stroke-width="1.4"/>`;
+    case 'overalls': return `<path d="M22 56 H58 V80 H22 Z" fill="#5b8def" ${EDGE} stroke-width="2" opacity=".92"/>
+      <path d="M26 56 V40 a3 3 0 0 1 6 0 M54 56 V40 a3 3 0 0 0 -6 0" fill="none" stroke="#3f6fd1" stroke-width="2.6"/>
+      <rect x="33" y="60" width="14" height="10" rx="1.5" fill="none" stroke="#3f6fd1" stroke-width="1.6"/>`;
+    case 'raincoat': return `<path d="M18 46 H62 V80 H18 Z" fill="#ffc531" ${EDGE} stroke-width="2" opacity=".92"/>
+      <path d="M40 46 V80" stroke="#e09a00" stroke-width="1.8"/>
+      ${[56, 64, 72].map(y => `<circle cx="44" cy="${y}" r="1.6" fill="#e09a00"/>`).join('')}`;
+    case 'stripes':  return [54, 62, 70, 78].map(y => `<path d="M18 ${y} H62" stroke="#e5484d" stroke-width="4" opacity=".65"/>`).join('');
+    default: return '';
+  }
+}
+
 function badge(kind){
   if (kind === 'star') return `<path d="M40 56 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2-2.7 -5.2 2.7 1-5.8 -4.2-4.1 5.8-.8Z" fill="#ffc93c" stroke="#e0a000" stroke-width="1"/>`;
   return '';
@@ -134,9 +170,11 @@ export function drawLook(look = {}, { cls = '', title = '' } = {}){
       <path class="arm l" d="M18 50 L9 40 M9 40 l-4 -3 M9 40 l-1 -5"/>
       <path class="arm r" d="M62 50 L71 40 M71 40 l4 -3 M71 40 l1 -5"/></g>
     ${legs}
+    ${shoes(look.shoes)}
     <rect x="18" y="20" width="44" height="60" rx="4" fill="none" stroke="${line}" stroke-width="7" opacity=".28"/>
     <rect x="18" y="20" width="44" height="60" rx="4" fill="${fill}" stroke="${line}" stroke-width="2.8"/>
     <path d="M18 50 H62" stroke="${line}" stroke-width="2.4"/>
+    ${outfit(look.outfit)}
     <ellipse cx="27" cy="27" rx="5" ry="2.4" fill="#fff" opacity=".6"/>
     <circle cx="24" cy="41" r="2.8" fill="#ff8fab" opacity=".55"/><circle cx="56" cy="41" r="2.8" fill="#ff8fab" opacity=".55"/>
     ${eyes(look.eyes)}
