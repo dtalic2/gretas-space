@@ -2,5 +2,6 @@
 {"date":"2026-11-29","title":"Chomp and the Very Big Pancake","color":"#ffc531","titleFont":"bubbly","cover":{"cast":["chef","chomp"],"line":{"who":"chomp","shouts":"Pancakes!"}},"pages":5},
 {"date":"2026-11-30","title":"Where Did Snooze Go?","color":"#38b6ff","titleFont":"bubbly","cover":{"cast":["petal","snooze"],"line":{"who":"petal","says":"Ready or not, here I come!"}},"pages":5},
 {"date":"2026-12-01","title":"Brainy's Brilliant Snow Machine","color":"#2fc4a0","titleFont":"blocky","cover":{"cast":["brainy","scoop"],"line":{"who":"brainy","says":"Stand back, everybody!"}},"pages":5},
-{"date":"2026-12-02","title":"Who Took Hattie's Hat?","color":"#ff5fa2","titleFont":"storybook","cover":{"cast":["hattie","freckles"],"line":{"who":"hattie","says":"Where is my hat?"}},"pages":5}
+{"date":"2026-12-02","title":"Who Took Hattie's Hat?","color":"#ff5fa2","titleFont":"storybook","cover":{"cast":["hattie","freckles"],"line":{"who":"hattie","says":"Where is my hat?"}},"pages":5},
+{"date":"2026-12-10","title":"Chomp and the Massive Water Slide","color":"#38b6ff","titleFont":"bubbly","cover":{"cast":["chomp","sunny"],"line":{"who":"chomp","shouts":"Look at that slide!"}},"pages":5}
 ]}
