@@ -1,12 +1,12 @@
 /**
  * Version 2 - Speed Ramp
- * Your millbill speeds up as it eats. Golden berries for extra points.
+ * Your Milbils speed up as the line grows. Golden berries for extra points.
  * Skins, particles, combos, coins.
  */
 MillbillVersions.register({
     number: 2,
     name: "Speed Ramp",
-    description: "Your millbill speeds up as it grows. Golden berries appear for a limited time.",
+    description: "Your Milbils speed up as the line grows. Golden berries appear for a limited time.",
 
     config: { gridSize: 20, tickRate: 160 },
 
@@ -193,7 +193,7 @@ MillbillVersions.register({
             g.stroke();
         }
 
-        // Millbill
+        // Milbils
         const skin = (typeof MillbillShop !== "undefined") ? MillbillShop.getActiveSkin() : { color: "#38bdf8", headColor: "#0ea5e9" };
         MillbillArt.drawOnGrid(g, game.body, game.dir, gs, skin, { moving: game.state === "playing" });
 

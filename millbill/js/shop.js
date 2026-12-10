@@ -7,16 +7,15 @@ window.MillbillShop = (function () {
 
     // ─── Catalog ───
     const skins = [
-        // billColor is optional; the bill is orange unless a skin says otherwise.
-        { id: "default",    name: "Classic Green",   color: "#4ade80", headColor: "#22c55e", price: 0,   owned: true,  desc: "The OG millbill" },
+        { id: "default",    name: "Classic Green",   color: "#4ade80", headColor: "#22c55e", price: 0,   owned: true,  desc: "The OG Milbil" },
         { id: "neon-blue",  name: "Neon Blue",       color: "#38bdf8", headColor: "#0ea5e9", price: 50,  owned: false, desc: "Electric vibes" },
-        { id: "fire",       name: "Fire Millbill",   color: "#f97316", headColor: "#ef4444", billColor: "#fde047", price: 100, owned: false, desc: "Hot hot hot" },
+        { id: "fire",       name: "Fire Milbil",     color: "#f97316", headColor: "#ef4444", price: 100, owned: false, desc: "Hot hot hot" },
         { id: "purple-haze",name: "Purple Haze",     color: "#c084fc", headColor: "#a855f7", price: 100, owned: false, desc: "Mystical energy" },
-        { id: "gold",       name: "Golden Millbill", color: "#fbbf24", headColor: "#f59e0b", billColor: "#ea580c", price: 200, owned: false, desc: "Dripping in gold" },
-        { id: "ice",        name: "Ice Millbill",    color: "#67e8f9", headColor: "#22d3ee", billColor: "#f0f9ff", price: 150, owned: false, desc: "Sub-zero" },
-        { id: "toxic",      name: "Toxic Slime",     color: "#a3e635", headColor: "#84cc16", billColor: "#a855f7", price: 120, owned: false, desc: "Gooey and green" },
-        { id: "rainbow",    name: "Rainbow",         color: "rainbow",  headColor: "#ff6b6b", billColor: "#fde047", price: 500, owned: false, desc: "All the colors" },
-        { id: "ghost",      name: "Ghost Millbill",  color: "rgba(255,255,255,0.6)", headColor: "rgba(255,255,255,0.9)", billColor: "rgba(253,186,116,0.8)", price: 300, owned: false, desc: "Now you see me..." },
+        { id: "gold",       name: "Golden Milbil",   color: "#fbbf24", headColor: "#f59e0b", price: 200, owned: false, desc: "Dripping in gold" },
+        { id: "ice",        name: "Ice Milbil",      color: "#67e8f9", headColor: "#22d3ee", price: 150, owned: false, desc: "Sub-zero" },
+        { id: "toxic",      name: "Toxic Slime",     color: "#a3e635", headColor: "#84cc16", price: 120, owned: false, desc: "Gooey and green" },
+        { id: "rainbow",    name: "Rainbow",         color: "rainbow",  headColor: "#ff6b6b", price: 500, owned: false, desc: "All the colors" },
+        { id: "ghost",      name: "Ghost Milbil",    color: "rgba(255,255,255,0.6)", headColor: "rgba(255,255,255,0.9)", price: 300, owned: false, desc: "Now you see me..." },
         { id: "lava",       name: "Lava Flow",       color: "#dc2626", headColor: "#fbbf24", price: 250, owned: false, desc: "Molten destruction" },
     ];
 

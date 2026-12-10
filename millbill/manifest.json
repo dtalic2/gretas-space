@@ -1,7 +1,7 @@
 {
-  "name": "Millbill",
-  "short_name": "Millbill",
-  "description": "The original snake game with millbills: eat berries, grow longer, four game modes and a skin shop.",
+  "name": "Milbil Clash",
+  "short_name": "Milbil Clash",
+  "description": "The original snake game with Milbils: lead a line of Milbils to the berries. Four game modes and a skin shop.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

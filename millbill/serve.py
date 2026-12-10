@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Local server for Millbill.
+Local server for Milbil Clash.
 
 Two jobs beyond `python3 -m http.server`:
 
@@ -58,7 +58,7 @@ def lan_ips():
 
 def banner():
     line = '─' * 46
-    print(f'\n  🐛 Millbill\n  {line}')
+    print(f'\n  ✨ Milbil Clash\n  {line}')
     print(f'  On this Mac   http://localhost:{PORT}')
 
     ips = lan_ips()

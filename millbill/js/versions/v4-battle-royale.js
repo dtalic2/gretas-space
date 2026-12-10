@@ -1,12 +1,12 @@
 /**
  * v4 — Battle Royale
- * You vs 3 AI millbills. Last millbill standing wins.
+ * You vs 3 AI Milbil lines. Last line standing wins.
  * The arena shrinks over time. Eat berries to grow. Collide with others to eliminate them.
  */
 MillbillVersions.register({
     number: 4,
     name: "Battle Royale",
-    description: "You vs 3 AI millbills! Arena shrinks. Last one standing wins.",
+    description: "You vs 3 AI Milbil lines! Arena shrinks. Last one standing wins.",
     config: { gridSize: 16, tickRate: 120, canvasWidth: 400, canvasHeight: 400 },
 
     init(ctx, game) {
@@ -23,18 +23,18 @@ MillbillVersions.register({
         // Boundary: starts at edges, shrinks inward
         game.boundary = { minX: 0, minY: 0, maxX: ctx.cols - 1, maxY: ctx.rows - 1 };
 
-        // Player millbill
+        // Player Milbils
         game.body = [
             { x: 3, y: cy }, { x: 2, y: cy }, { x: 1, y: cy }
         ];
         game.dir = { x: 1, y: 0 };
         game.nextDir = { x: 1, y: 0 };
 
-        // AI millbills
+        // AI Milbils
         game.aiMillbills = [
             {
                 body: [{ x: ctx.cols - 4, y: cy }, { x: ctx.cols - 3, y: cy }, { x: ctx.cols - 2, y: cy }],
-                dir: { x: -1, y: 0 }, color: "#f97316", headColor: "#ef4444", billColor: "#fde047", name: "Blaze", alive: true,
+                dir: { x: -1, y: 0 }, color: "#f97316", headColor: "#ef4444", name: "Blaze", alive: true,
             },
             {
                 body: [{ x: cx, y: 3 }, { x: cx, y: 2 }, { x: cx, y: 1 }],
@@ -90,7 +90,7 @@ MillbillVersions.register({
 
     _aiThink(ai, game, ctx) {
         const head = ai.body[0];
-        // Simple AI: chase nearest food, avoid walls and other millbills
+        // Simple AI: chase nearest food, avoid walls and other Milbils
         let bestDir = ai.dir;
         let bestScore = -Infinity;
 
@@ -247,7 +247,7 @@ MillbillVersions.register({
             }
         }
 
-        // ─── Move AI millbills ───
+        // ─── Move AI Milbils ───
         for (const ai of game.aiMillbills) {
             if (!ai.alive) continue;
             this._aiThink(ai, game, ctx);
@@ -437,15 +437,15 @@ MillbillVersions.register({
         const skin = (typeof MillbillShop !== "undefined") ? MillbillShop.getActiveSkin() : { color: "#4ade80", headColor: "#22c55e" };
         const trail = (typeof MillbillShop !== "undefined") ? MillbillShop.getActiveTrail() : { trailColor: null };
 
-        // AI millbills
+        // AI Milbils
         const moving = game.state === "playing";
         for (const ai of game.aiMillbills) {
             if (!ai.alive) continue;
             MillbillArt.drawOnGrid(g, ai.body, ai.dir, gs,
-                { color: ai.color, headColor: ai.headColor, billColor: ai.billColor }, { moving });
+                { color: ai.color, headColor: ai.headColor }, { moving });
         }
 
-        // Player millbill
+        // Player Milbils
         if (game.playerAlive || game.state === "dead") {
             MillbillArt.drawOnGrid(g, game.body, game.dir, gs, skin,
                 { moving: moving && game.playerAlive, alpha: game.playerAlive ? 1 : 0.4 });
@@ -490,7 +490,7 @@ MillbillVersions.register({
 
         // Overlays
         if (game.state === "ready") {
-            this._drawOverlay(g, canvas, "Battle Royale", "You vs 3 AI millbills. Tap to play!");
+            this._drawOverlay(g, canvas, "Battle Royale", "You vs 3 AI Milbil lines. Tap to play!");
         }
         if (game.state === "dead") {
             const msg = game.winner === "You"

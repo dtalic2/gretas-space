@@ -1,5 +1,5 @@
 /**
- * Millbill Game Engine
+ * Milbil Clash Engine
  *
  * Touch: plain onclick handlers on buttons (works on every iOS version).
  * Swipe: touchstart/touchend on canvas only.

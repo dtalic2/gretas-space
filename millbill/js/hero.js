@@ -1,5 +1,5 @@
 /**
- * Hero artwork: a Millbill driving a Monster Truck with a MILLBILL license plate
+ * Hero artwork: a Milbil driving a Monster Truck, friends in the back, MLBL CLSH plate
  * Drawn entirely on canvas with a clash/aggressive style.
  */
 (function () {
@@ -136,20 +136,18 @@
             g.fill();
         }
 
-        // === MILLBILL DRIVER ===
-        // Head in the driver's seat, bill out front; the rest of it rides
-        // through the cab and along the truck bed with its legs going.
-        const path = [
-            [62, 31], [79, 36], [96, 31], [113, 36], [130, 30],
-            [147, 24], [164, 28], [180, 23], [194, 19],
-        ];
-        const pts = path.map(([px, py], i) => ({
-            x: tx + px,
-            y: ty + py + (i > 0 ? Math.sin(frame * 0.12 + i * 0.9) * 2 : 0),
-        }));
+        // === MILBIL DRIVER ===
+        // You at the wheel, waving; three friends stand in the truck bed
+        // holding hands.
         if (typeof MillbillArt !== "undefined") {
-            MillbillArt.draw(g, pts, {
-                r: 9.5, maxLink: 30, headDir: { x: -1, y: -0.08 },
+            const hop = (i) => Math.abs(Math.sin(frame * 0.12 + i)) * -1.5;
+            MillbillArt.draw(g, [
+                { x: tx + 88, y: ty + 33 },
+                { x: tx + 141, y: ty + 20 + hop(1) },
+                { x: tx + 158, y: ty + 20 + hop(2) },
+                { x: tx + 175, y: ty + 20 + hop(3) },
+            ], {
+                size: 20, leadScale: 1.5, headDir: { x: -1, y: 0 },
                 color: "#4ade80", headColor: "#22c55e",
                 moving: true, t: frame / 60,
             });
@@ -190,7 +188,7 @@
         g.font = "bold 11px 'Courier New', monospace";
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.fillText("MILLBILL", plateX + plateW / 2, plateY + plateH / 2);
+        g.fillText("MLBL CLSH", plateX + plateW / 2, plateY + plateH / 2);
 
         // Plate screws
         g.fillStyle = "#888";

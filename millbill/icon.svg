@@ -1,55 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="seg" cx="38%" cy="32%">
-      <stop offset="0" stop-color="#86efac"/>
-      <stop offset="1" stop-color="#22c55e"/>
-    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <radialGradient id="berry" cx="35%" cy="32%">
       <stop offset="0" stop-color="#fca5a5"/>
       <stop offset="1" stop-color="#dc2626"/>
     </radialGradient>
   </defs>
 
-  <rect width="512" height="512" rx="108" fill="#0a0a12"/>
+  <rect width="512" height="512" rx="108" fill="#050508"/>
 
-  <!-- legs -->
-  <g stroke="#15803d" stroke-width="12" stroke-linecap="round" fill="none">
-    <path d="M118 318q-14 34-34 44M118 318q14 34 30 50M188 300q-10 38-30 52M188 300q14 36 34 46M258 300q-10 38-30 52M258 300q14 36 34 46"/>
-    <path d="M118 238q-14-34-34-44M118 238q14-34 30-50M188 220q-10-38-30-52M188 220q14-36 34-46M258 220q-10-38-30-52M258 220q14-36 34-46"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- legs -->
+    <path d="M222 382l-4 44-26 20M290 382l4 44 26 20" stroke="#fb7185" stroke-width="13"/>
+    <!-- arms: one out, one waving with three fingers -->
+    <path d="M160 270l-48-12-40 10" stroke="#22c55e" stroke-width="13"/>
+    <path d="M352 270l40-44 22-74" stroke="#22c55e" stroke-width="13"/>
+    <path d="M414 152l-20-26M414 152l4-34M414 152l26-22" stroke="#22d3ee" stroke-width="10"/>
+    <!-- the box, a little wonky, with the line across the middle -->
+    <path d="M160 92l192 6-4 286-190-6z" fill="#06060c" stroke="#4ade80" stroke-width="15"/>
+    <path d="M160 238l190-4" stroke="#4ade80" stroke-width="11"/>
+    <!-- a small upright eye and a big leaf-shaped one -->
+    <ellipse cx="216" cy="146" rx="17" ry="25" stroke="#a3e635" stroke-width="9"/>
+    <path d="M262 140q36-30 70-2q-34 30-70 2z" stroke="#22d3ee" stroke-width="9"/>
+    <!-- two teeth, then the grin across them -->
+    <path d="M232 196v24h26v-24M264 196v24h26v-24" stroke="#fde047" stroke-width="8"/>
+    <path d="M190 198l76-3 66-6" stroke="#22d3ee" stroke-width="9"/>
   </g>
-
-  <!-- body beads, tail to head -->
-  <circle cx="118" cy="278" r="44" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
-  <circle cx="188" cy="260" r="50" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
-  <circle cx="258" cy="260" r="50" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
-
-  <!-- bill -->
-  <ellipse cx="392" cy="262" rx="58" ry="46" fill="#fb923c" stroke="#9a3412" stroke-width="6"/>
-  <circle cx="414" cy="248" r="6" fill="#7c2d12"/>
-  <circle cx="414" cy="276" r="6" fill="#7c2d12"/>
-
-  <!-- head -->
-  <circle cx="330" cy="256" r="62" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
-
-  <!-- antennae -->
-  <g stroke="#166534" stroke-width="9" stroke-linecap="round" fill="none">
-    <path d="M308 204q-6-60 40-88"/>
-    <path d="M342 202q20-56 74-64"/>
-  </g>
-  <circle cx="348" cy="116" r="14" fill="#fb923c"/>
-  <circle cx="416" cy="138" r="14" fill="#fb923c"/>
-
-  <!-- eyes -->
-  <circle cx="318" cy="234" r="22" fill="#fff"/>
-  <circle cx="352" cy="236" r="22" fill="#fff"/>
-  <circle cx="324" cy="236" r="11" fill="#111"/>
-  <circle cx="358" cy="238" r="11" fill="#111"/>
-  <circle cx="320" cy="230" r="4" fill="#fff"/>
-  <circle cx="354" cy="232" r="4" fill="#fff"/>
-  <circle cx="300" cy="280" r="10" fill="#f472b6" opacity=".55"/>
+  <circle cx="219" cy="150" r="7" fill="#fff"/>
+  <circle cx="300" cy="141" r="8" fill="#fff"/>
 
   <!-- berry -->
-  <circle cx="400" cy="408" r="38" fill="url(#berry)"/>
-  <path d="M400 372l6-22" stroke="#65a30d" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="424" cy="358" rx="20" ry="9" transform="rotate(-25 424 358)" fill="#4ade80"/>
+  <circle cx="420" cy="412" r="36" fill="url(#berry)"/>
+  <path d="M420 378l6-20" stroke="#65a30d" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="443" cy="362" rx="18" ry="8" transform="rotate(-25 443 362)" fill="#4ade80"/>
 </svg>

@@ -1,12 +1,13 @@
 /**
- * Version 1 - Classic Millbill
- * The original. Walk, eat berries, grow. Bump into yourself and it's game over.
+ * Version 1 - Classic Milbils
+ * The original. Lead your line of Milbils to the berries; each one adds a
+ * Milbil. Bump into your own line and it's game over.
  * Now with skins, particles, combos, and coins.
  */
 MillbillVersions.register({
     number: 1,
     name: "Classic",
-    description: "The original — eat berries, grow longer, don't bump into yourself.",
+    description: "The original — every berry adds a Milbil to your line. Don't bump into yourself.",
 
     config: { gridSize: 20, tickRate: 150 },
 
@@ -143,7 +144,7 @@ MillbillVersions.register({
             MillbillArt.drawBerry(g, game.food.x * gs + gs / 2, game.food.y * gs + gs / 2, (gs / 2 - 3) * pulse);
         }
 
-        // Millbill
+        // Milbils
         const skin = (typeof MillbillShop !== "undefined") ? MillbillShop.getActiveSkin() : { color: "#4ade80", headColor: "#22c55e" };
         MillbillArt.drawOnGrid(g, game.body, game.dir, gs, skin, { moving: game.state === "playing" });
 
@@ -172,7 +173,7 @@ MillbillVersions.register({
 
         // Overlays
         if (game.state === "ready") {
-            this._drawOverlay(g, canvas, "Classic Millbill", "Tap or press Enter to play", "#4ade80");
+            this._drawOverlay(g, canvas, "Classic Milbils", "Tap or press Enter to play", "#4ade80");
         }
         if (game.state === "dead") {
             const coinText = game.coinsEarned > 0 ? `  (+${game.coinsEarned} coins)` : "";

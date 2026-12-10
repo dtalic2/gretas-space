@@ -1,5 +1,5 @@
 /**
- * Millbill Game Version Registry
+ * Milbil Clash Version Registry
  *
  * All versions register themselves here. The engine reads from this registry
  * to build the version selector and run the selected version.

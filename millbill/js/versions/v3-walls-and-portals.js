@@ -243,7 +243,7 @@ MillbillVersions.register({
             MillbillArt.drawBerry(g, game.food.x * gs + gs / 2, game.food.y * gs + gs / 2, (gs / 2 - 3) * pulse);
         }
 
-        // Millbill
+        // Milbils
         const skin = (typeof MillbillShop !== "undefined") ? MillbillShop.getActiveSkin() : { color: "#c084fc", headColor: "#a855f7" };
         MillbillArt.drawOnGrid(g, game.body, game.dir, gs, skin, { moving: game.state === "playing" });
 
