@@ -27,7 +27,7 @@ import { tidyClips } from './voice.js';
 import { PageView } from './view.js';
 import { canSpeak, SPEEDS, say, wake } from './aloud.js';
 import * as stream from './stream.js';
-import { requests, addRequest, removeRequest, markSent, requestText, newIdea,
+import { requests, addRequest, removeRequest, markSent, requestText, issueURL, newIdea,
          KINDS, KIND, ABOUT_MAX, CAST_MAX } from './requests.js';
 import { $, $$, esc, Sheet, card, toast, sfx, setSound, confetti, ago, plural } from './ui.js';
 
@@ -332,8 +332,9 @@ function paintRequests(){
 
     <p class="foot-note">The milbils can't see this tablet by themselves, so tap <b>📤 Send it</b> to
       pass a request on. When a comic gets made from one, it says ✅ Made! here and you can read it.
-      <br><small>Grown-ups: requests can also go on GitHub, at
-      <a href="${ISSUES}" target="_blank" rel="noopener">github.com/dtalic2/gretas-space/issues</a>.</small></p>`;
+      <br><small>Grown-ups: <b>📮 Post on GitHub</b> puts a request on GitHub, all written out, for you to
+      submit — the milbils look there every night and make it, so it comes out in the Stream by the next
+      day. They're all at <a href="${ISSUES}" target="_blank" rel="noopener">github.com/dtalic2/gretas-space/issues</a>.</small></p>`;
 
   const box = $('#askAbout', view);
   box?.addEventListener('input', () => { draft.about = box.value; });
@@ -355,7 +356,10 @@ function askHTML(r){
       <div class="ask-btns">
         ${comic
           ? `<button type="button" class="btn sm go" data-act="stream-read" data-date="${comic.date}">📖 Read “${esc(comic.title)}”</button>`
-          : `<button type="button" class="btn sm go" data-act="ask-share" data-ask="${r.id}">📤 Send it</button>`}
+          : `<button type="button" class="btn sm go" data-act="ask-share" data-ask="${r.id}">📤 Send it</button>
+             <a class="btn sm ghost" data-act="ask-github" data-ask="${r.id}" target="_blank" rel="noopener"
+               href="${esc(issueURL(r, { name: settings.name, names: (i) => who(i).name }))}"
+               title="For grown-ups: post it on GitHub, where the milbils look every night">📮 Post on GitHub</a>`}
         <button type="button" class="btn sm ghost ask-x" data-act="ask-bin" data-ask="${r.id}" aria-label="Throw this request away">🗑️</button>
       </div>
     </article>`;
@@ -587,6 +591,8 @@ view.addEventListener('click', (e) => {
     case 'ask-dice': askDice(); break;
     case 'ask-send': askSend(); break;
     case 'ask-share': shareRequest(b.dataset.ask); break;
+    // the link opens GitHub by itself; this just remembers it's been sent
+    case 'ask-github': markSent(b.dataset.ask); setTimeout(() => { if (settings.tab === 'requests') paint(); }, 400); break;
     case 'ask-bin': binRequest(b.dataset.ask); break;
   }
 });

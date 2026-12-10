@@ -165,3 +165,20 @@ export function requestText(r, { name = '', names = (id) => id } = {}){
   lines.push(`(Whoever makes it: put "request": "${r.id}" in the comic's script, so it turns up as ✅ Made! back in Milbil Books.)`);
   return lines.join('\n');
 }
+
+const REPO = 'dtalic2/gretas-space';
+
+/**
+ * GitHub's page for posting a request as an issue in the game's own
+ * repository, all written out. The milbils' daily job looks for requests
+ * there every night and makes them by itself (stream/README.md). It's for a
+ * grown-up: posting needs somebody signed in to GitHub.
+ */
+export function issueURL(r, opts){
+  const q = {
+    title: `📮 Comic request ${r.id}: ${r.about.replace(/\.$/, '')}`,
+    body: requestText(r, opts),
+    labels: 'book-request',
+  };
+  return `https://github.com/${REPO}/issues/new?${Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
+}

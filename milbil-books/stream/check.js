@@ -7,6 +7,8 @@
 //   node milbil-books/stream/check.js 2026-12-01 …    check these ones
 //   node milbil-books/stream/check.js --all           check every comic
 //   node milbil-books/stream/check.js --due           just say which days need a comic writing
+//   node milbil-books/stream/check.js --requests      just list the 📮 comics asked for on GitHub
+//                                                     that haven't been made yet
 //
 //   --out DIR    where to put the pictures of every page (it says where they went)
 //   --read       also print what Read Aloud would read on every page
@@ -32,7 +34,10 @@ const OUT = path.resolve(opt('--out') || path.join(os.tmpdir(), 'milbil-stream-c
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
 const addDays = (date, n) => { const d = new Date(`${date}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const TODAY = new Date().toISOString().slice(0, 10);          // UTC
-const AHEAD = 3;                                              // comics are written up to this many days ahead
+// Comics are written up to a day ahead: far enough that a missed night doesn't
+// leave a gap, near enough that a comic somebody asks for comes out tomorrow.
+const AHEAD = 1;
+const REPO = 'dtalic2/gretas-space';
 let errors = 0;
 
 // ------------------------------------------------------------ every comic
@@ -53,7 +58,41 @@ if (has('--due')){
     const d = addDays(TODAY, i);
     if (!fs.existsSync(path.join(COMICS, `${d}.json`))) due.push(d);
   }
-  console.log(due.slice(0, 2).join('\n') || 'none — every day up to three days from now has its comic');
+  console.log(due.slice(0, 2).join('\n') || 'none — today and tomorrow have their comics');
+  process.exit(0);
+}
+
+if (has('--requests')){
+  // 📮 Comics asked for on GitHub: open issues that look like requests, from the
+  // family — the repository's owner or a collaborator; it's public, so anybody
+  // could open one — oldest first, less the ones a comic has been made for.
+  const { execFileSync } = require('node:child_process');
+  let issues;
+  try {
+    // --requests-from FILE reads GitHub's answer from a file instead: for trying it out
+    issues = JSON.parse(opt('--requests-from') ? fs.readFileSync(opt('--requests-from'), 'utf8')
+      : execFileSync('curl', ['-sSf', '-m', '20', '-H', 'Accept: application/vnd.github+json',
+        `https://api.github.com/repos/${REPO}/issues?state=open&per_page=100&sort=created&direction=asc`], { encoding: 'utf8' }));
+  } catch (e){ console.log(`✗ GitHub couldn't be asked for the requests: ${String(e.message).split('\n')[0]}`); process.exit(1); }
+  const codeOf = (i) => (`${i.title}\n${i.body || ''}`.match(/\bR-[A-Z0-9]{4}\b/) || [])[0] || null;
+  const looks = (i) => !i.pull_request && (i.title.startsWith('📮') || /Request code:\s*R-/.test(i.body || '')
+    || (i.labels || []).some(l => l.name === 'book-request'));
+  const family = (i) => ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(i.author_association);
+  const codes = new Set(comics.map(c => String(c.s?.request ?? '').trim().toUpperCase()).filter(Boolean));
+  const numbers = new Set(comics.map(c => c.s?.issue).filter(Number.isInteger));
+  const made = (i) => numbers.has(i.number) || (codeOf(i) && codes.has(codeOf(i)));
+  const asked = issues.filter(i => looks(i) && family(i));
+  const todo = asked.filter(i => !made(i));
+  for (const i of todo){
+    console.log(`#${i.number}${codeOf(i) ? `  ${codeOf(i)}` : ''}  ${i.title}   (asked ${i.created_at.slice(0, 10)})`);
+    const body = String(i.body || '').trim();
+    if (body) console.log(`${body.split('\n').map(l => `    ${l}`).join('\n')}\n`);
+  }
+  if (!todo.length) console.log('none — nobody is waiting for a comic');
+  const doneOpen = asked.filter(made);
+  if (doneOpen.length) console.log(`(made already, but still open on GitHub: ${doneOpen.map(i => `#${i.number}`).join(', ')})`);
+  const strangers = issues.filter(i => looks(i) && !family(i));
+  if (strangers.length) console.log(`(left alone — not from the repository's owner or a collaborator: ${strangers.map(i => `#${i.number}`).join(', ')})`);
   process.exit(0);
 }
 

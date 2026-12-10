@@ -358,8 +358,14 @@ passes it on, and **📤 Send it** is how. It uses the tablet's own share — a
 message, an email, whatever is on there — and where there isn't one it copies
 the words so they can be pasted anywhere. Either way it's a few lines saying
 what the comic should be about, who's in it, what sort of story, and the code.
-Grown-ups can also put it straight on GitHub, in
-[the repository's issues](https://github.com/dtalic2/gretas-space/issues).
+Grown-ups can also put it straight on GitHub: **📮 Post on GitHub** on a
+request opens a new issue in [the repository](https://github.com/dtalic2/gretas-space/issues)
+with it all written out, to submit while signed in to GitHub. That's the way
+that needs nobody to pass it on: the milbils' daily job looks there every night
+(`stream/check.js --requests`), makes the comic for the first day that hasn't
+got one yet — comics are only ever written a day ahead, so that's today or
+tomorrow — and closes the issue. It only takes requests from the repository's
+owner and collaborators, since anybody can open an issue on a public repository.
 
 ### ✅ Made!
 
