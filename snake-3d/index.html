@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#9fdcff">
+<title>Snake</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="flash"></div>
+
+<!-- ============ LOADING ============ -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-mark">🐍</div>
+    <div class="boot-title">Snake</div>
+    <div class="boot-sub">eat smaller · dodge bigger</div>
+    <div class="boot-msg" id="bootMsg">Waking up…</div>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="me card-glass">
+      <div class="me-row">
+        <div class="me-lv"><small>Lv</small><b id="hudLevel">1</b></div>
+        <div class="me-side">
+          <div class="xp"><i id="hudXp"></i></div>
+          <div class="me-meta"><span id="hudXpText">0 / 1 XP</span><span>⚡ Speed <b id="hudSpeed">1</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="coins-now card-glass"><span>🪙</span><b id="hudCoins">0</b></div>
+    <div class="hud-right">
+      <div class="hud-btns">
+        <button class="round" id="btnSound" title="Sound (M)">🔊</button>
+        <button class="round" id="btnPause" title="Pause (P / Esc)">⏸</button>
+      </div>
+      <ol class="leaders card-glass" id="leaders"></ol>
+    </div>
+  </div>
+
+  <div class="ai-banner hidden" id="aiBanner">
+    <span>🤖 The AI is playing as you · <b id="aiGen">Gen 0</b></span>
+    <span class="speeds">
+      <button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+    </span>
+    <button class="stop" id="btnStopWatch">Stop watching</button>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <canvas id="minimap" width="150" height="150"></canvas>
+
+  <button id="btnSprint" class="sprint" aria-label="Sprint">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="track"/><circle cx="50" cy="50" r="44" class="fill" id="sprintRing"/></svg>
+    <span>⚡</span>
+  </button>
+  <div class="hint" id="hint"></div>
+</div>
+
+<!-- ============ MENU ============ -->
+<div id="menu" class="overlay hidden">
+  <div class="menu-card">
+    <div class="logo">
+      <span class="logo-mark">🐍</span>
+      <div>
+        <h1>Snake</h1>
+        <p>Eat snakes your level or lower. Stay away from bigger heads.</p>
+      </div>
+    </div>
+    <div class="bank">
+      <div><small>Coins</small><b id="menuCoins">0</b></div>
+      <div><small>Start level</small><b id="menuLevel">1</b></div>
+      <div><small>Start speed</small><b id="menuSpeed">1</b></div>
+      <div><small>Best level</small><b id="menuBest">1</b></div>
+    </div>
+    <button class="big" id="btnPlay">Play</button>
+    <div class="menu-row">
+      <button class="tile" id="btnShop"><span>🛍️</span>Shop<small>levels, speed, skins</small></button>
+      <button class="tile" id="btnLab"><span>🧪</span>Sim Lab<small>watch the AI learn</small></button>
+      <button class="tile" id="btnHelp"><span>❓</span>How to play<small>the rules</small></button>
+    </div>
+    <div class="menu-foot" id="menuFoot"></div>
+  </div>
+</div>
+
+<!-- ============ SHOP ============ -->
+<div id="shop" class="overlay hidden">
+  <div class="panel wide">
+    <header>
+      <h2>Shop</h2>
+      <div class="purse">🪙 <b id="shopCoins">0</b></div>
+      <button class="x" data-close>✕</button>
+    </header>
+    <div class="tabs">
+      <button data-tab="upgrades" class="on">Upgrades</button>
+      <button data-tab="skins">Skins</button>
+    </div>
+    <div class="tab-body" data-body="upgrades">
+      <div class="upgrades">
+        <div class="up">
+          <div class="up-ico">⬆️</div>
+          <h3>Starting level</h3>
+          <div class="up-now"><b id="upLevelNow">1</b><span>→</span><b id="upLevelNext">2</b></div>
+          <p>Begin every game bigger. More of the arena is food from the first second, and fewer snakes can eat you.</p>
+          <button class="buy" id="buyLevel">Buy</button>
+        </div>
+        <div class="up">
+          <div class="up-ico">⚡</div>
+          <h3>Starting speed</h3>
+          <div class="up-now"><b id="upSpeedNow">1</b><span>→</span><b id="upSpeedNext">2</b></div>
+          <p>Every point is 10% faster. Catch snakes that are running away and outrun the ones chasing you. Speed 10 is almost twice as fast.</p>
+          <button class="buy" id="buySpeed">Buy</button>
+        </div>
+      </div>
+      <p class="note">Upgrades are only how you <i>start</i>. Eating snakes still levels you up during the game, and coins on the board pay for the next upgrade.</p>
+    </div>
+    <div class="tab-body hidden" data-body="skins">
+      <div class="skin-stage">
+        <canvas id="preview"></canvas>
+        <div class="skin-info">
+          <div class="skin-kind" id="skinKind"></div>
+          <h3 id="skinName">Classic Green</h3>
+          <p id="skinBlurb"></p>
+          <button class="buy" id="skinAction">Wearing</button>
+        </div>
+      </div>
+      <h4>Patterns</h4>
+      <div class="skin-grid" id="gridPatterns"></div>
+      <h4>Weird &amp; wonderful <small>priced a lot higher</small></h4>
+      <div class="skin-grid" id="gridShapes"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SIM LAB ============ -->
+<div id="lab" class="overlay hidden">
+  <div class="panel wide">
+    <header>
+      <h2>🧪 Sim Lab</h2>
+      <button class="x" data-close>✕</button>
+    </header>
+    <p class="lab-lead">
+      Here the AI plays <b>as your snake</b>, with your starting level and speed, in simulated
+      games that run much faster than real time. Each generation it tries a few changes to its
+      brain on the same arenas and keeps whichever grew the most levels. Whatever it learns is
+      passed on to the <b>rival snakes</b> in your games too.
+    </p>
+    <div class="lab-stats">
+      <div><small>Generation</small><b id="labGen">0</b></div>
+      <div><small>AI grows</small><b id="labAi">–</b><em>levels / min</em></div>
+      <div><small>You grow</small><b id="labYou">–</b><em id="labYouNote">levels / min</em></div>
+      <div><small>Rivals</small><b id="labPool">–</b><em id="labPoolNote">rival lives learned from</em></div>
+    </div>
+    <div class="lab-progress"><i id="labBar"></i><span id="labStatus">Ready.</span></div>
+    <div class="lab-actions">
+      <button class="buy" id="labOne">Train 1 generation</button>
+      <button class="buy" id="labTen">Train 10</button>
+      <button class="buy alt" id="labAuto">Keep training</button>
+      <button class="buy alt" id="labStop" disabled>Stop</button>
+      <button class="buy watch" id="labWatch">▶ Watch the AI play</button>
+    </div>
+    <div class="lab-grid">
+      <figure>
+        <figcaption>Growth per generation <span class="key"><i class="k-ai"></i>AI <i class="k-you"></i>you</span></figcaption>
+        <canvas id="chartGen" width="560" height="220"></canvas>
+      </figure>
+      <figure>
+        <figcaption>Level over time, best game <span class="key"><i class="k-ai"></i>AI <i class="k-you"></i>you</span></figcaption>
+        <canvas id="chartCurve" width="560" height="220"></canvas>
+      </figure>
+    </div>
+    <h4>What the AI's brain cares about</h4>
+    <div class="genes" id="genes"></div>
+    <div class="lab-foot">
+      <label class="check"><input type="checkbox" id="labTeach" checked> Teach the rival snakes what it learns</label>
+      <button class="link" id="labReset">Forget everything (AI and rivals)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GAME OVER ============ -->
+<div id="over" class="overlay hidden">
+  <div class="panel narrow">
+    <h2 id="overTitle">Eaten!</h2>
+    <p class="over-sub" id="overSub"></p>
+    <div class="over-stats" id="overStats"></div>
+    <p class="over-ai" id="overAi"></p>
+    <button class="big" id="btnAgain">Play again</button>
+    <div class="menu-row two">
+      <button class="tile slim" id="btnOverShop">🛍️ Shop</button>
+      <button class="tile slim" id="btnOverMenu">🏠 Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAUSED ============ -->
+<div id="paused" class="overlay hidden">
+  <div class="panel narrow">
+    <h2>Paused</h2>
+    <button class="big" id="btnResume">Resume</button>
+    <button class="tile slim wide-btn" id="btnQuit">End game</button>
+  </div>
+</div>
+
+<!-- ============ HELP ============ -->
+<div id="help" class="overlay hidden">
+  <div class="panel">
+    <header><h2>How to play</h2><button class="x" data-close>✕</button></header>
+    <ol class="rules">
+      <li>You are a snake. You start on <b>level 1</b> at <b>speed 1</b>.</li>
+      <li><b>Eat snakes</b> by touching them, anywhere on their body, with your head. You can eat any snake <b>your level or lower</b>. Eating one gives you its level in XP; a snake your own level is a whole level up.</li>
+      <li>Every snake shows its level. <span class="pill food">Lv</span> green you can eat. <span class="pill even">Lv</span> orange is your level: you can eat it, and it can eat you. <span class="pill danger">Lv</span> red is bigger. Its <b>head</b> eats you. Bumping into its body just bounces you off.</li>
+      <li>Steer with the <b>mouse</b>, <b>← →</b> / <b>A D</b>, or by dragging on a touch screen. <b>Sprint</b> with Space, a mouse button, or the ⚡ button. Sprinting uses up the ring, which refills when you stop.</li>
+      <li>Pick up <b>coins</b> 🪙 and gems 💎 (worth 5). Eaten snakes burst into coins. Coins are yours to keep, even when you get eaten.</li>
+      <li>Spend them in the <b>Shop</b>: a higher starting level, a faster starting speed, or skins. Pattern skins are cheap. The weird ones, like the robot, dragon, ghost and unicorn, cost a lot more.</li>
+      <li>In the <b>Sim Lab</b> the AI plays as you, over and over, and learns how to grow faster. The rivals in your games learn from it, and from their own games, so they slowly get smarter.</li>
+    </ol>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

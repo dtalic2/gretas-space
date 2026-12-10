@@ -74,6 +74,15 @@
       "port": 8142
     },
     {
+      "name": "snake",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "snake-3d/serve.py",
+        "8144"
+      ],
+      "port": 8144
+    },
+    {
       "name": "millbill",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
