@@ -64,6 +64,8 @@ const entry = ({ date, s }) => {
   if (s?.author) e.author = String(s.author).trim();
   if (s?.color) e.color = s.color;
   if (s?.titleFont) e.titleFont = s.titleFont;
+  // the code off a 📮 request, so Milbil Books can say the comic was made for it
+  if (s?.request) e.request = String(s.request).trim().toUpperCase();
   e.cover = s?.cover && typeof s.cover === 'object' ? s.cover : {};
   e.pages = Array.isArray(s?.pages) ? s.pages.length : 0;
   return e;

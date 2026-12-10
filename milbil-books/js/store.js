@@ -292,7 +292,7 @@ export function loadSettings(){
     if (raw && typeof raw === 'object') Object.assign(settings, DEFAULTS(), raw);
   } catch {}
   settings.name = String(settings.name || '').slice(0, 30);
-  if (!['create', 'library', 'stream', 'sounds'].includes(settings.tab)) settings.tab = 'create';
+  if (!['create', 'library', 'stream', 'requests', 'sounds'].includes(settings.tab)) settings.tab = 'create';
   if (!Array.isArray(settings.streamRead)) settings.streamRead = [];
   settings.streamRead = settings.streamRead.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-200);
   settings.pen = { ...DEFAULTS().pen, ...(settings.pen || {}) };

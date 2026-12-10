@@ -1,10 +1,11 @@
 // ---------- Milbil Books ----------
 //
-// Wires the whole thing together. Four tabs along the bottom:
+// Wires the whole thing together. Five tabs along the bottom:
 //
 //   ✏️ Create        start a new book, or carry on with one you're making
 //   📚 Library       every finished book, on a shelf, to read — and ✏️ Edit
 //   📰 Stream        a new comic every day, made by the milbils (see stream.js)
+//   📮 Requests      ask the milbils for a comic of your own (see requests.js)
 //   🎧 Soundtracks   books somebody has recorded themselves reading, to listen to
 //
 // Over the top of those there can be the editor (making a book), the studio
@@ -17,7 +18,7 @@
 import { openStore, onLateOpen, loadBooks, putBook, removeBook, removeTrack, getTrack, trackIds, settings, loadSettings, saveSettings, storageMode } from './store.js';
 import { makeCopy, copyName, readCopy, restoreSounds } from './backup.js';
 import { newBook, repairBook, COVER_COLOURS } from './model.js';
-import { CAST, castHTML } from './cast.js';
+import { CAST, castHTML, who } from './cast.js';
 import { Editor, pickTitle } from './editor.js';
 import { Reader } from './reader.js';
 import { Studio } from './studio.js';
@@ -26,6 +27,8 @@ import { tidyClips } from './voice.js';
 import { PageView } from './view.js';
 import { canSpeak, SPEEDS, say, wake } from './aloud.js';
 import * as stream from './stream.js';
+import { requests, addRequest, removeRequest, markSent, requestText, newIdea,
+         KINDS, KIND, ABOUT_MAX, CAST_MAX } from './requests.js';
 import { $, $$, esc, Sheet, card, toast, sfx, setSound, confetti, ago, plural } from './ui.js';
 
 const NAMES = ['Greta', 'Milly', 'Bil', 'Pip', 'Sprout', 'Nugget', 'Pickle', 'Bean', 'Tilly', 'Ro', 'Mo', 'Dot'];
@@ -53,7 +56,7 @@ async function save(book){
 
 // ==================================================================== tabs ===
 
-const TABS = ['create', 'library', 'stream', 'sounds'];
+const TABS = ['create', 'library', 'stream', 'requests', 'sounds'];
 
 function setTab(name){
   if (!TABS.includes(name)) name = 'create';
@@ -70,6 +73,7 @@ function paint(){
   tunes.unload();
   if (settings.tab === 'library') paintLibrary();
   else if (settings.tab === 'stream') paintStream();
+  else if (settings.tab === 'requests') paintRequests();
   else if (settings.tab === 'sounds') paintSounds();
   else paintCreate();
 }
@@ -233,13 +237,14 @@ async function paintStream(){
 function markStream(out = stream.outNow(streamList || [])){
   const unread = !!out[0] && !settings.streamRead.includes(out[0].date);
   $('#tabbar .tab[data-tab="stream"]')?.classList.toggle('dot', unread);
+  markRequests();
 }
 
 /** Look for a new comic: when the game starts, and whenever it comes back into view. */
 async function checkStream(){
   try { streamList = await stream.loadIndex(); } catch { return; }
   markStream();
-  if (settings.tab === 'stream' && !reader.isOpen && !editor.isOpen) paint();
+  if (['stream', 'requests'].includes(settings.tab) && !reader.isOpen && !editor.isOpen) paint();
 }
 
 async function openStreamComic(date, { aloud = false } = {}){
@@ -267,6 +272,210 @@ async function makeOwnCopy(src){
   await save(b);
   openEditor(b, 'create');
   toast(`✏️ Your own copy of “${esc(b.title)}”. Change anything you like — it's yours now.`, { ms: 5000 });
+}
+
+// --------------------------------------------------------------- requests ---
+//
+// Asking the milbils for a comic. What's half-written sits in `draft` so it
+// survives a wander off to another tab, and goes into the list below it when
+// 📮 Ask the milbils is tapped.
+
+const ISSUES = 'https://github.com/dtalic2/gretas-space/issues';
+const draft = { about: '', cast: [], kind: '' };
+
+/** The Stream's comic for a request, once it's out. */
+function comicFor(r){
+  if (!streamList || !r.id) return null;
+  const day = stream.today();
+  return streamList.find(c => c.request === r.id && c.date <= day) || null;
+}
+
+function paintRequests(){
+  const mine = requests();
+  view.innerHTML = `
+    <section class="hero card">
+      <div class="hero-cast">${['chomp', 'petal', 'sunny'].map(id => `<span>${castHTML(id)}</span>`).join('')}</div>
+      <h2>Ask for a comic</h2>
+      <p>Tell the milbils what you'd like a comic about, and they'll make it and put it in the
+        📰 Stream.</p>
+    </section>
+
+    <section class="card ask-form">
+      <label class="field"><span>What should the comic be about?</span>
+        <span class="set-row">
+          <textarea class="in ask-about" id="askAbout" rows="2" maxlength="${ABOUT_MAX}" spellcheck="false"
+            placeholder="Chomp and a massive water slide">${esc(draft.about)}</textarea>
+          <button type="button" class="btn ghost dice" data-act="ask-dice" aria-label="Think of something for me">🎲</button>
+        </span></label>
+
+      <div class="field"><span>Who's in it? <small>up to ${CAST_MAX} — or leave it to the milbils</small></span>
+        <div class="star-row">${CAST.map(c => `
+          <button type="button" class="star${draft.cast.includes(c.id) ? ' on' : ''}" data-pick="${c.id}"
+            aria-pressed="${draft.cast.includes(c.id)}" aria-label="${esc(c.name)}">${castHTML(c.id)}</button>`).join('')}</div></div>
+
+      <div class="field"><span>What sort of story? <small>leave it if you don't mind</small></span>
+        <div class="kinds">${KINDS.map(k => `
+          <button type="button" class="chip${draft.kind === k.id ? ' on' : ''}" data-kind="${k.id}"
+            aria-pressed="${draft.kind === k.id}">${k.icon} ${esc(k.name)}</button>`).join('')}</div></div>
+
+      <button type="button" class="btn go big wide" data-act="ask-send">📮 Ask the milbils</button>
+    </section>
+
+    ${mine.length ? `<h3 class="list-h">What you've asked for</h3>
+    <div class="asks">${mine.map(r => askHTML(r)).join('')}</div>` : `
+    <section class="empty card">
+      <div class="empty-pic">${castHTML('hattie')}</div>
+      <h2>Nothing asked for yet</h2>
+      <p>Ask for anything you like — the sillier the better. Everything you ask for waits here
+        until it turns up in the 📰 Stream.</p>
+    </section>`}
+
+    <p class="foot-note">The milbils can't see this tablet by themselves, so tap <b>📤 Send it</b> to
+      pass a request on. When a comic gets made from one, it says ✅ Made! here and you can read it.
+      <br><small>Grown-ups: requests can also go on GitHub, at
+      <a href="${ISSUES}" target="_blank" rel="noopener">github.com/dtalic2/gretas-space/issues</a>.</small></p>`;
+
+  const box = $('#askAbout', view);
+  box?.addEventListener('input', () => { draft.about = box.value; });
+}
+
+function askHTML(r){
+  const comic = comicFor(r);
+  const k = KIND[r.kind];
+  return `
+    <article class="ask card${comic ? ' done' : ''}">
+      <div class="ask-top">
+        <span class="ask-state${comic ? ' ok' : ''}">${comic ? '✅ Made!' : r.sent ? '📮 Asked for' : '✏️ Not sent yet'}</span>
+        <small>${esc(r.id)} · ${ago(r.made)}</small>
+      </div>
+      <p class="ask-what">${esc(r.about)}</p>
+      ${r.cast.length || k ? `<p class="ask-bits">
+        ${r.cast.map(id => `<span class="ask-who" title="${esc(who(id).name)}">${castHTML(id)}</span>`).join('')}
+        ${k ? `<span class="ask-kind">${k.icon} ${esc(k.name)}</span>` : ''}</p>` : ''}
+      <div class="ask-btns">
+        ${comic
+          ? `<button type="button" class="btn sm go" data-act="stream-read" data-date="${comic.date}">📖 Read “${esc(comic.title)}”</button>`
+          : `<button type="button" class="btn sm go" data-act="ask-share" data-ask="${r.id}">📤 Send it</button>`}
+        <button type="button" class="btn sm ghost ask-x" data-act="ask-bin" data-ask="${r.id}" aria-label="Throw this request away">🗑️</button>
+      </div>
+    </article>`;
+}
+
+/** Tap a milbil to put them in it, tap again to take them out. */
+function pickCast(btn){
+  const id = btn.dataset.pick;
+  const had = draft.cast.includes(id);
+  if (!had && draft.cast.length >= CAST_MAX){
+    toast(`👾 ${CAST_MAX} milbils is plenty for one comic. Tap one of them again to swap.`);
+    sfx('nope');
+    return;
+  }
+  draft.cast = had ? draft.cast.filter(x => x !== id) : [...draft.cast, id];
+  btn.classList.toggle('on', !had);
+  btn.setAttribute('aria-pressed', String(!had));
+  sfx('pick');
+}
+
+/** One sort of story at a time; tapping the one that's on turns it off again. */
+function pickKind(btn){
+  const id = btn.dataset.kind;
+  draft.kind = draft.kind === id ? '' : id;
+  for (const c of $$('[data-kind]', view)){
+    const on = c.dataset.kind === draft.kind;
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', String(on));
+  }
+  sfx('pick');
+}
+
+function askDice(){
+  const box = $('#askAbout', view);
+  if (!box) return;
+  draft.about = newIdea(draft.about);
+  box.value = draft.about;
+  sfx('pick');
+}
+
+async function askSend(){
+  const about = (draft.about || '').trim();
+  if (!about){
+    const box = $('#askAbout', view);
+    box?.focus();
+    toast('✏️ Say what the comic should be about first — or tap 🎲 for an idea.');
+    sfx('nope');
+    return;
+  }
+  const r = addRequest({ about, cast: draft.cast, kind: draft.kind });
+  if (!r) return;
+  draft.about = ''; draft.cast = []; draft.kind = '';
+  sfx('cheer');
+  confetti(40);
+  paint();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast(`📮 Asked for! Your request is ${r.id}.`, { ms: 3200 });
+  shareRequest(r.id);
+}
+
+/** Pass a request on: the tablet's own share, or the clipboard, or by hand. */
+async function shareRequest(id){
+  const r = requests().find(x => x.id === id);
+  if (!r) return;
+  const text = requestText(r, { name: settings.name, names: (i) => who(i).name });
+  const title = 'A comic request for Milbil Books';
+  if (navigator.share){
+    try { await navigator.share({ title, text }); markSent(id); paint(); sfx('pop'); return; }
+    catch (e){ if (e?.name === 'AbortError') return; }     // they changed their mind
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    markSent(id);
+    paint();
+    sfx('pop');
+    toast('📋 Copied! Paste it wherever the milbils will see it.', { ms: 4000 });
+    return;
+  } catch {}
+  askByHand(r, text);
+}
+
+/** Nothing would send it, so put the words up to be copied by hand. */
+function askByHand(r, text){
+  card(`<h3>📤 Send your request</h3>
+    <p class="ask-note">This tablet won't pass it on by itself. Copy these words and send them
+      however you like — or a grown-up can put them on GitHub.</p>
+    <pre class="ask-text">${esc(text)}</pre>`,
+    [{ label: 'Done', cls: 'go', value: 'ok' }],
+    { cls: 'ask-card', onOpen: (wrap) => {
+      const pre = $('.ask-text', wrap);
+      const sel = () => {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const s = getSelection();
+        s.removeAllRanges(); s.addRange(range);
+      };
+      pre.addEventListener('click', sel);
+      sel();
+    } }).then(() => { markSent(r.id); paint(); });
+}
+
+async function binRequest(id){
+  const r = requests().find(x => x.id === id);
+  if (!r) return;
+  const yes = await card(`<h3>Throw this request away?</h3>
+    <p class="ask-note">“${esc(r.about)}”</p>`,
+    [{ label: 'Keep it', cls: 'ghost', value: null }, { label: 'Throw it away', cls: 'danger', value: 'yes' }]);
+  if (yes !== 'yes') return;
+  removeRequest(id);
+  sfx('bin');
+  paint();
+}
+
+/** A dot on 📮 Requests when something you asked for has turned up. */
+function markRequests(){
+  const made = requests().some(r => {
+    const c = comicFor(r);
+    return c && !settings.streamRead.includes(c.date);
+  });
+  $('#tabbar .tab[data-tab="requests"]')?.classList.toggle('dot', made);
 }
 
 // ------------------------------------------------------------ soundtracks ---
@@ -375,7 +584,17 @@ view.addEventListener('click', (e) => {
     case 'stream-read': openStreamComic(b.dataset.date); break;
     case 'stream-aloud': openStreamComic(b.dataset.date, { aloud: true }); break;
     case 'stream-again': paint(); break;
+    case 'ask-dice': askDice(); break;
+    case 'ask-send': askSend(); break;
+    case 'ask-share': shareRequest(b.dataset.ask); break;
+    case 'ask-bin': binRequest(b.dataset.ask); break;
   }
+});
+
+view.addEventListener('click', (e) => {
+  const star = e.target.closest('[data-pick]'), kind = e.target.closest('[data-kind]');
+  if (star) pickCast(star);
+  else if (kind) pickKind(kind);
 });
 
 // =============================================================== new book ===
@@ -631,6 +850,10 @@ function helpSheet(){
       <li><b>📰 Stream</b>: a new comic every day, made by the milbils — a dot on the tab means there's one you
         haven't read. Read it, have it read to you, or tap <b>✏️ Make my own copy</b> to change it into a book
         of your own.</li>
+      <li><b>📮 Requests</b>: ask the milbils for a comic of your own — "Chomp and a massive water slide" —
+        and say who's in it and what sort of story it is. 🎲 thinks of something if you're stuck. Tap
+        <b>📤 Send it</b> to pass the request on; when a comic gets made from it, the request says
+        <b>✅ Made!</b> and opens it.</li>
       <li><b>🔊 Read Aloud</b> reads your book to you: the captions and the words in every bubble, each
         milbil in their own voice, turning the pages as it goes. It's under every book on the shelf, and at
         the bottom of a book you're reading.</li>
