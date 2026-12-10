@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="berry" cx="35%" cy="32%">
+      <stop offset="0" stop-color="#fca5a5"/>
+      <stop offset="1" stop-color="#dc2626"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="108" fill="#050508"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- legs -->
+    <path d="M222 382l-4 44-26 20M290 382l4 44 26 20" stroke="#fb7185" stroke-width="13"/>
+    <!-- arms: one out, one waving with three fingers -->
+    <path d="M160 270l-48-12-40 10" stroke="#22c55e" stroke-width="13"/>
+    <path d="M352 270l40-44 22-74" stroke="#22c55e" stroke-width="13"/>
+    <path d="M414 152l-20-26M414 152l4-34M414 152l26-22" stroke="#22d3ee" stroke-width="10"/>
+    <!-- the box, a little wonky, with the line across the middle -->
+    <path d="M160 92l192 6-4 286-190-6z" fill="#06060c" stroke="#4ade80" stroke-width="15"/>
+    <path d="M160 238l190-4" stroke="#4ade80" stroke-width="11"/>
+    <!-- a small upright eye and a big leaf-shaped one -->
+    <ellipse cx="216" cy="146" rx="17" ry="25" stroke="#a3e635" stroke-width="9"/>
+    <path d="M262 140q36-30 70-2q-34 30-70 2z" stroke="#22d3ee" stroke-width="9"/>
+    <!-- two teeth, then the grin across them -->
+    <path d="M232 196v24h26v-24M264 196v24h26v-24" stroke="#fde047" stroke-width="8"/>
+    <path d="M190 198l76-3 66-6" stroke="#22d3ee" stroke-width="9"/>
+  </g>
+  <circle cx="219" cy="150" r="7" fill="#fff"/>
+  <circle cx="300" cy="141" r="8" fill="#fff"/>
+
+  <!-- berry -->
+  <circle cx="420" cy="412" r="36" fill="url(#berry)"/>
+  <path d="M420 378l6-20" stroke="#65a30d" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="443" cy="362" rx="18" ry="8" transform="rotate(-25 443 362)" fill="#4ade80"/>
+</svg>
