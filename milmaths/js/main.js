@@ -26,6 +26,7 @@ import { Countdown, recommend, dayLine, dayShape, nextHoliday, mmss, STATES } fr
 import { drawLook, artHTML } from './milbil.js';
 import { pageHTML, castHTML } from './books.js';
 import { placeOf, stopAfter, glyphFor } from './places.js';
+import { Park, canDo3D } from './park3d.js';
 import { Lesson, buddyHTML } from './lesson.js';
 import { $, esc, Sheet, card, toast, floatText, sfx, setSound, buzz, setBuzz, confetti } from './ui.js';
 
@@ -162,7 +163,11 @@ async function lapseNotice(){
 
 // ==================================================================== tabs ===
 
-const TABS = { home: paintHome, library: paintLibrary, milbils: paintMilbils };
+const TABS = {
+  home: paintHome,
+  library: () => { closePark(); paintLibrary(); },
+  milbils: () => { closePark(); paintMilbils(); },
+};
 
 function setTab(name, { remember = true } = {}){
   if (!TABS[name]) name = 'home';
@@ -176,9 +181,41 @@ const repaint = () => setTab(S.tab, { remember: false });
 
 // ============================================================ home: the map ===
 
+let park = null;
+
+/** Hex for whoever is standing on the START pedestal. */
+function buddyColour(){
+  const look = buddy().look;
+  const line = look?.line;
+  if (typeof line === 'string' && /^#[0-9a-f]{6}$/i.test(line)) return parseInt(line.slice(1), 16);
+  return 0x8b7bff;                       // rainbow, or one of Greta's drawings
+}
+
+function closePark(){
+  park?.dispose();
+  park = null;
+}
+
+function openPark(){
+  const canvas = document.getElementById('park3d');
+  if (!canvas) return;
+  try {
+    park = new Park(canvas, { colour: buddyColour() });
+    park.run();
+  } catch (err) {
+    // No WebGL, or it fell over: leave the flat drawing in its place.
+    console.warn('the 3D park could not start:', err?.message);
+    park = null;
+    canvas.closest('.place')?.classList.remove('live');
+    canvas.remove();
+  }
+}
+
 function paintHome(){
+  closePark();
   const cur = current();
   el.view.innerHTML = gaugeHTML() + STAGES.map(st => stageHTML(st, cur)).join('') + footerHTML();
+  requestAnimationFrame(openPark);
   const now = el.view.querySelector('.row.now');
   if (now && !el.view.dataset.scrolled){
     el.view.dataset.scrolled = '1';
@@ -238,8 +275,11 @@ function stageHTML(st, cur){
         </div>
         <span class="stage-score">${testPassed(st.id) ? '✓' : `${done}/${st.lessons.length}`}</span>
       </header>
-      ${open && place ? `<figure class="place">
-        ${place.scene()}
+      ${open && place ? `<figure class="place${st.id === 1 && canDo3D() ? ' live' : ''}">
+        ${st.id === 1 && canDo3D()
+          ? `<canvas id="park3d" aria-label="The park, in three dimensions. Drag to look around."></canvas>
+             <span class="place-hint">drag to turn · pinch to zoom</span>`
+          : place.scene()}
         <figcaption><b>${esc(place.name)}</b><span>${esc(place.walk)}</span></figcaption>
       </figure>` : ''}
       <p class="stage-blurb">${open ? esc(st.blurb)
@@ -270,7 +310,7 @@ function lessonRowHTML(st, l, cur){
       ${open ? `data-lesson="${st.id}-${l.n}"` : ''}>
     <span class="row-n">${open ? l.n : '🔒'}</span>
     <span class="row-txt">
-      <b>${esc(l.name)}</b>
+      <b>Lesson ${l.n} · ${esc(l.name)}</b>
       <small>${open ? (r ? `${r.clean}/${r.of} first go · no more XP` : `${l.qs.length} questions`)
         : 'Finish the lesson before this one'}</small>
     </span>

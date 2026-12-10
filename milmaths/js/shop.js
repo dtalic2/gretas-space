@@ -125,6 +125,22 @@ export const PARTS = [
   { id:'x-apron',   group:'extra', name:'Apron',      cost:130,  set:{ extra:'apron' } },
   { id:'x-cape',    group:'extra', name:'Cape',       cost:400,  set:{ extra:'cape' } },
 
+  // shoes
+  { id:'s-bare',    group:'shoes', name:'Bare sticks', cost:0,    set:{ shoes:'' } },
+  { id:'s-trainers',group:'shoes', name:'Trainers',    cost:70,   set:{ shoes:'trainers' } },
+  { id:'s-sandals', group:'shoes', name:'Sandals',     cost:90,   set:{ shoes:'sandals' } },
+  { id:'s-boots',   group:'shoes', name:'Boots',       cost:140,  set:{ shoes:'boots' } },
+  { id:'s-wellies', group:'shoes', name:'Wellies',     cost:180,  set:{ shoes:'wellies' } },
+  { id:'s-ballet',  group:'shoes', name:'Ballet shoes',cost:260,  set:{ shoes:'ballet' } },
+
+  // what they are wearing
+  { id:'o-none',    group:'outfit', name:'Nothing on', cost:0,    set:{ outfit:'' } },
+  { id:'o-stripes', group:'outfit', name:'Stripes',    cost:80,   set:{ outfit:'stripes' } },
+  { id:'o-overalls',group:'outfit', name:'Overalls',   cost:170,  set:{ outfit:'overalls' } },
+  { id:'o-raincoat',group:'outfit', name:'Raincoat',   cost:220,  set:{ outfit:'raincoat' } },
+  { id:'o-dress',   group:'outfit', name:'Party dress',cost:320,  set:{ outfit:'dress' } },
+  { id:'o-tutu',    group:'outfit', name:'Tutu',       cost:420,  set:{ outfit:'tutu' } },
+
   // a badge on the tummy
   { id:'b-none',    group:'badge', name:'No badge',   cost:0,    set:{ badge:'' } },
   { id:'b-star',    group:'badge', name:'Gold star',  cost:350,  set:{ badge:'star' } },
@@ -133,12 +149,14 @@ export const PARTS = [
 export const PART = Object.fromEntries(PARTS.map(p => [p.id, p]));
 
 export const PART_GROUPS = [
-  { id:'colour', name:'Colour', key:'line' },
-  { id:'hat',    name:'Hat',    key:'hat' },
-  { id:'eyes',   name:'Eyes',   key:'eyes' },
-  { id:'mouth',  name:'Mouth',  key:'mouth' },
-  { id:'extra',  name:'Extra',  key:'extra' },
-  { id:'badge',  name:'Badge',  key:'badge' },
+  { id:'colour', name:'Colour',      key:'line' },
+  { id:'hat',    name:'Hat',         key:'hat' },
+  { id:'eyes',   name:'Eyes',        key:'eyes' },
+  { id:'mouth',  name:'Mouth',       key:'mouth' },
+  { id:'outfit', name:'Outfit',      key:'outfit' },
+  { id:'shoes',  name:'Shoes',       key:'shoes' },
+  { id:'extra',  name:'Accessories', key:'extra' },
+  { id:'badge',  name:'Badge',       key:'badge' },
 ];
 
 /** The parts everybody has from the start. */
