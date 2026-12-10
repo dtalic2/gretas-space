@@ -1,0 +1,15 @@
+{
+  "name": "Snake Runner 3D",
+  "short_name": "Snake Runner",
+  "description": "A three-lane times-tables runner. Eat the coins, take the gate with the right answer.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#8ed8fb",
+  "theme_color": "#8ed8fb",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

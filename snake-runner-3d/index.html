@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#8ed8fb">
+<title>Snake Runner 3D</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="flash"></div>
+
+<!-- ============ LOADING ============ -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-mark">🐍</div>
+    <div class="boot-title">Snake Runner</div>
+    <div class="boot-sub">three lanes · one right answer</div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <div class="boot-msg" id="bootMsg">Waking up…</div>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+
+  <div class="hud-top">
+    <div class="hud-group">
+      <div class="chip score"><span class="ico">⭐</span><b id="score">0</b></div>
+      <div class="chip coin"><span class="ico">🪙</span><b id="coins">0</b></div>
+      <div class="chip len"><span class="ico">🐍</span><b id="length">6</b></div>
+    </div>
+    <div class="hud-group right">
+      <div class="chip best">Best <b id="best">0</b></div>
+      <div class="hearts" id="hearts"></div>
+      <button class="chip btn" id="btnSound" title="Sound (M)">🔊</button>
+      <button class="chip btn" id="btnPause" title="Pause (Space)">⏸</button>
+    </div>
+  </div>
+
+  <!-- the question board -->
+  <div class="question hidden" id="question">
+    <div class="q-text" id="qText">7 × 8</div>
+    <div class="q-track"><i id="qBar"></i></div>
+    <div class="q-hint">drive into the right answer</div>
+  </div>
+
+  <div class="streak" id="streak"></div>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="pops" id="pops"></div>
+
+  <div class="controls" id="controls">
+    <button class="lane-btn" id="btnL" aria-label="Move left">◀</button>
+    <button class="lane-btn" id="btnR" aria-label="Move right">▶</button>
+  </div>
+</div>
+
+<!-- ============ START ============ -->
+<div id="start" class="overlay hidden">
+  <div class="card">
+    <div class="title-row">
+      <div class="big-mark">🐍</div>
+      <div>
+        <h1>Snake Runner</h1>
+        <p class="sub">Eat the coins. Take the gate with the right answer.</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div><small>Best</small><b id="startBest">0</b></div>
+      <div><small>🪙 Earned</small><b id="startCoins">0</b></div>
+    </div>
+
+    <h2>Which tables?</h2>
+    <div class="table-grid" id="tableGrid"></div>
+
+    <button class="big-btn" id="btnPlay">Play</button>
+    <div class="row-btns">
+      <button class="ghost-btn" id="btnSkins">🎨 Snake skins</button>
+      <button class="ghost-btn" id="btnHelp">? How to play</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GAME OVER ============ -->
+<div id="over" class="overlay hidden">
+  <div class="card narrow">
+    <h1 id="overTitle">Run over</h1>
+    <div class="stats" id="overStats"></div>
+    <div id="overNew"></div>
+    <button class="big-btn" id="btnAgain">Run again</button>
+    <button class="ghost-btn wide" id="btnMenu">Change tables</button>
+  </div>
+</div>
+
+<!-- ============ SKINS ============ -->
+<div id="skins" class="overlay hidden">
+  <div class="card">
+    <button class="x" id="skinsClose">✕</button>
+    <h1>Snake skins</h1>
+    <p class="sub" id="skinNote"></p>
+    <div class="skin-grid" id="skinGrid"></div>
+  </div>
+</div>
+
+<!-- ============ HELP ============ -->
+<div id="help" class="overlay hidden">
+  <div class="card">
+    <button class="x" id="helpClose">✕</button>
+    <h1>How to play</h1>
+    <ol class="help">
+      <li>Your snake runs on its own down <b>three lanes</b>. All you do is choose the lane.</li>
+      <li><b>Steer</b> with ← →, <b>A</b>/<b>D</b>, the on-screen arrows, or by swiping or tapping the left and right of the screen.</li>
+      <li><b>Eat the coins.</b> Every coin is a coin banked, a point, and one more bead on your body — a long snake is a run that went well.</li>
+      <li>A question appears above the road and three gates come at you, one answer per lane. <b>Drive through the right one.</b> The bar under the question is how far you have left to decide.</li>
+      <li>Right answer: points, four extra beads, and the run speeds up a little. Answers in a row are worth more and more.</li>
+      <li>Wrong answer, or hitting a <b>roadblock</b>: you lose a heart and a chunk of your tail. Three hearts and the run is over.</li>
+      <li>Coins you bank are kept forever and unlock <b>snake skins</b> — eleven of them, up to Rainbow.</li>
+      <li>Press <b>Space</b> to pause, <b>M</b> for sound.</li>
+    </ol>
+    <p class="foot">Pick the tables you want to practise on the front screen — the questions only come from those.</p>
+  </div>
+</div>
+
+<!-- ============ PAUSED ============ -->
+<div id="paused" class="overlay hidden">
+  <div class="card narrow">
+    <h1>Paused</h1>
+    <button class="big-btn" id="btnResume">Resume</button>
+    <button class="ghost-btn wide" id="btnQuit">End run</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

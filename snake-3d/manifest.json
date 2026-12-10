@@ -1,0 +1,15 @@
+{
+  "name": "Snake",
+  "short_name": "Snake",
+  "description": "A 3D arena snake game. Eat snakes your level or lower, dodge bigger heads, spend coins on levels, speed and skins, and watch an AI learn to grow.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#9fdcff",
+  "theme_color": "#9fdcff",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

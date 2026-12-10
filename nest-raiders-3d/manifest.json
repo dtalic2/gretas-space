@@ -1,0 +1,14 @@
+{
+  "name": "Nest Raiders 3D",
+  "short_name": "Nest Raiders",
+  "description": "Sneak past sleeping giants, grab an egg, run home, and answer a times-tables question to hatch it.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#8fd3ff",
+  "theme_color": "#8fd3ff",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

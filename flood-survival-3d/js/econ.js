@@ -9,7 +9,7 @@
 // away from the bottom up, so early days are worth more than late ones.
 
 export const START_MONEY = 10;
-export const DAY_SECONDS = 135;        // real seconds per in-game day
+export const DAY_SECONDS = 125;        // real seconds per in-game day
 export const SATCHEL = 16;             // raw units you can carry at once
 
 // ---------------------------------------------------------------- raw materials
@@ -36,17 +36,25 @@ export const GATHER_SECONDS = 0.85;    // per unit, holding the action
 // have on the go, and how often somebody turns up.
 export const PRODUCTS = [
   { id: 'sandbag',  name: 'Sandbag',   ico: '🧺', cost: { clay: 2, reed: 1 },          price: 6,  secs: 6,  tier: 1,
-    blurb: 'Everyone wants these now.' },
+    blurb: 'Everyone wants these now — and so will your levee.' },
   { id: 'bucket',   name: 'Bucket',    ico: '🪣', cost: { scrap: 2 },                  price: 8,  secs: 7,  tier: 1,
     blurb: 'Bailing out cellars all week.' },
-  { id: 'paddle',   name: 'Paddle',    ico: '🛶', cost: { wood: 3 },                   price: 11, secs: 9,  tier: 1,
+  { id: 'charcoal', name: 'Charcoal',  ico: '🔥', cost: { wood: 3 },                   price: 9,  secs: 7,  tier: 1,
+    blurb: 'Nobody can light wet firewood.' },
+  { id: 'paddle',   name: 'Paddle',    ico: '🛶', cost: { wood: 3, reed: 1 },          price: 12, secs: 9,  tier: 1,
     blurb: 'Sells better once the streets go under.' },
-  { id: 'raincoat', name: 'Reed Cape', ico: '🧥', cost: { reed: 2, scrap: 1 },         price: 12, secs: 10, tier: 1,
+  { id: 'raincoat', name: 'Reed Cape', ico: '🧥', cost: { reed: 2, scrap: 1 },         price: 13, secs: 10, tier: 1,
     blurb: 'Woven reed, tarred seams.' },
-  { id: 'lifering', name: 'Life Ring', ico: '🛟', cost: { reed: 3, wood: 2 },          price: 18, secs: 13, tier: 2,
-    blurb: 'The village council buys these.' },
-  { id: 'pump',     name: 'Hand Pump', ico: '⚙️', cost: { scrap: 4, wood: 2 },         price: 28, secs: 16, tier: 3,
-    blurb: 'The most money in the valley.' },
+  { id: 'lifering', name: 'Life Ring', ico: '🛟', cost: { reed: 3, wood: 2 },          price: 19, secs: 12, tier: 2,
+    blurb: 'The village council buys these by the dozen.' },
+  { id: 'brazier',  name: 'Brazier',   ico: '🍲', cost: { scrap: 3, clay: 3 },         price: 25, secs: 14, tier: 2,
+    blurb: 'A fire you can carry up onto a roof.' },
+  { id: 'raftkit',  name: 'Raft Kit',  ico: '🪵', cost: { wood: 5, reed: 3 },          price: 31, secs: 16, tier: 2,
+    blurb: 'Lashings and floats. Everybody wants off the ground floor.' },
+  { id: 'pump',     name: 'Hand Pump', ico: '⚙️', cost: { scrap: 4, wood: 2 },         price: 35, secs: 16, tier: 3,
+    blurb: 'Every cellar in the valley needs one.' },
+  { id: 'winch',    name: 'Winch',     ico: '🛠️', cost: { scrap: 5, wood: 4, clay: 2 }, price: 52, secs: 20, tier: 3,
+    blurb: 'The most money in the valley, if you can find the scrap.' },
 ];
 
 export const TIERS = [
@@ -55,7 +63,9 @@ export const TIERS = [
   { name: 'Handcart',       ico: '🛒', slots: 2, mult: 1.25, custEvery: 6.5, cost: 55,
     blurb: 'Two jobs at once, and you can charge more.' },
   { name: 'Workshop',       ico: '🏚️', slots: 3, mult: 1.55, custEvery: 4.5, cost: 150,
-    blurb: 'A real shopfront. Three jobs, best prices.' },
+    blurb: 'A real shopfront. Three benches, better prices.' },
+  { name: 'Trading Post',   ico: '🏪', slots: 4, mult: 1.90, custEvery: 3.4, cost: 420,
+    blurb: 'The only shop left standing. You name the price.' },
 ];
 
 // ---------------------------------------------------------------- depot
@@ -70,9 +80,13 @@ export const MATERIALS = {
 };
 export const MAT_IDS = Object.keys(MATERIALS);
 
-/** Depot prices climb as the valley runs short. Rounded up, so it always bites. */
+/**
+ * Depot prices climb as the valley runs short — by the last day timber costs
+ * more than twice what it did on Monday. Rounded up, so it always bites.
+ */
+export const INFLATION = 0.075;
 export function matPrice(id, day){
-  return Math.ceil(MATERIALS[id].base * (1 + 0.055 * day));
+  return Math.ceil(MATERIALS[id].base * (1 + INFLATION * day));
 }
 
 // ---------------------------------------------------------------- the projects
@@ -112,6 +126,47 @@ export const PROJECTS = {
         note: 'Steering, so the current does not decide for you.' },
     ],
   },
+
+  // The odd one out, and deliberately so. The levee is bought with sandbags off
+  // your own shelf rather than money at the depot, so it is the route for a
+  // player with a working business and no cash. It cannot save you on its own —
+  // `holds` tops out below the surge — but while it stands, the homestead stays
+  // dry and open for trade long after the rest of the valley has gone.
+  levee: {
+    name: 'Ring the Levee', ico: '🧱',
+    blurb: 'Paid in sandbags, not dollars. Keeps your yard dry and your stall open — but it will be overtopped at the end.',
+    sandbagged: true,
+    stages: [
+      { name: 'Ring Bank',    need: { plank: 2 },            bags: 6,  work: 8,  holds: 4.2,
+        note: 'Earth and bags, thrown up in a circle.' },
+      { name: 'Raise It',     need: { plank: 6 },            bags: 10, work: 10, holds: 6.2,
+        note: 'Second course. The yard stops squelching.' },
+      { name: 'Board Facing', need: { plank: 8, tarp: 2 },   bags: 14, work: 12, holds: 7.9,
+        note: 'Boards and sheeting so the current cannot chew it away.' },
+      { name: 'Top Course',   need: { beam: 6, tarp: 3 },    bags: 18, work: 14, holds: 9.4,
+        note: 'As high as bags will hold. Not high enough for the surge.' },
+    ],
+  },
+};
+
+/** How high the levee holds the water back, given how much of it is finished. */
+export function leveeHolds(stage){
+  return stage > 0 ? PROJECTS.levee.stages[stage - 1].holds : 0;
+}
+
+// ---------------------------------------------------------------- rescues
+// Once the low ground starts going under, neighbours get caught out on it. They
+// are the late game's income: by day 10 every gather site is drowned, and without
+// this there is nothing left to do but watch the water.
+export const RESCUE = {
+  firstDay: 3,               // nothing strands before this
+  rewardBase: 14,
+  rewardPerDay: 3,           // so a late rescue is worth far more than an early one
+  leadOnFoot: 2,             // how many can follow you at once
+  leadByBoat: 4,             // ...once the boat is built
+  pickupRadius: 3.4,
+  giveUpDepth: 2.4,          // water this far over their feet and someone else gets there first
+  minFromHome: 24,           // never strand somebody in your own back yard
 };
 
 // ---------------------------------------------------------------- player body

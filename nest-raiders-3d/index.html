@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#8fd3ff">
+  <title>Nest Raiders 3D</title>
+  <meta name="description" content="Sneak past sleeping giants, grab an egg, run home, and answer a times-tables question to hatch it.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="pill coins"><span class="coin"></span><b id="coins">0</b><small id="income">+0/s</small></div>
+      <div class="pill speed"><span>⚡</span>Speed <b id="speedLv">1</b></div>
+    </div>
+    <div class="hud-tc">
+      <div class="pill realm"><small id="worldName"></small><b id="realmName"></b><span id="realmCount"></span></div>
+      <div id="carry" class="carry hidden"></div>
+    </div>
+    <div class="hud-tr">
+      <button class="round" id="btnDex" title="Collection (B)" aria-label="Collection">📖</button>
+      <button class="round" id="btnMap" title="Realms" aria-label="Realms">🗺️</button>
+      <button class="round" id="btnSettings" title="Settings (Esc)" aria-label="Settings">⚙️</button>
+      <button class="round" id="btnSound" title="Sound (M)" aria-label="Sound">🔊</button>
+    </div>
+    <div id="labels"></div>
+    <div id="homeArrow" class="home-arrow hidden"><span class="arrow">▲</span><b></b></div>
+    <div id="prompt" class="prompt hidden"><kbd>E</kbd><span></span></div>
+    <div id="toasts"></div>
+    <div id="help" class="help">WASD move · Shift sneak · Space jump · E steal / hatch / buy · drag or arrow keys to look</div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div id="stickBase"><div id="stickKnob"></div></div>
+    <button id="tSneak" class="tbtn sneak" aria-label="Sneak">🤫</button>
+    <button id="tJump" class="tbtn jump" aria-label="Jump">⤒</button>
+    <button id="tAct" class="tbtn act" aria-label="Action">E</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="title-card">
+      <div class="logo"><span class="logo-egg">🥚</span><h1>Nest Raiders</h1></div>
+      <p class="tag">Sneak past sleeping giants. Grab an egg. Run home. Hatch it with your times tables!</p>
+      <div id="titleStats" class="title-stats"></div>
+      <h3>Pick your raider</h3>
+      <div id="heroes" class="heroes"></div>
+      <h3>Times tables to practise</h3>
+      <div id="tablePick" class="tables"></div>
+      <label class="check"><input type="checkbox" id="to12"><span>Go up to ×12</span></label>
+      <button id="btnPlay" class="big-btn">Play</button>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay hidden"><div class="card" id="modalCard"></div></div>
+
+  <div id="quiz" class="overlay hidden">
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-head"><span id="quizIcon"></span><b id="quizTitle"></b><button id="quizClose" class="x" aria-label="Not now">✕</button></div>
+      <div class="quiz-q"><span id="qA"></span><span class="op">×</span><span id="qB"></span><span class="op">=</span><span id="qAns" class="ans"></span></div>
+      <div id="quizMsg" class="quiz-msg">&nbsp;</div>
+      <div class="pad" id="pad"></div>
+      <div class="quiz-timer"><i id="quizBar"></i></div>
+    </div>
+  </div>
+
+  <div id="reveal" class="reveal hidden">
+    <img id="revealImg" alt="">
+    <div class="reveal-text"><div id="revealTag"></div><b id="revealName"></b><small id="revealInfo"></small></div>
+  </div>
+
+  <div id="fade"></div>
+  <noscript>Nest Raiders needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

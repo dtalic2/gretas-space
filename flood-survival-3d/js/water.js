@@ -11,10 +11,15 @@
 import * as THREE from 'three';
 import { WORLD, buildHeightTexture } from './terrain.js';
 
-export const DAYS = 10;                // survive to the end of day 10
+export const DAYS = 14;                // survive to the end of day 14
 export const START_LEVEL = -1.4;       // river sitting inside its banks
 const RISE = 10.6;                     // total rise before the surge
 const SURGE = 1.25;                    // the wall of water on the last night
+
+// Where the homestead's levee ring sits, and how low the inside drains to while
+// it holds. The drain level is under the pad, so a standing levee means a dry
+// yard rather than a shallower pond.
+export const LEVEE = { x: 0, z: 16, radius: 17.5, drain: 2.4 };
 
 const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
 const smooth = (v, a, b) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -30,6 +35,20 @@ export function floodAt(d){
 
 /** Peak of the flood, plus a little for chop. Beat this and you live. */
 export const SAFE_LINE = floodAt(DAYS) + 0.5;
+
+/**
+ * Water level at a spot, which is not the same as the open-water level once
+ * there is a levee. Inside a standing ring the yard drains; the moment the flood
+ * tops the ring it is the open level again, everywhere.
+ *
+ * The water shader runs this same rule per pixel — keep the two in step.
+ */
+export function levelAt(x, z, open, holds){
+  if (holds <= 0 || open > holds) return open;
+  const dx = x - LEVEE.x, dz = z - LEVEE.z;
+  if (dx * dx + dz * dz > LEVEE.radius * LEVEE.radius) return open;
+  return Math.min(open, LEVEE.drain);
+}
 
 /** Day (possibly fractional) at which a given altitude goes under. */
 export function floodsOnDay(y){
@@ -48,9 +67,19 @@ const VERT = `
   uniform float level;
   uniform float worldSize;
   uniform float chop;
+  uniform vec4 levee;          // centre x, centre z, radius, drain level
+  uniform float leveeHolds;    // 0 with no levee, and once the flood tops it
   varying vec3 vWorld;
   varying float vDepth;
   varying float vWave;
+
+  // Must match levelAt() in water.js — the shader draws the shoreline the
+  // player's feet are tested against.
+  float waterAt(vec2 p, float open){
+    if (leveeHolds <= 0.0 || open > leveeHolds) return open;
+    if (distance(p, levee.xy) > levee.z) return open;
+    return min(open, levee.w);
+  }
 
   // Four crossing swells. Enough to never read as a repeating pattern, cheap
   // enough to run per vertex on a phone.
@@ -67,7 +96,12 @@ const VERT = `
     vec4 wp = modelMatrix * vec4(p, 1.0);
 
     float ground = texture2D(hmap, wp.xz / worldSize + 0.5).r;
-    vDepth = level - ground;
+    float here = waterAt(wp.xz, level);
+    vDepth = here - ground;
+
+    // The plane is drawn at the open level, so anywhere the levee holds the
+    // water back has to be pushed down to where it actually sits.
+    p.y += here - level;
 
     // Calm at the shoreline, open chop out in the deep. Without this the waves
     // saw through the bank and the edge shimmers.
@@ -153,6 +187,7 @@ const FRAG = `
 export class Flood {
   constructor(scene){
     this.level = floodAt(0);
+    this.holds = 0;                    // how high the levee is holding, if at all
 
     const geo = new THREE.PlaneGeometry(320, 320, 200, 200);
     geo.rotateX(-Math.PI / 2);
@@ -168,6 +203,8 @@ export class Flood {
         worldSize:    { value: WORLD },
         time:         { value: 0 },
         level:        { value: this.level },
+        levee:        { value: new THREE.Vector4(LEVEE.x, LEVEE.z, LEVEE.radius, LEVEE.drain) },
+        leveeHolds:   { value: 0 },
         chop:         { value: 0.5 },
         rain:         { value: 0 },
         deepColor:    { value: new THREE.Color(0x143a4e) },
@@ -188,12 +225,24 @@ export class Flood {
     scene.add(this.mesh);
   }
 
+  /** Water level at a spot, allowing for the levee. */
+  levelAt(x, z){
+    return levelAt(x, z, this.level, this.holds);
+  }
+
+  /** True once the flood has climbed over the top of a finished levee. */
+  get overtopped(){
+    return this.holds > 0 && this.level > this.holds;
+  }
+
   /** Follow the camera so the fine tessellation is always where it's seen. */
-  update(dt, day, camera, weather){
+  update(dt, day, camera, weather, leveeHolds = 0){
     this.level = floodAt(day);
+    this.holds = leveeHolds;
     const u = this.material.uniforms;
     u.time.value += dt;
     u.level.value = this.level;
+    u.leveeHolds.value = leveeHolds;
 
     this.mesh.position.set(
       Math.round(camera.position.x / 1.6) * 1.6,
