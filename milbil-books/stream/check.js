@@ -61,12 +61,18 @@ if (has('--requests')){
       `https://api.github.com/repos/${REPO}/issues?state=open&per_page=100&sort=created&direction=asc`], { encoding: 'utf8' }));
   } catch (e){ console.log(`✗ GitHub couldn't be asked for the requests: ${String(e.message).split('\n')[0]}`); process.exit(1); }
   const made = new Set(comics.map(c => c.s?.request?.issue).filter(Boolean));
-  const asked = issues.filter(i => !i.pull_request && (i.title.startsWith(REQUEST) || i.labels?.some(l => l.name === 'book-request')));
+  const looksAsked = (i) => !i.pull_request && (i.title.startsWith(REQUEST) || i.labels?.some(l => l.name === 'book-request'));
+  // The repository is public, so anybody could open an issue: only the family's own
+  // requests count (the game's 📮 Post it is sent from the grown-up's own account).
+  const family = (i) => ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(i.author_association);
+  const asked = issues.filter(i => looksAsked(i) && family(i));
+  const strangers = issues.filter(i => looksAsked(i) && !family(i));
   const todo = asked.filter(i => !made.has(i.number));
   for (const i of todo) console.log(`#${i.number}  ${i.title.startsWith(REQUEST) ? i.title.slice(REQUEST.length) : i.title}   (asked ${i.created_at.slice(0, 10)})`);
   if (!todo.length) console.log('none — nobody is waiting for a book');
   const doneOpen = asked.filter(i => made.has(i.number));
   if (doneOpen.length) console.log(`(made already, but the issue is still open: ${doneOpen.map(i => `#${i.number}`).join(', ')})`);
+  if (strangers.length) console.log(`(left alone — not from the repository's owner or a collaborator: ${strangers.map(i => `#${i.number}`).join(', ')})`);
   process.exit(0);
 }
 
