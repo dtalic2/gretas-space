@@ -1,0 +1,110 @@
+{
+  "title": "Chomp and the Massive Water Slide",
+  "color": "#38b6ff",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["chomp", "sunny"],
+    "line": { "who": "chomp", "shouts": "Look at that slide!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "One very hot morning, the milbils went down to the pool.",
+          "cast": ["scoop", "chomp", "sunny"],
+          "lines": [
+            { "who": "scoop", "says": "My ice cream is melting already." },
+            { "who": "chomp", "says": "It's too hot to do anything." }
+          ]
+        },
+        {
+          "bg": "sky",
+          "cast": ["sunny", "chomp"],
+          "lines": [
+            { "who": "sunny", "says": "Then look up there!" },
+            { "who": "chomp", "shouts": "WOW!", "size": "big" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "It was the biggest water slide anybody had ever seen.",
+          "cast": ["petal", "chomp", "scoop"],
+          "lines": [
+            { "who": "petal", "says": "It goes all the way up." },
+            { "who": "scoop", "says": "And all the way down again." }
+          ]
+        },
+        {
+          "bg": "sky",
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "thinks": "That is very high." }]
+        },
+        {
+          "bg": "sky",
+          "cast": ["sunny"],
+          "lines": [{ "who": "sunny", "says": "I'll come with you!" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "Up and up and up the steps they went.",
+          "cast": ["sunny", "chomp"],
+          "lines": [
+            { "who": "sunny", "says": "Nearly there!" },
+            { "who": "chomp", "says": "I am not looking down." }
+          ]
+        },
+        {
+          "bg": "sky",
+          "cast": ["sunny", "chomp"],
+          "lines": [
+            { "who": "sunny", "says": "Ready?" },
+            { "who": "chomp", "says": "Ready." }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sky",
+          "cast": [{ "who": "chomp", "size": 1.55 }],
+          "caption": { "text": "Down and down and round and round.", "at": "bottom" },
+          "lines": [{ "who": "chomp", "shouts": "WHEEEEE!", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "cast": ["scoop", "chomp"],
+          "caption": { "text": "SPLASH!", "at": "free", "font": "blocky", "size": "big", "fill": "sky" },
+          "lines": [
+            { "who": "scoop", "says": "Are you all right?" },
+            { "who": "chomp", "says": "That was the best thing ever." }
+          ]
+        },
+        {
+          "bg": "sun",
+          "cast": ["petal", "chomp", "sunny"],
+          "caption": { "text": "So they went down again. Seventeen times.", "at": "bottom" },
+          "lines": [{ "who": "chomp", "shouts": "AGAIN!", "size": "big" }]
+        }
+      ]
+    }
+  ]
+}

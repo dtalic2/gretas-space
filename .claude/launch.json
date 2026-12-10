@@ -20,22 +20,94 @@
       "port": 8124
     },
     {
-      "name": "meadowvale",
+      "name": "3x3-runner",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "meadowvale-3d/serve.py",
+        "3x3-runner-3d/serve.py",
+        "8125"
+      ],
+      "port": 8125
+    },
+    {
+      "name": "milbil-garden",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "milbil-garden/serve.py",
         "8126"
       ],
       "port": 8126
     },
     {
-      "name": "snake-runner",
+      "name": "milbil-go",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "snake-runner-3d/serve.py",
+        "milbil-go/serve.py",
         "8127"
       ],
       "port": 8127
+    },
+    {
+      "name": "milbil-cafe",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "milbil-cafe/serve.py",
+        "8128"
+      ],
+      "port": 8128
+    },
+    {
+      "name": "milbil-cooking",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "milbil-cooking/serve.py",
+        "8129"
+      ],
+      "port": 8129
+    },
+    {
+      "name": "milbil-io",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "milbil-io/serve.py",
+        "8130"
+      ],
+      "port": 8130
+    },
+    {
+      "name": "mom-soundscape",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "mom-soundscape/serve.py",
+        "8131"
+      ],
+      "port": 8131
+    },
+    {
+      "name": "ningy-ningy-canteen",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "ningy-ningy-canteen/serve.py",
+        "8133"
+      ],
+      "port": 8133
+    },
+    {
+      "name": "milmaths",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "milmaths/serve.py",
+        "8134"
+      ],
+      "port": 8134
+    },
+    {
+      "name": "milbil-books",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "milbil-books/serve.py",
+        "8135"
+      ],
+      "port": 8135
     },
     {
       "name": "egg-heist",
@@ -47,13 +119,13 @@
       "port": 8136
     },
     {
-      "name": "point-keeper",
+      "name": "meadowvale",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "point-keeper/serve.py",
-        "8140"
+        "meadowvale-3d/serve.py",
+        "8137"
       ],
-      "port": 8140
+      "port": 8137
     },
     {
       "name": "nest-raiders",
@@ -63,6 +135,24 @@
         "8138"
       ],
       "port": 8138
+    },
+    {
+      "name": "snake-runner",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "snake-runner-3d/serve.py",
+        "8139"
+      ],
+      "port": 8139
+    },
+    {
+      "name": "point-keeper",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "point-keeper/serve.py",
+        "8140"
+      ],
+      "port": 8140
     },
     {
       "name": "alien",
