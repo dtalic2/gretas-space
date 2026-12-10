@@ -62,6 +62,7 @@ a few days ahead and wait.
 | `color` | The cover's colour: `#7b5cff` purple, `#ff5fa2` pink, `#38b6ff` blue, `#2fc4a0` teal, `#ffc531` yellow, `#ff8a3c` orange, `#e5484d` red, `#4cbb4a` green, `#2b2a5e` midnight, `#ff9ecf` candy. |
 | `titleFont` | The title's text style (see below). Bubbly if there's none. |
 | `author` | Who it's by. "the Milbils" if there's none — leave it out. |
+| `request` | The code of the 📮 request this comic answers, like `"R-7F3K"`. Leave it out unless somebody asked for this one. |
 | `cover` | `cast`: one to four milbils on the cover (two or three looks best). `line`: one thing one of them says, if you like. |
 | `pages` | Three to five pages. |
 
@@ -137,6 +138,29 @@ And everybody from the other milbil games, going by how they look:
 
 Keep everybody the same from one comic to the next: once Snooze is sleepy,
 Snooze stays sleepy.
+
+## Comics somebody asked for
+
+**📮 Requests** in Milbil Books is where Greta asks for a comic of her own —
+"a comic about Chomp and a massive water slide". A request arrives as a few
+lines of words with a code at the end, `R-7F3K`, and it may say who should be in
+it and what sort of story it is. They turn up however they were sent: an issue
+on the repository, a message passed on, or words pasted into a session.
+
+Make it the way you would any other comic, but:
+
+- **Do what was asked.** The thing she asked for is the story — the water slide
+  really is massive and Chomp really does go down it. Anybody she named is in
+  it, and if she picked a sort of story, that's the sort it is.
+- **Put the code in the script**: `"request": "R-7F3K"`, beside `title`. It
+  goes into `index.json`, and then the request says ✅ Made! back in the app and
+  opens the comic. Without it she never finds out it was made.
+- **It's still a day's comic**: the same shape, the same checks, out on the day
+  it's dated. Put it on the first day that hasn't got one yet
+  (`check.js --due`), so it comes out soon rather than waiting a week.
+- Everything under *What makes a good one* still holds. If what was asked for
+  can't be done kindly — somebody real, something scary — make the nearest
+  thing that can, and keep the code on it.
 
 ## What makes a good one
 

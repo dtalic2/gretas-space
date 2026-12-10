@@ -9,7 +9,8 @@ shelf in the **Library** — where **🔊 Read Aloud** reads it to you, and you 
 open it up and **✏️ Edit** it again whenever you like. Record yourself reading
 it with **🎙️ Soundtrack**, and it's in **🎧 Soundtracks** to listen to when
 there isn't time to read. And every day there's a new comic, made by the
-milbils, in the **📰 Stream**.
+milbils, in the **📰 Stream** — or ask them for one of your own in
+**📮 Requests**.
 
 **▶ Play it: https://dtalic2.github.io/gretas-space/milbil-books/**
 
@@ -21,13 +22,14 @@ python3 milbil-books/serve.py      # http://localhost:8135
 
 ---
 
-## Four tabs
+## Five tabs
 
 | | | |
 | --- | --- | --- |
 | ✏️ | **Create** | Start a new book, or carry on with one you're making. |
 | 📚 | **Library** | Every finished book, on a shelf. Tap one to read it, 🔊 Read Aloud to have it read to you, ✏️ Edit to change it. |
 | 📰 | **Stream** | A new comic every day, made by the milbils. Read it, have it read to you, or make your own copy to change. |
+| 📮 | **Requests** | Ask the milbils to make a comic about anything you like. |
 | 🎧 | **Soundtracks** | Every book somebody has recorded themselves reading, to listen to — or 📖 read along, with the pages turning by themselves. |
 
 ## Making a book
@@ -332,6 +334,44 @@ what makes a good one, and the checks every comic has to pass before it goes
 out. The comics come over the internet, so the Stream says so if it can't
 reach them.
 
+## 📮 Requests
+
+The Stream decides what it makes. **📮 Requests** is where you ask for
+something in particular — *Chomp and a massive water slide* — and it comes out
+in the Stream like any other comic.
+
+A request is three things, and only the first is needed:
+
+| | |
+| --- | --- |
+| **What it's about** | Anything at all, in your own words. 🎲 thinks of something if you're stuck. |
+| **Who's in it** | Up to four milbils, from the same cast as your own books. Leave it and the milbils choose. |
+| **What sort of story** | A mix-up, a mystery, a race, a party, making something, a day out, a silly invention, a game, a wish, the weather, a show, an adventure — or nothing, and it's up to them. |
+
+**📮 Ask the milbils** puts it in the list underneath, with a code of its own
+like `R-7F3K`, and offers to send it.
+
+### Getting it to the milbils
+
+Nothing is sent anywhere by itself: a request sits on the device until somebody
+passes it on, and **📤 Send it** is how. It uses the tablet's own share — a
+message, an email, whatever is on there — and where there isn't one it copies
+the words so they can be pasted anywhere. Either way it's a few lines saying
+what the comic should be about, who's in it, what sort of story, and the code.
+Grown-ups can also put it straight on GitHub, in
+[the repository's issues](https://github.com/dtalic2/gretas-space/issues).
+
+### ✅ Made!
+
+Whoever writes the comic puts the request's code in its script
+(`"request": "R-7F3K"` — see [`stream/README.md`](stream/README.md)). The code
+comes down with the rest of the Stream, so on the day the comic comes out the
+request turns green, says **✅ Made!**, and the button on it opens the comic.
+A pink dot on the 📮 tab means something you asked for has turned up.
+
+Requests are kept in localStorage under `milbil-books-requests-v1`, newest
+first, up to sixty of them.
+
 ## 💾 Keeping the books safe
 
 The books are kept by the browser, on the device — nothing is sent anywhere —
@@ -429,6 +469,7 @@ milbil-books/
     ├── bubbles.js       measuring words, and drawing the bubbles and captions
     ├── sizing.js        how big words come out, and how big they may get
     ├── stream.js        📰 the Stream: putting a day's comic together, and checking it
+    ├── requests.js      📮 asking for a comic: the list, the codes, the words to send
     ├── styles.js        the nine text styles, and loading their fonts
     ├── ink.js           pen, glow pen and rubber
     ├── view.js          drawing a page, at any size
@@ -442,7 +483,7 @@ milbil-books/
     ├── store.js         where books (and soundtracks) are kept, and finding them again
     ├── backup.js        💾 Save a copy and 📂 Bring books back
     ├── ui.js            sheets, cards, toasts, sound, confetti
-    └── main.js          the four tabs, new books, Done
+    └── main.js          the five tabs, new books, Done
 ```
 
 **One page, every size.** A page is 1200 × 1600 units and everything on it is
@@ -460,7 +501,8 @@ are in a second database, `milbil-books-sounds`, so saving a book (every few
 seconds while you make it) never carries the sound along with it. A bubble just
 says which recording is its own; a recording nothing uses any more is cleared
 away a day later (not straight away, in case ↩️ Undo wants it back). Your name, the sound, your pen and the
-last text styles you picked are in localStorage under `milbil-books-v1`.
+last text styles you picked are in localStorage under `milbil-books-v1`, and
+what you've asked for in 📮 Requests under `milbil-books-requests-v1`.
 
 ### Checking it
 
