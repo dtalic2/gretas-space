@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="seg" cx="38%" cy="32%">
+      <stop offset="0" stop-color="#86efac"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </radialGradient>
+    <radialGradient id="berry" cx="35%" cy="32%">
+      <stop offset="0" stop-color="#fca5a5"/>
+      <stop offset="1" stop-color="#dc2626"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="108" fill="#0a0a12"/>
+
+  <!-- legs -->
+  <g stroke="#15803d" stroke-width="12" stroke-linecap="round" fill="none">
+    <path d="M118 318q-14 34-34 44M118 318q14 34 30 50M188 300q-10 38-30 52M188 300q14 36 34 46M258 300q-10 38-30 52M258 300q14 36 34 46"/>
+    <path d="M118 238q-14-34-34-44M118 238q14-34 30-50M188 220q-10-38-30-52M188 220q14-36 34-46M258 220q-10-38-30-52M258 220q14-36 34-46"/>
+  </g>
+
+  <!-- body beads, tail to head -->
+  <circle cx="118" cy="278" r="44" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
+  <circle cx="188" cy="260" r="50" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
+  <circle cx="258" cy="260" r="50" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
+
+  <!-- bill -->
+  <ellipse cx="392" cy="262" rx="58" ry="46" fill="#fb923c" stroke="#9a3412" stroke-width="6"/>
+  <circle cx="414" cy="248" r="6" fill="#7c2d12"/>
+  <circle cx="414" cy="276" r="6" fill="#7c2d12"/>
+
+  <!-- head -->
+  <circle cx="330" cy="256" r="62" fill="url(#seg)" stroke="#14532d" stroke-width="6"/>
+
+  <!-- antennae -->
+  <g stroke="#166534" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M308 204q-6-60 40-88"/>
+    <path d="M342 202q20-56 74-64"/>
+  </g>
+  <circle cx="348" cy="116" r="14" fill="#fb923c"/>
+  <circle cx="416" cy="138" r="14" fill="#fb923c"/>
+
+  <!-- eyes -->
+  <circle cx="318" cy="234" r="22" fill="#fff"/>
+  <circle cx="352" cy="236" r="22" fill="#fff"/>
+  <circle cx="324" cy="236" r="11" fill="#111"/>
+  <circle cx="358" cy="238" r="11" fill="#111"/>
+  <circle cx="320" cy="230" r="4" fill="#fff"/>
+  <circle cx="354" cy="232" r="4" fill="#fff"/>
+  <circle cx="300" cy="280" r="10" fill="#f472b6" opacity=".55"/>
+
+  <!-- berry -->
+  <circle cx="400" cy="408" r="38" fill="url(#berry)"/>
+  <path d="M400 372l6-22" stroke="#65a30d" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="424" cy="358" rx="20" ry="9" transform="rotate(-25 424 358)" fill="#4ade80"/>
+</svg>

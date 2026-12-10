@@ -72,6 +72,15 @@
         "8142"
       ],
       "port": 8142
+    },
+    {
+      "name": "millbill",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "millbill/serve.py",
+        "8146"
+      ],
+      "port": 8146
     }
   ]
 }
