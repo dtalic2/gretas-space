@@ -5,6 +5,11 @@
 // captions — and stream/index.json lists them all (stream/check.js writes it).
 // stream/README.md says how to write one.
 //
+// 📮 Somebody can also ask for a book about anything they like: the request
+// goes to GitHub as an issue, and the book comes out in the Stream too, as
+// stream/comics/<date>-<name>.json, with a `request` saying what was asked
+// for. A comic's id is its file's name, so a day can have more than one.
+//
 // This turns a script into a real book, laid out the way the editor lays out
 // a book somebody makes: milbils stood in their panels, bubbles as close as
 // they'll go to just above the speaker's head, captions along the edges. It is
@@ -26,6 +31,8 @@ import { linesFor, readingOrder } from './aloud.js';
 
 export const STREAM = 'stream/';           // next to index.html
 export const AUTHOR = 'the Milbils';       // who a comic is by, unless its script says
+export const REPO = 'dtalic2/gretas-space';            // where 📮 requests are posted, as issues
+export const REQUEST = '📮 Book request: ';            // ...each one's title starts with this
 
 const SIZES = { small: TEXT_SIZE.s, middle: TEXT_SIZE.m, big: TEXT_SIZE.l, huge: 96 };
 const KIND = { says: 'say', thinks: 'think', shouts: 'shout' };
@@ -36,6 +43,13 @@ const pad = (n) => String(n).padStart(2, '0');
 export const today = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+/** A comic's id, its file's name: its date, and a name after it if it isn't the day's own comic. */
+export const isId = (s) => typeof s === 'string' && s.length <= 60 && /^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)*$/.test(s);
+
+/** Requests compared the way a person would: never mind capitals, spaces and punctuation. */
+const plain = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const sameRequest = (a, b) => !!plain(a) && plain(a) === plain(b);
 
 /** "Today", "Yesterday", or "Monday 24 November". */
 export function dayName(date, now = today()){
@@ -48,25 +62,31 @@ export function dayName(date, now = today()){
 
 // ---------------------------------------------------------------- loading
 
-/** Every comic there is, newest first — including ones that aren't out yet. */
+/**
+ * Every comic there is, newest first — including ones that aren't out yet. On
+ * the same day, a book somebody asked for comes before the day's own comic.
+ */
 export async function loadIndex(){
   const r = await fetch(`${STREAM}index.json`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`index ${r.status}`);
   const data = await r.json();
   return (Array.isArray(data?.comics) ? data.comics : [])
-    .filter(c => c && isDate(c.date) && typeof c.title === 'string')
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .filter(c => c && typeof c.title === 'string')
+    .map(c => ({ ...c, id: c.id ?? c.date }))
+    .filter(c => isId(c.id) && isDate(c.date) && c.id.startsWith(c.date))
+    .sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1)
+      : !!b.request - !!a.request || (a.id < b.id ? -1 : 1)));
 }
 
 /** The comics that are out: everything up to and including today. */
 export const outNow = (list, day = today()) => list.filter(c => c.date <= day);
 
-/** One comic, put together and ready to read. */
-export async function loadComic(date){
-  if (!isDate(date)) throw new Error('bad date');
-  const r = await fetch(`${STREAM}comics/${date}.json`, { cache: 'no-cache' });
+/** One comic, by its id, put together and ready to read. */
+export async function loadComic(id){
+  if (!isId(id)) throw new Error('bad id');
+  const r = await fetch(`${STREAM}comics/${id}.json`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`comic ${r.status}`);
-  return buildComic(await r.json(), date);
+  return buildComic(await r.json(), id);
 }
 
 /**
@@ -76,7 +96,7 @@ export async function loadComic(date){
 export async function buildCover(entry){
   const say = () => {};
   await fontsReady({ titleFont: entry.titleFont, cover: entry.cover });
-  return { ...bookShell(entry, entry.date, say), cover: coverPage(entry.cover, say), pages: [], count: Number(entry.pages) || 0 };
+  return { ...bookShell(entry, entry.id ?? entry.date, say), cover: coverPage(entry.cover, say), pages: [], count: Number(entry.pages) || 0 };
 }
 
 /** Your own copy of a comic, to change: a draft, with new ids all through. */
@@ -85,6 +105,7 @@ export function ownCopy(src){
   b.id = 'b' + uid();
   delete b.stream;
   delete b.count;
+  delete b.request;
   b.status = 'draft';
   b.created = b.updated = Date.now();
   b.finished = null;
@@ -105,15 +126,15 @@ export function ownCopy(src){
 /**
  * Turn a comic's script into a book. Anything the script gets wrong is put
  * right as well as it can be (an unknown milbil is left out, say), and noted
- * in `problems` for stream/check.js to report.
+ * in `problems` for stream/check.js to report. `id` is the comic's file's name.
  */
-export async function buildComic(script, date, problems = []){
+export async function buildComic(script, id, problems = []){
   const say = (level, where, msg) => problems.push({ level, where, msg });
   const s = script && typeof script === 'object' ? script : {};
   if (!script || typeof script !== 'object') say('error', 'comic', 'the comic is not a JSON object');
   await fontsReady(s);
 
-  const book = { ...bookShell(s, date, say), cover: coverPage(s.cover, say), pages: [] };
+  const book = { ...bookShell(s, id, say), cover: coverPage(s.cover, say), pages: [] };
   const pages = Array.isArray(s.pages) ? s.pages : [];
   if (!pages.length) say('error', 'comic', 'it has no pages');
   if (pages.length > 8) say('warning', 'comic', `${pages.length} pages is a lot — 3 to 5 is about right`);
@@ -121,7 +142,8 @@ export async function buildComic(script, date, problems = []){
   return book;
 }
 
-function bookShell(s, date, say){
+function bookShell(s, id, say){
+  const date = String(id).slice(0, 10);
   let title = String(s.title ?? '').trim();
   if (!title){ say('error', 'comic', 'it has no title'); title = 'A Milbil Comic'; }
   if (title.length > 60){ say('error', 'comic', 'the title is longer than 60 letters'); title = title.slice(0, 60); }
@@ -129,13 +151,21 @@ function bookShell(s, date, say){
   if (s.color != null && color !== s.color) say('warning', 'cover', `"${s.color}" isn't a colour like "#ff8a3c"`);
   const when = new Date(`${date}T08:00:00`).getTime() || Date.now();
   const book = {
-    id: `stream-${date}`, v: 1, stream: date, title,
+    id: `stream-${id}`, v: 1, stream: id, title,
     author: String(s.author ?? AUTHOR).trim().slice(0, 30), color,
     status: 'done', created: when, updated: when, finished: when,
   };
   if (s.titleFont != null){
     if (isStyle(s.titleFont)) book.titleFont = s.titleFont;
     else say('warning', 'cover', `there's no text style called "${s.titleFont}"`);
+  }
+  // 📮 what somebody asked for, if this is a book they asked for
+  if (s.request != null){
+    const text = String(s.request?.text ?? '').trim();
+    if (!text || text.length > 200) say('error', 'request', 'a request needs its "text": what was asked for, exactly as it was asked, 200 letters at most');
+    else book.request = { text };
+    if (s.request?.issue != null && !(Number.isInteger(s.request.issue) && s.request.issue > 0)) say('error', 'request', '"issue" is the number of the GitHub issue it was asked for in');
+    if (String(id).length === 10) say('warning', 'request', `a requested book goes in its own file, like comics/${date}-water-slide.json, so the day still has its own comic`);
   }
   return book;
 }

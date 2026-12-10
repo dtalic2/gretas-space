@@ -1,0 +1,101 @@
+{
+  "title": "Chomp and the Big Water Slide",
+  "color": "#38b6ff",
+  "titleFont": "bubbly",
+  "request": { "text": "Chomp and a big water slide" },
+  "cover": {
+    "cast": ["puddle", "chomp"],
+    "line": { "who": "chomp", "shouts": "WHEEE!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "It was a very hot day in Milbil Town.",
+          "cast": ["chomp", "sunny"],
+          "lines": [
+            { "who": "chomp", "says": "I'm so hot. I'm MELTING!" },
+            { "who": "sunny", "says": "Let's go to the water park!" }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "At the water park, there was a brand new slide.",
+          "cast": ["puddle"],
+          "lines": [{ "who": "puddle", "says": "It's the BIGGEST water slide in the world!" }]
+        }
+      ]
+    },
+    {
+      "layout": "cols2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "It went up…",
+          "cast": [{ "who": "chomp", "size": 0.6 }],
+          "lines": [{ "who": "chomp", "thinks": "That's very, very high…" }]
+        },
+        {
+          "bg": "sky",
+          "caption": "…and up, and UP.",
+          "cast": [{ "who": "puddle", "size": 0.6 }],
+          "lines": [{ "who": "puddle", "says": "Come on, Chomp! It's fun!" }]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "At the very top, Chomp looked down.",
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "says": "I'm not scared. I'm just… thinking." }]
+        },
+        {
+          "bg": "sky",
+          "cast": ["puddle"],
+          "lines": [{ "who": "puddle", "says": "Sit down and hold on tight!" }]
+        },
+        {
+          "bg": "sky",
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "shouts": "Here I go!" }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Down went Chomp — round and round and round…",
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "shouts": "WHEEEEE!", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": { "text": "SPLASH!", "at": "top", "size": "huge", "font": "blocky", "fill": "sky" },
+          "cast": ["sunny", "puddle"],
+          "lines": [
+            { "who": "sunny", "says": "Chomp made a GIANT wave!" },
+            { "who": "puddle", "says": "Now everybody is wet!" }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": { "text": "So they went again. Twenty-seven times.", "at": "bottom" },
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "says": "Can we go again? And again? And AGAIN?" }]
+        }
+      ]
+    }
+  ]
+}

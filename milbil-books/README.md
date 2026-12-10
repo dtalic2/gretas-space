@@ -320,6 +320,16 @@ everybody's voices, The End at the end — but they aren't yours to change or
 throw away, so instead of ✏️ Edit there's **✏️ Make my own copy**: it puts a copy
 in Create as a book of your own, to change however you like.
 
+**📮 Ask for a book.** Under today's comic there's a box to write what you'd like
+a book about — anything at all: "Chomp and a big water slide". **📮 Post it**
+opens GitHub with your letter written out as a request in this game's own
+repository, and a grown-up taps **Submit new issue** to send it. The milbils
+make the book — with the game's own comic maker, just like every comic in the
+Stream — and it comes out in the Stream, usually by the next day, saying what
+it was asked for. **Your letters** lists what you've asked for from that
+device, and says **📬 It's here — read it!** when each one has come; a book
+you asked for comes out at the top as **📬 Your book is here!**
+
 Each comic is a short script in [`stream/comics/`](stream/), named after the
 day it comes out. The game puts it together on the device reading it, exactly
 the way the editor lays out a book you make: milbils spread out in their panels,
@@ -417,7 +427,7 @@ milbil-books/
 ├── art/                 Greta's drawings: Chomp, Petal, Sunny, Hattie, Scoop
 ├── fonts/               the text styles' fonts, each with its licence
 ├── css/style.css
-├── stream/              📰 the Stream: a comic a day — see stream/README.md
+├── stream/              📰 the Stream: a comic a day, and 📮 books people ask for — see stream/README.md
 │   ├── comics/          one script each, named after the day it comes out
 │   ├── index.json       the list of them (written by check.js)
 │   └── check.js         checks a comic, draws its pages, writes index.json

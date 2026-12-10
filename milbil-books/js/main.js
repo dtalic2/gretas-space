@@ -153,7 +153,12 @@ function paintLibrary(){
 // ----------------------------------------------------------------- stream ---
 
 let streamList = null;            // every comic in the Stream, once it's been fetched
-const streamBooks = new Map();    // comics put together already, by date
+const streamBooks = new Map();    // comics put together already, by id
+
+/** A book asked for in a 📮 letter from this device: has it come out yet? */
+const arrived = (letter) => stream.outNow(streamList || []).find(c => c.request && stream.sameRequest(c.request.text, letter.text)) || null;
+/** Was this comic asked for from this device? */
+const askedHere = (c) => !!c.request && settings.letters.some(l => stream.sameRequest(l.text, c.request.text));
 
 async function paintStream(){
   if (!streamList) view.innerHTML = '<p class="finding">📰 Getting the comics…</p>';
@@ -181,46 +186,53 @@ async function paintStream(){
         <div class="empty-pic">${castHTML('chomp')}</div>
         <h2>The first comic is nearly ready</h2>
         <p>A new comic comes out here every day, made by the milbils. Come back tomorrow!</p>
-      </section>`;
+      </section>
+      ${askHTML()}`;
     return;
   }
   const read = new Set(settings.streamRead);
-  const isNew = (c) => (read.has(c.date) ? '' : ' unread');
-  const newTag = (c) => (read.has(c.date) ? '' : '<span class="st-new">NEW</span>');
+  const isNew = (c) => (read.has(c.id) ? '' : ' unread');
+  const newTag = (c) => (read.has(c.id) ? '' : '<span class="st-new">NEW</span>');
+  const asked = (c) => (c.request ? `<small class="st-asked">📬 ${askedHere(c) ? 'You asked for' : 'Asked for'}: “${esc(c.request.text)}”</small>` : '');
   const [top, ...rest] = out;
+  const when = stream.dayName(top.date, day);
+  const label = askedHere(top) ? '📬 Your book is here!'
+    : top.date === day ? (top.request ? '✨ New today' : "✨ Today's comic")
+    : when === 'Yesterday' ? "Yesterday's comic" : `The newest comic · ${esc(when)}`;
   view.innerHTML = `
     <section class="lib-top">
       <h2>📰 The Stream</h2>
       <p>A new comic every day, made by the milbils. Tap one to read it.</p>
     </section>
-    <article class="st-today card${isNew(top)}" data-day="${top.date}">
-      <button type="button" class="book-open" data-act="stream-read" data-date="${top.date}" aria-label="Read ${esc(top.title)}">
-        <span class="book-cover" data-stream-cover="${top.date}"></span>${newTag(top)}
+    <article class="st-today card${isNew(top)}" data-day="${top.id}">
+      <button type="button" class="book-open" data-act="stream-read" data-id="${top.id}" aria-label="Read ${esc(top.title)}">
+        <span class="book-cover" data-stream-cover="${top.id}"></span>${newTag(top)}
       </button>
       <div class="st-txt">
-        <small class="st-day">${top.date === day ? "✨ Today's comic"
-          : stream.dayName(top.date, day) === 'Yesterday' ? "Yesterday's comic" : `The newest comic · ${esc(stream.dayName(top.date, day))}`}</small>
+        <small class="st-day">${label}</small>
         <b>${esc(top.title)}</b>
         <small>by ${esc(top.author || stream.AUTHOR)} · ${plural(Number(top.pages) || 0, 'page')}</small>
+        ${asked(top)}
         <span class="st-btns">
-          <button type="button" class="btn go" data-act="stream-read" data-date="${top.date}">📖 Read it</button>
-          ${canSpeak() ? `<button type="button" class="btn ghost" data-act="stream-aloud" data-date="${top.date}">🔊 Read Aloud</button>` : ''}
+          <button type="button" class="btn go" data-act="stream-read" data-id="${top.id}">📖 Read it</button>
+          ${canSpeak() ? `<button type="button" class="btn ghost" data-act="stream-aloud" data-id="${top.id}">🔊 Read Aloud</button>` : ''}
         </span>
       </div>
     </article>
+    ${askHTML()}
     ${rest.length ? `<h3 class="list-h">Earlier</h3>
     <div class="shelf">${rest.map(c => `
-      <div class="book${isNew(c)}" data-day="${c.date}">
-        <button type="button" class="book-open" data-act="stream-read" data-date="${c.date}" aria-label="Read ${esc(c.title)}">
-          <span class="book-cover" data-stream-cover="${c.date}"></span>${newTag(c)}
+      <div class="book${isNew(c)}" data-day="${c.id}">
+        <button type="button" class="book-open" data-act="stream-read" data-id="${c.id}" aria-label="Read ${esc(c.title)}">
+          <span class="book-cover" data-stream-cover="${c.id}"></span>${newTag(c)}
         </button>
         <span class="book-txt"><b>${esc(c.title)}</b>
-          <small>${esc(stream.dayName(c.date, day))} · ${plural(Number(c.pages) || 0, 'page')}</small></span>
-        ${canSpeak() ? `<span class="book-btns"><button type="button" class="book-act" data-act="stream-aloud" data-date="${c.date}">🔊 Read Aloud</button></span>` : ''}
+          <small>${esc(stream.dayName(c.date, day))} · ${plural(Number(c.pages) || 0, 'page')}</small>${asked(c)}</span>
+        ${canSpeak() ? `<span class="book-btns"><button type="button" class="book-act" data-act="stream-aloud" data-id="${c.id}">🔊 Read Aloud</button></span>` : ''}
       </div>`).join('')}</div>` : ''}`;
   // the covers, put together from the index one at a time
   for (const c of out){
-    const host = $(`[data-stream-cover="${c.date}"]`, view);
+    const host = $(`[data-stream-cover="${c.id}"]`, view);
     if (!host) continue;
     let b;
     try { b = await stream.buildCover(c); } catch { continue; }
@@ -229,9 +241,9 @@ async function paintStream(){
   }
 }
 
-/** A dot on 📰 Stream when its newest comic hasn't been read yet. */
+/** A dot on 📰 Stream when there's a comic from the newest day that hasn't been read yet. */
 function markStream(out = stream.outNow(streamList || [])){
-  const unread = !!out[0] && !settings.streamRead.includes(out[0].date);
+  const unread = out.filter(c => c.date === out[0]?.date).some(c => !settings.streamRead.includes(c.id));
   $('#tabbar .tab[data-tab="stream"]')?.classList.toggle('dot', unread);
 }
 
@@ -239,25 +251,123 @@ function markStream(out = stream.outNow(streamList || [])){
 async function checkStream(){
   try { streamList = await stream.loadIndex(); } catch { return; }
   markStream();
-  if (settings.tab === 'stream' && !reader.isOpen && !editor.isOpen) paint();
+  if (settings.tab === 'stream' && !reader.isOpen && !editor.isOpen && !document.querySelector('.card-wrap.show')
+    && !(document.activeElement?.matches?.('.st-ask-text') && document.activeElement.value)) paint();
 }
 
-async function openStreamComic(date, { aloud = false } = {}){
+async function openStreamComic(id, { aloud = false } = {}){
   if (aloud) wake();                  // from the tap, so the device will let it talk
-  let book = streamBooks.get(date);
+  let book = streamBooks.get(id);
   if (!book){
-    try { book = await stream.loadComic(date); }
+    try { book = await stream.loadComic(id); }
     catch { toast("📰 That comic wouldn't open. Check the internet, and try again."); sfx('nope'); return; }
-    streamBooks.set(date, book);
+    streamBooks.set(id, book);
   }
-  if (!settings.streamRead.includes(date)){
-    settings.streamRead = [...settings.streamRead, date].slice(-200);
+  if (!settings.streamRead.includes(id)){
+    settings.streamRead = [...settings.streamRead, id].slice(-200);
     saveSettings();
   }
-  for (const el of $$(`[data-day="${date}"]`, view)){ el.classList.remove('unread'); el.querySelector('.st-new')?.remove(); }
+  for (const el of $$(`[data-day="${id}"]`, view)){ el.classList.remove('unread'); el.querySelector('.st-new')?.remove(); }
   markStream();
   openReader(book);
   if (aloud) reader.startReading();
+}
+
+// ----------------------------------------------------------- 📮 requests ---
+//
+// Anybody can ask the milbils for a book about anything. A request is a
+// letter: it goes to GitHub as an issue in the game's own repository (a
+// grown-up taps Submit), the milbils' daily job makes the book with the game's
+// own comic maker (see stream/README.md), and it comes out in the Stream with
+// what was asked for on it. The letters posted from this device are kept, so
+// each one says when its book has come.
+
+const IDEAS = [
+  'Chomp and a big water slide', 'Petal goes to the moon', 'A birthday party for Snooze',
+  'Scoop opens an ice cream shop', 'A hat that can talk', 'Sunny and the lost rainbow',
+  "Boo's first sleepover", "Wizzle's spell goes wrong", 'A treasure hunt at the beach',
+  'The milbils build a rocket', 'A dragon who is scared of the dark', 'The biggest cake in Milbil Town',
+];
+
+/** 📮 Ask for a book: the box to write in, and the letters already posted from this device. */
+function askHTML(){
+  const letters = [...settings.letters].reverse().slice(0, 6);
+  return `
+    <section class="st-ask card">
+      <h3>📮 Ask for a book</h3>
+      <p>What should the milbils make a book about? Anything you like!</p>
+      <textarea class="in st-ask-text" maxlength="160" rows="2" placeholder="${esc(IDEAS[0])}" aria-label="What the book should be about"></textarea>
+      <span class="st-btns">
+        <button type="button" class="btn go" data-act="ask-post">📮 Post it</button>
+        <button type="button" class="btn ghost" data-act="ask-idea">🎲 An idea</button>
+      </span>
+      ${letters.length ? `<h4>Your letters</h4><ul class="st-letters">${letters.map(l => {
+        const c = arrived(l);
+        return `<li${c ? ' class="here"' : ''}><span class="st-l-txt">“${esc(l.text)}”</span>
+          ${c ? `<button type="button" class="st-l-here" data-act="stream-read" data-id="${c.id}">📬 It's here — read it!</button>`
+              : `<small>📮 Posted ${esc(postedOn(l.at))} · on its way</small>`}
+          <button type="button" class="st-l-x" data-act="letter-x" data-id="${l.id}" aria-label="Take it off the list" title="Take it off the list">✕</button></li>`;
+      }).join('')}</ul>` : ''}
+    </section>`;
+}
+
+function postedOn(at){
+  const d = new Date(at);
+  const day = stream.today(d);
+  const name = stream.dayName(day);
+  return name === 'Today' ? 'today' : name === 'Yesterday' ? 'yesterday'
+    : `on ${d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+}
+
+/** The page on GitHub for posting a request, with it already written in. */
+function requestURL(text){
+  const on = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+  const body = [
+    `**What the book should be about:** ${text}`,
+    '',
+    `Asked for in [Milbil Books](https://dtalic2.github.io/gretas-space/milbil-books/) on ${on}. `
+      + "The milbils will make it, and it'll come out in the 📰 Stream — see milbil-books/stream/README.md.",
+  ].join('\n');
+  const q = { title: `${stream.REQUEST}${text}`, body, labels: 'book-request' };
+  return `https://github.com/${stream.REPO}/issues/new?${Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
+}
+
+async function askForBook(){
+  const ta = $('.st-ask-text', view);
+  const text = (ta?.value || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  if (text.length < 3){ toast('📮 Write what the book should be about first.'); sfx('nope'); ta?.focus(); return; }
+  sfx('pick');
+  const out = await card(`
+    <h3>📮 Ready to post!</h3>
+    <p class="st-letter">“${esc(text)}”</p>
+    <p>Letters to the milbils go through GitHub. <b>A grown-up</b> taps the button below, then
+      <b>Submit new issue</b> on GitHub to send it.</p>
+    <p class="muted">The book comes out here in the 📰 Stream, usually by the next day.</p>
+    <a class="btn go big st-post" href="${esc(requestURL(text))}" target="_blank" rel="noopener">📮 Post it on GitHub</a>`,
+  [{ label: 'Not now', cls: 'ghost', value: null }],
+  { cls: 'st-post-card', onOpen: (wrap, done) => wrap.querySelector('.st-post').addEventListener('click', () => done('posted')) });
+  if (out !== 'posted') return;
+  settings.letters = [...settings.letters, { id: Math.random().toString(36).slice(2, 9), text, at: Date.now() }].slice(-50);
+  saveSettings();
+  if (settings.tab === 'stream') paint();
+  sfx('cheer');
+  toast('📮 Posted! The milbils will make your book — look out for it here in the Stream.', { ms: 6000 });
+}
+
+function askIdea(){
+  const ta = $('.st-ask-text', view);
+  if (!ta) return;
+  const now = ta.value.trim();
+  const pool = IDEAS.filter(i => i !== now);
+  ta.value = pool[Math.floor(Math.random() * pool.length)];
+  ta.focus();
+  sfx('pick');
+}
+
+function dropLetter(id){
+  settings.letters = settings.letters.filter(l => l.id !== id);
+  saveSettings();
+  paint();
 }
 
 /** ✏️ Make my own copy: a comic from the Stream, as a book of your own to change. */
@@ -372,9 +482,12 @@ view.addEventListener('click', (e) => {
     case 'play': if (book?.track) playTune(book); break;
     case 'along': if (book?.track){ openReader(book); reader.listen(); } break;
     case 'rerecord': if (book){ tunes.pause(); sheet.close(); studio.open(book); } break;
-    case 'stream-read': openStreamComic(b.dataset.date); break;
-    case 'stream-aloud': openStreamComic(b.dataset.date, { aloud: true }); break;
+    case 'stream-read': openStreamComic(b.dataset.id); break;
+    case 'stream-aloud': openStreamComic(b.dataset.id, { aloud: true }); break;
     case 'stream-again': paint(); break;
+    case 'ask-post': askForBook(); break;
+    case 'ask-idea': askIdea(); break;
+    case 'letter-x': dropLetter(b.dataset.id); break;
   }
 });
 
@@ -631,6 +744,9 @@ function helpSheet(){
       <li><b>📰 Stream</b>: a new comic every day, made by the milbils — a dot on the tab means there's one you
         haven't read. Read it, have it read to you, or tap <b>✏️ Make my own copy</b> to change it into a book
         of your own.</li>
+      <li><b>📮 Ask for a book</b> (in the Stream): write what you'd like a book about — anything at all — and
+        post it. A grown-up sends it on GitHub, the milbils make the book, and it comes out in the Stream,
+        usually by the next day. <b>Your letters</b> says when each one has come.</li>
       <li><b>🔊 Read Aloud</b> reads your book to you: the captions and the words in every bubble, each
         milbil in their own voice, turning the pages as it goes. It's under every book on the shelf, and at
         the bottom of a book you're reading.</li>

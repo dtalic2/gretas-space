@@ -2,7 +2,9 @@
 
 A new comic every day, made by the milbils, in the **📰 Stream** tab of Milbil
 Books. Greta reads them, has them read to her with 🔊 Read Aloud, and can tap
-**✏️ Make my own copy** to turn one into a book of her own to change.
+**✏️ Make my own copy** to turn one into a book of her own to change. And with
+**📮 Ask for a book** she can ask for a book about anything she likes — see
+[Books people ask for](#-books-people-ask-for).
 
 Each comic is a short script — who is in each panel and what they say — in
 `comics/`, named after the day it comes out: `comics/2026-12-01.json`. The game
@@ -15,6 +17,7 @@ a few days ahead and wait.
 | | |
 | --- | --- |
 | `comics/<date>.json` | one comic each, by the day it comes out |
+| `comics/<date>-<name>.json` | a book somebody asked for, made that day (its own file, so the day still has its comic) |
 | `index.json` | the list the Stream reads. **Made by `check.js` — never edit it by hand.** |
 | `check.js` | checks comics, draws every page, writes `index.json` |
 | `check.html` | the page `check.js` puts comics together in |
@@ -160,6 +163,40 @@ Snooze stays sleepy.
   biggest moment, a caption along the bottom, now and then a text style that
   suits the story (`spooky` for Boo, `pixel` for a robot, `fancy` for Royal).
 
+## 📮 Books people ask for
+
+In the Stream, **📮 Ask for a book** has a box to write what a book should be
+about — "Chomp and a big water slide" — and **📮 Post it**, which opens GitHub
+with the request written out as a new issue in this repository, titled
+`📮 Book request: Chomp and a big water slide`. A grown-up taps **Submit new
+issue**. (Anybody can open an issue like that by hand, too.) The game keeps the
+letters posted from that device under **Your letters**, and says **📬 It's
+here!** when the book comes out.
+
+`node milbil-books/stream/check.js --requests` lists the requests nobody has
+made a book for yet, oldest first, with their issue numbers.
+
+Making one is like making the day's comic, with three differences:
+
+- It goes in its own file, named after the day you make it (today, UTC, so it
+  comes out straight away) and a short name: `comics/2026-12-10-water-slide.json`.
+  The day still gets its own comic as well.
+- Its script says what was asked for, **word for word** as it was asked — that's
+  how the game knows it's the book in somebody's letter — and the issue's
+  number: `"request": { "text": "Chomp and a big water slide", "issue": 12 }`.
+- The book is about what they asked for. Whoever and whatever they name is in
+  it. If they ask for something the game can't draw — a dragon, a rocket, a
+  water slide — the story can still be all about it: say it in the captions
+  and the bubbles, and have milbils play the parts. If a request is for
+  something a young reader shouldn't have (scary, mean, about real people),
+  make a gentle, kind version of it instead.
+
+Once it's pushed, if `gh` works, say so on the issue and close it:
+`gh api -X POST repos/dtalic2/gretas-space/issues/<number>/comments -f body="📬 It's made: “<title>”, in the 📰 Stream from <date>."`
+then `gh api -X PATCH repos/dtalic2/gretas-space/issues/<number> -f state=closed`.
+If it doesn't, leave the issue: the `issue` number in the script is enough for
+`--requests` to know it's done.
+
 ## Adding the day's comic
 
 This is what the daily job does (and anybody else adding a comic). Work on the
@@ -167,27 +204,35 @@ branch GitHub Pages publishes from, `claude/snake-game-versions-aemWv`, and
 change nothing outside `milbil-books/stream/`.
 
 1. Get the latest:
-   `git fetch origin claude/snake-game-versions-aemWv && git checkout -B claude/snake-game-versions-aemWv origin/claude/snake-game-versions-aemWv`
-2. See which days need a comic: `node milbil-books/stream/check.js --due`.
+   `git fetch origin claude/snake-game-versions-aemWv && git checkout -B claude/snake-game-versions-aemWv origin/claude/snake-game-versions-aemWv`.
+   Then make sure you'll be able to publish before writing anything:
+   `git push --dry-run origin claude/snake-game-versions-aemWv`. If that's
+   refused, stop and say so — there's no point writing a comic that can't go out.
+2. Books people have asked for come first: `node milbil-books/stream/check.js --requests`.
+   Make a book for each one it lists, oldest first — two at most in one go
+   (see [Books people ask for](#-books-people-ask-for)).
+3. Then see which days need a comic: `node milbil-books/stream/check.js --due`.
    It lists the days from today (UTC) to three days from now that haven't got
-   one — two at most. If it says none, there's nothing to do.
-3. Read `index.json` to see what's been done lately, then write
+   one — two at most. If it says none, that's all.
+4. Read `index.json` to see what's been done lately, then write
    `milbil-books/stream/comics/<date>.json` for each day it listed.
-4. Check it: `node milbil-books/stream/check.js <date> --read --out <a folder>`,
+5. Check each one: `node milbil-books/stream/check.js <file's name> --read --out <a folder>`,
    with the pictures going somewhere outside the repository (your scratchpad).
    Fix every ✗. Then look at every picture it saved (cover.png, page-1.png, …)
    and fix anything that looks wrong — a bubble far from whoever says it, a
    face covered up, a panel too crowded, words too small to read. `--read`
    shows what Read Aloud will say, page by page: it should read as a story.
    Run it again until it says **All good.** and the pictures look right.
-5. Commit just the comic and `index.json`:
+6. Commit just the comics and `index.json`:
    `git add milbil-books/stream/comics milbil-books/stream/index.json && git commit -m "Add the Stream's comic for <date>: <title>"`
-6. Push: `git push origin claude/snake-game-versions-aemWv` (try again if the
+   (for a book somebody asked for: `"Make the book asked for in #<number>: <title>"`)
+7. Push: `git push origin claude/snake-game-versions-aemWv` (try again if the
    network drops). If it's refused because the branch has moved on, run
    `git pull --rebase origin claude/snake-game-versions-aemWv` and push again.
    If the rebase stops on `index.json`, that's fine — it's made by `check.js`:
    run `node milbil-books/stream/check.js`, then
    `git add milbil-books/stream/index.json && git rebase --continue`, and push.
 
-GitHub Pages has it a minute or two later. To change a comic that's already
-out, edit its script and do steps 4 to 6.
+GitHub Pages has it a minute or two later. Then close any requests you made
+books for. To change a comic that's already out, edit its script and do steps
+5 to 7.

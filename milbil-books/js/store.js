@@ -280,7 +280,8 @@ const DEFAULTS = () => ({
   savedCopy: 0,               // when 💾 Save a copy was last used
   wordsFont: 'comic',         // the text style new bubbles start in: the last one picked
   captionFont: 'comic',       // ...and new captions
-  streamRead: [],             // the dates of the Stream's comics that have been opened
+  streamRead: [],             // the Stream's comics that have been opened (their ids)
+  letters: [],                // 📮 books asked for from here: { id, text, at }
   recent: ['#2b2233', '#e5484d', '#2f6fe0', '#4cbb4a', '#ffc531'],
 });
 
@@ -294,7 +295,10 @@ export function loadSettings(){
   settings.name = String(settings.name || '').slice(0, 30);
   if (!['create', 'library', 'stream', 'sounds'].includes(settings.tab)) settings.tab = 'create';
   if (!Array.isArray(settings.streamRead)) settings.streamRead = [];
-  settings.streamRead = settings.streamRead.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-200);
+  settings.streamRead = settings.streamRead.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)*$/.test(d)).slice(-200);
+  if (!Array.isArray(settings.letters)) settings.letters = [];
+  settings.letters = settings.letters.filter(l => l && typeof l.text === 'string' && l.text.trim() && typeof l.id === 'string')
+    .map(l => ({ id: l.id, text: l.text.trim().slice(0, 160), at: Number(l.at) || Date.now() })).slice(-50);
   settings.pen = { ...DEFAULTS().pen, ...(settings.pen || {}) };
   settings.pen.w = Math.max(3, Math.min(90, Number(settings.pen.w) || 14));
   settings.rubber = Math.max(10, Math.min(140, Number(settings.rubber) || 44));
