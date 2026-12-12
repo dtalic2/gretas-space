@@ -7,8 +7,10 @@
 import * as THREE from 'three';
 import { Kit, SnakeView } from './snakeview.js';
 import { skinById } from './skins.js';
-import { headRadius } from './world.js';
+import { headRadius, ballRadius, BALL_LIFE } from './world.js';
 import { mulberry32 } from './rng.js';
+
+const tmpBallC = new THREE.Color();
 
 const SKY = 0x9fdcff;
 
@@ -189,6 +191,25 @@ export class Scene3D {
         this.scene.add(im);
       }
     }
+    if (!this.ballMesh){
+      // Snake balls: shiny, softly glowing, in the colours of the snake they
+      // came from. The glow takes each ball's own colour (three.js only
+      // tints the base colour per instance, so the shader is nudged to tint
+      // the glow too).
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xffffff, roughness: 0.22, metalness: 0.05, emissive: 0xffffff, emissiveIntensity: 0.38, envMap: this.kit.env, envMapIntensity: 0.6,
+      });
+      mat.onBeforeCompile = (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>',
+          '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n totalEmissiveRadiance *= vColor.rgb;\n#endif');
+      };
+      this.ballMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), mat, 800);
+      this.ballMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(800 * 3).fill(1), 3);
+      this.ballMesh.count = 0;
+      this.ballMesh.frustumCulled = false;
+      this.ballMesh.castShadow = true;
+      this.scene.add(this.ballMesh);
+    }
   }
 
   // ------------------------------------------------------------------ events
@@ -199,16 +220,33 @@ export class Scene3D {
         const col = e.victim.hero ? 0xff4d5e : e.eater.hero ? 0xffe066 : 0xffffff;
         const v = this.views.get(e.victim.id);
         const s = e.victim;
+        // Its body turns into snake balls, in its own two colours.
+        const sk = v ? v.skin : null;
+        e.balls.forEach((b, k) => { b.col = sk ? (k % 2 ? sk.b : sk.a) : 0xffd84d; });
         const step = Math.max(1, Math.floor(s.sx.length / 14));
         for (let i = 0; i < s.sx.length; i += step){
           this.particles.burst(s.sx[i], 0.8, s.sz[i], col, 4, 6, 0.55);
         }
+        this.particles.burst(s.x, 1.2, s.z, col, 18, 9, 0.6);
         if (v) v.dyingT = 0;
+        if (e.eater.hero) this.shake = Math.max(this.shake, 0.25);
+        if (e.victim.hero) this.shake = 0.6;
+      } else if (e.type === 'bite'){
+        // A chomp where the teeth went in, and the bitten-off piece of tail
+        // puffing away.
+        const v = this.views.get(e.victim.id);
+        const col = e.victim.hero ? 0xff4d5e : v ? v.skin.a : 0xffffff;
+        this.particles.burst(e.x, 1, e.z, 0xffffff, 10, 6, 0.35);
+        const p = e.piece || [];
+        for (let i = 0; i < p.length; i += 2) this.particles.burst(p[i], 0.8, p[i + 1], col, 3, 4, 0.45);
+        if (e.victim.hero) this.shake = Math.max(this.shake, 0.3);
         if (e.eater.hero){
-          this.shake = Math.max(this.shake, 0.25);
+          this.shake = Math.max(this.shake, 0.15);
           if (e.levelUp > 0) this.ring(e.eater.x, e.eater.z, 0xffe066);
         }
-        if (e.victim.hero) this.shake = 0.6;
+      } else if (e.type === 'ball'){
+        this.particles.burst(e.x, 1, e.z, e.col ?? 0xffd84d, e.s.hero ? 8 : 3, 4, 0.35);
+        if (e.s.hero && e.levelUp > 0) this.ring(e.s.x, e.s.z, 0xffe066);
       } else if (e.type === 'coin'){
         this.particles.burst(e.x, 1, e.z, e.v > 1 ? 0x46f29b : 0xffd84d, e.v > 1 ? 10 : 5, 4, 0.4);
       } else if (e.type === 'bump'){
@@ -255,6 +293,7 @@ export class Scene3D {
 
     this._skinEffects(dt, t);
     this._coins(t);
+    this._balls(t);
     this.particles.update(dt);
 
     for (let i = this.rings.length - 1; i >= 0; i--){
@@ -332,6 +371,40 @@ export class Scene3D {
     this.gemMesh.count = ng;
     this.coinMesh.instanceMatrix.needsUpdate = true;
     this.gemMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  _balls(t){
+    const balls = this.world.balls;
+    const m = this.ballMesh;
+    const a = m.instanceMatrix.array, ca = m.instanceColor.array;
+    const wt = this.world.time;
+    let n = 0;
+    for (const b of balls){
+      if (n >= 800) break;
+      const age = wt - b.t;
+      let k = 1, lift = 0;
+      if (age < 0.5){
+        // Pop out of the body and bounce down.
+        const p = age / 0.5;
+        k = 0.25 + 0.75 * p;
+        lift = Math.sin(p * Math.PI) * 1.8;
+      }
+      const left = BALL_LIFE - age;
+      if (left < 3) k *= Math.max(0, left / 3);
+      const r = ballRadius(b.v) * k * (1 + 0.07 * Math.sin(t * 5 + b.x * 1.3));
+      const y = r + 0.2 + lift + Math.sin(t * 2.4 + b.z * 0.9) * 0.12;
+      const o = n * 16;
+      a[o] = r; a[o + 1] = 0; a[o + 2] = 0; a[o + 3] = 0;
+      a[o + 4] = 0; a[o + 5] = r; a[o + 6] = 0; a[o + 7] = 0;
+      a[o + 8] = 0; a[o + 9] = 0; a[o + 10] = r; a[o + 11] = 0;
+      a[o + 12] = b.x; a[o + 13] = y; a[o + 14] = b.z; a[o + 15] = 1;
+      tmpBallC.setHex(b.col ?? 0xffd84d);
+      ca[n * 3] = tmpBallC.r; ca[n * 3 + 1] = tmpBallC.g; ca[n * 3 + 2] = tmpBallC.b;
+      n++;
+    }
+    m.count = n;
+    m.instanceMatrix.needsUpdate = true;
+    m.instanceColor.needsUpdate = true;
   }
 
   _camera(dt, s, mode){

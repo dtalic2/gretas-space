@@ -2,8 +2,9 @@
 
 A 3D arena snake game in three.js. You are a snake that starts on **level 1 at
 speed 1**, in a ring full of other snakes: lots of little ones, and some much
-bigger. Eat snakes your level or lower to level up, pick up coins, and spend
-them on a higher starting level, a faster starting speed, or skins.
+bigger. Bite other snakes' tails to take their levels, eat the heads of
+smaller ones, keep your own head safe, pick up coins, and spend them on a
+higher starting level, a faster starting speed, or skins.
 
 An AI also plays the game as you, in simulated games, and slowly learns how to
 grow faster. What it learns is passed on to the rival snakes in your games.
@@ -23,17 +24,25 @@ has it as **snake**.
 
 ## How it plays
 
-- **Eating is done with your head.** Touch any part of another snake with your
-  head. If its level is the same as yours or lower, you eat the whole snake.
-- **Labels say who is who.** Green is smaller (food), orange is your level (you
-  can eat it, and it can eat you), red is bigger.
-- **Bigger snakes eat you with their head.** Running your head into a bigger
-  snake's body just bounces you off. Two heads of the same level bump.
-- **XP.** Eating a snake gives its level in XP, and going from level L to L+1
-  takes L XP. So a snake your own level is exactly one level up, and tiny
-  snakes barely count once you are big.
-- **Coins** 🪙 and gems (worth 5) are scattered on the board, and eaten snakes
-  burst into more. Coins are kept even when you are eaten. They never give XP.
+- **Levels are food.** They move from snake to snake and are never made out of
+  nothing, except when a new snake arrives (newcomers are mostly level 1;
+  bosses arrive above you). A level can be part-way: the bar shows how far.
+- **Tail bites.** Touch any snake's body with your head, big or small, and you
+  bite a piece off its tail: those levels come off it and go to you. The
+  further up its body you bite, the bigger the piece, but one bite holds at
+  most a quarter of your own level (and always at least 1). A tail bite never
+  takes a snake's last level, so a level 1 snake just bounces you off. A
+  bitten snake can't be bitten again for 1.5 seconds.
+- **Head bites kill.** Only a bigger snake can eat your head, and two heads of
+  the same level bump. The eater only gets the head: the rest of the snake
+  turns into **snake balls**, worth exactly the levels it had in total (one
+  level each, or more for very big snakes, at most 40 balls). Anyone can eat
+  them. Uneaten balls fade after 45 seconds.
+- **Labels say who is who.** Green is smaller (you can eat its head), orange is
+  your level (heads bump), red is bigger (its head eats yours).
+- **Coins** 🪙 and gems (worth 5) are scattered on the board, and bitten and
+  eaten snakes drop more. Coins are kept even when you are eaten. They never
+  give levels.
 - **Sprint** with Space, a mouse button or the ⚡ button. It drains the ring and
   refills when you stop. Your sprint is a bit stronger than a rival's.
 - **Steer** with the mouse, ← → or A D, or by dragging on a touch screen.
@@ -54,13 +63,21 @@ change what the snake is made of: a **robot** of bolted metal blocks, a
 wings and sparks, a see-through floating **ghost**, and a **unicorn** with a
 horn, a rainbow mane and a sparkle trail. Skins are looks only.
 
+Anything you bought can be **ditched** for all its coins back: a skin whole
+(if you were wearing it, you go back to Classic Green, which is free and
+can't be ditched), or an upgrade one step at a time, getting back what that
+step cost. Since you always get the full price back, trying something out
+costs nothing.
+
 ## The AI, and how it learns
 
 Every computer snake is steered by the same little brain (`js/brain.js`). What
-differs is its **genome**: eleven numbers for how much it cares about hunting,
-caution, danger distance, vision, coins, cutting prey off, sprinting, the wall
-and wandering. The starting genome is deliberately naive: short-sighted, and
-more interested in coins (which never level you up) than in eating.
+differs is its **genome**: twelve numbers for how much it cares about hunting,
+caution, danger distance, vision, coins, snake balls, cutting prey off, picking
+juicy bites, sprinting, the wall and wandering. The starting genome is
+deliberately naive: short-sighted, and more interested in coins (which never
+level you up) than in eating. Saves from before the tail-bite rules keep their
+coins, upgrades and skins, but the AI starts learning again.
 
 Learning happens in two places, both measured in the same unit, **levels gained
 per minute** over the first 150 seconds of a game:

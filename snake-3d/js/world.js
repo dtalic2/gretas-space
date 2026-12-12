@@ -7,18 +7,25 @@
 //
 // The rules, all in one place:
 //
-//  * Every snake has a level. Eating is done with your head: your head
-//    touching ANY part of another snake (head or body) is a bite, and if your
-//    level is the same or higher, you eat the whole snake.
-//  * So the danger is a bigger snake's HEAD reaching any part of you. Running
-//    your own head into a bigger snake's body just bounces you off it.
-//  * Two heads meeting: the bigger one eats the smaller; at the same level
-//    they bump off each other and nobody gets eaten.
-//  * Eating a snake gives you its level in XP. Going from level L to L+1 takes
-//    L XP, so eating a snake of your own level is exactly one level up, and
-//    eating tiddlers at a high level barely moves the bar.
-//  * Coins are money, not food. They never give XP. Eaten snakes burst into
-//    coins, and the bigger the snake the bigger the pile.
+//  * Every snake has a level, and levels are food: they move from snake to
+//    snake, and are never made out of nothing (except when a new snake
+//    arrives). Biting is done with your head.
+//  * Bite ANY snake's body, big or small, and you eat a piece off its tail:
+//    those levels come off it and go to you. The further up its body you
+//    bite, the bigger the piece, but one bite holds at most a quarter of
+//    your own level (and always at least one), so little snakes take little
+//    bites. Near the tail tip it is one level.
+//  * A tail bite never kills. It never takes a snake's last level, and a
+//    level 1 snake has no tail to spare, so biting one just bounces you off.
+//    A snake that was just bitten can't be bitten again for a moment.
+//  * Only a head bite kills, and only a bigger snake can eat your head (two
+//    heads at the same level bump off each other). The eater only gets the
+//    head: the rest of the snake turns into snake balls, and all its balls
+//    together are worth exactly the levels it had. Anyone can eat them.
+//  * A level can be part-way: 4.5 is halfway from 4 to 5, and the bar under
+//    your level shows how far.
+//  * Coins are money, not food. They never give levels. Bitten and eaten
+//    snakes burst into coins, and the bigger the snake the bigger the pile.
 //  * A snake that has just spawned is protected for a few seconds: it can't
 //    eat or be eaten, and everything passes through it.
 
@@ -28,6 +35,15 @@ import { decide, defaultGenome, mutate } from './brain.js';
 export const ARENA_R = 80;
 export const MAX_LEVEL = 99;
 export const SPAWN_PROTECT = 3;
+/** After a tail bite, how long before the same snake can be bitten again. */
+export const BITE_COOL = 1.5;
+/** The most levels one bite can hold: a quarter of the biter's level, at least 1. */
+export const mouthFor = (level) => Math.max(1, Math.ceil(level / 4));
+/** Snake balls left lying around fade away after this many seconds. */
+export const BALL_LIFE = 45;
+/** A dead snake splits into at most this many balls; bigger ones are worth more. */
+const MAX_BALLS = 40;
+export const ballRadius = (v) => 0.62 + 0.3 * Math.sqrt(v);
 /** Sprint multiplier. Yours is a little stronger than a rival's: you are the
  *  one being hunted by forty snakes, so you get the better escape. */
 export const BOOST = 1.75;
@@ -36,6 +52,21 @@ export const RIVAL_BOOST = 1.45;
 export const needXp = (level) => level;
 /** Level plus how far the XP bar is filled: 4.5 is halfway from 4 to 5. */
 export const progressOf = (s) => s.level + (s.level >= MAX_LEVEL ? 0 : s.xp / needXp(s.level));
+
+/** Set a snake's level, part-way levels included (4.5 = halfway to 5). */
+export function setProgress(s, p){
+  p = Math.max(1, Math.min(MAX_LEVEL, p));
+  const level = Math.floor(p + 1e-9);
+  s.xp = level >= MAX_LEVEL ? 0 : (p - level) * needXp(level);
+  if (level !== s.level){
+    s.level = level;
+    s.r = radiusFor(level);
+    s.n = segCountFor(level);
+    if (level > s.peak) s.peak = level;
+  }
+}
+export const addLevels = (s, d) => setProgress(s, progressOf(s) + d);
+
 export const radiusFor = (level) => 0.6 + 0.022 * Math.min(level, 60);
 export const segCountFor = (level) => Math.min(8 + Math.round(level * 2.4), 180);
 export const BASE_SPEED = 6.5;
@@ -88,6 +119,7 @@ export class World {
 
     this.snakes = [];
     this.coins = [];
+    this.balls = [];
     this.respawns = [];
     this.events = [];
     this.time = 0;
@@ -138,7 +170,7 @@ export class World {
       r: radiusFor(level), n: segCountFor(level), len: 0,
       sx: [], sz: [],
       alive: true,
-      protect: SPAWN_PROTECT,
+      protect: SPAWN_PROTECT, bitten: 0,
       stamina: 1, boosting: false, boostWant: false,
       kills: 0, born: this.time, died: 0,
       genome: o.genome || null,
@@ -155,11 +187,22 @@ export class World {
     return s;
   }
 
-  /** What level should a new rival be? Mostly small, some near you, a few above. */
-  _spawnLevel(boss){
+  /**
+   * What level should a new rival be? At the start: mostly small, some near
+   * you, a few above. Later arrivals come in small, because levels are food
+   * and never vanish: the levels already in the arena just change hands, and
+   * big snakes grow out of eating. Only bosses arrive big, so there is
+   * always something to run from.
+   */
+  _spawnLevel(boss, later = false){
     const h = this.hero ? this.hero.level : 1;
     const r = this.rng();
     if (boss) return Math.min(MAX_LEVEL, Math.max(12, h + 8 + Math.floor(this.rng() * 18)));
+    if (later){
+      if (r < 0.75) return 1;
+      if (r < 0.95) return 2 + Math.floor(this.rng() * 3);
+      return Math.min(MAX_LEVEL, 5 + Math.floor(this.rng() * (5 + h * 0.3)));
+    }
     // Food: your level or below, more of them the smaller they are.
     if (r < 0.7) return 1 + Math.floor(Math.pow(this.rng(), 1.5) * h);
     // A step or two above you.
@@ -168,7 +211,7 @@ export class World {
     return Math.min(MAX_LEVEL, h + 3 + Math.floor(this.rng() * (3 + h * 0.5)));
   }
 
-  _spawnEnemy(boss){
+  _spawnEnemy(boss, later = false){
     // Somewhere not on top of you or anyone else.
     let x = 0, z = 0;
     for (let tries = 0; tries < 16; tries++){
@@ -182,7 +225,7 @@ export class World {
       }
       if (ok) break;
     }
-    const level = this._spawnLevel(boss);
+    const level = this._spawnLevel(boss, later);
     const names = boss ? BOSS_NAMES : NAMES;
     let name = names[(this.rng() * names.length) | 0];
     for (let k = 0; k < 6 && this.snakes.some((o) => o.alive && o.name === name); k++){
@@ -221,6 +264,7 @@ export class World {
     }
     this._collide();
     this._pickCoins();
+    this._pickBalls();
 
     // Keep the board stocked.
     for (let k = 0; k < 3 && this.coins.length < this.coinTarget; k++) this._spawnCoin();
@@ -230,7 +274,7 @@ export class World {
       if (this.time >= this.respawns[i].at){
         const boss = this.respawns[i].boss;
         this.respawns.splice(i, 1);
-        const s = this._spawnEnemy(boss);
+        const s = this._spawnEnemy(boss, true);
         if (!this.headless) this.events.push({ type: 'spawn', s });
       }
     }
@@ -248,6 +292,7 @@ export class World {
 
   _move(s, dt){
     if (s.protect > 0) s.protect -= dt;
+    if (s.bitten > 0) s.bitten -= dt;
 
     // Who is steering?
     if (s.genome){
@@ -371,9 +416,12 @@ export class World {
         if (a.level === hit.level) this._bump(a, hit);
         else if (a.level > hit.level) this._eat(a, hit);
         else this._eat(hit, a);
-      } else if (a.level >= hit.level){
-        this._eat(a, hit);
-      } else {
+      } else if (hit.bitten > 0){
+        // Just bitten: its fresh stump can't be bitten again straight away,
+        // so your head slips past instead of chewing it all up in a blink.
+      } else if (!this._bite(a, hit, hitSeg) && a.level <= hit.level){
+        // Nothing to bite off (it's level 1). If it's your size or bigger
+        // you bounce off; a big snake just slides over a tiddler like that.
         this._bounce(a, hit, hitSeg);
       }
     }
@@ -409,28 +457,49 @@ export class World {
     if (!this.headless) this.events.push({ type: 'bump', a, b, x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 });
   }
 
+  /**
+   * `a` bit `b`'s body at bead j and eats a piece off its tail: the levels
+   * from there back, up to a mouthful (a quarter of a's level), and never b's last
+   * level. Returns false if b had nothing to spare.
+   */
+  _bite(a, b, j){
+    const p = progressOf(b);
+    const spare = p - 1;
+    if (spare < 0.25) return false;
+    const keep = j / b.sx.length;
+    const take = Math.min(spare, mouthFor(a.level), Math.max(1, Math.round(p * (1 - keep))));
+    const before = a.level;
+    const bx = b.sx[j], bz = b.sz[j];
+    setProgress(b, p - take);
+    addLevels(a, take);
+    b.bitten = BITE_COOL;
+    // The piece comes off the tail end: the body is now as long as its new
+    // level says.
+    const from = Math.max(2, Math.min(b.sx.length, b.n));
+    let piece = null;
+    if (!this.headless){
+      piece = [];
+      const step = Math.max(1, Math.floor((b.sx.length - from) / 10));
+      for (let i = from; i < b.sx.length; i += step) piece.push(b.sx[i], b.sz[i]);
+    }
+    this._dropCoins(b, take, from);
+    b.sx.length = b.sz.length = from;
+    this.events.push({ type: 'bite', eater: a, victim: b, x: bx, z: bz, take, piece, levelUp: a.level - before });
+    return true;
+  }
+
+  /** `eater` got `victim`'s head: it dies, and the rest of it becomes snake balls. */
   _eat(eater, victim){
     victim.alive = false;
     victim.died = this.time;
     victim.killedBy = eater;
     eater.kills++;
 
-    const before = eater.level;
-    eater.xp += victim.level;
-    while (eater.level < MAX_LEVEL && eater.xp >= needXp(eater.level)){
-      eater.xp -= needXp(eater.level);
-      eater.level++;
-    }
-    if (eater.level >= MAX_LEVEL) eater.xp = 0;
-    if (eater.level !== before){
-      eater.r = radiusFor(eater.level);
-      eater.n = segCountFor(eater.level);
-      eater.peak = Math.max(eater.peak, eater.level);
-    }
-
+    const worth = progressOf(victim);
     this._dropCoins(victim);
+    const balls = this._dropBalls(victim, worth);
 
-    this.events.push({ type: 'eat', eater, victim, x: victim.x, z: victim.z, levelUp: eater.level - before });
+    this.events.push({ type: 'eat', eater, victim, x: victim.x, z: victim.z, worth, balls });
 
     if (victim.hero){
       this.events.push({ type: 'heroDied', by: eater });
@@ -440,18 +509,63 @@ export class World {
     }
   }
 
-  _dropCoins(s){
-    const value = 2 + Math.round(s.level * 1.6);
+  /** Coins for `levels` of snake (all of it if not given), from bead `from` back. */
+  _dropCoins(s, levels = s.level, from = 0){
+    const value = (from === 0 ? 2 : 0) + Math.round(levels * 1.6);
     let gems = Math.floor(value / 10);
     let ones = value - gems * 5;
     const pieces = gems + ones;
     const n = s.sx.length;
     for (let p = 0; p < pieces && p < 46; p++){
-      const i = Math.min(n - 1, Math.floor((p / pieces) * n));
+      const i = Math.min(n - 1, from + Math.floor((p / pieces) * (n - from)));
       const jx = (this.rng() - 0.5) * s.r * 2.2, jz = (this.rng() - 0.5) * s.r * 2.2;
       const v = gems > 0 ? 5 : 1;
       if (gems > 0) gems--; else ones--;
       this._spawnCoin(s.sx[i] + jx, s.sz[i] + jz, v, true);
+    }
+  }
+
+  /** A dead snake's levels, split into balls laid along its body. */
+  _dropBalls(s, worth){
+    const per = Math.max(1, Math.ceil(worth / MAX_BALLS));
+    const values = [];
+    let left = worth;
+    while (left >= per - 1e-6){ values.push(per); left -= per; }
+    if (left > 0.01) values.push(left);
+    const n = s.sx.length;
+    const out = [];
+    for (let k = 0; k < values.length; k++){
+      const i = Math.min(n - 1, Math.floor(((k + 0.5) / values.length) * n));
+      const jx = (this.rng() - 0.5) * s.r * 1.6, jz = (this.rng() - 0.5) * s.r * 1.6;
+      const b = { x: s.sx[i] + jx, z: s.sz[i] + jz, v: values[k], t: this.time, look: s.look, from: s.id, col: null };
+      this.balls.push(b);
+      out.push(b);
+    }
+    return out;
+  }
+
+  _pickBalls(){
+    const balls = this.balls;
+    for (let i = balls.length - 1; i >= 0; i--){
+      if (this.time - balls[i].t > BALL_LIFE){ balls[i] = balls[balls.length - 1]; balls.pop(); }
+    }
+    if (!balls.length) return;
+    for (const s of this.snakes){
+      if (!s.alive) continue;
+      const hr = headRadius(s) + 0.3;
+      for (let i = balls.length - 1; i >= 0; i--){
+        const b = balls[i];
+        const pr = hr + ballRadius(b.v);
+        const dx = b.x - s.x, dz = b.z - s.z;
+        if (dx > pr || dx < -pr || dz > pr || dz < -pr) continue;
+        if (dx * dx + dz * dz < pr * pr){
+          balls[i] = balls[balls.length - 1];
+          balls.pop();
+          const before = s.level;
+          addLevels(s, b.v);
+          if (s.hero || !this.headless) this.events.push({ type: 'ball', s, v: b.v, x: b.x, z: b.z, col: b.col, levelUp: s.level - before });
+        }
+      }
     }
   }
 

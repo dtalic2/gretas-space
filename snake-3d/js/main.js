@@ -19,6 +19,9 @@ import { defaultGenome } from './brain.js';
 import { randomSeed } from './rng.js';
 import * as UI from './ui.js';
 
+/** A number of levels for a message: whole numbers as they are, others to one place. */
+const fmtLv = (v) => String(Math.round(v * 10) / 10);
+
 const $ = UI.$;
 
 class App {
@@ -86,8 +89,8 @@ class App {
     UI.hudStats(w.hero, 0);
     const touch = matchMedia('(pointer: coarse)').matches;
     this._hint(touch
-      ? 'Drag anywhere to steer · hold ⚡ to sprint · eat the green snakes!'
-      : 'Point with the mouse to steer · hold the mouse button or Space to sprint · eat the green snakes!', 7);
+      ? 'Drag anywhere to steer · hold ⚡ to sprint · bite tails, and eat green heads!'
+      : 'Point with the mouse to steer · hold the mouse button or Space to sprint · bite tails, and eat green heads!', 7);
   }
 
   watch(){
@@ -124,7 +127,7 @@ class App {
     this.killer = killer;
 
     $('overTitle').textContent = killer ? `Eaten by ${killer.name}!` : 'Eaten!';
-    $('overSub').textContent = killer ? `A level ${killer.level} snake bit you.` : '';
+    $('overSub').textContent = killer ? `A level ${killer.level} snake got your head.` : '';
     const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
     $('overStats').innerHTML = [
       ['Reached level', h.peak], ['Snakes eaten', h.kills],
@@ -231,14 +234,19 @@ class App {
         this.sound.coin(e.v);
       } else if (e.type === 'eat' && e.eater.hero){
         this.sound.chomp();
-        UI.toast(`Ate ${e.victim.name} (Lv ${e.victim.level})`, 'good');
-        if (e.levelUp > 0){
-          this.sound.levelUp();
-          UI.toast(`Level ${e.eater.level}!`, 'gold');
-          const el = $('hudLevel').parentElement;
-          el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
-          UI.flash('good');
-        }
+        UI.toast(`Got ${e.victim.name}'s head! Eat its snake balls: ${fmtLv(e.worth)} level${e.worth === 1 ? '' : 's'}`, 'good');
+      } else if (e.type === 'bite' && e.eater.hero){
+        this.sound.chomp();
+        UI.toast(`+${fmtLv(e.take)} from ${e.victim.name}'s tail`, 'good');
+        if (e.levelUp > 0) this._levelUp();
+      } else if (e.type === 'bite' && e.victim.hero){
+        this.sound.bitten();
+        UI.toast(`${e.eater.name} bit ${fmtLv(e.take)} level${e.take === 1 ? '' : 's'} off your tail!`, 'bad');
+        const el = $('hudLevel').parentElement;
+        el.classList.remove('pop', 'drop'); void el.offsetWidth; el.classList.add('drop');
+      } else if (e.type === 'ball' && e.s.hero){
+        this.sound.ball();
+        if (e.levelUp > 0) this._levelUp();
       } else if (e.type === 'bump' && (e.a.hero || e.b.hero)){
         this.sound.bump();
         const other = e.a.hero ? e.b : e.a;
@@ -255,6 +263,20 @@ class App {
       }
     }
     ev.length = 0;
+  }
+
+  /** Your level went up. Snake balls can do that several times a second,
+   *  so the fanfare and the toast wait their turn; the HUD pops every time. */
+  _levelUp(){
+    const h = this.world.hero;
+    const el = $('hudLevel').parentElement;
+    el.classList.remove('pop', 'drop'); void el.offsetWidth; el.classList.add('pop');
+    const now = performance.now();
+    if (now - (this.levelToastAt || 0) < 700) return;
+    this.levelToastAt = now;
+    this.sound.levelUp();
+    UI.toast(`Level ${h.level}!`, 'gold');
+    UI.flash('good');
   }
 
   // ================================================================ ui
@@ -452,6 +474,25 @@ class App {
       if (this.state.buySpeed()){ this.sound.buy(); UI.toast(`You now start at speed ${this.state.startSpeed}!`, 'gold'); }
       else this.sound.nope();
       UI.shopUpgrades(this.state);
+    });
+    on('sellLevel', () => {
+      const r = this.state.sellLevel();
+      if (r){ this.sound.sell(); UI.toast(`Ditched a level: 🪙 ${UI.fmt(r)} back. You start on level ${this.state.startLevel}.`, 'gold'); }
+      UI.shopUpgrades(this.state);
+    });
+    on('sellSpeed', () => {
+      const r = this.state.sellSpeed();
+      if (r){ this.sound.sell(); UI.toast(`Ditched a speed: 🪙 ${UI.fmt(r)} back. You start at speed ${this.state.startSpeed}.`, 'gold'); }
+      UI.shopUpgrades(this.state);
+    });
+    on('skinSell', () => {
+      const s = skinById(this.selectedSkin);
+      const r = this.state.sellSkin(s.id);
+      if (!r) return;
+      this.sound.sell();
+      UI.toast(`Ditched ${s.name}: 🪙 ${UI.fmt(r)} back`, 'gold');
+      this._skinsRefresh();
+      if (this.mode === 'menu') this.scene.setWorld(this.world, this.state.skin);
     });
     on('skinAction', () => this._skinAction());
 
