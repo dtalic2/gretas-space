@@ -4,7 +4,8 @@
      { id, name, color, pic, points, best }
    where `points` and `best` are whole numbers kept as text (they can be far
    bigger than a Number holds), `best` is the most points the account has ever
-   had, and `pic` is a picture id from pictures.js, or null for the letter. */
+   had, and `pic` is the id of the milbil on the profile (see pictures.js), or
+   null for just the letter. */
 (function (PK) {
   'use strict';
 
@@ -149,7 +150,7 @@
   }
 
   /* Undo for changePoints. Puts the count and the high-water mark back. A
-     picture chosen since, from a tier that is locked again, goes back to
+     milbil chosen since, from a tier that is locked again, goes back to
      whatever the account was wearing before. */
   function restorePoints(id, was) {
     return commit(() => {
@@ -162,7 +163,7 @@
     });
   }
 
-  /* Wear a picture (null for the letter). Refuses one that is still locked. */
+  /* Wear a milbil (null for just the letter). Refuses one that is still locked. */
   function setPic(id, picId) {
     return commit(() => {
       const account = find(id);

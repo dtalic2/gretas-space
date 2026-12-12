@@ -1,7 +1,7 @@
 {
   "name": "Point Keeper",
   "short_name": "Points",
-  "description": "Keep points for everyone, one account each, and unlock rarer profile pictures as the points climb.",
+  "description": "Keep points for everyone, one account each, and unlock rarer milbils for each profile as the points climb.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

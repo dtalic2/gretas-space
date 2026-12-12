@@ -40,13 +40,13 @@
     <ul class="grid" id="grid"></ul>
 
     <section class="empty" id="empty" hidden>
-      <div class="empty-art" aria-hidden="true">
+      <div class="empty-art" id="emptyArt" aria-hidden="true">
         <span class="avatar" style="--c:#d6336c"><span class="avatar-letter">A</span></span>
         <span class="avatar" style="--c:#1971c2"><span class="avatar-letter">B</span></span>
         <span class="avatar" style="--c:#1f7a37"><span class="avatar-letter">C</span></span>
       </div>
       <h2>No accounts yet</h2>
-      <p>Add one for each person. Everyone starts as their first letter in a coloured circle, and unlocks pictures as their points grow.</p>
+      <p>Add one for each person. Everyone starts as their first letter in a coloured circle, and unlocks milbils as their points grow.</p>
       <button class="btn btn-primary btn-big" id="addFirst" type="button">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         Add account
@@ -71,10 +71,11 @@
       </div>
 
       <div class="who">
-        <button class="who-pic" id="picBtn" type="button" aria-label="Change picture">
+        <button class="who-pic" id="picBtn" type="button" aria-label="Choose a milbil">
           <span id="whoPic"></span>
+          <!-- a tiny milbil: the box, the line across it, two eyes, two legs -->
           <span class="who-pic-badge" aria-hidden="true">
-            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.4"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>
+            <svg class="ico" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="15" rx="1.5"/><path d="M6.5 11h11M10 7.2v.2M14 7.2v.2M9.5 18v3M14.5 18v3"/></svg>
           </span>
         </button>
         <h1 class="who-name" id="whoName" tabindex="-1"></h1>
@@ -154,10 +155,10 @@
   </form>
 </dialog>
 
-<!-- ============ PICTURES ============ -->
+<!-- ============ MILBILS ============ -->
 <dialog class="dialog dialog-sheet" id="pictures" aria-labelledby="picturesTitle">
   <header class="dialog-head">
-    <h2 id="picturesTitle">Pictures</h2>
+    <h2 id="picturesTitle">Milbils</h2>
     <button class="icon-btn" type="button" data-close aria-label="Close">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -206,6 +207,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="js/numbers.js"></script>
+<script src="js/milbil-art.js"></script>
 <script src="js/pictures.js"></script>
 <script src="js/avatar.js"></script>
 <script src="js/store.js"></script>
