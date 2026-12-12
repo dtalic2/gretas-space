@@ -328,7 +328,11 @@ the way the editor lays out a book you make: milbils spread out in their panels,
 every bubble as near as it'll go to just above whoever is talking (and always
 where it reads after what was said before it), captions along the edges. A
 comic appears on its day by the device's own clock, so they can be written a
-few days ahead and wait. A new one is written every day by a scheduled job;
+few days ahead and wait. Every comic also has a link of its own, which opens it
+straight away whatever its day —
+`https://dtalic2.github.io/gretas-space/milbil-books/?comic=2026-12-10` opens
+*Chomp and the Massive Water Slide* — and that's what gets sent when one is
+made. A new one is written every day by a scheduled job;
 [`stream/README.md`](stream/README.md) is how — the script's format, who's who,
 what makes a good one, and the checks every comic has to pass before it goes
 out. The comics come over the internet, so the Stream says so if it can't
@@ -353,27 +357,31 @@ like `R-7F3K`, and offers to send it.
 
 ### Getting it to the milbils
 
-Nothing is sent anywhere by itself: a request sits on the device until somebody
-passes it on, and **📤 Send it** is how. It uses the tablet's own share — a
-message, an email, whatever is on there — and where there isn't one it copies
-the words so they can be pasted anywhere. Either way it's a few lines saying
-what the comic should be about, who's in it, what sort of story, and the code.
-Grown-ups can also put it straight on GitHub: **📮 Post on GitHub** on a
-request opens a new issue in [the repository](https://github.com/dtalic2/gretas-space/issues)
-with it all written out, to submit while signed in to GitHub. That's the way
-that needs nobody to pass it on: the milbils' daily job looks there every night
-(`stream/check.js --requests`), makes the comic for the first day that hasn't
-got one yet — comics are only ever written a day ahead, so that's today or
-tomorrow — and closes the issue. It only takes requests from the repository's
-owner and collaborators, since anybody can open an issue on a public repository.
+Nothing is sent anywhere by itself: a request sits on the device until a
+grown-up passes it on. There are two ways:
+
+- **📮 Post on GitHub** opens a new issue in [the repository](https://github.com/dtalic2/gretas-space/issues)
+  with it all written out, to submit while signed in to GitHub. The milbils'
+  daily job looks there every night (`stream/check.js --requests`), makes the
+  comic, puts the link to it on the issue and closes it, so it's ready by the
+  next morning. It only takes requests from the repository's owner and
+  collaborators, since anybody can open an issue on a public repository.
+- **📤 Send it** gives you the same words to pass on any other way — the
+  tablet's own share (a message, an email, whatever is on there), or, where
+  there isn't one, copied to paste anywhere. Paste them to whoever makes the
+  comics and it can be made there and then.
+
+Either way it's a few lines saying what the comic should be about, who's in it,
+what sort of story, and the code.
 
 ### ✅ Made!
 
 Whoever writes the comic puts the request's code in its script
 (`"request": "R-7F3K"` — see [`stream/README.md`](stream/README.md)). The code
-comes down with the rest of the Stream, so on the day the comic comes out the
-request turns green, says **✅ Made!**, and the button on it opens the comic.
-A pink dot on the 📮 tab means something you asked for has turned up.
+comes down with the rest of the Stream, so as soon as the comic is made the
+request turns green, says **✅ Made!**, and the button on it opens the comic —
+straight away, even if its day in the Stream is tomorrow. A pink dot on the 📮
+tab means something you asked for has turned up.
 
 Requests are kept in localStorage under `milbil-books-requests-v1`, newest
 first, up to sixty of them.

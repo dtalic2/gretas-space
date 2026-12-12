@@ -7,6 +7,7 @@
 //   node milbil-books/stream/check.js 2026-12-01 …    check these ones
 //   node milbil-books/stream/check.js --all           check every comic
 //   node milbil-books/stream/check.js --due           just say which days need a comic writing
+//   node milbil-books/stream/check.js --next          just say the first day from today with no comic
 //   node milbil-books/stream/check.js --requests      just list the 📮 comics asked for on GitHub
 //                                                     that haven't been made yet
 //
@@ -38,6 +39,9 @@ const TODAY = new Date().toISOString().slice(0, 10);          // UTC
 // leave a gap, near enough that a comic somebody asks for comes out tomorrow.
 const AHEAD = 1;
 const REPO = 'dtalic2/gretas-space';
+// Where the game is published. Every comic has a link of its own, which opens it
+// straight away, whatever its day: SITE + '?comic=2026-12-13'.
+const SITE = 'https://dtalic2.github.io/gretas-space/milbil-books/';
 let errors = 0;
 
 // ------------------------------------------------------------ every comic
@@ -59,6 +63,15 @@ if (has('--due')){
     if (!fs.existsSync(path.join(COMICS, `${d}.json`))) due.push(d);
   }
   console.log(due.slice(0, 2).join('\n') || 'none — today and tomorrow have their comics');
+  process.exit(0);
+}
+
+if (has('--next')){
+  // the first day from today (UTC) that hasn't got a comic, however far ahead:
+  // for a comic somebody asked for when today's and tomorrow's are written
+  let d = TODAY;
+  while (fs.existsSync(path.join(COMICS, `${d}.json`))) d = addDays(d, 1);
+  console.log(d);
   process.exit(0);
 }
 
@@ -178,6 +191,7 @@ function serve(){
       await page.locator(`.one[data-i="${i}"]`).screenshot({ path: path.join(dir, `${i ? `page-${i}` : 'cover'}.png`) });
     }
     if (r.pages) console.log(`   pictures: ${dir}/ (cover.png, page-1.png …)`);
+    console.log(`   its link, once it's pushed: ${SITE}?comic=${date}`);
   }
   await browser.close();
   server.close();
