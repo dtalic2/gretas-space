@@ -26,7 +26,7 @@ import { Countdown, recommend, dayLine, dayShape, nextHoliday, mmss, STATES } fr
 import { drawLook, artHTML } from './milbil.js';
 import { pageHTML, castHTML } from './books.js';
 import { placeOf, stopAfter, glyphFor } from './places.js';
-import { Park, canDo3D } from './park3d.js';
+import { World, canDo3D } from './world3d.js';
 import { Lesson, buddyHTML } from './lesson.js';
 import { $, esc, Sheet, card, toast, floatText, sfx, setSound, buzz, setBuzz, confetti } from './ui.js';
 
@@ -165,15 +165,15 @@ async function lapseNotice(){
 
 const TABS = {
   home: paintHome,
-  library: () => { closePark(); paintLibrary(); },
-  milbils: () => { closePark(); paintMilbils(); },
+  library: () => { closeWorlds(); paintLibrary(); },
+  milbils: () => { closeWorlds(); paintMilbils(); },
 };
 
 function setTab(name, { remember = true } = {}){
   if (!TABS[name]) name = 'home';
   if (remember && S.tab !== name){ S.tab = name; saveNow(); }
   for (const b of el.tabbar.querySelectorAll('.tab')) b.classList.toggle('on', b.dataset.tab === name);
-  el.view.scrollTop = 0;
+  window.scrollTo(0, 0);
   TABS[name]();
 }
 
@@ -181,7 +181,11 @@ const repaint = () => setTab(S.tab, { remember: false });
 
 // ============================================================ home: the map ===
 
-let park = null;
+// The four walks in three dimensions, one canvas each. A place is only built
+// when you scroll it into view — opening Home does not mean building four
+// scenes, and a stage you never reach costs nothing.
+const worlds = new Map();
+let watcher = null;
 
 /** Hex for whoever is standing on the START pedestal. */
 function buddyColour(){
@@ -191,36 +195,56 @@ function buddyColour(){
   return 0x8b7bff;                       // rainbow, or one of Greta's drawings
 }
 
-function closePark(){
-  park?.dispose();
-  park = null;
+function closeWorlds({ renew = false } = {}){
+  watcher?.disconnect();
+  watcher = null;
+  for (const w of worlds.values()) w.dispose();
+  worlds.clear();
+  // A canvas only ever hands out one WebGL context, and disposing a renderer
+  // loses it for good — so to build a place again we need a fresh canvas.
+  if (renew) for (const c of el.view.querySelectorAll('canvas.world3d')) c.replaceWith(c.cloneNode());
 }
 
-function openPark(){
-  const canvas = document.getElementById('park3d');
-  if (!canvas) return;
+/** Build the place on one canvas, or quietly fall back to the flat drawing. */
+function buildWorld(canvas){
+  const id = Number(canvas.dataset.stage);
+  if (worlds.has(id)) return;
   try {
-    park = new Park(canvas, { colour: buddyColour() });
-    park.run();
+    worlds.set(id, new World(canvas, id, { colour: buddyColour() }));
   } catch (err) {
-    // No WebGL, or it fell over: leave the flat drawing in its place.
-    console.warn('the 3D park could not start:', err?.message);
-    park = null;
+    console.warn('a 3D walk could not start:', err?.message);
     canvas.closest('.place')?.classList.remove('live');
     canvas.remove();
   }
 }
 
+function openWorlds(){
+  const canvases = el.view.querySelectorAll('canvas.world3d');
+  if (!canvases.length) return;
+  if (!window.IntersectionObserver){ canvases.forEach(buildWorld); return; }
+  watcher = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting){
+      buildWorld(e.target);
+      watcher?.unobserve(e.target);
+    }
+  }, { rootMargin: '300px 0px' });      // the page scrolls, so: the viewport
+  canvases.forEach(c => watcher.observe(c));
+}
+
 function paintHome(){
-  closePark();
+  closeWorlds();
   const cur = current();
   el.view.innerHTML = gaugeHTML() + STAGES.map(st => stageHTML(st, cur)).join('') + footerHTML();
-  requestAnimationFrame(openPark);
   const now = el.view.querySelector('.row.now');
-  if (now && !el.view.dataset.scrolled){
+  const jump = now && !el.view.dataset.scrolled;
+  if (jump){
+    // Go straight there. By stage 4 this is a nine-thousand-pixel drop, and
+    // gliding it would whoosh every walk on the page through the viewport —
+    // which looks silly and builds all four scenes on the way past.
     el.view.dataset.scrolled = '1';
-    setTimeout(() => now.scrollIntoView({ block:'center', behavior:'smooth' }), 240);
+    now.scrollIntoView({ block:'center' });
   }
+  requestAnimationFrame(openWorlds);
 }
 
 /** The 0–300 minute scale, with today's learning time on it. */
@@ -275,9 +299,10 @@ function stageHTML(st, cur){
         </div>
         <span class="stage-score">${testPassed(st.id) ? '✓' : `${done}/${st.lessons.length}`}</span>
       </header>
-      ${open && place ? `<figure class="place${st.id === 1 && canDo3D() ? ' live' : ''}">
-        ${st.id === 1 && canDo3D()
-          ? `<canvas id="park3d" aria-label="The park, in three dimensions. Drag to look around."></canvas>
+      ${open && place ? `<figure class="place${canDo3D() ? ' live' : ''}">
+        ${canDo3D()
+          ? `<canvas class="world3d" data-stage="${st.id}"
+                     aria-label="${esc(place.name)}, in three dimensions. Drag to look around."></canvas>
              <span class="place-hint">drag to turn · pinch to zoom</span>`
           : place.scene()}
         <figcaption><b>${esc(place.name)}</b><span>${esc(place.walk)}</span></figcaption>
@@ -1067,6 +1092,9 @@ function setTheme(name){
   S.theme = name;
   saveNow();
   applyTheme();
+  // Build the walks again in the new light, without repainting Home and
+  // throwing you back to the top of it.
+  if (S.tab === 'home'){ closeWorlds({ renew: true }); openWorlds(); }
   sfx('tap');
 }
 
