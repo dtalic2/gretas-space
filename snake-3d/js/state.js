@@ -4,10 +4,18 @@
 // (the Sim Lab champion and the rival gene pool). All of it goes to
 // localStorage under one key, so clearing site data is a full reset.
 
-import { GenePool } from './brain.js';
+import { GenePool, defaultGenome } from './brain.js';
 import { SKINS, skinById } from './skins.js';
 
 const KEY = 'snake3d.save.v1';
+/**
+ * Which rules the AI learned under. 2: tail bites, head kills, snake balls,
+ * levels that move from snake to snake. What was learned or measured under
+ * older rules doesn't carry over (growth used to be ~1 level a minute, now
+ * it is tens), so those saves keep their coins, upgrades and skins but start
+ * the AI and the growth records over.
+ */
+const RULES = 2;
 
 export const MAX_START_LEVEL = 30;
 export const MAX_START_SPEED = 10;
@@ -67,6 +75,45 @@ export class GameState {
     this.startSpeed++;
     this.save();
     return true;
+  }
+
+  // ------------------------------------------------------------------ ditching
+  // Anything you bought can be ditched for all its coins back: an upgrade
+  // one step at a time (you get back what that step cost), a skin whole.
+  // Refunds are not earnings, so they don't count towards `lifetime`.
+
+  /** Coins back for ditching one starting level (null at level 1). */
+  get levelRefund(){ return this.startLevel > 1 ? levelCost(this.startLevel - 1) : null; }
+  get speedRefund(){ return this.startSpeed > 1 ? speedCost(this.startSpeed - 1) : null; }
+
+  /** @returns {number} coins given back, 0 if there was nothing to ditch */
+  sellLevel(){
+    const r = this.levelRefund;
+    if (r === null) return 0;
+    this.startLevel--;
+    this.coins += r;
+    this.save();
+    return r;
+  }
+
+  sellSpeed(){
+    const r = this.speedRefund;
+    if (r === null) return 0;
+    this.startSpeed--;
+    this.coins += r;
+    this.save();
+    return r;
+  }
+
+  /** The starter skin is free and can't be ditched; if you were wearing it, you're back in it. */
+  sellSkin(id){
+    const s = skinById(id);
+    if (!s || !s.price || !this.owns(id)) return 0;
+    this.owned = this.owned.filter((k) => k !== id);
+    if (this.skin === id) this.skin = 'classic';
+    this.coins += s.price;
+    this.save();
+    return s.price;
   }
 
   // ------------------------------------------------------------------ skins
@@ -132,7 +179,7 @@ export class GameState {
         coins: this.coins, lifetime: this.lifetime,
         startLevel: this.startLevel, startSpeed: this.startSpeed,
         owned: this.owned, skin: this.skin, sound: this.sound, seenHelp: this.seenHelp,
-        stats: this.stats, runs: this.runs, brain: this.brain, pool: this.pool.toJSON(),
+        stats: this.stats, rules: RULES, runs: this.runs, brain: this.brain, pool: this.pool.toJSON(),
       }));
     } catch (_){ /* private browsing: the game still plays, it just forgets */ }
   }
@@ -152,9 +199,12 @@ export class GameState {
     this.sound = d.sound !== false;
     this.seenHelp = !!d.seenHelp;
     this.stats = { ...this.stats, ...(d.stats || {}) };
-    this.runs = Array.isArray(d.runs) ? d.runs : [];
-    if (d.brain) this.brain = { ...this.brain, ...d.brain };
-    if (d.pool) this.pool = new GenePool(d.pool);
+    if (d.rules === RULES){
+      this.runs = Array.isArray(d.runs) ? d.runs : [];
+      if (d.brain) this.brain = { ...this.brain, ...d.brain };
+      if (this.brain.champion) this.brain.champion = { ...defaultGenome(), ...this.brain.champion };
+      if (d.pool) this.pool = new GenePool(d.pool);
+    }
     return true;
   }
 

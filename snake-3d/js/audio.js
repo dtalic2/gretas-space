@@ -63,6 +63,21 @@ export class Sound {
 
   bump(){ this._tone(160, 0.12, { type: 'sine', gain: 0.2, sweep: -60 }); }
 
+  /** Something took a bite out of your tail. */
+  bitten(){
+    this._tone(300, 0.18, { type: 'sawtooth', gain: 0.08, sweep: -180 });
+    this._tone(150, 0.14, { type: 'square', gain: 0.06, sweep: -60, delay: 0.05 });
+  }
+
+  /** A snake ball: a round, bubbly gulp that climbs if you keep eating. */
+  ball(){
+    const now = performance.now();
+    this.ballStep = now - (this.ballAt || 0) < 500 ? Math.min((this.ballStep || 0) + 1, 8) : 0;
+    this.ballAt = now;
+    const f = 330 * Math.pow(2, [0, 2, 4, 5, 7, 9, 11, 12, 14][this.ballStep] / 12);
+    this._tone(f, 0.12, { type: 'sine', gain: 0.18, sweep: f * 0.6 });
+  }
+
   eaten(){
     this._tone(392, 0.5, { type: 'sawtooth', gain: 0.1, sweep: -300 });
     this._tone(196, 0.6, { type: 'square', gain: 0.06, sweep: -120, delay: 0.1 });
@@ -70,6 +85,12 @@ export class Sound {
 
   buy(){
     [784, 988, 1319].forEach((f, i) => this._tone(f, 0.12, { type: 'triangle', gain: 0.12, delay: i * 0.06 }));
+  }
+
+  /** Ditching something: the buy jingle, backwards. */
+  sell(){
+    [1319, 988, 784].forEach((f, i) => this._tone(f, 0.1, { type: 'triangle', gain: 0.1, delay: i * 0.06 }));
+    this.coin(5);
   }
 
   nope(){ this._tone(180, 0.16, { type: 'square', gain: 0.08 }); }

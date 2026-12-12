@@ -38,7 +38,7 @@ export function hudStats(hero, coins){
   const need = needXp(hero.level);
   const f = hero.level >= MAX_LEVEL ? 1 : hero.xp / need;
   $('hudXp').style.width = (f * 100).toFixed(1) + '%';
-  $('hudXpText').textContent = hero.level >= MAX_LEVEL ? 'MAX' : `${hero.xp} / ${need} XP`;
+  $('hudXpText').textContent = hero.level >= MAX_LEVEL ? 'MAX' : `${Math.floor(f * 100)}% to Lv ${hero.level + 1}`;
   $('hudSpeed').textContent = hero.speedStat;
   $('hudCoins').textContent = fmt(coins);
 }
@@ -99,6 +99,13 @@ export function shopUpgrades(state){
   $('upSpeedNext').textContent = sc === null ? 'max' : state.startSpeed + 1;
   setBuy($('buyLevel'), lc, state.coins);
   setBuy($('buySpeed'), sc, state.coins);
+  setSell($('sellLevel'), state.levelRefund, 'level');
+  setSell($('sellSpeed'), state.speedRefund, 'speed');
+}
+
+function setSell(btn, refund, what){
+  btn.hidden = refund === null;
+  if (refund !== null) btn.textContent = `Ditch 1 ${what} · get 🪙 ${fmt(refund)} back`;
 }
 
 function setBuy(btn, cost, coins){
@@ -142,6 +149,9 @@ export function skinInfo(state, skin){
   else if (state.owns(skin.id)){ btn.className = 'buy owned'; btn.textContent = 'Wear it'; }
   else if (state.coins >= skin.price){ btn.className = 'buy'; btn.textContent = `Buy for 🪙 ${fmt(skin.price)}`; }
   else { btn.className = 'buy cant'; btn.textContent = `🪙 ${fmt(skin.price)} · need ${fmt(skin.price - state.coins)} more`; btn.disabled = true; }
+  const sell = $('skinSell');
+  sell.hidden = !(skin.price && state.owns(skin.id));
+  sell.textContent = `Ditch it · get 🪙 ${fmt(skin.price)} back`;
 }
 
 // ------------------------------------------------------------------ lab

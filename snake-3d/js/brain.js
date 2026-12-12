@@ -1,7 +1,7 @@
 // ---------- How an AI snake thinks, and how it learns ----------
 //
 // Every computer snake is steered by the same little routine, `decide()`. What
-// makes one snake different from another is its genome: eleven numbers that
+// makes one snake different from another is its genome: twelve numbers that
 // say how much it cares about each thing it can see. A snake with high `hunt`
 // and long `vision` charges across the arena at anything it can eat; one with
 // high `fear` and a big `fearR` gives bigger snakes a wide berth.
@@ -32,8 +32,9 @@ export const GENES = [
   { key: 'fearR',     label: 'Danger distance',    min: 3,   max: 28,  def: 7,    tip: 'How close a bigger snake gets before it worries' },
   { key: 'vision',    label: 'Vision',             min: 8,   max: 50,  def: 14,   tip: 'How far away it notices food' },
   { key: 'greed',     label: 'Coin chasing',       min: 0,   max: 2,   def: 1.1,  tip: 'Coins never level you up. Does it learn that?' },
+  { key: 'balls',     label: 'Snake-ball eating',  min: 0,   max: 3,   def: 0.5,  tip: 'How hard it goes for snake balls, which are pure levels' },
   { key: 'lead',      label: 'Cutting off',        min: 0,   max: 1.5, def: 0.05, tip: 'Aims where its prey is going, not where it is' },
-  { key: 'bigPrey',   label: 'Picks big prey',     min: 0,   max: 1,   def: 0.1,  tip: 'Prefers prey near its own level (more XP)' },
+  { key: 'bigPrey',   label: 'Picks big prey',     min: 0,   max: 1,   def: 0.1,  tip: 'Prefers bites worth more levels' },
   { key: 'boostHunt', label: 'Sprints to catch',   min: 0,   max: 1,   def: 0.15, tip: 'Uses its sprint to close on prey' },
   { key: 'boostFlee', label: 'Sprints to escape',  min: 0,   max: 1,   def: 0.25, tip: 'Uses its sprint to get away' },
   { key: 'wall',      label: 'Wall sense',         min: 0.3, max: 3,   def: 1.0,  tip: 'How early it turns away from the edge' },
@@ -82,55 +83,59 @@ export function decide(s, w){
   let ax = 0, az = 0;
   let nearThreat = Infinity;
   let preyDist = Infinity, preyW = 0, preyX = 0, preyZ = 0;
+  const mouth = Math.max(1, Math.ceil(s.level / 4));   // see mouthFor() in world.js
 
   for (const o of w.snakes){
     if (o === s || !o.alive || o.protect > 0) continue;
     const dx = o.x - hx, dz = o.z - hz;
     if (Math.abs(dx) > vis + o.len || Math.abs(dz) > vis + o.len) continue;
-    const d = Math.hypot(dx, dz) || 0.001;
 
-    if (o.level <= s.level){
-      // Food. Head for it, or for where it is going to be. Snakes under a
-      // third of your level are hardly worth the XP, so only snap at those
-      // when they are right under your nose.
-      if (o.level * 3 >= s.level || d < 6){
-        // Any part of it is a meal, so go for the nearest part, not its head
-        // (which is running away at the same speed you are).
-        let bx = dx, bz = dz, bd = dx * dx + dz * dz;
-        const stride = o.sx.length > 30 ? 3 : 2;
-        for (let i = stride; i < o.sx.length; i += stride){
-          const ex = o.sx[i] - hx, ez = o.sz[i] - hz;
-          const ed = ex * ex + ez * ez;
-          if (ed < bd){ bd = ed; bx = ex; bz = ez; }
-        }
-        bd = Math.sqrt(bd);
-        if (bd < vis){
-          const lead = g.lead * Math.min(bd, 24) * 0.5;
-          const px = bx + Math.cos(o.angle) * lead;
-          const pz = bz + Math.sin(o.angle) * lead;
-          const pd = Math.hypot(px, pz) || 0.001;
-          const value = 1 + g.bigPrey * 3 * (o.level / s.level);
-          const wgt = g.hunt * value * 2 / (1 + bd * 0.12);
-          // Commit to the single best meal. Adding up the pull of every
-          // snake in sight aims you at the empty space between them.
-          if (wgt > preyW){ preyW = wgt; preyX = px / pd; preyZ = pz / pd; preyDist = bd; }
-        }
+    const p = o.level + (o.xp || 0) / o.level;
+    const n = o.sx.length;
+
+    // Food. Any snake's body is a meal (unless it has no tail to spare, or
+    // was only just bitten), and so is the head of a smaller one. A bite
+    // takes from there back to the tail, but no more than a mouthful,
+    // so weigh each part by what it is worth against how far away it is.
+    // A smaller snake's head is the jackpot: all of it, as snake balls.
+    const headFood = o.level < s.level;
+    if ((p >= 1.25 && o.bitten <= 0) || headFood){
+      let best = 0, bx = 0, bz = 0, bd = 0, bv = 0;
+      const stride = n > 30 ? 3 : 2;
+      for (let i = headFood ? 0 : 1; i < n; i += i === 0 ? 1 : stride){
+        const ex = o.sx[i] - hx, ez = o.sz[i] - hz;
+        if (Math.abs(ex) > vis || Math.abs(ez) > vis) continue;
+        const ed = Math.hypot(ex, ez);
+        const v = i === 0 ? p : p < 1.25 || o.bitten > 0 ? 0 : Math.min(mouth, Math.max(1, p * (1 - i / n)));
+        const sc = v / (1 + ed * 0.25);
+        if (sc > best){ best = sc; bx = ex; bz = ez; bd = ed; bv = v; }
       }
-    } else {
-      // Bigger: its head is what eats you, so that is what to really keep
-      // away from, along with the spot just ahead of it. Its body only
-      // bounces you, but a body is where a head can come round from.
+      if (best > 0 && bd < vis){
+        const lead = g.lead * Math.min(bd, 24) * 0.5;
+        const px = bx + Math.cos(o.angle) * lead;
+        const pz = bz + Math.sin(o.angle) * lead;
+        const pd = Math.hypot(px, pz) || 0.001;
+        const value = 1 + g.bigPrey * 3 * Math.min(1, bv / s.level);
+        const wgt = g.hunt * value * 2 / (1 + bd * 0.12);
+        // Commit to the single best meal. Adding up the pull of every
+        // snake in sight aims you at the empty space between them.
+        if (wgt > preyW){ preyW = wgt; preyX = px / pd; preyZ = pz / pd; preyDist = bd; }
+      }
+    }
+
+    if (o.level > s.level){
+      // Danger: a bigger snake's head eats you, so keep away from it and
+      // from the spot just ahead of it. Its body is food, but a body is
+      // also where its head can come round from.
       const reach = g.fearR + o.r * 2;
-      // sx.length, not o.n: a snake that just levelled up is still growing
-      // into its new length, and the beads past sx.length don't exist yet.
-      const stride = o.sx.length > 40 ? 3 : 2;
-      for (let i = 0; i < o.sx.length; i += stride){
+      const stride = n > 40 ? 3 : 2;
+      for (let i = 0; i < n; i += stride){
         const ex = hx - o.sx[i], ez = hz - o.sz[i];
         if (Math.abs(ex) > reach || Math.abs(ez) > reach) continue;
         const ed = Math.hypot(ex, ez) || 0.001;
         if (ed < reach){
           const k = 1 - ed / reach;
-          const wgt = g.fear * k * k * (i === 0 ? 8 : 1.5);
+          const wgt = g.fear * k * k * (i === 0 ? 8 : 0.5);
           ax += (ex / ed) * wgt;
           az += (ez / ed) * wgt;
           if (i === 0 && ed < nearThreat) nearThreat = ed;
@@ -147,6 +152,20 @@ export function decide(s, w){
         az += (fz / fd) * wgt;
         if (fd < nearThreat) nearThreat = fd;
       }
+    }
+  }
+
+  // Snake balls: levels lying on the ground. Take the best one in reach,
+  // unless a meal on legs is worth more.
+  if (g.balls > 0.02 && w.balls.length){
+    const br = Math.min(vis, 34);
+    for (const b of w.balls){
+      const dx = b.x - hx, dz = b.z - hz;
+      if (Math.abs(dx) > br || Math.abs(dz) > br) continue;
+      const d = Math.hypot(dx, dz) || 0.001;
+      if (d > br) continue;
+      const wgt = g.balls * (0.5 + Math.min(b.v, 6) * 0.5) * 2 / (1 + d * 0.15);
+      if (wgt > preyW){ preyW = wgt; preyX = dx / d; preyZ = dz / d; preyDist = d; }
     }
   }
 
