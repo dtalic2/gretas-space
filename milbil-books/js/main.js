@@ -247,12 +247,19 @@ async function checkStream(){
   if (['stream', 'requests'].includes(settings.tab) && !reader.isOpen && !editor.isOpen) paint();
 }
 
-async function openStreamComic(date, { aloud = false } = {}){
+async function openStreamComic(date, { aloud = false, linked = false } = {}){
   if (aloud) wake();                  // from the tap, so the device will let it talk
   let book = streamBooks.get(date);
   if (!book){
     try { book = await stream.loadComic(date); }
-    catch { toast("📰 That comic wouldn't open. Check the internet, and try again."); sfx('nope'); return; }
+    catch (e){
+      // a link sent the moment a comic was made can beat GitHub Pages to it by a minute or two
+      if (linked && /^comic 404$/.test(e.message)){
+        toast("📰 That comic isn't here yet. If it's only just been made, wait a minute and open the link again.", { ms: 7000 });
+      } else toast("📰 That comic wouldn't open. Check the internet, and try again.");
+      sfx('nope');
+      return;
+    }
     streamBooks.set(date, book);
   }
   if (!settings.streamRead.includes(date)){
@@ -263,6 +270,24 @@ async function openStreamComic(date, { aloud = false } = {}){
   markStream();
   openReader(book);
   if (aloud) reader.startReading();
+}
+
+/**
+ * A link straight to one of the Stream's comics, …/milbil-books/?comic=2026-12-13,
+ * the kind that gets sent when a comic is made. It opens that comic whatever
+ * its day. The address is tidied straight after, so the game doesn't open the
+ * comic again every time it's reloaded.
+ */
+function linkedComic(){
+  let date;
+  try {
+    const u = new URL(location.href);
+    date = u.searchParams.get('comic');
+    if (date === null) return null;
+    u.searchParams.delete('comic');
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  } catch { return null; }
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
 }
 
 /** ✏️ Make my own copy: a comic from the Stream, as a book of your own to change. */
@@ -283,11 +308,13 @@ async function makeOwnCopy(src){
 const ISSUES = 'https://github.com/dtalic2/gretas-space/issues';
 const draft = { about: '', cast: [], kind: '' };
 
-/** The Stream's comic for a request, once it's out. */
+/**
+ * The Stream's comic for a request, as soon as it's made — even when its day
+ * in the Stream is tomorrow: it's the one she asked for, so she needn't wait.
+ */
 function comicFor(r){
   if (!streamList || !r.id) return null;
-  const day = stream.today();
-  return streamList.find(c => c.request === r.id && c.date <= day) || null;
+  return streamList.find(c => c.request === r.id) || null;
 }
 
 function paintRequests(){
@@ -330,11 +357,12 @@ function paintRequests(){
         until it turns up in the 📰 Stream.</p>
     </section>`}
 
-    <p class="foot-note">The milbils can't see this tablet by themselves, so tap <b>📤 Send it</b> to
-      pass a request on. When a comic gets made from one, it says ✅ Made! here and you can read it.
+    <p class="foot-note">The milbils can't see this tablet by themselves, so a grown-up passes each request
+      on. When a comic gets made from one, it says ✅ Made! here straight away, and you can read it.
       <br><small>Grown-ups: <b>📮 Post on GitHub</b> puts a request on GitHub, all written out, for you to
-      submit — the milbils look there every night and make it, so it comes out in the Stream by the next
-      day. They're all at <a href="${ISSUES}" target="_blank" rel="noopener">github.com/dtalic2/gretas-space/issues</a>.</small></p>`;
+      submit. The milbils look there every night and make it, so it's ready by the next morning, with a link
+      to it on the GitHub page. <b>📤 Send it</b> gives you the same words to pass on any other way.
+      Requests on GitHub are all at <a href="${ISSUES}" target="_blank" rel="noopener">github.com/dtalic2/gretas-space/issues</a>.</small></p>`;
 
   const box = $('#askAbout', view);
   box?.addEventListener('input', () => { draft.about = box.value; });
@@ -857,9 +885,9 @@ function helpSheet(){
         haven't read. Read it, have it read to you, or tap <b>✏️ Make my own copy</b> to change it into a book
         of your own.</li>
       <li><b>📮 Requests</b>: ask the milbils for a comic of your own — "Chomp and a massive water slide" —
-        and say who's in it and what sort of story it is. 🎲 thinks of something if you're stuck. Tap
-        <b>📤 Send it</b> to pass the request on; when a comic gets made from it, the request says
-        <b>✅ Made!</b> and opens it.</li>
+        and say who's in it and what sort of story it is. 🎲 thinks of something if you're stuck. A grown-up
+        passes the request on with <b>📮 Post on GitHub</b> or <b>📤 Send it</b>; when a comic gets made from
+        it, the request says <b>✅ Made!</b> and opens it, straight away, even before its day in the Stream.</li>
       <li><b>🔊 Read Aloud</b> reads your book to you: the captions and the words in every bubble, each
         milbil in their own voice, turning the pages as it goes. It's under every book on the shelf, and at
         the bottom of a book you're reading.</li>
@@ -1026,9 +1054,11 @@ async function boot(){
   });
   await openStore();
   books = (await loadBooks()).map(repairBook).filter(Boolean);
-  setTab(settings.tab);
+  const linked = linkedComic();
+  setTab(linked ? 'stream' : settings.tab);
 
-  if (!settings.welcomed) welcome();
+  if (linked) openStreamComic(linked, { linked: true });
+  else if (!settings.welcomed) welcome();
   else if (settings.open && byId(settings.open)){
     editor.open(byId(settings.open), { from: settings.openFrom || 'create', page: settings.openPage });
   }

@@ -145,7 +145,8 @@ Snooze stays sleepy.
 "a comic about Chomp and a massive water slide". A request arrives as a few
 lines of words with a code at the end, `R-7F3K`, and it may say who should be in
 it and what sort of story it is. They turn up however they were sent: an issue
-on the repository, a message passed on, or words pasted into a session.
+on the repository, or the words from **📤 Send it** pasted into a chat with
+whoever makes the comics — make one of those there and then.
 
 **On GitHub** is the way that needs nobody to pass it on. Each request in the
 app has **📮 Post on GitHub**, which opens a new issue in this repository
@@ -168,12 +169,16 @@ Make it the way you would any other comic, but:
   GitHub, put the issue's number in too, `"issue": 12`, so `--requests` knows
   it's done even if the issue stays open (and a request opened by hand, with no
   code, has only that).
-- **It's still a day's comic**: the same shape, the same checks, out on the day
-  it's dated. Put it on the first day that hasn't got one yet
-  (`check.js --due`: comics are only ever written a day ahead, so that's today
-  or tomorrow).
-- Once it's pushed, if `gh` works here, say so on the issue and close it:
-  `gh api -X POST repos/dtalic2/gretas-space/issues/<number>/comments -f body="📬 Made: “<title>”, in the 📰 Stream on <date>."`
+- **It's still a day's comic**: the same shape, the same checks, out in the
+  Stream on the day it's dated. Put it on the first day that hasn't got one
+  yet: the first that `check.js --due` lists, or, if that says none because
+  today's and tomorrow's are written already, the day `check.js --next` gives.
+- **It can be read straight away**, whatever its day: as soon as it's pushed
+  and GitHub Pages has it, the request says ✅ Made! in the app and opens it,
+  and so does the comic's own link, `https://dtalic2.github.io/gretas-space/milbil-books/?comic=<date>`
+  (`check.js` prints it). Give that link to whoever asked.
+- Once GitHub Pages has it, if `gh` works here, put the link on the issue and close it:
+  `gh api -X POST repos/dtalic2/gretas-space/issues/<number>/comments -f body="📬 Made: “<title>”. Read it here: https://dtalic2.github.io/gretas-space/milbil-books/?comic=<date>"`
   then `gh api -X PATCH repos/dtalic2/gretas-space/issues/<number> -f state=closed`.
   If it doesn't, never mind: the `issue` in the script is enough.
 - Everything under *What makes a good one* still holds. If what was asked for
@@ -214,14 +219,16 @@ change nothing outside `milbil-books/stream/`.
    `git push --dry-run origin claude/snake-game-versions-aemWv`. If that's
    refused, stop and say so — a comic that can't go out is wasted.
 2. See which days need a comic: `node milbil-books/stream/check.js --due`.
-   It lists today (UTC) and tomorrow, if they haven't got one. If it says
-   none, there's nothing to do.
+   It lists today (UTC) and tomorrow, if they haven't got one.
 3. See whether anybody's waiting for a comic: `node milbil-books/stream/check.js --requests`.
-   Requests come first: the oldest one is the comic for the first day `--due`
-   listed, and the next oldest for the second — see *Comics somebody asked
-   for*. Any days left over get comics of your own.
+   Requests come first, oldest first, and nobody who asked is kept waiting:
+   each goes on the next free day — the days `--due` listed, then the day
+   `check.js --next` gives (run it again after writing each one). See
+   *Comics somebody asked for*. Any days `--due` listed that are left over get
+   comics of your own. If `--due` says none and nobody's waiting, there's
+   nothing to do. Two comics a day is plenty: anything more waits till next time.
 4. Read `index.json` to see what's been done lately, then write
-   `milbil-books/stream/comics/<date>.json` for each day `--due` listed.
+   `milbil-books/stream/comics/<date>.json` for each of those days.
 5. Check it: `node milbil-books/stream/check.js <date> --read --out <a folder>`,
    with the pictures going somewhere outside the repository (your scratchpad).
    Fix every ✗. Then look at every picture it saved (cover.png, page-1.png, …)
@@ -237,7 +244,12 @@ change nothing outside `milbil-books/stream/`.
    If the rebase stops on `index.json`, that's fine — it's made by `check.js`:
    run `node milbil-books/stream/check.js`, then
    `git add milbil-books/stream/index.json && git rebase --continue`, and push.
+8. Wait for GitHub Pages, a minute or two. Your comic is published when
+   `gh api "repos/dtalic2/gretas-space/actions/runs?head_sha=$(git rev-parse HEAD)" --jq '.workflow_runs[] | select(.name == "pages build and deployment") | .status + " " + (.conclusion // "")'`
+   says `completed success` (or a later commit's run does, if somebody has
+   pushed since). Then each comic opens from its link,
+   `https://dtalic2.github.io/gretas-space/milbil-books/?comic=<date>`: put
+   it on any request issues you made comics for, and close them (*Comics
+   somebody asked for* says how).
 
-GitHub Pages has it a minute or two later; then close any requests you made
-comics for. To change a comic that's already out, edit its script and do steps
-5 to 7.
+To change a comic that's already out, edit its script and do steps 5 to 8.
