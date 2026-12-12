@@ -674,17 +674,17 @@ svg.stop-svg { width: 32px; height: 24px; display: block; }
   .place-arrive, .place-leave { padding-left: 10px; }
 }
 
-/* ============================================== the park, in three dimensions */
-.place.live { position: relative; background: #cfe8ff; }
-#park3d {
+/* ============================================ the walks, in three dimensions */
+.place.live { position: relative; background: var(--tint, #cfe8ff); }
+.world3d {
   display: block; width: 100%; height: 230px;
   touch-action: pan-y; cursor: grab;
 }
-#park3d:active { cursor: grabbing; }
+.world3d:active { cursor: grabbing; }
 .place-hint {
   position: absolute; top: 8px; right: 10px;
   background: #0006; color: #fff; border-radius: 12px;
   padding: 3px 9px; font-size: 10.5px; font-weight: 700;
   pointer-events: none;
 }
-@media (max-width: 380px) { #park3d { height: 200px; } }
+@media (max-width: 380px) { .world3d { height: 200px; } }
