@@ -10,6 +10,7 @@
   const N = PK.numbers;
   const P = PK.pictures;
   const A = PK.avatar;
+  const M = PK.milbilArt;
   const store = PK.store;
 
   const $ = (id) => document.getElementById(id);
@@ -178,9 +179,9 @@
     $('whoName').textContent = account.name;
 
     const have = P.count(N.big(account.best));
-    let chip = `🖼️ ${have} of ${P.TOTAL} pictures unlocked`;
-    if (!have) chip = `🔒 Pictures unlock at ${N.format(P.FIRST.at)} points`;
-    if (have === P.TOTAL) chip = `🏆 All ${P.TOTAL} pictures unlocked`;
+    let chip = `🔓 ${have} of ${P.TOTAL} milbils unlocked`;
+    if (!have) chip = `🔒 Milbils unlock at ${N.format(P.FIRST.at)} points`;
+    if (have === P.TOTAL) chip = `🏆 All ${P.TOTAL} milbils unlocked`;
     $('picsChip').textContent = chip;
 
     if (!keepScore) setScore(N.big(account.points));
@@ -188,7 +189,7 @@
     if (mode) refreshAmount();
   }
 
-  /* The bar under the points: how far to the next set of pictures. */
+  /* The bar under the points: how far to the next set of milbils. */
   function renderGoal(account) {
     const points = N.big(account.points);
     const best = N.big(account.best);
@@ -198,7 +199,7 @@
 
     if (!next) {
       fill.style.width = '100%';
-      text.textContent = 'Every picture is unlocked!';
+      text.textContent = 'Every milbil is unlocked!';
       return;
     }
 
@@ -212,7 +213,7 @@
       h('b', { text: N.format(need) }),
       ` more ${pointWord(need)} to unlock ${next.pics.length} `,
       tierChip(next),
-      ' pictures');
+      ' milbils');
   }
 
   /* ---------- the big number ---------- */
@@ -433,7 +434,7 @@
     floatDelta(signed);
   }
 
-  /* ---------- pictures ---------- */
+  /* ---------- milbils ---------- */
 
   const picturesBox = $('pictures');
 
@@ -463,7 +464,7 @@
     const points = N.big(account.points);
     const next = P.next(best);
 
-    $('picturesTitle').textContent = `Pictures for ${account.name}`;
+    $('picturesTitle').textContent = `Milbils for ${account.name}`;
     $('picsPreview').replaceChildren(A.el(account));
     $('picsCount').textContent = `${P.count(best)} of ${P.TOTAL} unlocked`;
     $('picsNext').textContent = next
@@ -488,20 +489,33 @@
           class: open ? 'tier-state is-open' : 'tier-state',
           text: open ? 'Unlocked' : `${N.format(tier.at - points)} to go`,
         })));
+      if (tier.note) kids.push(h('p', { class: 'tier-note', text: tier.note }));
 
       kids.push(h('div', { class: 'picks' }, tier.pics.map((pic) => (open
         ? h('label', { class: 'pick', title: pic.name },
             picRadio(account, pic),
-            h('span', { class: 'pick-face' }, h('span', { class: 'pick-emoji', text: pic.face })))
-        : h('span', { class: 'pick is-locked', role: 'img', title: `Unlocks at ${at}`, 'aria-label': `Locked. Unlocks at ${at}.` },
-            h('span', { class: 'pick-face' },
-              h('span', { class: 'pick-emoji', text: pic.face }),
-              h('span', { class: 'pick-lock', text: '🔒' })))))));
+            h('span', { class: 'pick-face' }, milbilCard(pic)))
+        : h('span', {
+            class: 'pick is-locked',
+            role: 'img',
+            title: `${pic.name} unlocks at ${at}`,
+            'aria-label': `${pic.name}. Locked: unlocks at ${at}.`,
+          },
+            h('span', { class: 'pick-face' }, milbilCard(pic)),
+            h('span', { class: 'pick-lock', text: '🔒' }))))));
     }
     $('picsForm').replaceChildren(...kids);
   }
 
-  /* One choice in the pictures list. Choosing it puts it on straight away. */
+  /* All of one milbil in its dark window, with its name underneath. */
+  function milbilCard(pic) {
+    return [
+      h('span', { class: 'pick-art' }, M.el(pic, 'whole')),
+      h('span', { class: 'pick-name', text: pic.short }),
+    ];
+  }
+
+  /* One choice in the milbil list. Choosing it puts it on straight away. */
   function picRadio(account, pic) {
     const picId = pic ? pic.id : null;
     const input = h('input', { type: 'radio', name: 'pic', value: picId || '', 'aria-label': pic ? pic.name : null });
@@ -523,7 +537,7 @@
     const count = tiers.reduce((sum, tier) => sum + tier.pics.length, 0);
     const top = tiers[tiers.length - 1];
 
-    $('unlockedTitle').textContent = `${count} new pictures unlocked!`;
+    $('unlockedTitle').textContent = `${count} new milbils unlocked!`;
     $('unlockedBody').replaceChildren(
       `${account.name} reached `, h('b', { text: `${N.format(top.at)} points` }), '.');
     $('unlockedPics').replaceChildren(...tiers.map((tier) => h('div', { class: 'party-tier' },
@@ -532,20 +546,20 @@
         class: 'party-pic',
         type: 'button',
         title: pic.name,
-        'aria-label': `Use the ${pic.name} picture`,
+        'aria-label': `Put ${pic.name} on the profile`,
         style: `--i:${i}`,
         onclick: () => {
           wear(account.id, pic.id);
           unlockedBox.close();
         },
-      }, pic.face))))));
+      }, milbilCard(pic)))))));
 
     const open = () => {
       if (!store.find(account.id)) return;
       afterParty = after;
       if (unlockedBox.open) return;
       unlockedBox.showModal();
-      // Focus the card, not the first picture, so a stray Enter picks nothing.
+      // Focus the card, not the first milbil, so a stray Enter picks nothing.
       $('partyCard').focus({ preventScroll: true });
       confetti();
     };
@@ -771,7 +785,12 @@
   /* ---------- go ---------- */
 
   $('starterNote').textContent =
-    `Everyone starts as their first letter in a coloured circle. Pictures unlock from ${N.format(P.FIRST.at)} points.`;
+    `Everyone starts as their first letter in a coloured circle. Milbils unlock from ${N.format(P.FIRST.at)} points.`;
+  // The picture over "No accounts yet": a letter, and two of what it can become.
+  $('emptyArt').replaceChildren(
+    A.el({ name: 'A', color: '#d6336c', pic: null }),
+    A.el({ name: 'B', color: '#1971c2', pic: 'giggle' }),
+    A.el({ name: 'C', color: '#1f7a37', pic: 'chomp' }));
   store.load();
   $('unsaved').hidden = store.isPersistent();
   route();

@@ -168,7 +168,6 @@ h1 {
 .avatar {
   --s: 56px;
   position: relative;
-  isolation: isolate;
   flex: none;
   display: inline-grid;
   place-items: center;
@@ -178,32 +177,71 @@ h1 {
   border-radius: 50%;
   background: var(--c, #6741d9);
   color: #fff;
-  overflow: hidden;
   vertical-align: middle;
   user-select: none;
   -webkit-user-select: none;
 }
 .avatar-letter { font: 800 calc(var(--s) * .5)/1 var(--display); }
-.avatar-face { font: 400 calc(var(--s) * .5)/1 var(--emoji); }
 
-/* An unlocked picture sits on the account's colour inside a ring that shows
-   how rare it is. ::before is the ring, ::after the colour laid over its
-   middle, so the top tiers can spin the ring without turning the picture. */
-.avatar[data-tier]::before {
+/* A milbil is always shown on a night sky: milbils glow, and Greta's are neon
+   drawn on black card, so the dark is what makes them look right. */
+.milbil { display: block; width: 100%; height: 100%; }
+
+/* On a profile the sky takes a tint of the account's colour and sits inside a
+   ring that shows how rare the milbil is. ::before is the ring and ::after the
+   sky laid over its middle, so the top tier can spin its ring without turning
+   the milbil. */
+.avatar-disc {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.avatar-disc::before {
   content: "";
   position: absolute;
   inset: -30%;
   z-index: -2;
   background: var(--ring);
 }
-.avatar[data-tier]::after {
+.avatar-disc::after {
   content: "";
   position: absolute;
   inset: calc(var(--s) * .07);
   z-index: -1;
   border-radius: 50%;
-  background: var(--c, #6741d9);
+  background: #1b1630;
+  background: radial-gradient(circle at 50% 36%,
+    color-mix(in srgb, var(--c, #6741d9) 44%, #1b1630),
+    color-mix(in srgb, var(--c, #6741d9) 14%, #0d0a18) 80%);
   box-shadow: 0 0 0 max(1.5px, calc(var(--s) * .018)) #fff;
+}
+/* The milbil is zoomed to a circle (see milbil-art.js), and cut to one too, so
+   the corners of a drawing never land on the ring. */
+.avatar-disc .milbil {
+  width: 82%;
+  height: 82%;
+  clip-path: circle(50%);
+}
+
+/* The account's own colour and letter, kept on at the corner. Two accounts
+   wearing the same milbil are still easy to tell apart. */
+.avatar-tag {
+  position: absolute;
+  left: calc(var(--s) * -.085);
+  bottom: calc(var(--s) * -.085);
+  display: grid;
+  place-items: center;
+  width: calc(var(--s) * .34);
+  height: calc(var(--s) * .34);
+  border: max(2px, calc(var(--s) * .022)) solid var(--edge);
+  border-radius: 50%;
+  background: var(--c, #6741d9);
+  color: #fff;
+  font: 800 calc(var(--s) * .2)/1 var(--display);
 }
 
 .avatar[data-tier="common"]    { --ring: #a9bccd; }
@@ -211,12 +249,8 @@ h1 {
 .avatar[data-tier="rare"]      { --ring: #3ca6ff; }
 .avatar[data-tier="epic"]      { --ring: #b06bff; }
 .avatar[data-tier="legendary"] { --ring: conic-gradient(#ffb12e, #fff0b8, #ff9f1a, #ffe27a, #ffb12e, #fff0b8, #ff9f1a, #ffe27a, #ffb12e); }
-.avatar[data-tier="mythic"]    { --ring: conic-gradient(#ff3d6e, #ff9a3d, #ffe45c, #ff3d6e, #ff9a3d, #ffe45c, #ff3d6e); }
-.avatar[data-tier="champion"]  { --ring: conic-gradient(#ff4d6d, #ff9f1c, #ffe45c, #4ade80, #38bdf8, #a78bfa, #f472b6, #ff4d6d); }
 
-.avatar[data-tier="legendary"]::before { animation: spin 10s linear infinite; }
-.avatar[data-tier="mythic"]::before    { animation: spin 7s linear infinite; }
-.avatar[data-tier="champion"]::before  { animation: spin 4s linear infinite; }
+.avatar[data-tier="legendary"] .avatar-disc::before { animation: spin 10s linear infinite; }
 
 /* The rarity label. Its text stays dark ink in both themes. */
 .tier {
@@ -236,8 +270,6 @@ h1 {
 .tier--rare      { --chip: #a3d4ff; }
 .tier--epic      { --chip: #d9bdff; }
 .tier--legendary { --chip: linear-gradient(110deg, #ffc94d, #fff0b8, #ffb12e); }
-.tier--mythic    { --chip: linear-gradient(110deg, #ff8fa8, #ffb877, #ffe98a); }
-.tier--champion  { --chip: linear-gradient(110deg, #ff9bb0, #ffc978, #fff09a, #a5ebbf, #a3dcff, #cdbcff, #ffb3dd); }
 
 /* ---------- everyone ---------- */
 
@@ -321,7 +353,7 @@ h1 {
 .empty-art { display: flex; justify-content: center; margin-bottom: 22px; }
 .empty-art .avatar { --s: 84px; box-shadow: var(--lift-sm); }
 .empty-art .avatar:nth-child(1) { transform: rotate(-8deg) translateX(14px); }
-.empty-art .avatar:nth-child(2) { transform: translateY(-10px); z-index: 1; }
+.empty-art .avatar:nth-child(2) { transform: translateY(-10px); }
 .empty-art .avatar:nth-child(3) { transform: rotate(8deg) translateX(-14px); }
 .empty h2 { margin: 0 0 8px; font: 800 1.5rem/1.2 var(--display); }
 .empty p { margin: 0 0 22px; color: var(--muted); }
@@ -668,7 +700,7 @@ h1 {
   font-size: .95rem;
 }
 
-/* pictures */
+/* milbils */
 .pics-top {
   display: flex;
   align-items: center;
@@ -696,6 +728,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 .tier-state.is-open { color: var(--add-text); }
+.tier-note { margin: -2px 0 10px; color: var(--muted); font-size: .92rem; }
 
 .picks {
   display: grid;
@@ -713,19 +746,43 @@ h1 {
   opacity: 0;
   cursor: pointer;
 }
+/* A card: the milbil in its dark window, and its name underneath. The cards
+   are containers so the name can size itself to whatever width they get. */
+.picks .pick-face, .party-pic { container-type: inline-size; }
 .pick-face {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
+  display: block;
+  padding: 5px 5px 3px;
   border: 2.5px solid transparent;
   border-radius: 18px;
   background: var(--soft);
+  color: var(--ink);
+  text-align: center;
   transition: transform .12s ease, background-color .12s ease;
 }
-.pick-emoji { font: 400 clamp(1.6rem, 9vw, 2.6rem)/1 var(--emoji); }
+.pick-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #1b1630;
+  background: radial-gradient(circle at 50% 36%, #322a5c, #120e20 84%);
+  overflow: hidden;
+}
+.pick-art .milbil { width: 88%; height: 88%; }
+.pick-name {
+  display: block;
+  padding: 4px 0 2px;
+  font: 700 clamp(.64rem, 2.6vw, .8rem)/1.2 var(--display);
+  /* "Common" and "Freckles" are the widest at about 4.3em: this keeps them in. */
+  font-size: clamp(7.5px, 21cqi, .8rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .pick input:checked + .pick-face {
   border-color: var(--edge);
   background: var(--sun);
+  color: var(--on-sun);
   box-shadow: var(--lift-sm);
 }
 .pick input:focus-visible + .pick-face { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -733,13 +790,16 @@ h1 {
   .pick:not(.is-locked):hover .pick-face { transform: translateY(-2px) scale(1.04); }
 }
 
-.pick.is-locked .pick-face { border: 2.5px dashed var(--faint); background: transparent; }
-.pick.is-locked .pick-emoji { filter: brightness(0); opacity: .16; }
+/* Still locked: no window, only the milbil's shadow on the paper. */
+.pick.is-locked .pick-face { border: 2.5px dashed var(--faint); background: transparent; color: var(--muted); }
+.pick.is-locked .pick-art { background: none; }
+.pick.is-locked .milbil { filter: brightness(0); opacity: .17; }
+.pick.is-locked .milbil-art { opacity: .34; }     /* thin neon lines need more */
 .pick-lock {
   position: absolute;
-  right: 7%;
-  bottom: 7%;
-  font: 400 .95rem/1 var(--emoji);
+  top: 9%;
+  right: 10%;
+  font: 400 clamp(.72rem, 3.4vw, .95rem)/1 var(--emoji);
 }
 
 .pick-letter { display: inline-block; }
@@ -747,10 +807,8 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  aspect-ratio: auto;
   padding: 6px 18px 6px 6px;
   border-radius: 999px;
-  color: var(--ink);
   font: 700 .98rem/1.2 var(--display);
 }
 .pick-letter input:checked + .pick-face { color: var(--on-sun); }
@@ -807,30 +865,34 @@ h1 {
 .party-body { margin: 0 0 16px; color: var(--muted); }
 .party-body b { color: var(--ink); }
 .party-tier + .party-tier { margin-top: 14px; }
+/* Five to a row, however many there are; a short last row sits in the middle. */
 .party-row {
+  --gap: 8px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 10px var(--gap);
   margin-top: 8px;
 }
 .party-pic {
-  flex: 0 1 64px;
+  flex: 0 0 calc((100% - 4 * var(--gap)) / 5);
+  max-width: 78px;
   min-width: 0;
-  aspect-ratio: 1;
-  padding: 0;
+  padding: 4px 4px 2px;
   border: var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--soft);
-  font: 400 clamp(1.5rem, 8vw, 2.2rem)/1 var(--emoji);
+  color: var(--ink);
   box-shadow: var(--lift-sm);
   cursor: pointer;
   animation: popIn .4s cubic-bezier(.2, 1.5, .4, 1) backwards;
   animation-delay: calc(.25s + var(--i, 0) * .07s);
   transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
 }
+.party-pic .pick-art { border-radius: 10px; }
 .party-pic:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--edge); }
 @media (hover: hover) {
-  .party-pic:hover { background: var(--sun); transform: translate(-1px, -2px); }
+  .party-pic:hover { background: var(--sun); color: var(--on-sun); transform: translate(-1px, -2px); }
   .party-pic:active { transform: translate(3px, 3px); }
 }
 .party-tip { margin: 16px 0 14px; color: var(--muted); font-size: .95rem; }
@@ -981,6 +1043,11 @@ h1 {
   }
   .namer { gap: 16px; }
   .namer-pic .avatar { --s: 80px; }
+
+  /* Five milbils across a phone is a squeeze: give the cards every pixel. */
+  .party { padding: 22px 14px 18px; }
+  .party-row { --gap: 6px; }
+  .party-pic { padding: 3px 3px 2px; }
   .dialog-head { padding-left: 18px; }
   .dialog-body { padding: 10px 18px 18px; }
 }
@@ -1008,7 +1075,8 @@ h1 {
     --focus: #9db2ff;
     --veil: rgb(0 0 0 / .66);
   }
-  .pick.is-locked .pick-emoji { filter: brightness(0) invert(1); opacity: .2; }
+  .pick.is-locked .milbil { filter: brightness(0) invert(1); opacity: .2; }
+  .pick.is-locked .milbil-art { opacity: .36; }
 }
 
 /* ---------- calm ---------- */

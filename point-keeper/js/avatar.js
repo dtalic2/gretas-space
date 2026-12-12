@@ -1,5 +1,6 @@
-/* The round profile picture: a random colour with a white initial, or an
-   unlocked picture sitting on that same colour inside a ring for its tier. */
+/* The round profile picture: a random colour with a white initial. Once an
+   account has put a milbil on, the milbil takes the circle, inside a ring for
+   its tier, and the coloured initial stays on as a small tag at the corner. */
 (function (PK) {
   'use strict';
 
@@ -47,16 +48,22 @@
     node.setAttribute('aria-hidden', 'true');
 
     const pic = who.pic ? PK.pictures.get(who.pic) : null;
-    const face = document.createElement('span');
-    if (pic) {
-      node.dataset.tier = pic.tier.id;
-      face.className = 'avatar-face';
-      face.textContent = pic.face;
-    } else {
-      face.className = 'avatar-letter';
-      face.textContent = initialOf(who.name);
+    const letter = document.createElement('span');
+    letter.textContent = initialOf(who.name);
+    if (!pic) {
+      letter.className = 'avatar-letter';
+      node.append(letter);
+      return node;
     }
-    node.append(face);
+
+    // The disc clips the milbil and its ring to the circle; the tag sits
+    // outside it so it can overlap the edge.
+    node.dataset.tier = pic.tier.id;
+    const disc = document.createElement('span');
+    disc.className = 'avatar-disc';
+    disc.append(PK.milbilArt.el(pic, 'round'));
+    letter.className = 'avatar-tag';
+    node.append(disc, letter);
     return node;
   }
 
