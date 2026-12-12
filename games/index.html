@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greta's Space — all the games</title>
+<meta name="description" content="Every game in Greta's Space, in one place.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg: #fff8ec;
+    --ink: #2b2140;
+    --soft: #6c6080;
+    --card: #ffffff;
+    --line: #f0e4cf;
+    --shadow: 0 2px 0 rgba(43,33,64,.06), 0 8px 22px rgba(43,33,64,.08);
+  }
+  *{ box-sizing: border-box; }
+  html{ -webkit-text-size-adjust: 100%; }
+  body{
+    margin: 0;
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% -10%, #ffe2f1 0, transparent 40%),
+      radial-gradient(circle at 95% 0%, #dff3ff 0, transparent 40%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  header{
+    text-align: center;
+    padding: 40px 20px 8px;
+  }
+  h1{
+    margin: 0;
+    font-size: clamp(34px, 7vw, 56px);
+    letter-spacing: -.02em;
+    line-height: 1.05;
+  }
+  h1 .spark{ display: inline-block; transform: rotate(-8deg); }
+  header p{
+    margin: 10px auto 0;
+    max-width: 30em;
+    color: var(--soft);
+    font-size: 17px;
+  }
+  main{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 18px 48px;
+  }
+  section{ margin-top: 30px; }
+  h2{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 4px 12px;
+    font-size: 21px;
+  }
+  h2 .tag{
+    display: inline-grid;
+    place-items: center;
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    background: var(--tint);
+    font-size: 20px;
+  }
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  a.card{
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    box-shadow: var(--shadow);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  a.card:hover, a.card:focus-visible{
+    transform: translateY(-3px);
+    border-color: var(--tint);
+    box-shadow: 0 2px 0 rgba(43,33,64,.06), 0 14px 28px rgba(43,33,64,.14);
+    outline: none;
+  }
+  a.card:active{ transform: translateY(0); }
+  .pic{
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    background: var(--tint);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-size: 36px;
+  }
+  .pic img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card b{
+    display: block;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .card span{
+    display: block;
+    margin-top: 4px;
+    color: var(--soft);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .snakes{ --tint: #d8f5c8; }
+  .milbils{ --tint: #ffe0f0; }
+  .maths{ --tint: #fff0b8; }
+  .explore{ --tint: #d6ecff; }
+  .tools{ --tint: #e8e1ff; }
+  footer{
+    text-align: center;
+    color: var(--soft);
+    font-size: 14px;
+    padding: 0 20px 36px;
+  }
+  @media (max-width: 520px){
+    header{ padding-top: 28px; }
+    .grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Greta's Space <span class="spark">✨</span></h1>
+  <p>Every game, in one place. Tap one to play.</p>
+</header>
+<main>
+
+  <section class="snakes">
+    <h2><span class="tag">🐍</span>Snakes</h2>
+    <div class="grid">
+      <a class="card" href="../"><div class="pic">🐍</div><div><b>Snake Clash</b><span>The original snake game, with four modes and a skin shop.</span></div></a>
+      <a class="card" href="../millbill/"><div class="pic"><img src="../millbill/icon.svg" alt=""></div><div><b>Milbil Clash</b><span>Snake Clash with milbils: lead a line of milbils to the berries.</span></div></a>
+      <a class="card" href="../snake-3d/"><div class="pic"><img src="../snake-3d/icon.svg" alt=""></div><div><b>Snake</b><span>Eat snakes your level or lower, buy skins, and watch an AI learn to grow.</span></div></a>
+    </div>
+  </section>
+
+  <section class="milbils">
+    <h2><span class="tag">💖</span>Milbils</h2>
+    <div class="grid">
+      <a class="card" href="../milbil-town-3d/"><div class="pic"><img src="../milbil-town-3d/icon.svg" alt=""></div><div><b>Milbil Town 3D</b><span>A floating island town. Grow crops, fill orders and watch the milbils multiply.</span></div></a>
+      <a class="card" href="../milbil-cafe/"><div class="pic"><img src="../milbil-cafe/icon.svg" alt=""></div><div><b>Milbil Café</b><span>Serve breakfast to hungry milbils and grow the best café in town.</span></div></a>
+      <a class="card" href="../milbil-cooking/"><div class="pic"><img src="../milbil-cooking/icon.svg" alt=""></div><div><b>Milbil Cooking</b><span>Follow the recipe: chop, mash and stir your way to the Milbil Palace.</span></div></a>
+      <a class="card" href="../milbil-io/"><div class="pic"><img src="../milbil-io/icon.svg" alt=""></div><div><b>Milbil.io</b><span>Make loops to fill in land, and catch milbils by cutting their trails.</span></div></a>
+      <a class="card" href="../milbil-go/"><div class="pic"><img src="../milbil-go/icon.svg" alt=""></div><div><b>Milbil GO</b><span>Walk around for real to catch milbils, then grow a 3x3 garden.</span></div></a>
+      <a class="card" href="../milbil-garden/"><div class="pic"><img src="../milbil-garden/icon.svg" alt=""></div><div><b>M-I-L-B-I-L Garden</b><span>Grow crops and price them against the rival farmers.</span></div></a>
+      <a class="card" href="../milbil-lunchbox/"><div class="pic"><img src="../milbil-lunchbox/icon.svg" alt=""></div><div><b>Lunchbox Simulator</b><span>Pack a milbil's lunchbox, and three judges mark it out of thirty.</span></div></a>
+      <a class="card" href="../ningy-ningy-canteen/"><div class="pic"><img src="../ningy-ningy-canteen/icon.svg" alt=""></div><div><b>Ningy-Ningy Canteen</b><span>Drive the canteen truck around Milbil Town and serve the queues.</span></div></a>
+      <a class="card" href="../milbil-books/"><div class="pic"><img src="../milbil-books/icon.svg" alt=""></div><div><b>Milbil Books</b><span>Make comic books starring milbils, and read a new comic every day.</span></div></a>
+    </div>
+  </section>
+
+  <section class="maths">
+    <h2><span class="tag">✖️</span>Maths and times tables</h2>
+    <div class="grid">
+      <a class="card" href="../milmaths/"><div class="pic"><img src="../milmaths/icon.svg" alt=""></div><div><b>MilMATHS</b><span>Four stages of maths, with a milbil walking beside you.</span></div></a>
+      <a class="card" href="../Multiplication%20Game/"><div class="pic">🌱</div><div><b>Times Table Farm</b><span>Answer times tables to plant seeds, then harvest the fruit.</span></div></a>
+      <a class="card" href="../3x3-runner-3d/"><div class="pic"><img src="../3x3-runner-3d/icon.svg" alt=""></div><div><b>3x3 Runner 3D</b><span>Race Milo the dog down three lanes and answer as you go.</span></div></a>
+      <a class="card" href="../3x3-garden-3d/"><div class="pic"><img src="../3x3-garden-3d/icon.svg" alt=""></div><div><b>3x3 Garden 3D</b><span>Plant, water and harvest a 3D garden.</span></div></a>
+      <a class="card" href="../3x3-eggs-3d/"><div class="pic"><img src="../3x3-eggs-3d/icon.svg" alt=""></div><div><b>Egg Heist 3D</b><span>Creep up on a sleeping giant, steal an egg, and hatch it with an answer.</span></div></a>
+      <a class="card" href="../nest-raiders-3d/"><div class="pic"><img src="../nest-raiders-3d/icon.svg" alt=""></div><div><b>Nest Raiders 3D</b><span>Sneak past the giants, grab an egg and run for home.</span></div></a>
+      <a class="card" href="../snake-runner-3d/"><div class="pic"><img src="../snake-runner-3d/icon.svg" alt=""></div><div><b>Snake Runner 3D</b><span>Eat the coins and take the gate with the right answer.</span></div></a>
+    </div>
+  </section>
+
+  <section class="explore">
+    <h2><span class="tag">🚀</span>Build and explore</h2>
+    <div class="grid">
+      <a class="card" href="../alien-3d/"><div class="pic"><img src="../alien-3d/icon.svg" alt=""></div><div><b>Alien</b><span>Land astronauts on planets and asteroids, and mine the periodic table.</span></div></a>
+      <a class="card" href="../flood-survival-3d/"><div class="pic"><img src="../flood-survival-3d/icon.svg" alt=""></div><div><b>High Water</b><span>Ten days of rain and a valley that goes under. Build your way out.</span></div></a>
+      <a class="card" href="../meadowvale-3d/"><div class="pic"><img src="../meadowvale-3d/icon.svg" alt=""></div><div><b>Meadowvale</b><span>Sow, bake and build five ploughed squares into a township.</span></div></a>
+    </div>
+  </section>
+
+  <section class="tools">
+    <h2><span class="tag">🎛️</span>Make and keep</h2>
+    <div class="grid">
+      <a class="card" href="../point-keeper/"><div class="pic"><img src="../point-keeper/icon.svg" alt=""></div><div><b>Point Keeper</b><span>Keep points for everyone, and unlock milbils as they climb.</span></div></a>
+      <a class="card" href="../mom-soundscape/"><div class="pic"><img src="../mom-soundscape/icon.svg" alt=""></div><div><b>Mom Soundscape</b><span>Record sounds, name them, and tap to hear them again.</span></div></a>
+      <a class="card" href="../roulette/"><div class="pic">🎡</div><div><b>Roulette Wheel</b><span>Place your bets and spin the wheel.</span></div></a>
+    </div>
+  </section>
+
+</main>
+<footer>Progress saves in the browser you play in.</footer>
+</body>
+</html>
