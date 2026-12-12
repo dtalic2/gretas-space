@@ -5,7 +5,7 @@
 // level puts it on a new colour of plate. Café upgrades make everything sell
 // for more, and redecorate.
 
-import { G, emit, spend, addCash, addStock, priceOf, cafeLevel, persist, boost } from './game.js';
+import { G, emit, spend, addCash, addStock, priceOf, cafeLevel, persist, boost, menu } from './game.js';
 import { FOODS, PLATES, CAFE_LEVELS, ABILITIES, ABILITY_BY_ID, MAX_LEVEL, UNLOCK_STOCK,
          HAPPY_MS, TRASH_MS, INSPECT_MS, CRATE_STOCK, TAX_RATE, RIVALS, cafeOf, extraText,
          DISTRACTIONS, DISTRACTION_BY_ID } from './data.js';
@@ -18,6 +18,8 @@ import { clockHTML } from './race.js';
 import { spyCam } from './distract.js';
 
 let sheet = null;
+let ditchArmed = null;      // food whose Ditch button was tapped once and needs a second tap
+let ditchTimer = 0;
 let aiming = null;          // ability id, or 'trick-<id>' for a distraction, waiting for you to pick a café
 const TRICK = 'trick-';
 
@@ -78,6 +80,7 @@ function foodTab(){
         right = `<span class="maxed">⭐ MAX</span>`;
         sell = `Sells for <b>${money(priceOf(f.id))}</b>`;
       }
+      if (lvl) right = `<span class="card-right">${right}${ditchBtn(f, lvl)}</span>`;
       return `<div class="card food-card ${lvl ? '' : 'locked'}">
         <span class="plate big" style="--plate:${plate.color};--rim:${plate.rim}">${foodSVG(f.id)}</span>
         <span class="card-mid">
@@ -88,6 +91,42 @@ function foodTab(){
         ${right}
       </div>`;
     }).join('')}</div>`;
+}
+
+/** Everything you've paid for a food: its unlock and every upgrade so far. */
+const refundOf = (f, lvl) => f.costs.slice(0, lvl).reduce((a, b) => a + b, 0);
+
+// Ditch a food to get back everything you paid for it. It takes two taps,
+// so a slip of the finger doesn't throw away your servings.
+function ditchBtn(f, lvl){
+  if (menu().length <= 1) return `<button type="button" class="ditch" disabled>Keep one food</button>`;
+  const back = refundOf(f, lvl);
+  const label = ditchArmed === f.id
+    ? `Tap again: ${back ? `get ${money(back)} back` : 'ditch it'}`
+    : `🗑️ Ditch${back ? ` · ${money(back)} back` : ''}`;
+  return `<button type="button" class="ditch ${ditchArmed === f.id ? 'armed' : ''}" data-act="ditch" data-id="${f.id}">${label}</button>`;
+}
+
+function ditch(id){
+  const f = FOODS.find(x => x.id === id);
+  const lvl = G.s.foods[id] || 0;
+  if (!f || !lvl || menu().length <= 1) return;
+  if (ditchArmed !== id){
+    ditchArmed = id;
+    clearTimeout(ditchTimer);
+    ditchTimer = setTimeout(() => { ditchArmed = null; refreshShop(); }, 4000);
+    return;
+  }
+  ditchArmed = null;
+  clearTimeout(ditchTimer);
+  const back = refundOf(f, lvl);
+  delete G.s.foods[id];
+  delete G.s.stock[id];
+  if (back) addCash(back);
+  sfx('pop');
+  toast(`🗑️ Ditched <b>${f.name}</b>.${back ? ` You got <b>${money(back)}</b> back!` : ''}`, 'good');
+  emit('menu');
+  emit('stock');
 }
 
 function cafeTab(){
@@ -138,7 +177,11 @@ function aimTab(){
 }
 
 function onAct(act, id){
-  if (act === 'unlock' || act === 'upgrade'){
+  if (act !== 'ditch'){ ditchArmed = null; clearTimeout(ditchTimer); }
+  if (act === 'ditch'){
+    ditch(id);
+  }
+  else if (act === 'unlock' || act === 'upgrade'){
     const f = FOODS.find(x => x.id === id);
     const lvl = G.s.foods[id] || 0;
     if (lvl >= MAX_LEVEL || !spend(f.costs[lvl])) return;

@@ -55,7 +55,7 @@ export function initCafe(opts){
   });
 
   on('stock', () => { renderTray(); spots.forEach(sp => sp.cust && renderBubble(sp.cust)); });
-  on('menu', () => { renderTray(); spots.forEach(sp => sp.cust && renderBubble(sp.cust)); });
+  on('menu', () => { renderTray(); spots.forEach(sp => sp.cust && dropDitched(sp.cust)); });
   on('cash', renderTray);
   on('cafe', renderScene);
   renderScene();
@@ -136,6 +136,22 @@ function spawn(i){
     if (!quiet()) sfx('bell');
     emit('arrived');
   }, ms + 30);
+}
+
+// A food was ditched: milbils who ordered it stop waiting for it. If that was
+// all they still wanted, they leave happy; if they'd ordered nothing else,
+// they pick something new from the menu.
+function dropDitched(c){
+  if (c.state === 'in' || c.state === 'wait'){
+    const before = c.order.length;
+    c.order = c.order.filter(it => G.s.foods[it.food]);
+    if (c.order.length < before){
+      const served = c.order.some(it => it.need < it.qty);
+      if (!c.order.length) c.order = makeOrder();
+      else if (c.state === 'wait' && served && c.order.every(it => !it.need)){ leave(c); return; }
+    }
+  }
+  renderBubble(c);
 }
 
 function renderBubble(c){

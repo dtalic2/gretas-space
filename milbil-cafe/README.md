@@ -137,6 +137,19 @@ Customers order 1 to 3 different foods from your menu, 1 to 3 of each.
 The foods are drawn with little faces, the way Blooket draws them. They're our
 own drawings (`js/food.js`), not Blooket's art.
 
+### Ditching a food
+
+Every food on your menu has a **🗑️ Ditch** button in the shop. Ditching takes it
+off your menu and gives you back **everything you paid for it**: its unlock
+price and every upgrade. For example, Cereal at level 3 gives back $27,755
+($5 + $1,500 + $26,250). Its servings go too. It takes two taps ("Tap again: get
+$27,755 back"), and the second tap has to come within 4 seconds, so a slip of
+the finger doesn't throw anything away. You always keep at least one food, so
+the last one on your menu can't be ditched. Buying it back costs the normal
+price, starting from level 1. Milbils who were waiting for a ditched food stop
+waiting for it: if it was all they still wanted they leave happy, and if they
+hadn't ordered anything else they pick something new.
+
 ## Café levels
 
 A café upgrade makes **everything** sell for more, and redecorates the café. The
@@ -238,7 +251,7 @@ chef's hat and apron.
 | `js/cafe.js` | The café floor: customers walking in, orders, serving, Auto-serve, the plates |
 | `js/quiz.js` | Restock Food: questions one after another, Correct / Incorrect, and the Auto-serve switch |
 | `js/questions.js` | Makes questions and believable wrong answers |
-| `js/shop.js` | The shop, and what each ability and distraction does |
+| `js/shop.js` | The shop, ditching foods, and what each ability and distraction does |
 | `js/distract.js` | The spy cam that shows a distracted café's silly screen |
 | `js/rivals.js` | The other cafés, how they earn and shop, and the leaderboard |
 | `js/race.js` | Time mode: the countdown, the clock, the podium and your review |
