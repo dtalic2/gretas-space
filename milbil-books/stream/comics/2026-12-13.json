@@ -1,0 +1,250 @@
+{
+  "title": "Sunny's Rainy Day Show",
+  "color": "#ffc531",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "sunny",
+      "rainbow"
+    ],
+    "line": {
+      "who": "sunny",
+      "says": "On with the show!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "One Sunday, the milbils were going on a picnic.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.75
+            },
+            {
+              "who": "sunny",
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "I packed lots of sandwiches!"
+            },
+            {
+              "who": "sunny",
+              "says": "Hooray! Let's go!"
+            }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": {
+            "text": "Then down came the rain.",
+            "at": "bottom"
+          },
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "Oh NO!",
+              "size": "big"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "So everybody stayed inside.",
+          "cast": [
+            {
+              "who": "hattie",
+              "size": 0.8
+            },
+            {
+              "who": "petal",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "hattie",
+              "says": "No picnic today."
+            },
+            {
+              "who": "petal",
+              "says": "Poor sandwiches."
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            {
+              "who": "sunny",
+              "size": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "who": "sunny",
+              "says": "Let's put on a show!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "pink",
+          "caption": "Hattie did a hat dance.",
+          "cast": [
+            "hattie"
+          ],
+          "lines": [
+            {
+              "who": "hattie",
+              "says": "Hat on! Hat off!"
+            }
+          ]
+        },
+        {
+          "bg": "mint",
+          "caption": "Petal sang a tiny song.",
+          "cast": [
+            "petal"
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "La la laaa!",
+              "font": "fancy"
+            }
+          ]
+        },
+        {
+          "bg": "lilac",
+          "caption": "Chomp played the pots.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "BONG!"
+            }
+          ]
+        },
+        {
+          "bg": "sky",
+          "caption": "Scoop did a magic trick.",
+          "cast": [
+            "scoop"
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "says": "Ta-da! Magic!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "Then Sunny looked out of the window.",
+          "cast": [
+            {
+              "who": "sunny",
+              "size": 1.4
+            }
+          ],
+          "lines": [
+            {
+              "who": "sunny",
+              "shouts": "RAINBOW!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "The rain had stopped. And somebody was waiting.",
+          "cast": [
+            {
+              "who": "rainbow",
+              "size": 0.8
+            },
+            {
+              "who": "sunny",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "rainbow",
+              "says": "Can I come to the picnic?"
+            },
+            {
+              "who": "sunny",
+              "says": "Yes! And the show!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "hattie",
+              "size": 0.8
+            },
+            {
+              "who": "chomp",
+              "size": 0.8
+            },
+            {
+              "who": "petal",
+              "size": 0.8
+            }
+          ],
+          "caption": {
+            "text": "The best picnic show ever.",
+            "at": "bottom"
+          },
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Sandwiches for everybody!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
