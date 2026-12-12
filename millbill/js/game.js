@@ -5,12 +5,14 @@
  * everywhere, and the ones near you float into your mouth; every berry makes
  * your Milbil a little bigger and a little faster. Other Milbils roam the board too: a green ring
  * means you're big enough to gobble it, a red ring means it can gobble you.
+ * New Milbils keep dropping in all the time, the board grows to make room
+ * for them, and a round lasts five minutes.
  *
  * Four modes, after the four in the snake game:
  *   1 Classic          grow, gobble smaller Milbils, keep away from bigger ones
  *   2 Speed Ramp       you speed up twice as fast; golden berries come and go
  *   3 Walls & Portals  walls appear as you grow, portals zip you across
- *   4 Battle Royale    you and eleven rivals in a ring that shrinks
+ *   4 Battle Royale    survive five minutes in a ring that shrinks
  *
  * Everything moves in world pixels per second and is drawn at the screen's
  * full resolution, with a camera that glides after you and zooms out as you
@@ -41,25 +43,38 @@
     const saveBest = () => { try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) {} };
 
     // ─── Tuning ───
-    const WORLD = 3200;           // the board is WORLD x WORLD world pixels
+    // The board is a square round the middle (MID, MID). It starts START
+    // across and grows as more Milbils arrive, up to BIGGEST; S.lo and S.hi
+    // are its edges right now.
+    const START = 3200;
+    const BIGGEST = 10000;
+    const MID = BIGGEST / 2;
     const R0 = 22;                // a new Milbil's radius
     const BERRY_R = 9;
     const EAT = 1.15;             // how much bigger you must be to gobble another Milbil
-    const radiusFor = (mass) => R0 * Math.sqrt(1 + mass / 40);
+    // Size from how much you've eaten: quick at first, slower the bigger you get.
+    const GROW = 0.42;
+    const radiusFor = (mass) => R0 * Math.pow(1 + mass / 40, GROW);
+    const massFor = (r) => Math.max(0, 40 * (Math.pow(r / R0, 1 / GROW) - 1));
+    const START_MASS = 20;                       // you start a bit bigger than the smallest Milbils
+    const R_START = radiusFor(START_MASS);
+    const sizeOf = (m) => m.r / R_START;         // "Size 2.0×" means twice as big as you started
+    const ROUND = 300;            // a round lasts five minutes
+    const NEW_EVERY = 2.2;        // about this many seconds between new Milbils dropping in
 
     const MODES = [
         { n: 1, name: "Classic", color: "#4ade80",
           desc: "Eat berries to grow bigger and faster. Gobble smaller Milbils, run from bigger ones.",
-          berries: 1600, rivals: 60, golden: 0.03, chase: 0.55, coinsDiv: 40 },
+          berries: 1600, rivals: 60, cap: 170, golden: 0.03, chase: 0.55, coinsDiv: 40 },
         { n: 2, name: "Speed Ramp", color: "#38bdf8",
           desc: "You speed up twice as fast. Golden berries pop up for a short time.",
-          berries: 1600, rivals: 52, golden: 0.12, goldenLife: 8, speedRamp: true, chase: 0.6, coinsDiv: 32 },
+          berries: 1600, rivals: 52, cap: 150, golden: 0.12, goldenLife: 8, speedRamp: true, chase: 0.6, coinsDiv: 32 },
         { n: 3, name: "Walls & Portals", color: "#c084fc",
           desc: "Walls appear as you grow. Portals zip you across the board.",
-          berries: 1540, rivals: 55, golden: 0.03, walls: true, chase: 0.5, coinsDiv: 24 },
+          berries: 1540, rivals: 55, cap: 150, golden: 0.03, walls: true, chase: 0.5, coinsDiv: 24 },
         { n: 4, name: "Battle Royale", color: "#f87171",
-          desc: "You vs 11 rival Milbils. The ring shrinks. Last Milbil standing wins.",
-          berries: 1440, rivals: 0, royale: 11, golden: 0.04, chase: 0.9, coinsDiv: 32 },
+          desc: "You vs 11 rivals, and more keep dropping in. Stay inside the shrinking ring for 5 minutes!",
+          berries: 1440, rivals: 0, royale: 11, cap: 40, golden: 0.04, chase: 0.9, coinsDiv: 32 },
     ];
 
     // ─── Little helpers ───
@@ -127,18 +142,21 @@
         return c;
     }
     const DOTS = ["#4ade80", "#38bdf8", "#c084fc", "#f472b6"].map(bakeDot);
+    // The soft lights and specks on the floor: one tile's worth, repeated
+    // across the board however big it gets.
+    const TILE = 1600;
     const BOKEH = [];
-    for (let i = 0; i < 430; i++) {
-        BOKEH.push({ x: Math.random() * WORLD, y: Math.random() * WORLD, r: rand(30, 130), c: i % DOTS.length, p: rand(0, 6.3) });
+    for (let i = 0; i < 110; i++) {
+        BOKEH.push({ x: Math.random() * TILE, y: Math.random() * TILE, r: rand(30, 130), c: i % DOTS.length, p: rand(0, 6.3) });
     }
     const SPECKS = [];
-    for (let i = 0; i < 1100; i++) SPECKS.push({ x: Math.random() * WORLD, y: Math.random() * WORLD, p: rand(0, 6.3), s: rand(0.8, 2) });
+    for (let i = 0; i < 280; i++) SPECKS.push({ x: Math.random() * TILE, y: Math.random() * TILE, p: rand(0, 6.3), s: rand(0.8, 2) });
 
     // ─── The game ───
     let mode = MODES[0];
     let S = null;                 // everything about the current game
     let T = 0;                    // seconds since the page opened, for idle animation
-    const cam = { x: WORLD / 2, y: WORLD / 2, zoom: 1 };
+    const cam = { x: MID, y: MID, zoom: 1 };
     const view = { w: 420, h: 420, dpr: 1 };
 
     function makeMilbil(id, x, y, mass, isPlayer) {
@@ -156,27 +174,28 @@
         S = {
             state: "ready", t: 0, score: 0, coins: 0, berriesEaten: 0, gobbled: 0, moved: false,
             combo: 0, lastEat: -9, berries: [], rivals: [], walls: [], portals: [], texts: [],
-            respawns: [], flash: null, end: null, newBest: false, streaks: [],
-            ring: m.royale ? { x: WORLD / 2, y: WORLD / 2, r: WORLD * 0.47 } : null,
+            respawns: [], flash: null, end: null, newBest: false, streaks: [], nextNew: NEW_EVERY, warned: {},
+            ring: m.royale ? { x: MID, y: MID, r: START * 0.47 } : null,
+            size: START, grow: START, filled: START, lo: MID - START / 2, hi: MID + START / 2, grewStep: 0,
         };
-        S.player = makeMilbil(chosen, WORLD / 2, WORLD / 2, m.royale ? 10 : 0, true);
+        S.player = makeMilbil(chosen, MID, MID, START_MASS, true);
         S.player.born = -9;
 
         if (m.royale) {
             const others = Cast.CAST.filter((c) => c.id !== chosen).sort(() => Math.random() - 0.5).slice(0, m.royale);
-            const a0 = rand(0, Math.PI * 2), R = WORLD * 0.3;
-            S.player.x = WORLD / 2 + Math.cos(a0) * R;
-            S.player.y = WORLD / 2 + Math.sin(a0) * R;
+            const a0 = rand(0, Math.PI * 2), R = START * 0.3;
+            S.player.x = MID + Math.cos(a0) * R;
+            S.player.y = MID + Math.sin(a0) * R;
             others.forEach((c, i) => {
                 const a = a0 + ((i + 1) * Math.PI * 2) / (m.royale + 1);
-                const r = makeMilbil(c.id, WORLD / 2 + Math.cos(a) * R, WORLD / 2 + Math.sin(a) * R, 10, false);
+                const r = makeMilbil(c.id, MID + Math.cos(a) * R, MID + Math.sin(a) * R, START_MASS, false);
                 r.born = -9;
                 S.rivals.push(r);
             });
         } else {
             for (let i = 0; i < m.rivals; i++) {
                 const kind = i % 20;
-                const r = spawnRival(kind < 9 ? rand(0, 5) : kind < 16 ? rand(8, 35) : rand(45, 130), true);
+                const r = spawnRival(massFor(R_START * (kind < 9 ? rand(0.75, 0.85) : kind < 16 ? rand(0.9, 1.1) : rand(1.2, 1.6))), true);
                 r.born = -9;
             }
         }
@@ -199,47 +218,108 @@
                 x = S.ring.x + Math.cos(a) * d;
                 y = S.ring.y + Math.sin(a) * d;
             } else {
-                x = rand(margin, WORLD - margin);
-                y = rand(margin, WORLD - margin);
+                x = rand(S.lo + margin, S.hi - margin);
+                y = rand(S.lo + margin, S.hi - margin);
             }
             if (away && Math.hypot(x - away.x, y - away.y) < minD) continue;
             if (insideWall(x, y, margin * 0.5)) continue;
             return { x, y };
         }
-        return { x: rand(margin, WORLD - margin), y: rand(margin, WORLD - margin) };
+        return { x: rand(S.lo + margin, S.hi - margin), y: rand(S.lo + margin, S.hi - margin) };
     }
 
-    function spawnRival(mass, initial) {
+    function spawnRival(mass, initial, spot) {
         const used = new Set([chosen].concat(S.rivals.filter((r) => r.alive).map((r) => r.id)));
         let pool = Cast.CAST.filter((c) => !used.has(c.id));
         if (!pool.length) pool = Cast.CAST.filter((c) => c.id !== chosen);
         const c = pool[Math.floor(Math.random() * pool.length)];
         // Out of sight, so nobody pops up right on top of you.
-        const p = randomSpot(90, S.player, initial ? 600 : 700);
+        let p = spot;
+        for (let i = 0; !p && i < 8; i++) {
+            const q = randomSpot(90, S.player, initial ? 600 : 700);
+            if (i === 7 || clearOfBigger(q, radiusFor(mass))) p = q;
+        }
         const m = makeMilbil(c.id, p.x, p.y, mass, false);
         S.rivals.push(m);
         return m;
     }
 
     // Mostly Milbils you can gobble, some to run from, sized to how big you are now.
+    // Mostly Milbils you can gobble. Now and then one a bit bigger than you,
+    // but never more than a handful of those at a time.
     function respawnRival() {
-        const pm = S.player.mass;
-        const mass = Math.random() < 0.6 ? pm * rand(0.15, 0.65) : pm * rand(1.3, 1.9) + rand(12, 30);
-        spawnRival(Math.max(0, mass), false);
+        const P = S.player;
+        const big = S.rivals.filter((m) => m.r > P.r * EAT).length;
+        const r = big < 5 && Math.random() < 0.3 ? P.r * rand(1.2, 1.5) : P.r * rand(0.45, 0.85);
+        spawnRival(massFor(r), false);
     }
 
-    function spawnBerry(initial) {
+    // Nobody arrives right where a bigger Milbil would gobble them at once.
+    function clearOfBigger(p, r) {
+        for (const m of [S.player].concat(S.rivals)) {
+            if (m.alive && m.r > r && Math.hypot(m.x - p.x, m.y - p.y) < m.r * 1.6 + 80) return false;
+        }
+        return true;
+    }
+
+    // How many Milbils the board can hold. In Battle Royale it's fewer as the
+    // ring closes in.
+    function capNow() {
+        // Room for as many as keeps the screen about as busy as mid-game: the
+        // board grows to make room until it's as big as it gets, and after
+        // that new Milbils only fill gaps.
+        if (!S.ring) return Math.min(mode.cap, Math.floor(mode.rivals * Math.pow(BIGGEST / START, 2) / Math.pow(pulledBack(), 1.5)));
+        const area = Math.pow(S.ring.r / (START * 0.47), 2);
+        return Math.round(mode.royale + (mode.cap - mode.royale) * clamp(area, 0.15, 1));
+    }
+
+    // A brand-new Milbil drops in. Half of them land near you, just inside
+    // what you can see, with a sparkle so you see them arrive; those are
+    // always small enough to gobble. Bigger ones arrive out of sight.
+    function dropIn() {
+        const P = S.player;
+        if (!P.alive || P.dying || Math.random() < 0.5) { respawnRival(); return; }
+        const seen = Math.min(view.w, view.h) / 2 / cam.zoom;
+        for (let i = 0; i < 10; i++) {
+            const a = rand(0, Math.PI * 2), d = Math.max(P.r * 2.5 + 60, seen * rand(0.5, 0.85));
+            const x = P.x + Math.cos(a) * d, y = P.y + Math.sin(a) * d;
+            if (x < S.lo + 90 || y < S.lo + 90 || x > S.hi - 90 || y > S.hi - 90) continue;
+            if (S.ring && dist({ x, y }, S.ring) > S.ring.r - 60) continue;
+            if (insideWall(x, y, 40)) continue;
+            const r = P.r * rand(0.45, 0.8);
+            if (!clearOfBigger({ x, y }, r)) continue;
+            const m = spawnRival(massFor(r), false, { x, y });
+            FX.emit(x, y, 16, "#fde047", { speed: 2.2, life: 26 });
+            return m;
+        }
+        respawnRival();
+    }
+
+    // `outside`: put it beyond the middle square this wide (the new edge of a
+    // board that has just grown), if there's room.
+    function spawnBerry(initial, outside) {
         const gold = Math.random() < mode.golden;
-        const p = randomSpot(30, initial ? null : S.player, 150);
+        let p = randomSpot(30, initial ? null : S.player, 150);
+        for (let i = 0; outside && i < 12 && Math.max(Math.abs(p.x - MID), Math.abs(p.y - MID)) < outside / 2; i++) {
+            p = randomSpot(30, S.player, 150);
+        }
         S.berries.push({
             x: p.x, y: p.y, gold, born: initial ? -9 : S.t, phase: rand(0, 6.3),
             die: gold && mode.goldenLife ? S.t + mode.goldenLife : 0,
         });
     }
 
+    // How much further out the camera is than at the start (1 = not at all).
+    // It pulls back nearly as fast as you grow, so even a giant Milbil leaves
+    // plenty of board to see round it.
+    const PULL = 0.6;
+    const pulledBack = () => Math.pow(Math.max(1, S.player.r / R_START), PULL);
+
+    // Berries fill the board, but spread thinner as the camera pulls back, so
+    // there are about as many on screen at the end as in the middle.
     function berryTarget() {
-        if (!S.ring) return mode.berries;
-        return Math.round(mode.berries * clamp(Math.pow(S.ring.r / (WORLD * 0.47), 2), 0.18, 1));
+        if (!S.ring) return Math.round(mode.berries * Math.pow(S.size / START, 2) / Math.pow(pulledBack(), 1.5));
+        return Math.round(mode.berries * clamp(Math.pow(S.ring.r / (START * 0.47), 2), 0.18, 1));
     }
 
     // ─── Walls and portals (mode 3) ───
@@ -324,10 +404,10 @@
         m.y += m.vy * dt;
 
         const pad = m.r * 0.7;
-        if (m.x < pad) { m.x = pad; if (m.vx < 0) m.vx = 0; }
-        if (m.x > WORLD - pad) { m.x = WORLD - pad; if (m.vx > 0) m.vx = 0; }
-        if (m.y < pad) { m.y = pad; if (m.vy < 0) m.vy = 0; }
-        if (m.y > WORLD - pad) { m.y = WORLD - pad; if (m.vy > 0) m.vy = 0; }
+        if (m.x < S.lo + pad) { m.x = S.lo + pad; if (m.vx < 0) m.vx = 0; }
+        if (m.x > S.hi - pad) { m.x = S.hi - pad; if (m.vx > 0) m.vx = 0; }
+        if (m.y < S.lo + pad) { m.y = S.lo + pad; if (m.vy < 0) m.vy = 0; }
+        if (m.y > S.hi - pad) { m.y = S.hi - pad; if (m.vy > 0) m.vy = 0; }
         if (S.walls.length) hitWalls(m);
     }
 
@@ -347,8 +427,8 @@
         for (const o of [S.player].concat(S.rivals)) {
             if (o === m || !o.alive || o.dying) continue;
             const d = dist(m, o) || 1;
-            if (o.r > m.r * EAT && d < o.r * 1.5 + 200) {
-                const w = 1 - d / (o.r * 1.5 + 200);
+            if (o.r > m.r * EAT && d < o.r * 1.2 + 150) {
+                const w = 1 - d / (o.r * 1.2 + 150);
                 fx += ((m.x - o.x) / d) * w;
                 fy += ((m.y - o.y) / d) * w;
                 scared = true;
@@ -383,10 +463,10 @@
 
         // Keep off the edges, and inside the ring.
         const edge = 150 + m.r;
-        if (m.x < edge) gx += 0.8;
-        if (m.x > WORLD - edge) gx -= 0.8;
-        if (m.y < edge) gy += 0.8;
-        if (m.y > WORLD - edge) gy -= 0.8;
+        if (m.x < S.lo + edge) gx += 0.8;
+        if (m.x > S.hi - edge) gx -= 0.8;
+        if (m.y < S.lo + edge) gy += 0.8;
+        if (m.y > S.hi - edge) gy -= 0.8;
         if (S.ring && dist(m, S.ring) > S.ring.r - m.r - 90) {
             const d = dist(m, S.ring) || 1;
             gx += ((S.ring.x - m.x) / d) * 1.6;
@@ -419,7 +499,7 @@
         }
     }
 
-    const CELL = 160, CELLS = Math.ceil(WORLD / CELL);
+    const CELL = 160, CELLS = Math.ceil(BIGGEST / CELL);
     const grid = Array.from({ length: CELLS * CELLS }, () => []);
     const cellOf = (v) => clamp(Math.floor(v / CELL), 0, CELLS - 1);
 
@@ -441,7 +521,7 @@
 
     function updateBerries(dt) {
         const P = S.player;
-        const pullR = P.r * 1.8 + 70;           // berries this close float to you
+        const pullR = 70 + Math.min(P.r, 110) * 1.6;   // berries this close float to you
         const ring = S.ring;
         S.berries = S.berries.filter((b) => !(b.die && S.t > b.die) && !(ring && dist(b, ring) > ring.r - 8));
         fillGrid();
@@ -465,7 +545,9 @@
         }
         S.berries = S.berries.filter((b) => !b.eaten);
         const want = berryTarget();
-        while (S.berries.length < want) spawnBerry(false);
+        const grown = S.size > S.filled + 2 ? S.filled : 0;
+        while (S.berries.length < want) spawnBerry(false, grown);
+        S.filled = S.size;
     }
 
     function feast() {
@@ -491,11 +573,11 @@
 
     function gobble(big, small) {
         small.dying = { by: big, t: 0 };
-        big.mass += small.mass * 0.8 + 6;
+        big.mass += small.mass * 0.25 + 6;     // gobbling helps you grow, but not in giant leaps
         big.pulse = 1;
         FX.emit(small.x, small.y, 22, small.isPlayer ? "#ef4444" : "#fbbf24", { speed: 3, life: 30 });
         if (big.isPlayer) {
-            const pts = 50 + Math.round(small.mass) * 5;
+            const pts = 50 + Math.round(sizeOf(small) * 40);
             S.score += pts;
             S.gobbled++;
             text(`Gobbled ${small.name}! +${pts}`, small.x, small.y - small.r, "#4ade80");
@@ -555,7 +637,7 @@
         feast();
 
         if (S.ring) {
-            if (S.t > 6) S.ring.r = Math.max(260, S.ring.r - 15 * dt);
+            if (S.t > 6) S.ring.r = Math.max(260, S.ring.r - ((START * 0.47 - 260) / (ROUND - 36)) * dt);
             for (const m of [P].concat(S.rivals)) {
                 if (!m.alive || m.dying) continue;
                 if (dist(m, S.ring) > S.ring.r) {
@@ -574,7 +656,7 @@
             m.dying.t += dt;
             if (m.dying.t >= 0.35 && m.alive) {
                 m.alive = false;
-                if (!m.isPlayer && !mode.royale) S.respawns.push(S.t + rand(1.5, 3));
+                if (!m.isPlayer) S.respawns.push(S.t + rand(1.5, 3));
             }
         }
         S.rivals = S.rivals.filter((m) => m.alive);
@@ -582,7 +664,30 @@
         updateBerries(dt);
 
         for (let i = S.respawns.length - 1; i >= 0; i--) {
-            if (S.t >= S.respawns[i]) { S.respawns.splice(i, 1); respawnRival(); }
+            if (S.t >= S.respawns[i]) { S.respawns.splice(i, 1); if (S.rivals.length < capNow()) respawnRival(); }
+        }
+
+        // The board grows as the crowd does, and as you do: the bigger you
+        // are, the further the camera pulls back, so the board spreads out to
+        // keep what you see about as busy as it was mid-game. Not in Battle
+        // Royale, where the ring is what matters. It never shrinks back.
+        if (!S.ring) {
+            const want = clamp(START * Math.sqrt(S.rivals.length / mode.rivals) * pulledBack(), START, BIGGEST);
+            if (want > S.grow) S.grow = want;
+            if (S.size < S.grow - 0.5) {
+                S.size += (S.grow - S.size) * ease(0.6, dt);
+                S.lo = MID - S.size / 2;
+                S.hi = MID + S.size / 2;
+                const step = Math.floor((S.size - START) / 1000);
+                if (step > S.grewStep) { S.grewStep = step; flash("The board is growing!"); }
+            }
+        }
+
+        // New Milbils keep arriving, all round long.
+        S.nextNew -= dt;
+        if (S.nextNew <= 0) {
+            S.nextNew = NEW_EVERY * rand(0.6, 1.4);
+            if (S.rivals.length < capNow()) dropIn();
         }
         S.texts = S.texts.filter((x) => S.t - x.at < 1.2);
 
@@ -598,12 +703,23 @@
         }
         FX.update();
 
+        const left = ROUND - S.t;
+        if (left <= 60 && !S.warned[60]) { S.warned[60] = true; flash("1 minute left!"); }
+        if (left <= 10 && !S.warned[10]) { S.warned[10] = true; flash("10 seconds left!"); }
+
         if (!P.alive) finish();
-        else if (S.ring && !P.dying && S.rivals.length === 0) {
-            S.score += 100;
-            S.end = { title: "You win!", line: "Last Milbil standing.", win: true };
-            finish();
-        }
+        else if (left <= 0 && !P.dying) timeUp();
+    }
+
+    // You lasted the whole five minutes.
+    function timeUp() {
+        S.score += 100;
+        const size = sizeOf(S.player).toFixed(1);
+        S.end = mode.royale
+            ? { title: "Time's up!", line: `You stayed in the ring, at size ${size}×!`, win: true }
+            : { title: "Time's up!", line: `You grew to size ${size}× and gobbled ${S.gobbled} Milbil${S.gobbled === 1 ? "" : "s"}.`, win: true };
+        FX.emit(S.player.x, S.player.y, 40, "#fde047", { speed: 4, life: 40 });
+        finish();
     }
 
     function finish() {
@@ -618,7 +734,7 @@
     }
 
     // ─── Camera ───
-    const targetZoom = () => clamp(Math.pow(R0 / S.player.r, 0.45), 0.3, 1) * Math.pow(Math.sqrt(view.w * view.h) / 430, 0.7);
+    const targetZoom = () => clamp(1 / pulledBack(), 0.12, 1) * Math.pow(Math.sqrt(view.w * view.h) / 430, 0.7);
 
     function follow(dt) {
         const P = S.player;
@@ -674,32 +790,42 @@
 
     function drawFloor(box) {
         g.save();
-        roundRect(g, 0, 0, WORLD, WORLD, 90);
-        const floor = g.createRadialGradient(WORLD / 2, WORLD / 2, 80, WORLD / 2, WORLD / 2, WORLD * 0.75);
+        roundRect(g, S.lo, S.lo, S.size, S.size, 90);
+        const floor = g.createRadialGradient(MID, MID, 80, MID, MID, S.size * 0.75);
         floor.addColorStop(0, "#161f46");
         floor.addColorStop(0.6, "#0d1330");
         floor.addColorStop(1, "#080b1d");
         g.fillStyle = floor;
         g.fill();
         g.clip();
-        for (let i = 0; i < BOKEH.length; i++) {
-            const d = BOKEH[i];
-            const x = d.x + Math.sin(T * 0.15 + d.p) * 30, y = d.y + Math.cos(T * 0.12 + d.p) * 30;
-            if (x + d.r < box.x0 || x - d.r > box.x1 || y + d.r < box.y0 || y - d.r > box.y1) continue;
-            g.drawImage(DOTS[d.c], x - d.r, y - d.r, d.r * 2, d.r * 2);
-        }
-        g.fillStyle = "#ffffff";
-        for (const s of SPECKS) {
-            if (s.x < box.x0 || s.x > box.x1 || s.y < box.y0 || s.y > box.y1) continue;
-            g.globalAlpha = 0.12 + 0.12 * Math.sin(T * 1.3 + s.p);
-            g.beginPath();
-            g.arc(s.x, s.y, s.s, 0, Math.PI * 2);
-            g.fill();
+        const tx0 = Math.floor((box.x0 - 160) / TILE), tx1 = Math.floor((box.x1 + 160) / TILE);
+        const ty0 = Math.floor((box.y0 - 160) / TILE), ty1 = Math.floor((box.y1 + 160) / TILE);
+        for (let ty = ty0; ty <= ty1; ty++) {
+            for (let tx = tx0; tx <= tx1; tx++) {
+                const ox = tx * TILE, oy = ty * TILE;
+                for (let i = 0; i < BOKEH.length; i++) {
+                    const d = BOKEH[i];
+                    const x = ox + d.x + Math.sin(T * 0.15 + d.p) * 30, y = oy + d.y + Math.cos(T * 0.12 + d.p) * 30;
+                    if (x + d.r < box.x0 || x - d.r > box.x1 || y + d.r < box.y0 || y - d.r > box.y1) continue;
+                    g.drawImage(DOTS[d.c], x - d.r, y - d.r, d.r * 2, d.r * 2);
+                }
+                if (cam.zoom < 0.5) continue;      // too small to see when you're zoomed far out
+                g.fillStyle = "#ffffff";
+                for (const sp of SPECKS) {
+                    const x = ox + sp.x, y = oy + sp.y;
+                    if (x < box.x0 || x > box.x1 || y < box.y0 || y > box.y1) continue;
+                    g.globalAlpha = 0.12 + 0.12 * Math.sin(T * 1.3 + sp.p);
+                    g.beginPath();
+                    g.arc(x, y, sp.s, 0, Math.PI * 2);
+                    g.fill();
+                }
+                g.globalAlpha = 1;
+            }
         }
         g.globalAlpha = 1;
         g.restore();
 
-        roundRect(g, 0, 0, WORLD, WORLD, 90);
+        roundRect(g, S.lo, S.lo, S.size, S.size, 90);
         g.strokeStyle = withAlpha(mode.color, 0.16);
         g.lineWidth = 22 / cam.zoom;
         g.stroke();
@@ -712,7 +838,7 @@
         const r = S.ring;
         g.save();
         g.beginPath();
-        g.rect(-2000, -2000, WORLD + 4000, WORLD + 4000);
+        g.rect(-2000, -2000, BIGGEST + 4000, BIGGEST + 4000);
         g.arc(r.x, r.y, r.r, 0, Math.PI * 2, true);
         g.fillStyle = "rgba(127,29,29,0.32)";
         g.fill("evenodd");
@@ -869,6 +995,15 @@
             }
         }
 
+        if (m.born >= 0 && S.t - m.born < 0.7 && !m.dying) {
+            const p = (S.t - m.born) / 0.7;
+            g.strokeStyle = `rgba(253,224,71,${0.85 * (1 - p)})`;
+            g.lineWidth = Math.max(2, 3 / cam.zoom);
+            g.beginPath();
+            g.arc(x, y, m.r * (0.8 + p * 1.6), 0, Math.PI * 2);
+            g.stroke();
+        }
+
         const spr = Cast.sprite(m.id);
         g.translate(x, y + bob);
         g.rotate(m.tilt);
@@ -918,20 +1053,27 @@
     function drawHud() {
         const { w, h } = view;
         const P = S.player;
-        if (S.state !== "ready") label(`Size ${(P.r / R0).toFixed(1)}×`, 12, 22, "#e2e8f0", 14);
+        if (S.state !== "ready") label(`Size ${sizeOf(P).toFixed(1)}×`, 12, 22, "#e2e8f0", 14);
         drawMinimap();
+
+        const left = Math.max(0, ROUND - S.t), secs = Math.ceil(left);
+        const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+        const hurry = left <= 10 && S.state === "playing";
+        if (hurry) g.globalAlpha = 0.7 + 0.3 * Math.abs(Math.sin(T * 5));
+        label(clock, w / 2, 26, hurry ? "#f87171" : left <= 30 ? "#fbbf24" : "#e2e8f0", hurry ? 24 : 19, "center");
+        g.globalAlpha = 1;
 
         if (S.state === "playing") {
             if (S.combo >= 5 && S.t - S.lastEat < 0.9) label(`${S.combo} in a row`, 12, h - 12, "#fbbf24", 13);
             let info = "";
             info = `Speed ${Math.round(speedUp() * 100)}%`;
             if (mode.walls) info += ` · Walls ${S.walls.length}`;
-            if (S.ring) info += ` · Alive ${S.rivals.length + (P.alive ? 1 : 0)}/${mode.royale + 1}`;
+            info += ` · ${S.rivals.length} Milbils`;
             if (info) label(info, w - 12, h - 12, "#94a3b8", 12, "right");
 
             if (S.flash && S.t - S.flash.at < 1.6) {
                 g.globalAlpha = 1 - (S.t - S.flash.at) / 1.6;
-                label(S.flash.t, w / 2, 26, "#ffffff", 16, "center");
+                label(S.flash.t, w / 2, 54, "#ffffff", 16, "center");
                 g.globalAlpha = 1;
             }
             if (S.ring && P.outsideT > 0 && !P.dying) {
@@ -946,7 +1088,7 @@
     }
 
     function drawMinimap() {
-        const s = Math.round(Math.min(120, view.w * 0.2)), x0 = view.w - s - 10, y0 = 10, k = s / WORLD;
+        const s = Math.round(Math.min(120, view.w * 0.2)), x0 = view.w - s - 10, y0 = 10, k = s / S.size, lo = S.lo;
         g.save();
         roundRect(g, x0, y0, s, s, 10);
         g.fillStyle = "rgba(5,8,20,0.6)";
@@ -957,22 +1099,22 @@
         g.clip();
         if (S.ring) {
             g.beginPath();
-            g.arc(x0 + S.ring.x * k, y0 + S.ring.y * k, S.ring.r * k, 0, Math.PI * 2);
+            g.arc(x0 + (S.ring.x - lo) * k, y0 + (S.ring.y - lo) * k, S.ring.r * k, 0, Math.PI * 2);
             g.strokeStyle = "rgba(248,113,113,0.85)";
             g.stroke();
         }
         const vw = view.w / cam.zoom, vh = view.h / cam.zoom;
         g.strokeStyle = "rgba(255,255,255,0.22)";
-        g.strokeRect(x0 + (cam.x - vw / 2) * k, y0 + (cam.y - vh / 2) * k, vw * k, vh * k);
+        g.strokeRect(x0 + (cam.x - vw / 2 - lo) * k, y0 + (cam.y - vh / 2 - lo) * k, vw * k, vh * k);
         const P = S.player;
         for (const m of S.rivals) {
             if (!m.alive || m.dying) continue;
             g.fillStyle = m.r > P.r * EAT ? "#f87171" : P.r > m.r * EAT ? "#4ade80" : "#cbd5e1";
-            g.beginPath(); g.arc(x0 + m.x * k, y0 + m.y * k, Math.max(1.6, m.r * k * 1.3), 0, Math.PI * 2); g.fill();
+            g.beginPath(); g.arc(x0 + (m.x - lo) * k, y0 + (m.y - lo) * k, Math.max(1.6, m.r * k * 1.3), 0, Math.PI * 2); g.fill();
         }
         if (P.alive) {
             g.fillStyle = "#fde047";
-            g.beginPath(); g.arc(x0 + P.x * k, y0 + P.y * k, Math.max(2.6, P.r * k * 1.3), 0, Math.PI * 2); g.fill();
+            g.beginPath(); g.arc(x0 + (P.x - lo) * k, y0 + (P.y - lo) * k, Math.max(2.6, P.r * k * 1.3), 0, Math.PI * 2); g.fill();
         }
         g.restore();
     }
@@ -1003,7 +1145,8 @@
         let title, lines;
         if (S.state === "ready") {
             title = mode.name;
-            lines = [`You're ${c.name}!`, isTouch ? "Tap, or slide your finger, to start" : "Click to start, then point the mouse"];
+            lines = [`You're ${c.name}!`, mode.royale ? "Stay in the ring for 5 minutes" : "You have 5 minutes to grow as big as you can",
+                isTouch ? "Tap, or slide your finger, to start" : "Click to start, then point the mouse"];
         } else if (S.state === "paused") {
             title = "Paused";
             lines = [isTouch ? "Tap to carry on" : "Click or press Space to carry on"];
@@ -1054,7 +1197,7 @@
 
     function highlightMode() {
         document.querySelectorAll(".version-btn").forEach((b) => b.classList.toggle("active", +b.dataset.mode === mode.n));
-        $("version-info").innerHTML = `<strong>${mode.name}:</strong> ${mode.desc}`;
+        $("version-info").innerHTML = `<strong>${mode.name}:</strong> ${mode.desc}` + (mode.royale ? "" : " New Milbils keep arriving and the board grows. Rounds last 5 minutes.");
     }
 
     function buildModes() {
@@ -1212,7 +1355,10 @@
     $("btn-shop").onclick = toggleShop;
     window.addEventListener("resize", resize);
 
-    window.MillbillGame = { chosen: () => chosen, modes: MODES, state: () => S, newGame: (n) => newGame(MODES[n - 1]) };
+    window.MillbillGame = {
+        chosen: () => chosen, modes: MODES, state: () => S, newGame: (n) => newGame(MODES[n - 1]), start,
+        step: (dt) => { if (S.state === "playing") { update(dt); follow(dt); } },   // for testing without the screen
+    };
 
     resize();
     buildModes();
