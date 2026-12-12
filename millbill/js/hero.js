@@ -1,18 +1,22 @@
 /**
- * Hero artwork: a Milbil driving a Monster Truck, friends in the back, MLBL CLSH plate
- * Drawn entirely on canvas with a clash/aggressive style.
+ * Hero artwork: a Monster Truck with your Milbil riding in the back, MLBL CLSH plate.
+ * Drawn on canvas at the screen's full resolution, so it stays sharp.
  */
 (function () {
     const canvas = document.getElementById("hero-canvas");
     const g = canvas.getContext("2d");
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = 420;
+    const H = 220;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
 
     // Animation frame
     let frame = 0;
 
     function draw() {
         frame++;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
         g.clearRect(0, 0, W, H);
 
         // Background — dark with subtle dust/sparks
@@ -100,6 +104,19 @@
         g.fill();
         g.stroke();
 
+        // === YOUR MILBIL ===
+        // Whoever you picked rides standing in the back; the bed hides their legs.
+        const pick = window.MillbillGame && window.MilbilCast && MilbilCast.sprite(MillbillGame.chosen());
+        if (pick) {
+            const h = 92, w = h * (pick.width / pick.height);
+            const hop = Math.abs(Math.sin(frame * 0.09)) * -3;
+            g.save();
+            g.translate(tx + 164, ty + 62 + hop);
+            g.rotate(Math.sin(frame * 0.045) * 0.05);
+            g.drawImage(pick, -w / 2, -h, w, h);
+            g.restore();
+        }
+
         // Truck bed
         g.fillStyle = "#151525";
         g.fillRect(tx + 133, ty + 32, 62, 53);
@@ -134,23 +151,6 @@
             g.beginPath();
             g.arc(sx, sy, sr, 0, Math.PI * 2);
             g.fill();
-        }
-
-        // === MILBIL DRIVER ===
-        // You at the wheel, waving; three friends stand in the truck bed
-        // holding hands.
-        if (typeof MillbillArt !== "undefined") {
-            const hop = (i) => Math.abs(Math.sin(frame * 0.12 + i)) * -1.5;
-            MillbillArt.draw(g, [
-                { x: tx + 88, y: ty + 33 },
-                { x: tx + 141, y: ty + 20 + hop(1) },
-                { x: tx + 158, y: ty + 20 + hop(2) },
-                { x: tx + 175, y: ty + 20 + hop(3) },
-            ], {
-                size: 20, leadScale: 1.5, headDir: { x: -1, y: 0 },
-                color: "#4ade80", headColor: "#22c55e",
-                moving: true, t: frame / 60,
-            });
         }
 
         // === WHEELS (huge monster truck wheels) ===
