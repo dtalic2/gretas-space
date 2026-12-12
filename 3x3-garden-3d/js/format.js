@@ -11,6 +11,18 @@
  * It is why nothing in the late game compares prices for exact equality.
  */
 const UNITS = [
+  [1e99, 'Dtg'], // duotrigintillion
+  [1e96, 'Utg'], // untrigintillion
+  [1e93, 'Tg'],  // trigintillion
+  [1e90, 'Nv'],  // novemvigintillion
+  [1e87, 'Ov'],  // octovigintillion
+  [1e84, 'Spv'], // septenvigintillion
+  [1e81, 'Sv'],  // sexvigintillion
+  [1e78, 'Qiv'], // quinvigintillion
+  [1e75, 'Qav'], // quattuorvigintillion
+  [1e72, 'Tv'],  // trevigintillion
+  [1e69, 'Dv'],  // duovigintillion
+  [1e66, 'Uv'],  // unvigintillion
   [1e63, 'V'],   // vigintillion
   [1e60, 'Nd'],  // novemdecillion
   [1e57, 'Od'],  // octodecillion
@@ -42,6 +54,13 @@ const UNITS = [
 export function fmtNum(n){
   n = Number(n) || 0;
   const abs = Math.abs(n);
+  // From a googol (10^100) up, count in googols: "1 googol", "2.5K googol".
+  // The Googol Fruit costs exactly one, and nothing else gets near it.
+  if (abs >= GOOGOL * 0.9995){
+    const g = n / GOOGOL, ag = Math.abs(g);
+    const head = ag < 1000 ? trimZeros(g.toFixed(ag < 10 ? 2 : ag < 100 ? 1 : 0)) : fmtNum(g);
+    return `${head} googol`;
+  }
   if (abs < 1000) return String(Math.round(n));
 
   for (const [size, suffix] of UNITS){
@@ -55,7 +74,9 @@ export function fmtNum(n){
   return String(Math.round(n));
 }
 
-const trimZeros = (s) => s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+const GOOGOL = 1e100;
+
+const trimZeros =(s) => s.includes('.') ? s.replace(/\.?0+$/, '') : s;
 
 /** Seconds as "45s" or "4m 20s". */
 export const fmtTime = (s) => s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;

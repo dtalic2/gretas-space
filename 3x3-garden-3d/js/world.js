@@ -22,9 +22,16 @@ export const STATIONS = {
   voidgate:  { pos:new THREE.Vector3( 16.5, 0, -3.5),label:'INFINITY VOID',  color:'#c9b6ff', radius:3.2 },
   supertree: { pos:new THREE.Vector3(-11.0, 0, -14.0),label:'SUPER TREE', color:'#ff7ad0', radius:3.4 },
   realm:     { pos:new THREE.Vector3( 11.0, 0, -14.0),label:'ENCHANTED REALM', color:'#8ee6ff', radius:3.0 },
+  // The fruit realms. The Cloud Castle floats outside the north fence, out of
+  // walking reach — you tap it, like anything else.
+  candy:     { pos:new THREE.Vector3(-15.0, 0, 14.6),label:'CANDY KINGDOM',  color:'#ff7ac8', radius:3.2 },
+  planet:    { pos:new THREE.Vector3( 15.0, 0, 14.6),label:'PLANET ORCHARD', color:'#7a9dff', radius:3.2 },
+  sky:       { pos:new THREE.Vector3(  5.5, 0, -25.0),label:'CLOUD CASTLE',  color:'#9ad0ff', radius:3.0 },
   // Only reachable once you've bought the sapling.
   owntree:   { pos:new THREE.Vector3(-11.5, 0,  0   ),label:'YOUR TREE',  color:'#7bd88f', radius:2.6, owned:true },
 };
+
+const SKY_FLOAT_Y = 11.6;              // how high the Cloud Castle's cloud floats
 
 const lam = (color, flat = true) => new THREE.MeshLambertMaterial({ color, flatShading: flat });
 
@@ -287,6 +294,9 @@ export class World {
     tag(this._dragonCave(STATIONS.dragoncave.pos), 'dragoncave');
     tag(this._mansion(STATIONS.mansion.pos), 'mansion');
     tag(this._voidGate(STATIONS.voidgate.pos), 'voidgate');
+    tag(this._candyKingdom(STATIONS.candy.pos), 'candy');
+    tag(this._planetOrchard(STATIONS.planet.pos), 'planet');
+    tag(this._cloudCastle(STATIONS.sky.pos), 'sky');
   }
 
   _stall(pos, awning, emoji, label){
@@ -714,6 +724,252 @@ export class World {
     sign.position.set(0, 7.8, 0);
     sign.scale.set(6.4, 1.5, 1);
     g.add(sign);
+
+    this.scene.add(g);
+    return g;
+  }
+
+  // The three fruit realms carry no PointLight of their own: the scene already
+  // has fifteen lit at once, and their glowing materials read the same.
+
+  /** A gingerbread house between two giant spinning lollipops, with gumdrops about. */
+  _candyKingdom(pos){
+    const g = new THREE.Group();
+    g.position.copy(pos);
+    g.rotation.y = 2.34;                 // face the middle of the garden
+
+    const ginger = lam(0xb86a33), icing = lam(0xfff6fa);
+    const house = new THREE.Mesh(new THREE.BoxGeometry(3.0, 2.2, 2.4), ginger);
+    house.position.y = 1.1; house.castShadow = house.receiveShadow = true; g.add(house);
+
+    // Pink roof slabs with a white icing drip along the bottom edge.
+    for (const side of [-1, 1]){
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.24, 2.9), lam(0xff8fc8));
+      slab.position.set(side * 0.82, 2.75, 0);
+      slab.rotation.z = side * -0.68;
+      slab.castShadow = true;
+      g.add(slab);
+      const drip = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 2.95), icing);
+      drip.position.set(side * 1.55, 2.12, 0);
+      g.add(drip);
+    }
+    // Gumdrops all along the ridge.
+    const gumCols = [0xff4f8a, 0xffe14a, 0x4fd8ff, 0x9cff4a, 0xb05cff];
+    for (let i = 0; i < 5; i++){
+      const gum = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), lam(gumCols[i]));
+      gum.position.set(0, 3.38, -1.1 + i * 0.55);
+      g.add(gum);
+    }
+
+    // Gingerbread gable filling the triangle under the roof.
+    const tri = new THREE.Shape();
+    tri.moveTo(-1.5, 0); tri.lineTo(1.5, 0); tri.lineTo(0, 1.18); tri.closePath();
+    const gable = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth:2.36, bevelEnabled:false }), ginger);
+    gable.position.set(0, 2.2, -1.18);
+    gable.castShadow = true;
+    g.add(gable);
+
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.4, 0.1), lam(0x7a3f1c));
+    door.position.set(0, 0.7, 1.22); g.add(door);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 5), lam(0xffe14a));
+    knob.position.set(0.28, 0.7, 1.29); g.add(knob);
+    for (const x of [-1.0, 1.0]){
+      const win = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.1),
+        new THREE.MeshLambertMaterial({ color:0xfff0b0, emissive:0xffb43c, emissiveIntensity:0.7, flatShading:true }));
+      win.position.set(x, 1.4, 1.22); g.add(win);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.12, 0.12), icing);
+      frame.position.set(x, 1.76, 1.24); g.add(frame);
+    }
+
+    // Two giant lollipops: a striped disc with a painted swirl on both faces.
+    this.lollipops = [];
+    [[-2.6, 0xff4f8a, '#ff4f8a', '#4fd8ff'], [2.6, 0x4fd8ff, '#ffe14a', '#b05cff']].forEach(([x, rim, c1, c2]) => {
+      const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.2, 6), icing);
+      stick.position.set(x, 1.6, 0.6); stick.castShadow = true; g.add(stick);
+      const face = new THREE.MeshLambertMaterial({ map:swirlTexture(c1, c2) });
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.18, 28),
+                                  [lam(rim), face, face]);
+      disc.rotation.x = Math.PI / 2;
+      const holder = new THREE.Group();
+      holder.position.set(x, 3.6, 0.6);
+      holder.add(disc);
+      disc.castShadow = true;
+      g.add(holder);
+      this.lollipops.push(holder);
+    });
+
+    // Gumdrop hills scattered in front.
+    [[-1.8, 2.3, 0.42, 0], [1.9, 2.2, 0.36, 1], [-0.6, 2.9, 0.3, 2], [0.9, 3.0, 0.32, 3], [-3.0, 1.9, 0.3, 4]]
+      .forEach(([x, z, r, c]) => {
+        const gum = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2), lam(gumCols[c]));
+        gum.position.set(x, 0, z); gum.castShadow = true; g.add(gum);
+      });
+
+    const sign = makeLabelSprite('🍭  CANDY KINGDOM', '#ffffff', '#c2357a');
+    sign.position.set(0, 5.9, 0);
+    sign.scale.set(6.4, 1.5, 1);
+    g.add(sign);
+
+    this.scene.add(g);
+    return g;
+  }
+
+  /** A round stone terrace under a big ringed planet, with moons going round it. */
+  _planetOrchard(pos){
+    const g = new THREE.Group();
+    g.position.copy(pos);
+
+    const terrace = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 3.0, 0.5, 14), lam(0x5d6680));
+    terrace.position.y = 0.25; terrace.receiveShadow = true; g.add(terrace);
+    const inlay = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.06, 14),
+      new THREE.MeshLambertMaterial({ color:0x2a2f66, emissive:0x1a1f55, emissiveIntensity:0.6, flatShading:true }));
+    inlay.position.y = 0.52; g.add(inlay);
+
+    // Two little orchard trees on the terrace, hung with glowing planet-fruit.
+    const fruitCols = [0xd9502b, 0x3f8fe0, 0xf3cf8a, 0x9dff7a, 0xff6ad5];
+    for (const [x, z] of [[-1.9, 0.9], [1.9, 0.9]]){
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 1.4, 6), lam(0x6b4a2f));
+      trunk.position.set(x, 1.2, z); trunk.castShadow = true; g.add(trunk);
+      const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.75, 0), lam(0x2f6f8f));
+      crown.position.set(x, 2.15, z); crown.castShadow = true; g.add(crown);
+      for (let i = 0; i < 4; i++){
+        const a = (i / 4) * Math.PI * 2 + x;
+        const f = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6),
+          new THREE.MeshLambertMaterial({ color:fruitCols[(i + (x > 0 ? 2 : 0)) % 5],
+            emissive:fruitCols[(i + (x > 0 ? 2 : 0)) % 5], emissiveIntensity:0.5, flatShading:true }));
+        f.position.set(x + Math.cos(a) * 0.68, 1.95 + (i % 2) * 0.3, z + Math.sin(a) * 0.68);
+        g.add(f);
+      }
+    }
+
+    // The big planet itself, hovering over the middle.
+    this.planetBody = new THREE.Group();
+    this.planetBody.position.y = 4.4;
+    g.add(this.planetBody);
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.4, 22, 16),
+      new THREE.MeshLambertMaterial({ color:0xf3b26a, emissive:0x8a4a1a, emissiveIntensity:0.35, flatShading:true }));
+    sphere.castShadow = true;
+    this.planetBody.add(sphere);
+    for (const [from, size, col] of [[0.36, 0.08, 0xd9803a], [0.5, 0.06, 0xfff0d0], [0.6, 0.07, 0xc0602a]]){
+      const band = new THREE.Mesh(
+        new THREE.SphereGeometry(1.415, 22, 3, 0, Math.PI * 2, Math.PI * from, Math.PI * size), lam(col));
+      this.planetBody.add(band);
+    }
+    this.planetSpin = sphere;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.14, 4, 40),
+      new THREE.MeshLambertMaterial({ color:0xfff1c9, emissive:0x9a8550, emissiveIntensity:0.6, flatShading:true }));
+    ring.rotation.set(Math.PI / 2 - 0.4, 0, 0.25);
+    this.planetBody.add(ring);
+
+    // Three moons on one turning frame.
+    this.planetMoons = new THREE.Group();
+    this.planetMoons.rotation.z = 0.2;
+    this.planetBody.add(this.planetMoons);
+    [[3.1, 0, 0.3, 0xe8e8f0], [3.4, 2.2, 0.22, 0x9fe7ff], [2.8, 4.2, 0.26, 0xff9ec4]].forEach(([r, a, s, c]) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 8),
+        new THREE.MeshLambertMaterial({ color:c, emissive:c, emissiveIntensity:0.35, flatShading:true }));
+      m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+      this.planetMoons.add(m);
+    });
+
+    // A sprinkle of stars around it.
+    const n = 120, arr = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++){
+      const a = Math.random() * Math.PI * 2, r = 1.8 + Math.random() * 2.6;
+      arr[i*3] = Math.cos(a) * r;
+      arr[i*3+1] = 2.6 + Math.random() * 4.2;
+      arr[i*3+2] = Math.sin(a) * r;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    this.planetStars = new THREE.Points(geo, new THREE.PointsMaterial({
+      color:0xfff6c8, size:0.14, transparent:true, opacity:0.9,
+      depthWrite:false, blending:THREE.AdditiveBlending,
+    }));
+    g.add(this.planetStars);
+
+    const sign = makeLabelSprite('🪐  PLANET ORCHARD', '#ffffff', '#3b4a9c');
+    sign.position.set(0, 7.6, 0);
+    sign.scale.set(6.4, 1.5, 1);
+    g.add(sign);
+
+    this.scene.add(g);
+    return g;
+  }
+
+  /**
+   * A castle on a cloud, floating beyond the north fence, with a rainbow
+   * coming down from it to the ground. The cloud bobs; the rainbow stays put.
+   */
+  _cloudCastle(pos){
+    const g = new THREE.Group();
+    g.position.copy(pos);
+
+    // The rainbow: a quarter circle from the meadow up to the cloud's edge.
+    const bow = [0xff5a5a, 0xff9f45, 0xffd93d, 0x6fd16f, 0x5b9bff, 0xa77bff];
+    bow.forEach((c, i) => {
+      const arc = new THREE.Mesh(
+        new THREE.TorusGeometry(10.9 + i * 0.42, 0.21, 4, 40, Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color:c, transparent:true, opacity:0.85 })
+      );
+      arc.position.set(-4.2, 0, 0);
+      arc.rotation.z = Math.PI / 2;      // sweep from straight up round to the ground
+      g.add(arc);
+    });
+
+    // High enough to clear the Magic Tree from the garden, and a bit bigger
+    // than the other realms so it reads at that distance.
+    this.skyFloat = new THREE.Group();
+    this.skyFloat.position.y = SKY_FLOAT_Y;
+    this.skyFloat.scale.setScalar(1.25);
+    g.add(this.skyFloat);
+
+    const cloudMat = new THREE.MeshLambertMaterial({ color:0xffffff, emissive:0xcfe0ff, emissiveIntensity:0.3, flatShading:true });
+    const puffs = [[0, 0, 0, 2.2], [-2.4, -0.2, 0.3, 1.6], [2.4, -0.1, -0.2, 1.7], [0.4, -0.3, 1.8, 1.5],
+                   [-0.6, -0.2, -1.8, 1.5], [-1.6, 0.3, 1.3, 1.2], [1.7, 0.3, 1.2, 1.2], [3.6, -0.4, 0.8, 1.0],
+                   [-3.6, -0.5, -0.6, 1.0]];
+    for (const [x, y, z, r] of puffs){
+      const p = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), cloudMat);
+      p.position.set(x, y, z); p.scale.y = 0.62; p.castShadow = true;
+      this.skyFloat.add(p);
+    }
+
+    // The castle: a keep, four round towers with pointed roofs, flags and lit windows.
+    const castle = new THREE.Group();
+    castle.position.y = 0.9;
+    this.skyFloat.add(castle);
+    const stone = lam(0xf4f0ff);
+    const keep = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 2.2), stone);
+    keep.position.y = 1.3; keep.castShadow = true; castle.add(keep);
+    const keepRoof = new THREE.Mesh(new THREE.ConeGeometry(1.95, 1.7, 4), lam(0xff8fd0));
+    keepRoof.position.y = 3.45; keepRoof.rotation.y = Math.PI / 4; keepRoof.castShadow = true; castle.add(keepRoof);
+
+    this.skyFlags = [];
+    for (const [x, z] of [[-1.55, 1.25], [1.55, 1.25], [-1.55, -1.25], [1.55, -1.25]]){
+      const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.52, 3.3, 10), stone);
+      tower.position.set(x, 1.65, z); tower.castShadow = true; castle.add(tower);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.66, 1.3, 10), lam(0x7aa8ff));
+      roof.position.set(x, 3.95, z); roof.castShadow = true; castle.add(roof);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.7, 4), lam(0x8b5e34));
+      pole.position.set(x, 4.9, z); castle.add(pole);
+      const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.32),
+        new THREE.MeshLambertMaterial({ color:0xffd166, side:THREE.DoubleSide }));
+      flag.position.set(x + 0.28, 5.05, z);
+      castle.add(flag);
+      this.skyFlags.push(flag);
+    }
+    const winMat = new THREE.MeshLambertMaterial({ color:0xfff0b0, emissive:0xffc040, emissiveIntensity:0.9, flatShading:true });
+    for (const [x, y] of [[-0.6, 1.9], [0.6, 1.9]]){
+      const w = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.6, 0.08), winMat);
+      w.position.set(x, y, 1.12); castle.add(w);
+    }
+    const gate = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.2, 0.08), lam(0x6a5aa8));
+    gate.position.set(0, 0.6, 1.12); castle.add(gate);
+
+    const sign = makeLabelSprite('☁️  CLOUD CASTLE', '#ffffff', '#3d7fc4');
+    sign.position.set(0, 7.0, 0);
+    sign.scale.set(6.4, 1.5, 1);
+    this.skyFloat.add(sign);
 
     this.scene.add(g);
     return g;
@@ -1566,6 +1822,22 @@ export class World {
       this.voidGlow.intensity = 3.0 + Math.sin(t * 1.7) * 0.9;
     }
 
+    if (this.lollipops){
+      this.lollipops.forEach((l, i) => { l.rotation.z = t * (i ? -0.6 : 0.6) * ambient; });
+    }
+
+    if (this.planetBody){
+      this.planetSpin.rotation.y = t * 0.25 * ambient;
+      this.planetMoons.rotation.y = t * 0.45 * ambient;
+      this.planetBody.position.y = 4.4 + Math.sin(t * 0.8) * 0.18 * ambient;
+      this.planetStars.rotation.y = -t * 0.08;
+    }
+
+    if (this.skyFloat){
+      this.skyFloat.position.y = SKY_FLOAT_Y + Math.sin(t * 0.6) * 0.35 * ambient;
+      this.skyFlags.forEach((f, i) => { f.rotation.y = Math.sin(t * 3 + i) * 0.35 * ambient; });
+    }
+
     if (this.caveFire){
       // Firelight flicker: two out-of-phase sines so it never looks like a loop.
       const flick = 0.55 + Math.sin(t * 7.3) * 0.10 + Math.sin(t * 3.1) * 0.07;
@@ -1627,6 +1899,30 @@ export function makeLabelSprite(text, fg = '#2b2016', bg = '#fffaf0'){
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return new THREE.Sprite(new THREE.SpriteMaterial({ map:tex, transparent:true, depthWrite:false }));
+}
+
+/** A lollipop face: two coloured spirals wound round each other on white. */
+function swirlTexture(c1, c2){
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = '#ffffff';
+  x.fillRect(0, 0, 128, 128);
+  x.lineWidth = 11;
+  x.lineCap = 'round';
+  for (const [col, off] of [[c1, 0], [c2, Math.PI]]){
+    x.strokeStyle = col;
+    x.beginPath();
+    for (let i = 0; i <= 120; i++){
+      const t = i / 120, a = off + t * Math.PI * 6, r = t * 60;
+      const px = 64 + Math.cos(a) * r, py = 64 + Math.sin(a) * r;
+      if (i) x.lineTo(px, py); else x.moveTo(px, py);
+    }
+    x.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
 function roundRect(ctx, x, y, w, h, r){
