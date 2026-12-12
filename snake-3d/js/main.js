@@ -50,6 +50,9 @@ class App {
     this._wire();
     this._wireInput();
     this.toMenu();
+    if (this.state.refundedOnLoad){
+      UI.toast(`Everyone starts on level 5 now, so the levels you bought below 5 are free: 🪙 ${UI.fmt(this.state.refundedOnLoad)} back!`, 'gold');
+    }
     $('boot').classList.add('hidden');
     requestAnimationFrame((t) => this._frame(t));
   }

@@ -35,10 +35,10 @@
   <div class="hud-top">
     <div class="me card-glass">
       <div class="me-row">
-        <div class="me-lv"><small>Lv</small><b id="hudLevel">1</b></div>
+        <div class="me-lv"><small>Lv</small><b id="hudLevel">5</b></div>
         <div class="me-side">
           <div class="xp"><i id="hudXp"></i></div>
-          <div class="me-meta"><span id="hudXpText">0% to Lv 2</span><span>⚡ Speed <b id="hudSpeed">1</b></span></div>
+          <div class="me-meta"><span id="hudXpText">0% to Lv 6</span><span>⚡ Speed <b id="hudSpeed">1</b></span></div>
         </div>
       </div>
     </div>
@@ -83,9 +83,9 @@
     </div>
     <div class="bank">
       <div><small>Coins</small><b id="menuCoins">0</b></div>
-      <div><small>Start level</small><b id="menuLevel">1</b></div>
+      <div><small>Start level</small><b id="menuLevel">5</b></div>
       <div><small>Start speed</small><b id="menuSpeed">1</b></div>
-      <div><small>Best level</small><b id="menuBest">1</b></div>
+      <div><small>Best level</small><b id="menuBest">5</b></div>
     </div>
     <button class="big" id="btnPlay">Play</button>
     <div class="menu-row">
@@ -114,7 +114,7 @@
         <div class="up">
           <div class="up-ico">⬆️</div>
           <h3>Starting level</h3>
-          <div class="up-now"><b id="upLevelNow">1</b><span>→</span><b id="upLevelNext">2</b></div>
+          <div class="up-now"><b id="upLevelNow">5</b><span>→</span><b id="upLevelNext">6</b></div>
           <p>Begin every game bigger: bigger bites, more heads you can eat, and fewer snakes that can eat yours.</p>
           <button class="buy" id="buyLevel">Buy</button>
           <button class="sell" id="sellLevel" hidden>Ditch 1 level</button>
@@ -224,7 +224,7 @@
   <div class="panel">
     <header><h2>How to play</h2><button class="x" data-close>✕</button></header>
     <ol class="rules">
-      <li>You are a snake. You start on <b>level 1</b> at <b>speed 1</b>.</li>
+      <li>You are a snake. You start on <b>level 5</b> at <b>speed 1</b>.</li>
       <li><b>Bite tails.</b> Touch any snake's body with your head, even a much bigger one, and you bite a piece off its tail. Those levels come off it and go to you. The further up its body you bite, the bigger the piece, up to a quarter of your own level per bite (always at least 1). A level 1 snake has no tail to spare.</li>
       <li><b>Heads are for keeps.</b> Bite the head of a snake smaller than you and it's out. You only eat the head: the rest of it turns into <b>snake balls</b>, worth all the levels it had. Gobble them up before anyone else does.</li>
       <li>Every snake shows its level. <span class="pill food">Lv</span> green is smaller: you can eat its head. <span class="pill even">Lv</span> orange is your level: heads just bump. <span class="pill danger">Lv</span> red is bigger: its <b>head</b> eats yours. Other snakes bite your tail too. That costs levels, but only losing your head ends the game.</li>

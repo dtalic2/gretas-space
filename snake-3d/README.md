@@ -1,6 +1,6 @@
 # Snake
 
-A 3D arena snake game in three.js. You are a snake that starts on **level 1 at
+A 3D arena snake game in three.js. You are a snake that starts on **level 5 at
 speed 1**, in a ring full of other snakes: lots of little ones, and some much
 bigger. Bite other snakes' tails to take their levels, eat the heads of
 smaller ones, keep your own head safe, pick up coins, and spend them on a
@@ -51,7 +51,7 @@ has it as **snake**.
 
 | What | Price |
 | --- | --- |
-| Starting level, L → L+1 | 20 × L^1.55 (20, 59, 110 … up to level 30) |
+| Starting level, L → L+1 | 20 × L^1.55 (242, 321, 408 … from level 5 up to level 30) |
 | Starting speed, S → S+1 | 35 × S^1.7 (35, 114, 227 … up to speed 10, 1.9× as fast) |
 | Pattern skins (11) | free to 950 |
 | Weird & wonderful skins (6) | 2,000 to 9,000 |
@@ -68,6 +68,10 @@ Anything you bought can be **ditched** for all its coins back: a skin whole
 can't be ditched), or an upgrade one step at a time, getting back what that
 step cost. Since you always get the full price back, trying something out
 costs nothing.
+
+Everyone starts on level 5 before buying anything. Saves from when the game
+started on level 1 get back the coins they spent on levels below 5, the
+first time they are loaded.
 
 ## The AI, and how it learns
 
