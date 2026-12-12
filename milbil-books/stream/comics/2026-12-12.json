@@ -1,0 +1,230 @@
+{
+  "title": "Wizzle and the Bouncy Spell",
+  "color": "#7b5cff",
+  "titleFont": "swirly",
+  "cover": {
+    "cast": [
+      "wizzle",
+      "giggle"
+    ],
+    "line": {
+      "who": "wizzle",
+      "says": "Abra-wobble-dabra!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Saturday, the playroom was a terrible mess.",
+          "cast": [
+            {
+              "who": "toothy",
+              "size": 0.8
+            },
+            {
+              "who": "wizzle",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "toothy",
+              "says": "Toys everywhere! Hmph."
+            },
+            {
+              "who": "wizzle",
+              "says": "I know a tidy spell!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            {
+              "who": "wizzle",
+              "size": 1.2
+            }
+          ],
+          "lines": [
+            {
+              "who": "wizzle",
+              "says": "Abra-wobble-dabra!",
+              "font": "swirly",
+              "size": "big"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "lilac",
+          "caption": "But the spell gave a little wobble…",
+          "cast": [
+            {
+              "who": "wizzle",
+              "size": 1.3
+            }
+          ],
+          "lines": [
+            {
+              "who": "wizzle",
+              "shouts": "BOING!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Now everything was bouncy!",
+          "cast": [
+            "giggle"
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "The teddy is bouncing!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            "tumble"
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "says": "I fell over. I bounced!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            "toothy"
+          ],
+          "lines": [
+            {
+              "who": "toothy",
+              "says": "Even the floor is bouncy!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            "wizzle"
+          ],
+          "lines": [
+            {
+              "who": "wizzle",
+              "thinks": "Oops. Wrong spell."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "cast": [
+            "giggle",
+            "toothy",
+            "tumble"
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Let's bounce the toys home!"
+            },
+            {
+              "who": "toothy",
+              "says": "Hmm. That might work."
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": {
+            "text": "Boing into the box. Boing onto the shelf.",
+            "at": "bottom"
+          },
+          "cast": [
+            {
+              "who": "tumble",
+              "flip": true
+            },
+            "giggle"
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "shouts": "Got it!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Soon the playroom was tidy. Very, very tidy.",
+          "cast": [
+            {
+              "who": "toothy",
+              "size": 0.8
+            },
+            {
+              "who": "wizzle",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "toothy",
+              "says": "That was… actually fun."
+            },
+            {
+              "who": "wizzle",
+              "says": "Shall I stop it?"
+            }
+          ]
+        },
+        {
+          "bg": "lilac",
+          "cast": [
+            "giggle",
+            "wizzle",
+            "toothy"
+          ],
+          "caption": {
+            "text": "So they bounced till teatime.",
+            "at": "bottom"
+          },
+          "lines": [
+            {
+              "who": "giggle",
+              "shouts": "Not yet!",
+              "size": "big"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
