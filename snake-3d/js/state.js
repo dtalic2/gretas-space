@@ -17,6 +17,8 @@ const KEY = 'snake3d.save.v1';
  */
 const RULES = 2;
 
+/** Everyone starts on this level before buying any upgrades. */
+export const BASE_START_LEVEL = 5;
 export const MAX_START_LEVEL = 30;
 export const MAX_START_SPEED = 10;
 
@@ -32,13 +34,15 @@ export class GameState {
   constructor(){
     this.coins = 0;
     this.lifetime = 0;
-    this.startLevel = 1;
+    this.startLevel = BASE_START_LEVEL;
+    /** Coins handed back when this save was loaded (see load()), for a message. */
+    this.refundedOnLoad = 0;
     this.startSpeed = 1;
     this.owned = ['classic'];
     this.skin = 'classic';
     this.sound = true;
     this.seenHelp = false;
-    this.stats = { runs: 0, bestLevel: 1, kills: 0, bestCoins: 0, seconds: 0 };
+    this.stats = { runs: 0, bestLevel: BASE_START_LEVEL, kills: 0, bestCoins: 0, seconds: 0 };
     this.runs = [];                 // your most recent games, newest last
     this.brain = { champion: null, generation: 0, championFit: 0, championCurve: null, history: [], teachRivals: true };
     this.pool = new GenePool();
@@ -82,8 +86,8 @@ export class GameState {
   // one step at a time (you get back what that step cost), a skin whole.
   // Refunds are not earnings, so they don't count towards `lifetime`.
 
-  /** Coins back for ditching one starting level (null at level 1). */
-  get levelRefund(){ return this.startLevel > 1 ? levelCost(this.startLevel - 1) : null; }
+  /** Coins back for ditching one starting level (null at the base level). */
+  get levelRefund(){ return this.startLevel > BASE_START_LEVEL ? levelCost(this.startLevel - 1) : null; }
   get speedRefund(){ return this.startSpeed > 1 ? speedCost(this.startSpeed - 1) : null; }
 
   /** @returns {number} coins given back, 0 if there was nothing to ditch */
@@ -179,7 +183,7 @@ export class GameState {
         coins: this.coins, lifetime: this.lifetime,
         startLevel: this.startLevel, startSpeed: this.startSpeed,
         owned: this.owned, skin: this.skin, sound: this.sound, seenHelp: this.seenHelp,
-        stats: this.stats, rules: RULES, runs: this.runs, brain: this.brain, pool: this.pool.toJSON(),
+        stats: this.stats, rules: RULES, base: BASE_START_LEVEL, runs: this.runs, brain: this.brain, pool: this.pool.toJSON(),
       }));
     } catch (_){ /* private browsing: the game still plays, it just forgets */ }
   }
@@ -190,7 +194,8 @@ export class GameState {
     if (!d) return false;
     this.coins = d.coins || 0;
     this.lifetime = d.lifetime || 0;
-    this.startLevel = Math.min(MAX_START_LEVEL, Math.max(1, d.startLevel || 1));
+    const bought = Math.min(MAX_START_LEVEL, Math.max(1, d.startLevel || 1));
+    this.startLevel = Math.max(BASE_START_LEVEL, bought);
     this.startSpeed = Math.min(MAX_START_SPEED, Math.max(1, d.startSpeed || 1));
     const known = new Set(SKINS.map((s) => s.id));
     this.owned = Array.isArray(d.owned) ? d.owned.filter((id) => known.has(id)) : ['classic'];
@@ -204,6 +209,14 @@ export class GameState {
       if (d.brain) this.brain = { ...this.brain, ...d.brain };
       if (this.brain.champion) this.brain.champion = { ...defaultGenome(), ...this.brain.champion };
       if (d.pool) this.pool = new GenePool(d.pool);
+    }
+    // Saves from when everyone started lower (level 1): the levels bought
+    // below today's starting level are free now, so their coins come back.
+    const oldBase = d.base || 1;
+    if (oldBase < BASE_START_LEVEL){
+      for (let L = oldBase; L < Math.min(bought, BASE_START_LEVEL); L++) this.refundedOnLoad += levelCost(L);
+      this.coins += this.refundedOnLoad;
+      this.save();
     }
     return true;
   }
