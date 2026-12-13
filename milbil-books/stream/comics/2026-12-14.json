@@ -1,0 +1,250 @@
+{
+  "title": "Tumble's Rolling Race",
+  "color": "#4cbb4a",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "sporty",
+      "tumble"
+    ],
+    "line": {
+      "who": "tumble",
+      "says": "Wait for me!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "One sunny Monday, Sporty had a big idea.",
+          "cast": [
+            {
+              "who": "sporty",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Let's have a race!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "tumble",
+              "size": 0.75
+            },
+            {
+              "who": "petal",
+              "size": 0.75
+            },
+            {
+              "who": "gus",
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "says": "Me! Me! I want to race!"
+            },
+            {
+              "who": "petal",
+              "says": "Me too!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "The race went up the hill, round the big tree, and back down again.",
+          "cast": [
+            {
+              "who": "gus",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "gus",
+              "says": "Ready… steady…"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "sporty",
+              "size": 0.75
+            },
+            {
+              "who": "tumble",
+              "size": 0.75
+            },
+            {
+              "who": "gus",
+              "size": 0.75,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "gus",
+              "shouts": "GO!",
+              "size": "big"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Sporty zoomed off.",
+          "cast": [
+            "sporty"
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Zoom!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Petal skipped along.",
+          "cast": [
+            "petal"
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "Skip, skip!"
+            }
+          ]
+        },
+        {
+          "bg": "sky",
+          "caption": "Tumble got to the top of the hill…",
+          "cast": [
+            "tumble"
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "says": "Here I go!"
+            }
+          ]
+        },
+        {
+          "bg": "sky",
+          "caption": "…and tripped on a daisy.",
+          "cast": [
+            {
+              "who": "tumble",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "shouts": "Whoops!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Down the hill went Tumble, round and round and round.",
+          "cast": [
+            {
+              "who": "tumble",
+              "size": 1.4
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "shouts": "ROLL!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Tumble rolled right past Sporty, and over the finish line!",
+          "cast": [
+            {
+              "who": "sporty",
+              "size": 0.8
+            },
+            {
+              "who": "tumble",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Wow! You won, Tumble!"
+            },
+            {
+              "who": "tumble",
+              "says": "I did? Hooray!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.75
+            },
+            {
+              "who": "sporty",
+              "size": 0.75
+            },
+            {
+              "who": "tumble",
+              "size": 0.75
+            }
+          ],
+          "caption": {
+            "text": "Then everybody rolled down the hill, again and again.",
+            "at": "bottom"
+          },
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Rolling is the best race!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

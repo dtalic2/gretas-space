@@ -5,5 +5,6 @@
 {"date":"2026-12-02","title":"Who Took Hattie's Hat?","color":"#ff5fa2","titleFont":"storybook","cover":{"cast":["hattie","freckles"],"line":{"who":"hattie","says":"Where is my hat?"}},"pages":5},
 {"date":"2026-12-10","title":"Chomp and the Massive Water Slide","color":"#38b6ff","titleFont":"bubbly","cover":{"cast":["chomp","sunny"],"line":{"who":"chomp","shouts":"Look at that slide!"}},"pages":5},
 {"date":"2026-12-12","title":"Wizzle and the Bouncy Spell","color":"#7b5cff","titleFont":"swirly","cover":{"cast":["wizzle","giggle"],"line":{"who":"wizzle","says":"Abra-wobble-dabra!"}},"pages":5},
-{"date":"2026-12-13","title":"Sunny's Rainy Day Show","color":"#ffc531","titleFont":"bubbly","cover":{"cast":["sunny","rainbow"],"line":{"who":"sunny","says":"On with the show!"}},"pages":5}
+{"date":"2026-12-13","title":"Sunny's Rainy Day Show","color":"#ffc531","titleFont":"bubbly","cover":{"cast":["sunny","rainbow"],"line":{"who":"sunny","says":"On with the show!"}},"pages":5},
+{"date":"2026-12-14","title":"Tumble's Rolling Race","color":"#4cbb4a","titleFont":"bubbly","cover":{"cast":["sporty","tumble"],"line":{"who":"tumble","says":"Wait for me!"}},"pages":5}
 ]}
