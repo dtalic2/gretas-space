@@ -190,7 +190,20 @@ strides so the combinations never fall into a visible pattern. All of them glow.
   the game — `Parlour Fern` to `Nursery Palm`, **50D up to 7.98Spd**, each ~2.2x the last.
 - **♾️ Infinity Void** (level 24) — a black sphere inside slowly turning rings, out east,
   with a galaxy of motes falling inward. **12 impossibilities**, `Null Seed` to
-  `Infinity Flower`, **20Spd up to 977Nd**. Nothing in the game costs more.
+  `Infinity Flower`, **20Spd up to 977Nd**.
+- **🍭 Candy Kingdom** (level 26) — a gingerbread house between two giant spinning
+  lollipops, south-west of the bed. **20 candy fruits**, `Gumdrop Grape` to
+  `Gingerbread Pumpkin`, **5V up to 1.37Qav**, each 4x the last. They grow on candy-cane
+  stalks, dusted with sprinkles.
+- **🪐 Planet Orchard** (level 28) — a ringed planet with three moons hovering over a
+  stone terrace, south-east of the bed. **16 planet fruits**, `Comet Cherry` to
+  `Big Bang Banana`, **10Qav up to 352Ov**, each 8x the last. Each one is a little ringed
+  world on a stalk, with its own moon.
+- **☁️ Cloud Castle** (level 30) — a castle on a cloud, floating beyond the north fence
+  with a rainbow coming down to the meadow. You can't walk to it; zoom out and tap it.
+  **10 legendary fruits**, `Cloudberry` to the `Googol Fruit`, **10Nv up to exactly one
+  googol (10¹⁰⁰)**, each 10x the last. Each sits on its own cloud under a rainbow, wearing
+  a crown. Nothing in the game costs more.
 - **🔮 Magic Market** — the Farmers Market's counterpart: one *rare* seed at 40% off,
   rotating every three minutes on the same clock-derived schedule.
 - **💫 Super Magic Market** — the same again, drawing from the hundred mythic plants.
@@ -210,6 +223,11 @@ The economy runs well past a trillion, so figures are abbreviated on the short s
 | **K** thousand | **M** million | **B** billion | **T** trillion | **Q** quadrillion | **Qu** quintillion | **S** sextillion |
 | **Se** septillion | **O** octillion | **N** nonillion | **D** decillion | **Ud** undecillion | **Dd** duodecillion | **Td** tredecillion |
 | **Qad** quattuordecillion | **Qid** quindecillion | **Sd** sexdecillion | **Spd** septendecillion | **Od** octodecillion | **Nd** novemdecillion | **V** vigintillion |
+| **Uv** unvigintillion | **Dv** duovigintillion | **Tv** trevigintillion | **Qav** quattuorvigintillion | **Qiv** quinvigintillion | **Sv** sexvigintillion | **Spv** septenvigintillion |
+| **Ov** octovigintillion | **Nv** novemvigintillion | **Tg** trigintillion | **Utg** untrigintillion | **Dtg** duotrigintillion | **googol** 10¹⁰⁰ | |
+
+From a googol up the counter counts in googols instead — `1 googol`, `48.5 googol`,
+`2.5K googol` — because the Googol Fruit costs exactly one.
 
 Precision shrinks as the leading figure grows (`5.5Q`, `88S`, `19D`, `7.98Spd`, `977Nd`) so
 a price stays about four characters wide. The ladder runs past decillion because the
@@ -248,7 +266,7 @@ Bird Scarer, Compost Heap, Rain Cloud, Night Beacon, Land Deed, Woven Basket, Sa
 Cornucopia, Green Thumb, Moon Calendar, Golden Scales, Four-Leaf Clover, Deep Spring and
 Merchant's Ledger along the way.
 
-**Five flagships are sold at their namesake**, each at the top of that shop's first page:
+**Eight flagships are sold at their namesake**, each at the top of that shop's first page:
 
 | Charm | Where | Cost | Effect |
 | --- | --- | --- | --- |
@@ -257,6 +275,9 @@ Merchant's Ledger along the way.
 | 🐲 Dragon Heart | Dragon Cave (L17) | 50Q | +300% growth, +200% sales, +15% luck, keeps 1 seed in 4 |
 | 🗝️ Mansion Key | Magic Mansion (L21) | 800D | +500% growth, +400% sales, +20% luck, +3 tree gifts |
 | ♾️ Void Shard | Infinity Void (L24) | 400Spd | +1000% growth, +900% sales, +25% luck, keeps 1 seed in 3 |
+| 🍭 Lollipop Wand | Candy Kingdom (L26) | 50V | +1500% growth, +1500% sales, +3 tree gifts |
+| 💍 Saturn's Ring | Planet Orchard (L28) | 100Qav | +2500% growth, +2500% sales, trees re-fruit 150% faster |
+| 👑 Cloud Crown | Cloud Castle (L30) | 100Nv | +5000% growth, +5000% sales, your tree restocks twice as fast |
 
 ### Animals
 
@@ -370,7 +391,10 @@ Mostly you'll want it for perennials, which otherwise hold their plot forever.
 - **🌌 Enchanted Realm** — 20 seeds beyond the gate (level 15).
 - **🐲 Dragon Cave** — 25 hoard-grade plants (level 17).
 - **🏰 Magic Mansion** — 60 house plants, the widest catalogue (level 21).
-- **♾️ Infinity Void** — 12 final impossibilities (level 24).
+- **♾️ Infinity Void** — 12 impossibilities (level 24).
+- **🍭 Candy Kingdom** — 20 candy fruits (level 26).
+- **🪐 Planet Orchard** — 16 planet fruits (level 28).
+- **☁️ Cloud Castle** — 10 legendary fruits, up to the Googol Fruit (level 30).
 - **✨ Magic Tree** — the rare-goods shop. Two tabs: eleven rare seeds you can't get
   anywhere else, and six permanent charms. The tree shudders and throws off sparks each
   time you buy something.

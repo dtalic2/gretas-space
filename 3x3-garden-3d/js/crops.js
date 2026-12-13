@@ -717,6 +717,109 @@ export function buildCrop(type){
       fruit.add(glow);
       break;
     }
+    case 'candy': { // candy kingdom — a sugary fruit hanging off a candy-cane stalk
+      const white = lam(0xfff6fa), stripe = lam(0xff4f8a);
+      for (let i = 0; i < 5; i++){
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.17, 7), i % 2 ? stripe : white);
+        seg.position.y = 0.085 + i * 0.17;
+        seg.castShadow = true;
+        fruit.add(seg);
+      }
+      // The crook of the cane curls over and holds the fruit out to the side.
+      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.055, 6, 12, Math.PI), stripe);
+      hook.position.set(0.2, 0.85, 0);
+      fruit.add(hook);
+
+      const sweet = new THREE.Mesh(new THREE.SphereGeometry(0.25, 14, 11), bodyMat);
+      sweet.position.set(0.4, 0.58, 0);
+      sweet.castShadow = true;
+      fruit.add(sweet);
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), lam(0x6fd16f));
+      leaf.scale.set(1.4, 0.35, 0.8);
+      leaf.position.set(0.5, 0.83, 0);
+      leaf.rotation.z = 0.5;
+      fruit.add(leaf);
+
+      // Sprinkles, spread evenly over the top of the fruit (a golden-angle spiral).
+      const sprinkleCols = [0xff4f8a, 0xffe14a, 0x4fd8ff, 0x9cff4a, 0xffffff, 0xb05cff];
+      for (let i = 0; i < 12; i++){
+        const y = 1 - (i + 0.5) / 12 * 1.2;                  // upper part of the sphere
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const a = i * 2.39996;
+        const s = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.025, 0.025), lam(sprinkleCols[i % sprinkleCols.length]));
+        s.position.set(0.4 + Math.cos(a) * r * 0.25, 0.58 + y * 0.25, Math.sin(a) * r * 0.25);
+        s.rotation.set(a, a * 1.7, a * 0.6);
+        fruit.add(s);
+      }
+      break;
+    }
+    case 'planet': { // planet orchard — a small ringed world on a stalk, with its own moon
+      const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.06, 0.72, 6), leafMat);
+      stalk.position.y = 0.36; stalk.castShadow = true; fruit.add(stalk);
+      for (const side of [-1, 1]){
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.13, 6, 5), leafMat);
+        leaf.scale.set(1.5, 0.3, 0.7);
+        leaf.position.set(side * 0.14, 0.3, 0);
+        leaf.rotation.z = side * 0.4;
+        fruit.add(leaf);
+      }
+
+      const planet = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), bodyMat);
+      planet.position.y = 1.0; planet.castShadow = true; fruit.add(planet);
+      // A darker stripe round its middle, so it reads as a planet and not a ball.
+      const stripe = new THREE.Mesh(
+        new THREE.SphereGeometry(0.306, 16, 3, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.12),
+        lam(new THREE.Color(spec.color).multiplyScalar(0.62).getHex())
+      );
+      stripe.position.y = 1.0; fruit.add(stripe);
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.47, 0.035, 4, 28),
+        new THREE.MeshLambertMaterial({ color:0xfff1c9, emissive:0x9a8550, emissiveIntensity:0.6, flatShading:true })
+      );
+      ring.position.y = 1.0;
+      ring.rotation.set(Math.PI / 2 - 0.45, 0, 0.3);
+      fruit.add(ring);
+
+      const moon = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), lam(0xe8e8f0));
+      moon.position.set(0.5, 1.22, 0.12);
+      fruit.add(moon);
+      break;
+    }
+    case 'cloudfruit': { // cloud castle — a crowned fruit on its own cloud, under a rainbow
+      const cloudMat = new THREE.MeshLambertMaterial({ color:0xffffff, emissive:0xbfd8ff, emissiveIntensity:0.35, flatShading:true });
+      const puffs = [[0, 0.32, 0, 0.3], [-0.3, 0.26, 0.05, 0.22], [0.3, 0.27, -0.04, 0.23],
+                     [0.05, 0.25, 0.26, 0.2], [-0.06, 0.24, -0.25, 0.2]];
+      for (const [x, y, z, r] of puffs){
+        const p = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), cloudMat);
+        p.position.set(x, y, z); p.castShadow = true; fruit.add(p);
+      }
+
+      // A little rainbow arching behind the fruit.
+      [0xff5a5a, 0xffd93d, 0x6fd16f, 0x5b9bff].forEach((c, i) => {
+        const arc = new THREE.Mesh(
+          new THREE.TorusGeometry(0.6 - i * 0.065, 0.034, 4, 18, Math.PI),
+          new THREE.MeshBasicMaterial({ color:c })
+        );
+        arc.position.set(0, 0.3, -0.3);
+        fruit.add(arc);
+      });
+
+      const f = new THREE.Mesh(new THREE.SphereGeometry(0.25, 14, 11), bodyMat);
+      f.position.y = 0.78; f.castShadow = true; fruit.add(f);
+
+      // Every fruit up here wears a tiny gold crown.
+      const gold = new THREE.MeshLambertMaterial({ color:0xffd166, emissive:0xc98a12, emissiveIntensity:0.8, flatShading:true });
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.13, 0.07, 10, 1, true), gold);
+      band.position.y = 1.04; fruit.add(band);
+      for (let i = 0; i < 5; i++){
+        const a = (i / 5) * Math.PI * 2;
+        const pt = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.1, 4), gold);
+        pt.position.set(Math.cos(a) * 0.12, 1.12, Math.sin(a) * 0.12);
+        fruit.add(pt);
+      }
+      break;
+    }
     default: {
       const b = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), bodyMat);
       b.position.y = 0.5; b.castShadow = true; fruit.add(b);

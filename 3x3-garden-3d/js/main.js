@@ -15,6 +15,7 @@ import { CROPS, ANIMALS, DECOR, CHARMS, SHOP_UNLOCKS, MAGIC_UNLOCKS,
          OWN_TREE_MAX_ITEMS,
          SUPER_UNLOCK, REALM_UNLOCK, SUPER_PAGE,
          TOOLS, DIG_REFUND, DRAGON_UNLOCK, MANSION_UNLOCK, VOID_UNLOCK,
+         CANDY_UNLOCK, PLANET_UNLOCK, SKY_UNLOCK,
          CAP_DEAL_OFF, CAP_PLOT_OFF, CAP_SEED_SAVE, CAP_DIG_BACK, CAP_LUCK,
          isOutOfStock, stockSecsLeft } from './data.js';
 import { fmtNum, fmtTime } from './format.js';
@@ -341,6 +342,9 @@ const STATION_LABELS = {
   dragoncave:'Enter the Dragon Cave',
   mansion:'Enter the Magic Mansion',
   voidgate:'Step into the Infinity Void',
+  candy:'Visit the Candy Kingdom',
+  planet:'Pick at the Planet Orchard',
+  sky:'Climb up to the Cloud Castle',
 };
 
 function updateFocus(){
@@ -437,6 +441,9 @@ function openStation(key){
   if (key === 'dragoncave') return openDragonCave();
   if (key === 'mansion')   return openMansion();
   if (key === 'voidgate')  return openVoid();
+  if (key === 'candy')     return openCandy();
+  if (key === 'planet')    return openPlanet();
+  if (key === 'sky')       return openSky();
 }
 
 /** Act on one plot. Reachable from any distance — you point at it, not walk to it. */
@@ -991,7 +998,22 @@ const openMansion = () => openTierShop({
 
 const openVoid = () => openTierShop({
   title:'♾️ Infinity Void', tier:'void', unlock:VOID_UNLOCK, paged:false, charmId:'voidshard',
-  note:'Twelve impossibilities. Beyond this there is nothing to buy.',
+  note:'Twelve impossibilities. Past them, the fruit realms begin.',
+});
+
+const openCandy = () => openTierShop({
+  title:'🍭 Candy Kingdom', tier:'candy', unlock:CANDY_UNLOCK, paged:false, charmId:'lollipopwand',
+  note:'Twenty fruits made of sweets, each four times dearer than the last.',
+});
+
+const openPlanet = () => openTierShop({
+  title:'🪐 Planet Orchard', tier:'planet', unlock:PLANET_UNLOCK, paged:false, charmId:'saturnring',
+  note:'Sixteen fruits the size of worlds, each eight times dearer than the last.',
+});
+
+const openSky = () => openTierShop({
+  title:'☁️ Cloud Castle', tier:'sky', unlock:SKY_UNLOCK, paged:false, charmId:'cloudcrown',
+  note:'Ten legendary fruits, each ten times dearer, ending with the Googol Fruit. Nothing costs more.',
 });
 
 const openDragonCave = () => openTierShop({

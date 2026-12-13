@@ -110,7 +110,10 @@ const roundNice = (n) => {
   return Math.round(n / mag) * mag;
 };
 
-function generateTier({ prefix, count, baseCost, costMult, margin, growFrom, growTo, name, emoji, tier }){
+// `shape` and `color` are optional: a realm with its own look passes them (a
+// fixed shape, a hand-picked colour per fruit) instead of the generated ones.
+function generateTier({ prefix, count, baseCost, costMult, margin, growFrom, growTo, name, emoji, tier,
+                        shape, color }){
   const out = {};
   for (let i = 0; i < count; i++){
     const hue = (i * 137.508) % 360;                     // golden angle
@@ -122,9 +125,9 @@ function generateTier({ prefix, count, baseCost, costMult, margin, growFrom, gro
       sell: roundNice(cost * margin),
       growSec: Math.round(growFrom + (growTo - growFrom) * (i / Math.max(1, count - 1))),
       scale: 1.05 + (i % 5) * 0.06,
-      color: hslHex(hue, 0.72, 0.60),
+      color: color ? color(i) : hslHex(hue, 0.72, 0.60),
       leaf:  hslHex((hue + 150) % 360, 0.45, 0.38),
-      shape: MYTH_SHAPES[(i * 7) % MYTH_SHAPES.length],  // stride 7 is co-prime with 20
+      shape: shape || MYTH_SHAPES[(i * 7) % MYTH_SHAPES.length],  // stride 7 is co-prime with 20
       rare: true, glow: true, tier,
       bush: false,
     };
@@ -192,7 +195,7 @@ const VOID_NAMES = ['Null Seed','Event Horizon','Singularity Fig','Zero Point Lo
                     'Absolute Root','Endless Bloom','Origin Seed','Infinity Flower'];
 const VOID_EMOJI = ['⚫','🕳️','🌑','🪷','🍇','💫','🪸','🔆','🫧','🌀','🥚','♾️'];
 
-// 12 impossibilities. 2e55 up to ~980Nd, each 5x the last. Nothing costs more.
+// 12 impossibilities. 2e55 up to ~980Nd, each 5x the last. Only the fruit realms cost more.
 export const VOID_CROPS = generateTier({
   prefix:'void', count:12, baseCost:2e55, costMult:5, margin:3.0,
   growFrom:1500, growTo:2400, tier:'void',
@@ -201,8 +204,75 @@ export const VOID_CROPS = generateTier({
 });
 Object.assign(CROPS, VOID_CROPS);
 
+// ---------------------------------------------------------------------------
+// Three realms past the Void, and this time everything they grow is fruit.
+// Each one is dearer than the last: the Candy Kingdom picks up just above the
+// Infinity Flower, the Planet Orchard above the Candy Kingdom, and the Cloud
+// Castle ends on the Googol Fruit, which costs exactly a googol (10^100).
+// ---------------------------------------------------------------------------
+const CANDY_FRUIT = [
+  ['Gumdrop Grape','🍇',0xb05cff], ['Lollipop Lemon','🍋',0xfff04a], ['Toffee Apple','🍎',0xe8433a],
+  ['Jellybean Berry','🫐',0x5b7cff], ['Marshmallow Melon','🍈',0xffe3f1], ['Candyfloss Cherry','🍒',0xff8fd0],
+  ['Caramel Pear','🍐',0xd99a3c], ['Bubblegum Banana','🍌',0xff7ac8], ['Sherbet Peach','🍑',0xffa66b],
+  ['Chocolate Orange','🍊',0x9a5a2a], ['Candy Cane Kiwi','🥝',0x7ed957], ['Sprinkle Strawberry','🍓',0xff3d6e],
+  ['Honeycomb Mango','🥭',0xffb52e], ['Sour Apple Drop','🍏',0x9cff4a], ['Peppermint Pineapple','🍍',0x9ff0d6],
+  ['Coconut Ice','🥥',0xffc7de], ['Jelly Watermelon','🍉',0xff4f6a], ['Sugarplum','🍬',0x9b4dca],
+  ['Swirlberry','🍭',0x4fd8ff], ['Gingerbread Pumpkin','🎃',0xc8742c],
+];
+
+// 20 candy fruits, 5e63 up to ~1.4Qav, each 4x the last.
+export const CANDY_CROPS = generateTier({
+  prefix:'candy', count:20, baseCost:5e63, costMult:4, margin:3.0,
+  growFrom:2400, growTo:3000, tier:'candy', shape:'candy',
+  name: (i) => CANDY_FRUIT[i][0],
+  emoji:(i) => CANDY_FRUIT[i][1],
+  color:(i) => CANDY_FRUIT[i][2],
+});
+Object.assign(CROPS, CANDY_CROPS);
+
+const PLANET_FRUIT = [
+  ['Comet Cherry','☄️',0x9fe7ff], ['Moon Melon','🌙',0xe8e4d4], ['Asteroid Apricot','🪨',0xb08a68],
+  ['Mars Plum','🔴',0xd9502b], ['Venus Lemon','🟡',0xf2d36b], ['Earth Apple','🌍',0x3f8fe0],
+  ['Neptune Blueberry','🔵',0x3d5bff], ['Jupiter Grapefruit','🟠',0xe8a06a], ['Saturn Peach','🪐',0xf3cf8a],
+  ['Rocket Pear','🚀',0xff5a5a], ['Flying Saucer Fig','🛸',0x9dff7a], ['Twinkle Starfruit','🌟',0xffe14a],
+  ['Sunshine Mango','☀️',0xffa21a], ['Galaxy Grape','🌌',0x7a4dff], ['Nebula Nectarine','💫',0xff6ad5],
+  ['Big Bang Banana','💥',0xfff3a0],
+];
+
+// 16 planet fruits, 1e76 up to ~352Ov, each 8x the last.
+export const PLANET_CROPS = generateTier({
+  prefix:'planet', count:16, baseCost:1e76, costMult:8, margin:3.0,
+  growFrom:3000, growTo:3600, tier:'planet', shape:'planet',
+  name: (i) => PLANET_FRUIT[i][0],
+  emoji:(i) => PLANET_FRUIT[i][1],
+  color:(i) => PLANET_FRUIT[i][2],
+});
+Object.assign(CROPS, PLANET_CROPS);
+
+const SKY_FRUIT = [
+  ['Cloudberry','☁️',0xffc07a], ['Rainbow Mango','🌈',0xff7ab8], ['Thunder Plum','⚡',0x7a6aff],
+  ['Unicorn Pear','🦄',0xf0b8ff], ['Fairy Fig','🧚',0x8affd8], ['Golden Apple','🥇',0xffd13a],
+  ['Diamond Berry','💎',0xbff4ff], ['Ruby Cherry','🍒',0xff3a5c], ['Sky King Melon','🏰',0x9ad0ff],
+  ['Googol Fruit','🏆',0xffe680],
+];
+
+// 10 legendary fruits, 1e91 up to a googol, each 10x the last. Nothing costs more.
+export const SKY_CROPS = generateTier({
+  prefix:'sky', count:10, baseCost:1e91, costMult:10, margin:3.0,
+  growFrom:3600, growTo:4800, tier:'sky', shape:'cloudfruit',
+  name: (i) => SKY_FRUIT[i][0],
+  emoji:(i) => SKY_FRUIT[i][1],
+  color:(i) => SKY_FRUIT[i][2],
+});
+SKY_CROPS.sky10.cost = 1e100;          // exactly a googol, not a rounded neighbour
+SKY_CROPS.sky10.sell = 3e100;
+Object.assign(CROPS, SKY_CROPS);
+
 export const MANSION_UNLOCK = 21;
 export const VOID_UNLOCK    = 24;
+export const CANDY_UNLOCK   = 26;
+export const PLANET_UNLOCK  = 28;
+export const SKY_UNLOCK     = 30;
 
 export const SUPER_UNLOCK = 12;   // level needed to reach the Super Magic Tree
 export const REALM_UNLOCK = 15;   // level needed to enter the Enchanted Realm
@@ -308,6 +378,15 @@ export const CHARMS = {
   dragonheart: { name:'Dragon Heart',   emoji:'🐲', cost:5e16, unlock:17, at:'dragon',
                  boost:3.0, value:2.0, luck:0.15, seedSave:0.25,
                  desc:'+300% growth, +200% sales, +15% luck, keeps 1 seed in 4' },
+  lollipopwand:{ name:'Lollipop Wand',  emoji:'🍭', cost:5e64, unlock:26, at:'candy',
+                 boost:15.0, value:15.0, treeBatch:3,
+                 desc:'+1500% growth, +1500% sales, +3 tree gifts' },
+  saturnring:  { name:"Saturn's Ring",  emoji:'💍', cost:1e77, unlock:28, at:'planet',
+                 boost:25.0, value:25.0, regrow:1.5,
+                 desc:'+2500% growth, +2500% sales, trees re-fruit much faster' },
+  cloudcrown:  { name:'Cloud Crown',    emoji:'👑', cost:1e92, unlock:30, at:'sky',
+                 boost:50.0, value:50.0, treeSpeed:1.0,
+                 desc:'+5000% growth, +5000% sales, your tree restocks twice as fast' },
 };
 
 // Ceilings so stacked charms can never reach a degenerate 100%.
@@ -388,6 +467,7 @@ export const LEVEL_STEPS = [
   320000, 850000, 2200000, 5800000, 15000000,
   40000000, 105000000, 280000000, 750000000, 2000000000,
   5200000000, 13500000000, 35000000000, 91000000000, 240000000000, 620000000000,
+  1600000000000, 4200000000000, 11000000000000, 28000000000000,   // levels 27-30: the fruit realms
 ];
 
 // One-off tools from the carpenter. `bulk` tools each add a step to the ⚡ button,
