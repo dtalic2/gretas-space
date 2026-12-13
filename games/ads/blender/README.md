@@ -1,0 +1,42 @@
+# 📺 The ads
+
+Fifteen-second video ads for every game in Greta's Space, made in
+Blender 5.2 from Python scripts. They play on the
+games page: <https://dtalic2.github.io/gretas-space/games/#ads>
+
+Each ad is a little 3D scene from its game (with a few things the games don't
+have yet), three big captions, a narrator, a made-up tune, and an end card
+with the game's icon and title. The videos and their poster pictures are in
+`games/ads/` as `<game>.mp4` and `<game>.jpg`.
+
+## Making them again
+
+You need Blender in `/Applications` (`brew install --cask blender`) and a Mac:
+the narrator is the Mac's own `say` voice (Karen), and the icons are drawn by
+Quick Look.
+
+```bash
+games/ads/blender/render_all.sh                 # every ad, about 5 minutes each
+games/ads/blender/render_all.sh millbill alien-3d   # just these
+```
+
+To look at a few frames without making the whole video:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
+  -P games/ads/blender/make_ad.py -- millbill --out /tmp/stills --stills 1.5,5,8.2,12 --samples 8
+```
+
+## How it fits together
+
+- `adlib.py` is the toolkit: shapes, materials, text, Greta's neon drawings,
+  3D milbils, animation helpers, captions, the end card, the music synth,
+  narration and rendering.
+- `scenes_*.py` hold one `@ad(...)` per game: its title, link, colours,
+  captions (what's on screen and what the narrator says) and music, and a
+  function that builds the scene and moves the camera.
+- `make_ad.py` renders one ad; `render_all.sh` renders many.
+
+Every ad runs 15 s at 24 fps, 1280 × 720: the game scene for 9.75 s, then the
+end card. To add a new game, copy an `@ad` block in a `scenes_*.py` file, give
+it the game's folder name, and add a button for it in `games/index.html`.

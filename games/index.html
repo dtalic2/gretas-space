@@ -118,6 +118,99 @@
   .maths{ --tint: #fff0b8; }
   .explore{ --tint: #d6ecff; }
   .tools{ --tint: #e8e1ff; }
+  .ads{ --tint: #ffe3c2; }
+  h2 .all{
+    margin-left: auto;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--tint);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  h2 .all:hover, h2 .all:focus-visible{ border-color: var(--ink); outline: none; }
+  .strip{
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(210px, 250px);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 4px 4px 14px;
+    margin: 0 -4px;
+  }
+  button.ad{
+    scroll-snap-align: start;
+    display: block;
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  button.ad:hover, button.ad:focus-visible{
+    transform: translateY(-3px);
+    border-color: #ffb066;
+    box-shadow: 0 2px 0 rgba(43,33,64,.06), 0 14px 28px rgba(43,33,64,.14);
+    outline: none;
+  }
+  .ad .shot{ position: relative; display: block; aspect-ratio: 16 / 9; background: #2b2140; }
+  .ad img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ad .play{
+    position: absolute;
+    right: 10px; bottom: 10px;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    color: #2b2140;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  .ad b{ display: block; padding: 10px 14px 12px; font-size: 16px; }
+  dialog.tv{
+    width: min(960px, 94vw);
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: #17112a;
+    color: #fff;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+    overflow: hidden;
+  }
+  dialog.tv::backdrop{ background: rgba(23,17,42,.72); }
+  .tv video{ display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .tv .bar{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .tv .bar b{ font-size: 17px; margin-right: auto; }
+  .tv .bar button, .tv .bar a{
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 15px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #17112a;
+    background: #fff;
+  }
+  .tv .bar a.go{ background: #ffd43b; }
+  .tv .bar button.x{ background: rgba(255,255,255,.14); color: #fff; }
   footer{
     text-align: center;
     color: var(--soft);
@@ -136,6 +229,29 @@
   <p>Every game, in one place. Tap one to play.</p>
 </header>
 <main>
+
+  <section class="ads" id="ads">
+    <h2><span class="tag">📺</span>Ads <button class="all" type="button">▶ Watch them all</button></h2>
+    <div class="strip">
+      <button class="ad" type="button" data-ad="snake-clash" data-href="../"><span class="shot"><img src="ads/snake-clash.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Snake Clash</b></button>
+      <button class="ad" type="button" data-ad="millbill" data-href="../millbill/"><span class="shot"><img src="ads/millbill.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Milbil Clash</b></button>
+      <button class="ad" type="button" data-ad="snake-3d" data-href="../snake-3d/"><span class="shot"><img src="ads/snake-3d.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Snake</b></button>
+      <button class="ad" type="button" data-ad="milbil-town-3d" data-href="../milbil-town-3d/"><span class="shot"><img src="ads/milbil-town-3d.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Milbil Town 3D</b></button>
+      <button class="ad" type="button" data-ad="milbil-cafe" data-href="../milbil-cafe/"><span class="shot"><img src="ads/milbil-cafe.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Milbil Café</b></button>
+      <button class="ad" type="button" data-ad="milbil-cooking" data-href="../milbil-cooking/"><span class="shot"><img src="ads/milbil-cooking.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Milbil Cooking</b></button>
+      <button class="ad" type="button" data-ad="milbil-io" data-href="../milbil-io/"><span class="shot"><img src="ads/milbil-io.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Milbil.io</b></button>
+      <button class="ad" type="button" data-ad="milbil-go" data-href="../milbil-go/"><span class="shot"><img src="ads/milbil-go.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Milbil GO</b></button>
+      <button class="ad" type="button" data-ad="milbil-garden" data-href="../milbil-garden/"><span class="shot"><img src="ads/milbil-garden.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>M-I-L-B-I-L Garden</b></button>
+      <button class="ad" type="button" data-ad="ningy-ningy-canteen" data-href="../ningy-ningy-canteen/"><span class="shot"><img src="ads/ningy-ningy-canteen.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Ningy-Ningy Canteen</b></button>
+      <button class="ad" type="button" data-ad="milbil-books" data-href="../milbil-books/"><span class="shot"><img src="ads/milbil-books.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Milbil Books</b></button>
+      <button class="ad" type="button" data-ad="milmaths" data-href="../milmaths/"><span class="shot"><img src="ads/milmaths.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>MilMATHS</b></button>
+      <button class="ad" type="button" data-ad="alien-3d" data-href="../alien-3d/"><span class="shot"><img src="ads/alien-3d.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Alien</b></button>
+      <button class="ad" type="button" data-ad="meadowvale-3d" data-href="../meadowvale-3d/"><span class="shot"><img src="ads/meadowvale-3d.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Meadowvale</b></button>
+      <button class="ad" type="button" data-ad="point-keeper" data-href="../point-keeper/"><span class="shot"><img src="ads/point-keeper.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Point Keeper</b></button>
+      <button class="ad" type="button" data-ad="mom-soundscape" data-href="../mom-soundscape/"><span class="shot"><img src="ads/mom-soundscape.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Mom Soundscape</b></button>
+      <button class="ad" type="button" data-ad="roulette" data-href="../roulette/"><span class="shot"><img src="ads/roulette.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span><b>Roulette Wheel</b></button>
+    </div>
+  </section>
 
   <section class="snakes">
     <h2><span class="tag">🐍</span>Snakes</h2>
@@ -195,5 +311,46 @@
 
 </main>
 <footer>Progress saves in the browser you play in.</footer>
+<dialog class="tv" id="tv" aria-label="Ad">
+  <video playsinline controls preload="none"></video>
+  <div class="bar">
+    <b></b>
+    <a class="go" href="#">Play it</a>
+    <button class="next" type="button">Next ad ▶</button>
+    <button class="x" type="button" aria-label="Close">✕</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const ads = [...document.querySelectorAll('button.ad')];
+  const tv = document.getElementById('tv');
+  const video = tv.querySelector('video');
+  const title = tv.querySelector('.bar b');
+  const go = tv.querySelector('.go');
+  let at = 0;
+  let all = false;
+
+  function show(i) {
+    at = (i + ads.length) % ads.length;
+    const ad = ads[at];
+    const name = ad.querySelector('b').textContent;
+    title.textContent = name;
+    go.textContent = 'Play ' + name;
+    go.href = ad.dataset.href;
+    video.poster = 'ads/' + ad.dataset.ad + '.jpg';
+    video.src = 'ads/' + ad.dataset.ad + '.mp4';
+    if (!tv.open) tv.showModal();
+    video.play().catch(() => {});
+  }
+
+  ads.forEach((ad, i) => ad.addEventListener('click', () => { all = false; show(i); }));
+  document.querySelector('h2 .all').addEventListener('click', () => { all = true; show(0); });
+  tv.querySelector('.next').addEventListener('click', () => show(at + 1));
+  tv.querySelector('.x').addEventListener('click', () => tv.close());
+  tv.addEventListener('click', e => { if (e.target === tv) tv.close(); });
+  tv.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+  video.addEventListener('ended', () => { if (all && at < ads.length - 1) show(at + 1); });
+})();
+</script>
 </body>
 </html>
