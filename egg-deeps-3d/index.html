@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#6a4ad8">
+  <title>Egg Deeps</title>
+  <meta name="description" content="Nine realms spiral down into the Hollow. Sneak past the giants, steal their eggs and hatch them with your times tables. The deeper you go, the rarer they get.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="pill coins"><span class="coin"></span><b id="coins">0</b><small id="income">+0/s</small></div>
+      <div class="pill dex"><span>📖</span><b id="dexCount">0</b><small>/45</small></div>
+    </div>
+    <div class="hud-tc">
+      <div class="pill realm"><span id="realmEmoji">🌼</span><div><small id="realmDepth">Depth 1 of 9</small><b id="realmName">Sunny Shelf</b></div></div>
+      <div id="carry" class="carry hidden"></div>
+    </div>
+    <div class="hud-tr">
+      <button class="round" id="btnDex" title="Creature book (B)" aria-label="Creature book">📖</button>
+      <button class="round" id="btnSettings" title="Settings (Esc)" aria-label="Settings">⚙️</button>
+      <button class="round" id="btnSound" title="Sound (M)" aria-label="Sound">🔊</button>
+    </div>
+    <div id="gauge" class="gauge"></div>
+    <div id="labels"></div>
+    <div id="homeArrow" class="home-arrow hidden"><span class="arrow">▲</span><b></b></div>
+    <div id="prompt" class="prompt hidden"><kbd>E</kbd><span></span></div>
+    <div id="toasts"></div>
+    <div id="banner" class="banner hidden"></div>
+    <div id="help" class="help">WASD move · Shift tiptoe · Space jump · E steal / hatch · drag to look · B book</div>
+  </div>
+
+  <div id="touch">
+    <div id="stickBase"><div id="stickKnob"></div></div>
+    <button id="tSneak" class="tbtn sneak" aria-label="Tiptoe">🤫</button>
+    <button id="tJump" class="tbtn jump" aria-label="Jump">⤒</button>
+    <button id="tAct" class="tbtn act" aria-label="Action">E</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="title-card">
+      <div class="logo"><span class="logo-egg">🥚</span><h1>Egg <em>Deeps</em></h1></div>
+      <p class="tag">Nine realms spiral down into the Hollow. Sneak past the sleeping giants, steal their eggs, and hatch them with your times tables. <b>The deeper you go, the rarer they get.</b></p>
+      <div id="titleStats" class="title-stats"></div>
+      <h3>Your explorer</h3>
+      <div id="explorers" class="explorers"></div>
+      <h3>Times tables to practise</h3>
+      <div id="tablePick" class="tables"></div>
+      <label class="check"><input type="checkbox" id="to12"><span>Go up to ×12</span></label>
+      <button id="btnPlay" class="big-btn">Start exploring</button>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay hidden"><div class="card" id="modalCard"></div></div>
+
+  <div id="quiz" class="overlay hidden">
+    <div class="quiz-card">
+      <div class="quiz-head"><span id="quizIcon"></span><b id="quizTitle"></b><button id="quizClose" class="x" aria-label="Not now">✕</button></div>
+      <div id="quizDots" class="quiz-dots"></div>
+      <div class="quiz-q"><span id="qA"></span><span class="op">×</span><span id="qB"></span><span class="op">=</span><span id="qAns" class="ans"></span></div>
+      <div id="quizMsg" class="quiz-msg">&nbsp;</div>
+      <div class="pad" id="pad"></div>
+    </div>
+  </div>
+
+  <div id="reveal" class="reveal hidden">
+    <div id="revealTag" class="reveal-tag"></div>
+    <b id="revealName"></b>
+    <small id="revealInfo"></small>
+    <span class="reveal-tap">tap or press E</span>
+  </div>
+
+  <div id="fade"></div>
+  <noscript>Egg Deeps needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

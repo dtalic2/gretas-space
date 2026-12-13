@@ -1,0 +1,14 @@
+{
+  "name": "Egg Deeps",
+  "short_name": "Egg Deeps",
+  "description": "Nine realms spiral down into the Hollow. Sneak past the giants, steal their eggs and hatch them with your times tables. The deeper you go, the rarer they get.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1a1438",
+  "theme_color": "#6a4ad8",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

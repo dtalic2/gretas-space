@@ -180,6 +180,15 @@
         "8146"
       ],
       "port": 8146
+    },
+    {
+      "name": "egg-deeps",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "egg-deeps-3d/serve.py",
+        "8148"
+      ],
+      "port": 8148
     }
   ]
 }
