@@ -4,12 +4,22 @@
 // in main.js decides when to call them.
 
 import { GENES, geneFraction, defaultGenome } from './brain.js';
-import { SKINS } from './skins.js';
+import { SKINS, isFree } from './skins.js';
+import { ACHIEVEMENTS, rewardText } from './achievements.js';
+import { GEM_STARS } from './state.js';
 import { needXp, MAX_LEVEL } from './world.js';
 import { SIM_SECONDS } from './trainer.js';
 
 export const $ = (id) => document.getElementById(id);
 export const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'm' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'k' : String(Math.round(n)));
+
+/** A price or a reward, { stars, gems } → "⭐ 22", "💎 3", "⭐ 10 💎 1". */
+export function money(p){
+  const parts = [];
+  if (p.stars) parts.push('⭐ ' + fmt(p.stars));
+  if (p.gems) parts.push('💎 ' + fmt(p.gems));
+  return parts.join(' ') || 'free';
+}
 
 // ------------------------------------------------------------------ toasts
 export function toast(text, kind = ''){
@@ -33,14 +43,15 @@ export function flash(kind){
 // ------------------------------------------------------------------ hud
 const relation = (s, hero) => (s.hero ? 'you' : s.level < hero.level ? 'food' : s.level === hero.level ? 'even' : 'danger');
 
-export function hudStats(hero, coins){
+export function hudStats(hero, run){
   $('hudLevel').textContent = hero.level;
   const need = needXp(hero.level);
   const f = hero.level >= MAX_LEVEL ? 1 : hero.xp / need;
   $('hudXp').style.width = (f * 100).toFixed(1) + '%';
   $('hudXpText').textContent = hero.level >= MAX_LEVEL ? 'MAX' : `${Math.floor(f * 100)}% to Lv ${hero.level + 1}`;
   $('hudSpeed').textContent = hero.speedStat;
-  $('hudCoins').textContent = fmt(coins);
+  $('hudStars').textContent = fmt(run.stars);
+  $('hudGems').textContent = fmt(run.gems);
 }
 
 export function leaders(world){
@@ -78,6 +89,12 @@ export function minimap(world){
     const r = s.boss ? 4.5 : 1.6 + Math.min(3, s.level * 0.15);
     g.beginPath(); g.arc(W / 2 + s.x * k, W / 2 + s.z * k, r, 0, 7); g.fill();
   }
+  // Gems: blue diamonds, so you know where to go.
+  for (const gm of world.gems || []){
+    const x = W / 2 + gm.x * k, y = W / 2 + gm.z * k;
+    g.fillStyle = '#2f8bff'; g.strokeStyle = '#fff'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 4.5, y); g.lineTo(x, y + 6); g.lineTo(x - 4.5, y); g.closePath(); g.fill(); g.stroke();
+  }
   if (hero && hero.alive){
     g.fillStyle = '#fff'; g.strokeStyle = '#152033'; g.lineWidth = 2;
     g.beginPath(); g.arc(W / 2 + hero.x * k, W / 2 + hero.z * k, 5, 0, 7); g.fill(); g.stroke();
@@ -90,29 +107,39 @@ export function sprintRing(stamina, on){
 }
 
 // ------------------------------------------------------------------ shop
+/** The purse at the top of the shop, and the gem swap. */
+export function purse(state){
+  $('shopStars').textContent = fmt(state.stars);
+  $('shopGems').textContent = fmt(state.gems);
+  const sw = $('swapGem');
+  sw.disabled = state.gems < 1;
+  sw.textContent = `Swap 1 💎 for ⭐ ${GEM_STARS}`;
+}
+
 export function shopUpgrades(state){
-  $('shopCoins').textContent = fmt(state.coins);
-  const lc = state.nextLevelCost, sc = state.nextSpeedCost;
+  purse(state);
+  const lc = state.nextLevelPrice, sc = state.nextSpeedPrice;
   $('upLevelNow').textContent = state.startLevel;
   $('upLevelNext').textContent = lc === null ? 'max' : state.startLevel + 1;
   $('upSpeedNow').textContent = state.startSpeed;
   $('upSpeedNext').textContent = sc === null ? 'max' : state.startSpeed + 1;
-  setBuy($('buyLevel'), lc, state.coins);
-  setBuy($('buySpeed'), sc, state.coins);
+  setBuy($('buyLevel'), lc, state);
+  setBuy($('buySpeed'), sc, state);
   setSell($('sellLevel'), state.levelRefund, 'level');
   setSell($('sellSpeed'), state.speedRefund, 'speed');
 }
 
 function setSell(btn, refund, what){
   btn.hidden = refund === null;
-  if (refund !== null) btn.textContent = `Ditch 1 ${what} · get 🪙 ${fmt(refund)} back`;
+  if (refund !== null) btn.textContent = `Ditch 1 ${what} · get ${money(refund)} back`;
 }
 
-function setBuy(btn, cost, coins){
-  if (cost === null){ btn.textContent = 'Maxed out'; btn.disabled = true; btn.className = 'buy wearing'; return; }
-  btn.disabled = coins < cost;
-  btn.className = 'buy' + (coins < cost ? ' cant' : '');
-  btn.textContent = coins < cost ? `🪙 ${fmt(cost)} · need ${fmt(cost - coins)} more` : `Buy for 🪙 ${fmt(cost)}`;
+function setBuy(btn, price, state){
+  if (price === null){ btn.textContent = 'Maxed out'; btn.disabled = true; btn.className = 'buy wearing'; return; }
+  const ok = state.canPay(price);
+  btn.disabled = !ok;
+  btn.className = 'buy' + (ok ? '' : ' cant');
+  btn.textContent = ok ? `Buy for ${money(price)}` : `${money(price)} · need ${money(state.short(price))} more`;
 }
 
 /** Build the two skin grids. thumbs: id → data URL (may be partial). */
@@ -125,7 +152,7 @@ export function skinGrids(state, selected, thumbs, onPick){
       el.className = 'skin' + (kind === 'shape' ? ' weird' : '') + (s.id === selected ? ' sel' : '');
       el.dataset.id = s.id;
       const owned = state.owns(s.id), wearing = state.skin === s.id;
-      const price = wearing ? '<span class="pr wear">Wearing</span>' : owned ? '<span class="pr own">Owned</span>' : `<span class="pr">🪙 ${fmt(s.price)}</span>`;
+      const price = wearing ? '<span class="pr wear">Wearing</span>' : owned ? '<span class="pr own">Owned</span>' : `<span class="pr">${money(s.price)}</span>`;
       el.innerHTML = `<img alt="" ${thumbs[s.id] ? `src="${thumbs[s.id]}"` : ''}><span class="nm">${esc(s.name)}</span>${price}`;
       el.addEventListener('click', () => onPick(s.id));
       box.appendChild(el);
@@ -139,19 +166,38 @@ export function skinThumb(id, url){
 }
 
 export function skinInfo(state, skin){
-  $('shopCoins').textContent = fmt(state.coins);
+  purse(state);
   $('skinKind').textContent = skin.kind === 'shape' ? 'Weird & wonderful' : 'Pattern';
   $('skinName').textContent = skin.name;
-  $('skinBlurb').textContent = skin.blurb || (skin.price ? 'A new paint job. Same snake underneath.' : 'The one you hatched with.');
+  $('skinBlurb').textContent = skin.blurb || (isFree(skin) ? 'The one you hatched with.' : 'A new paint job. Same snake underneath.');
   const btn = $('skinAction');
   btn.disabled = false;
   if (state.skin === skin.id){ btn.className = 'buy wearing'; btn.textContent = 'Wearing'; btn.disabled = true; }
   else if (state.owns(skin.id)){ btn.className = 'buy owned'; btn.textContent = 'Wear it'; }
-  else if (state.coins >= skin.price){ btn.className = 'buy'; btn.textContent = `Buy for 🪙 ${fmt(skin.price)}`; }
-  else { btn.className = 'buy cant'; btn.textContent = `🪙 ${fmt(skin.price)} · need ${fmt(skin.price - state.coins)} more`; btn.disabled = true; }
+  else if (state.canPay(skin.price)){ btn.className = 'buy'; btn.textContent = `Buy for ${money(skin.price)}`; }
+  else { btn.className = 'buy cant'; btn.textContent = `${money(skin.price)} · need ${money(state.short(skin.price))} more`; btn.disabled = true; }
   const sell = $('skinSell');
-  sell.hidden = !(skin.price && state.owns(skin.id));
-  sell.textContent = `Ditch it · get 🪙 ${fmt(skin.price)} back`;
+  sell.hidden = !(!isFree(skin) && state.owns(skin.id));
+  sell.textContent = `Ditch it · get ${money(skin.price)} back`;
+}
+
+// ------------------------------------------------------------------ achievements
+/** The achievements screen: every one, its reward, and how often you've won it. */
+export function achievementList(state){
+  $('achStars').textContent = fmt(state.earned.stars);
+  $('achGems').textContent = fmt(state.earned.gems);
+  $('achBest').textContent = state.stats.bestLevel;
+  const groups = [];
+  for (const a of ACHIEVEMENTS){
+    let g = groups.find((x) => x.name === a.group);
+    if (!g) groups.push(g = { name: a.group, items: [] });
+    g.items.push(a);
+  }
+  $('achList').innerHTML = groups.map((g) => `<h4>${esc(g.name)}</h4><div class="ach-grid">${g.items.map((a) => {
+    const n = state.ach[a.id] || 0;
+    return `<div class="ach${n ? ' won' : ''}"><span class="ic">${a.icon}</span><div><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></div>` +
+      `<span class="rw">${rewardText(a)}</span><span class="times">${n ? `won ×${n}` : 'not yet'}</span></div>`;
+  }).join('')}</div>`).join('');
 }
 
 // ------------------------------------------------------------------ lab

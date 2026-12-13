@@ -18,6 +18,11 @@ import { SKINS, skinById } from './skins.js';
 import { defaultGenome } from './brain.js';
 import { randomSeed } from './rng.js';
 import * as UI from './ui.js';
+import { ACHIEVEMENTS, rewardText } from './achievements.js';
+
+/** What a game has won so far. Watching the AI uses an empty one. */
+const newRun = (start) => ({ start, stars: 0, gems: 0, gold: 0, tails: 0, balls: 0, boss: 0, got: [], atWindow: null });
+const NO_RUN = newRun(0);
 
 /** A number of levels for a message: whole numbers as they are, others to one place. */
 const fmtLv = (v) => String(Math.round(v * 10) / 10);
@@ -50,8 +55,11 @@ class App {
     this._wire();
     this._wireInput();
     this.toMenu();
-    if (this.state.refundedOnLoad){
-      UI.toast(`Everyone starts on level 5 now, so the levels you bought below 5 are free: 🪙 ${UI.fmt(this.state.refundedOnLoad)} back!`, 'gold');
+    const sw = this.state.swappedOnLoad;
+    if (sw){
+      UI.toast(sw.coins
+        ? `Gold coins are levels now! Your 🪙 ${UI.fmt(sw.coins)} saved coins became ⭐ ${UI.fmt(sw.stars)} star coins.`
+        : 'Gold coins are levels now! Win achievements for star coins ⭐ and find gems 💎.', 'gold');
     }
     $('boot').classList.add('hidden');
     requestAnimationFrame((t) => this._frame(t));
@@ -86,10 +94,10 @@ class App {
     this.paused = false;
     this.trainer.paused = true;
     const w = this._newWorld({ level: this.state.startLevel, speed: this.state.startSpeed });
-    this.run = { start: this.state.startLevel, coins: 0, atWindow: null };
+    this.run = newRun(this.state.startLevel);
     this._show(null);
     this._hud(true, false);
-    UI.hudStats(w.hero, 0);
+    UI.hudStats(w.hero, this.run);
     const touch = matchMedia('(pointer: coarse)').matches;
     this._hint(touch
       ? 'Drag anywhere to steer · hold ⚡ to sprint · bite tails, and eat green heads!'
@@ -121,7 +129,7 @@ class App {
     const gained = this.run.atWindow ?? (progressOf(h) - this.run.start);
     this.state.recordRun({
       startLevel: this.run.start, peak: h.peak, gainedAtWindow: gained,
-      seconds, curve: h.curve, kills: h.kills, coins: this.run.coins,
+      seconds, curve: h.curve, kills: h.kills, stars: this.run.stars,
     });
     w.finish();
     this.state.save();
@@ -133,9 +141,13 @@ class App {
     $('overSub').textContent = killer ? `A level ${killer.level} snake got your head.` : '';
     const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
     $('overStats').innerHTML = [
-      ['Reached level', h.peak], ['Snakes eaten', h.kills],
-      ['Coins earned', '🪙 ' + UI.fmt(this.run.coins)], ['Lasted', `${m}:${String(s).padStart(2, '0')}`],
+      ['Reached level', h.peak], ['Heads eaten', h.kills],
+      ['Earned', this.run.stars || this.run.gems ? UI.money({ stars: this.run.stars, gems: this.run.gems }) : '⭐ 0'], ['Lasted', `${m}:${String(s).padStart(2, '0')}`],
     ].map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('');
+    const won = this.run.got.map((id) => ACHIEVEMENTS.find((a) => a.id === id));
+    $('overAch').innerHTML = won.length
+      ? won.map((a) => `<span>${a.icon} ${a.name} · ${rewardText(a)}</span>`).join('')
+      : '<span class="none">No achievements this game. See 🏆 Achievements for what to go for.</span>';
     const rate = gained / (RATE_WINDOW / 60);
     const b = this.state.brain;
     $('overAi').textContent = b.generation
@@ -175,8 +187,9 @@ class App {
       this.hudT -= dt; this.mapT -= dt;
       if (this.hudT <= 0){
         this.hudT = 0.2;
-        UI.hudStats(h, this.mode === 'play' ? this.run.coins : h.coinsGot);
+        UI.hudStats(h, this.mode === 'play' ? this.run : NO_RUN);
         UI.leaders(w);
+        if (this.mode === 'play') this._achievements();
       }
       if (this.mapT <= 0){ this.mapT = 0.1; UI.minimap(w); }
       if (this.mode === 'play' && this.run.atWindow === null && w.time - h.born >= RATE_WINDOW){
@@ -229,16 +242,24 @@ class App {
     const me = this.mode === 'play' || this.mode === 'watch';
     for (const e of ev){
       if (!me) continue;
+      const play = this.mode === 'play';
       if (e.type === 'coin'){
-        if (this.mode === 'play'){
-          this.run.coins += e.v;
-          this.state.earn(e.v);
+        if (play) this.run.gold++;
+        this.sound.coin();
+        if (e.levelUp > 0) this._levelUp();
+      } else if (e.type === 'gem'){
+        if (play){
+          this.run.gems++;
+          this.state.earn({ gems: 1 });
         }
-        this.sound.coin(e.v);
+        this.sound.gem();
+        UI.toast(play ? '💎 A gem! Spend it in the Shop.' : '💎 The AI found a gem.', 'gem');
       } else if (e.type === 'eat' && e.eater.hero){
+        if (play && e.victim.boss) this.run.boss++;
         this.sound.chomp();
         UI.toast(`Got ${e.victim.name}'s head! Eat its snake balls: ${fmtLv(e.worth)} level${e.worth === 1 ? '' : 's'}`, 'good');
       } else if (e.type === 'bite' && e.eater.hero){
+        if (play) this.run.tails++;
         this.sound.chomp();
         UI.toast(`+${fmtLv(e.take)} from ${e.victim.name}'s tail`, 'good');
         if (e.levelUp > 0) this._levelUp();
@@ -248,6 +269,7 @@ class App {
         const el = $('hudLevel').parentElement;
         el.classList.remove('pop', 'drop'); void el.offsetWidth; el.classList.add('drop');
       } else if (e.type === 'ball' && e.s.hero){
+        if (play) this.run.balls++;
         this.sound.ball();
         if (e.levelUp > 0) this._levelUp();
       } else if (e.type === 'bump' && (e.a.hero || e.b.hero)){
@@ -266,6 +288,30 @@ class App {
       }
     }
     ev.length = 0;
+    if (this.mode === 'play') this._achievements();
+  }
+
+  /** Any achievements just won this game? Pay them out. */
+  _achievements(){
+    const w = this.world, h = w.hero, r = this.run;
+    if (!h || !h.alive) return;
+    let top = true;
+    for (const s of w.snakes){
+      if (s.alive && !s.hero && (s.level > h.level || (s.level === h.level && s.xp > h.xp))){ top = false; break; }
+    }
+    const g = {
+      level: h.peak, start: r.start, heads: h.kills, boss: r.boss, tails: r.tails, balls: r.balls,
+      gold: r.gold, secs: w.time - h.born, top: top && h.level > r.start,
+    };
+    for (const a of ACHIEVEMENTS){
+      if (r.got.includes(a.id) || !a.test(g)) continue;
+      r.got.push(a.id);
+      r.stars += a.stars;
+      r.gems += a.gems || 0;
+      this.state.win(a);
+      this.sound.achievement();
+      UI.toast(`🏆 ${a.name}! ${rewardText(a)}`, 'ach');
+    }
   }
 
   /** Your level went up. Snake balls can do that several times a second,
@@ -285,8 +331,9 @@ class App {
   // ================================================================ ui
 
   _show(name){
-    for (const id of ['menu', 'shop', 'lab', 'over', 'paused', 'help']) $(id).classList.toggle('hidden', id !== name);
+    for (const id of ['menu', 'shop', 'ach', 'lab', 'over', 'paused', 'help']) $(id).classList.toggle('hidden', id !== name);
     this.screen = name;
+    if (name === 'ach') UI.achievementList(this.state);
     if (name === 'menu') this._menuText();
     if (name === 'shop') this._openShop();
     if (name === 'lab') this._labRefresh();
@@ -310,10 +357,10 @@ class App {
 
   _menuText(){
     const s = this.state;
-    $('menuCoins').textContent = UI.fmt(s.coins);
+    $('menuStars').textContent = UI.fmt(s.stars);
+    $('menuGems').textContent = UI.fmt(s.gems);
     $('menuLevel').textContent = s.startLevel;
     $('menuSpeed').textContent = s.startSpeed;
-    $('menuBest').textContent = s.stats.bestLevel;
     const t = this.train;
     $('menuFoot').textContent = t.running
       ? `🧪 The Sim Lab is training: generation ${t.gen} (${Math.round(t.frac * 100)}%)`
@@ -451,6 +498,7 @@ class App {
     on('btnShop', () => this._show('shop'));
     on('btnLab', () => this._show('lab'));
     on('btnHelp', () => this._show('help'));
+    on('btnAch', () => this._show('ach'));
     on('btnAgain', () => this.play());
     on('btnOverShop', () => { this.toMenu(); this._show('shop'); });
     on('btnOverMenu', () => this.toMenu());
@@ -480,12 +528,12 @@ class App {
     });
     on('sellLevel', () => {
       const r = this.state.sellLevel();
-      if (r){ this.sound.sell(); UI.toast(`Ditched a level: 🪙 ${UI.fmt(r)} back. You start on level ${this.state.startLevel}.`, 'gold'); }
+      if (r){ this.sound.sell(); UI.toast(`Ditched a level: ${UI.money(r)} back. You start on level ${this.state.startLevel}.`, 'gold'); }
       UI.shopUpgrades(this.state);
     });
     on('sellSpeed', () => {
       const r = this.state.sellSpeed();
-      if (r){ this.sound.sell(); UI.toast(`Ditched a speed: 🪙 ${UI.fmt(r)} back. You start at speed ${this.state.startSpeed}.`, 'gold'); }
+      if (r){ this.sound.sell(); UI.toast(`Ditched a speed: ${UI.money(r)} back. You start at speed ${this.state.startSpeed}.`, 'gold'); }
       UI.shopUpgrades(this.state);
     });
     on('skinSell', () => {
@@ -493,11 +541,18 @@ class App {
       const r = this.state.sellSkin(s.id);
       if (!r) return;
       this.sound.sell();
-      UI.toast(`Ditched ${s.name}: 🪙 ${UI.fmt(r)} back`, 'gold');
+      UI.toast(`Ditched ${s.name}: ${UI.money(r)} back`, 'gold');
       this._skinsRefresh();
       if (this.mode === 'menu') this.scene.setWorld(this.world, this.state.skin);
     });
     on('skinAction', () => this._skinAction());
+    on('swapGem', () => {
+      if (!this.state.swapGem()){ this.sound.nope(); return; }
+      this.sound.sell();
+      UI.toast('Swapped 1 💎 for ⭐ 25', 'gold');
+      UI.shopUpgrades(this.state);
+      if (this.shopTab === 'skins') this._skinsRefresh();
+    });
 
     on('labOne', () => this._train(1));
     on('labTen', () => this._train(10));

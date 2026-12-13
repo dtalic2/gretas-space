@@ -42,7 +42,7 @@
         </div>
       </div>
     </div>
-    <div class="coins-now card-glass"><span>🪙</span><b id="hudCoins">0</b></div>
+    <div class="coins-now card-glass" title="Star coins and gems this game"><span>⭐</span><b id="hudStars">0</b><span>💎</span><b id="hudGems">0</b></div>
     <div class="hud-right">
       <div class="hud-btns">
         <button class="round" id="btnSound" title="Sound (M)">🔊</button>
@@ -82,14 +82,15 @@
       </div>
     </div>
     <div class="bank">
-      <div><small>Coins</small><b id="menuCoins">0</b></div>
+      <div><small>Star coins</small><b>⭐ <span id="menuStars">0</span></b></div>
+      <div><small>Gems</small><b>💎 <span id="menuGems">0</span></b></div>
       <div><small>Start level</small><b id="menuLevel">5</b></div>
       <div><small>Start speed</small><b id="menuSpeed">1</b></div>
-      <div><small>Best level</small><b id="menuBest">5</b></div>
     </div>
     <button class="big" id="btnPlay">Play</button>
-    <div class="menu-row">
+    <div class="menu-row four">
       <button class="tile" id="btnShop"><span>🛍️</span>Shop<small>levels, speed, skins</small></button>
+      <button class="tile" id="btnAch"><span>🏆</span>Achievements<small>earn ⭐ and 💎</small></button>
       <button class="tile" id="btnLab"><span>🧪</span>Sim Lab<small>watch the AI learn</small></button>
       <button class="tile" id="btnHelp"><span>❓</span>How to play<small>the rules</small></button>
     </div>
@@ -102,7 +103,8 @@
   <div class="panel wide">
     <header>
       <h2>Shop</h2>
-      <div class="purse">🪙 <b id="shopCoins">0</b></div>
+      <div class="purse">⭐ <b id="shopStars">0</b> <span class="sep">💎</span> <b id="shopGems">0</b></div>
+      <button class="swap" id="swapGem">Swap 1 💎 for ⭐ 25</button>
       <button class="x" data-close>✕</button>
     </header>
     <div class="tabs">
@@ -128,7 +130,7 @@
           <button class="sell" id="sellSpeed" hidden>Ditch 1 speed</button>
         </div>
       </div>
-      <p class="note">Upgrades are only how you <i>start</i>. Eating snakes still levels you up during the game, and coins on the board pay for the next upgrade. Changed your mind? Ditch anything you bought and get all its coins back.</p>
+      <p class="note">Upgrades are only how you <i>start</i>. In the game, gold coins, tails and snake balls level you up. Star coins ⭐ come from <b>achievements</b>, and gems 💎 are rare: grab them on the board or win the big achievements. The first steps cost star coins, the big ones cost gems. Changed your mind? Ditch anything you bought and get back everything it cost.</p>
     </div>
     <div class="tab-body hidden" data-body="skins">
       <div class="skin-stage">
@@ -141,11 +143,25 @@
           <button class="sell" id="skinSell" hidden>Ditch it</button>
         </div>
       </div>
-      <h4>Patterns</h4>
+      <h4>Patterns <small>star coins</small></h4>
       <div class="skin-grid" id="gridPatterns"></div>
-      <h4>Weird &amp; wonderful <small>priced a lot higher</small></h4>
+      <h4>Weird &amp; wonderful <small>gems: priced a lot higher</small></h4>
       <div class="skin-grid" id="gridShapes"></div>
     </div>
+  </div>
+</div>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<div id="ach" class="overlay hidden">
+  <div class="panel">
+    <header><h2>🏆 Achievements</h2><button class="x" data-close>✕</button></header>
+    <p class="lab-lead">Win these in a game to earn star coins ⭐, and gems 💎 for the big ones. They all open up again every game, so a great game pays every time. Level ones count from the level you started on: you have to climb to them.</p>
+    <div class="bank three">
+      <div><small>Star coins earned</small><b>⭐ <span id="achStars">0</span></b></div>
+      <div><small>Gems earned</small><b>💎 <span id="achGems">0</span></b></div>
+      <div><small>Best level</small><b id="achBest">5</b></div>
+    </div>
+    <div id="achList"></div>
   </div>
 </div>
 
@@ -201,6 +217,7 @@
     <h2 id="overTitle">Eaten!</h2>
     <p class="over-sub" id="overSub"></p>
     <div class="over-stats" id="overStats"></div>
+    <div class="over-ach" id="overAch"></div>
     <p class="over-ai" id="overAi"></p>
     <button class="big" id="btnAgain">Play again</button>
     <div class="menu-row two">
@@ -229,8 +246,10 @@
       <li><b>Heads are for keeps.</b> Bite the head of a snake smaller than you and it's out. You only eat the head: the rest of it turns into <b>snake balls</b>, worth all the levels it had. Gobble them up before anyone else does.</li>
       <li>Every snake shows its level. <span class="pill food">Lv</span> green is smaller: you can eat its head. <span class="pill even">Lv</span> orange is your level: heads just bump. <span class="pill danger">Lv</span> red is bigger: its <b>head</b> eats yours. Other snakes bite your tail too. That costs levels, but only losing your head ends the game.</li>
       <li>Steer with the <b>mouse</b>, <b>← →</b> / <b>A D</b>, or by dragging on a touch screen. <b>Sprint</b> with Space, a mouse button, or the ⚡ button. Sprinting uses up the ring, which refills when you stop.</li>
-      <li>Pick up <b>coins</b> 🪙 and gems 💎 (worth 5). Bitten and eaten snakes drop coins. Coins are yours to keep, even when you get eaten.</li>
-      <li>Spend them in the <b>Shop</b>: a higher starting level, a faster starting speed, or skins. Pattern skins are cheap. The weird ones, like the robot, dragon, ghost and unicorn, cost a lot more. Changed your mind? <b>Ditch</b> anything you bought and get all its coins back.</li>
+      <li><b>Gold coins</b> 🪙 on the board are food: every one you eat is <b>one level</b>. Other snakes eat them too.</li>
+      <li>Win <b>achievements</b> 🏆 (reach level 20, eat 5 heads, stay alive 2 minutes…) to earn <b>star coins</b> ⭐. They open up again every game.</li>
+      <li>Now and then a <b>gem</b> 💎 appears on the board: it shows on the map, and only you can pick it up. Gems are worth far more than star coins (one swaps for 25), and the biggest achievements pay gems too.</li>
+      <li>Spend star coins and gems in the <b>Shop</b>: a higher starting level, a faster starting speed, or skins. Pattern skins cost star coins. The weird ones, like the robot, dragon, ghost and unicorn, cost gems. Star coins and gems are yours to keep, even when you get eaten. Changed your mind? <b>Ditch</b> anything you bought and get back everything it cost.</li>
       <li>In the <b>Sim Lab</b> the AI plays as you, over and over, and learns how to grow faster. The rivals in your games learn from it, and from their own games, so they slowly get smarter.</li>
     </ol>
   </div>

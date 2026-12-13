@@ -93,6 +93,17 @@ export class Sound {
     this.coin(5);
   }
 
+  /** A gem: a bright, high sparkle. */
+  gem(){
+    [1568, 2093, 2637, 3136].forEach((f, i) => this._tone(f, 0.18, { type: 'sine', gain: 0.1, delay: i * 0.05 }));
+  }
+
+  /** An achievement: a little fanfare with a sparkle on the end. */
+  achievement(){
+    [523, 659, 784, 659, 1047].forEach((f, i) => this._tone(f, i === 4 ? 0.32 : 0.12, { type: 'triangle', gain: 0.14, delay: i * 0.09 }));
+    this._tone(2093, 0.25, { type: 'sine', gain: 0.06, delay: 0.45 });
+  }
+
   nope(){ this._tone(180, 0.16, { type: 'square', gain: 0.08 }); }
   click(){ this._tone(660, 0.04, { type: 'triangle', gain: 0.06 }); }
 }
