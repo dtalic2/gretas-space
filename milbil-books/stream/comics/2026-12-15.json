@@ -1,0 +1,123 @@
+{
+  "title": "Scoop's Brand-New Flavour",
+  "color": "#ff9ecf",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["scoop", "chomp"],
+    "line": { "who": "scoop", "says": "A brand-new flavour!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Tuesday morning, Scoop had a big think.",
+          "cast": [{ "who": "scoop", "size": 0.9 }],
+          "lines": [
+            { "who": "scoop", "thinks": "Vanilla… chocolate… strawberry…" },
+            { "who": "scoop", "says": "I want a NEW flavour!" }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [{ "who": "marzi", "size": 0.8 }, { "who": "scoop", "size": 0.8, "flip": true }],
+          "lines": [
+            { "who": "marzi", "says": "Let's make one!" },
+            { "who": "scoop", "says": "Yes! Bring me things to mix!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Marzi brought sprinkles.",
+          "cast": ["marzi"],
+          "lines": [{ "who": "marzi", "says": "Sprinkles!" }]
+        },
+        {
+          "bg": "room",
+          "caption": "Petal brought a pink flower.",
+          "cast": ["petal"],
+          "lines": [{ "who": "petal", "says": "For the colour!" }]
+        },
+        {
+          "bg": "room",
+          "caption": "Sunny brought a lemon.",
+          "cast": ["sunny"],
+          "lines": [{ "who": "sunny", "says": "Sunny yellow!" }]
+        },
+        {
+          "bg": "room",
+          "caption": "And Chomp brought…",
+          "cast": ["chomp"],
+          "lines": [{ "who": "chomp", "shouts": "PICKLES!" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Scoop put everything in a big bowl.",
+          "cast": [{ "who": "scoop", "size": 0.8 }, { "who": "chomp", "size": 0.8, "flip": true }],
+          "lines": [
+            { "who": "scoop", "says": "Pickles too?" },
+            { "who": "chomp", "says": "Pickles too!" }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then Scoop stirred and stirred.",
+          "cast": [{ "who": "scoop", "size": 0.9 }],
+          "lines": [
+            { "who": "scoop", "says": "Round and round it goes!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "pink",
+          "caption": "At last, everybody had a taste.",
+          "cast": [{ "who": "marzi", "size": 0.9 }, { "who": "scoop", "size": 1.1 }, { "who": "chomp", "size": 0.9, "flip": true }],
+          "lines": [
+            { "who": "scoop", "shouts": "YUM!", "size": "max" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "cast": [{ "who": "marzi", "size": 0.85 }, { "who": "sunny", "size": 0.85 }, { "who": "chomp", "size": 0.85, "flip": true }],
+          "lines": [
+            { "who": "marzi", "says": "It's sweet!" },
+            { "who": "sunny", "says": "And sour!" },
+            { "who": "chomp", "says": "And crunchy!" }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": [
+            "Scoop gave it a name.",
+            { "text": "And everybody had seconds!", "at": "bottom" }
+          ],
+          "cast": [{ "who": "scoop", "size": 0.7 }, { "who": "chomp", "size": 0.7, "flip": true }],
+          "lines": [
+            { "who": "scoop", "says": "Pickle Sprinkle Surprise!" },
+            { "who": "chomp", "says": "More, please!" }
+          ]
+        }
+      ]
+    }
+  ]
+}
