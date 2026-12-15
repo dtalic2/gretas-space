@@ -1,0 +1,134 @@
+{
+  "title": "Starry's Shooting Star Wish",
+  "color": "#2b2a5e",
+  "titleFont": "storybook",
+  "cover": {
+    "cast": ["boo", "starry", "snooze"],
+    "line": { "who": "starry", "says": "Make a wish!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": "One clear night, Starry went up the big hill.",
+          "cast": [{ "who": "starry", "size": 0.9 }],
+          "lines": [
+            { "who": "starry", "says": "Tonight I'll see a shooting star!" }
+          ]
+        },
+        {
+          "bg": "night",
+          "cast": [{ "who": "boo", "size": 0.8 }, { "who": "snooze", "size": 0.8 }, { "who": "starry", "size": 0.8, "flip": true }],
+          "lines": [
+            { "who": "boo", "says": "Can we watch too?" },
+            { "who": "snooze", "says": "I brought my pillow!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": "They looked and looked.",
+          "cast": ["starry"],
+          "lines": [{ "who": "starry", "thinks": "Come on, star…" }]
+        },
+        {
+          "bg": "night",
+          "caption": [
+            "Boo pointed up.",
+            { "text": "That was the moon, Boo!", "at": "bottom" }
+          ],
+          "cast": ["boo"],
+          "lines": [{ "who": "boo", "says": "Is that one?" }]
+        },
+        {
+          "bg": "night",
+          "caption": "And Snooze fell fast asleep.",
+          "cast": ["snooze"],
+          "lines": [{ "who": "snooze", "thinks": "Zzz…" }]
+        },
+        {
+          "bg": "night",
+          "caption": "Then, all at once…",
+          "cast": ["starry"],
+          "lines": [{ "who": "starry", "shouts": "LOOK!" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": "A shooting star zoomed across the sky!",
+          "cast": [{ "who": "boo", "size": 0.8 }, { "who": "starry", "size": 0.8, "flip": true }],
+          "lines": [
+            { "who": "boo", "says": "Whee! So fast!" },
+            { "who": "starry", "says": "Quick! Make a wish!" }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": "Starry shut her eyes tight.",
+          "cast": [{ "who": "starry", "size": 0.9 }],
+          "lines": [
+            { "who": "starry", "thinks": "I wish Snooze could see one too!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": "Then the whole sky filled up with shooting stars!",
+          "cast": [{ "who": "boo", "size": 0.8 }, { "who": "starry", "size": 0.8 }, { "who": "snooze", "size": 0.8, "flip": true }],
+          "lines": [
+            { "who": "boo", "shouts": "WOW!", "size": "max" }
+          ]
+        },
+        {
+          "bg": "night",
+          "cast": ["starry"],
+          "lines": [{ "who": "starry", "says": "Snooze! Wake up!" }]
+        },
+        {
+          "bg": "night",
+          "cast": ["snooze"],
+          "lines": [{ "who": "snooze", "says": "Five more minutes…" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": "Snooze sat up and looked.",
+          "cast": [{ "who": "snooze", "size": 0.9 }],
+          "lines": [
+            { "who": "snooze", "says": "Ooooh! So many stars!" }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": [
+            "So Snooze made a wish too.",
+            { "text": "And everybody giggled under the stars.", "at": "bottom" }
+          ],
+          "cast": [{ "who": "snooze", "size": 0.75 }, { "who": "starry", "size": 0.75 }],
+          "lines": [
+            { "who": "snooze", "says": "I wish… for a nice nap." },
+            { "who": "starry", "says": "Oh, Snooze!" }
+          ]
+        }
+      ]
+    }
+  ]
+}
