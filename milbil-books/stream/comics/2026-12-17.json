@@ -1,0 +1,283 @@
+{
+  "title": "Petal's Flower Mix-Up",
+  "color": "#ff9ecf",
+  "titleFont": "storybook",
+  "cover": {
+    "cast": [
+      "petal",
+      "blossom"
+    ],
+    "line": {
+      "who": "petal",
+      "says": "What a pretty flower!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "One sunny morning, Petal went looking for flowers.",
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "I want the prettiest flower!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.8
+            },
+            {
+              "who": "petal",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "sprouty",
+              "says": "My seeds haven't grown yet."
+            },
+            {
+              "who": "petal",
+              "says": "I'll keep looking!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "She looked by the pond.",
+          "cast": [
+            "puddle"
+          ],
+          "lines": [
+            {
+              "who": "puddle",
+              "says": "Only ducks here!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "She looked in the kitchen.",
+          "cast": [
+            "chef"
+          ],
+          "lines": [
+            {
+              "who": "chef",
+              "says": "Only carrots here!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Then she saw something pink and pretty…",
+          "cast": [
+            "petal"
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "shouts": "FLOWERS!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": {
+            "text": "It was Blossom's hat!",
+            "at": "bottom"
+          },
+          "cast": [
+            "blossom"
+          ],
+          "lines": [
+            {
+              "who": "blossom",
+              "says": "Hello, Petal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Petal gave the flowers a big sniff.",
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.8
+            },
+            {
+              "who": "blossom",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "Sniff, sniff! Lovely!"
+            },
+            {
+              "who": "blossom",
+              "says": "Hee hee! That tickles!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.7
+            },
+            {
+              "who": "blossom",
+              "size": 0.7,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "blossom",
+              "says": "These flowers are my hat!"
+            },
+            {
+              "who": "petal",
+              "thinks": "Oops!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "Blossom took Petal to a secret garden.",
+          "cast": [
+            {
+              "who": "blossom",
+              "size": 0.8
+            },
+            {
+              "who": "petal",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "shouts": "WOW!",
+              "size": "max"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "cast": [
+            "blossom"
+          ],
+          "lines": [
+            {
+              "who": "blossom",
+              "says": "Pick any one you like!"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "cast": [
+            "petal"
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "thinks": "Which is the prettiest?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "Petal picked a tiny yellow one.",
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.8
+            },
+            {
+              "who": "blossom",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "This one is for your hat!"
+            },
+            {
+              "who": "blossom",
+              "says": "Oh, thank you, Petal!"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "Then Blossom picked one for Petal.",
+            {
+              "text": "Now they both had flower hats!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.7
+            },
+            {
+              "who": "blossom",
+              "size": 0.7
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "Now we match! Hooray!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

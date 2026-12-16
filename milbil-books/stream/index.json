@@ -8,5 +8,6 @@
 {"date":"2026-12-13","title":"Sunny's Rainy Day Show","color":"#ffc531","titleFont":"bubbly","cover":{"cast":["sunny","rainbow"],"line":{"who":"sunny","says":"On with the show!"}},"pages":5},
 {"date":"2026-12-14","title":"Tumble's Rolling Race","color":"#4cbb4a","titleFont":"bubbly","cover":{"cast":["sporty","tumble"],"line":{"who":"tumble","says":"Wait for me!"}},"pages":5},
 {"date":"2026-12-15","title":"Scoop's Brand-New Flavour","color":"#ff9ecf","titleFont":"bubbly","cover":{"cast":["scoop","chomp"],"line":{"who":"scoop","says":"A brand-new flavour!"}},"pages":5},
-{"date":"2026-12-16","title":"Starry's Shooting Star Wish","color":"#2b2a5e","titleFont":"storybook","cover":{"cast":["boo","starry","snooze"],"line":{"who":"starry","says":"Make a wish!"}},"pages":5}
+{"date":"2026-12-16","title":"Starry's Shooting Star Wish","color":"#2b2a5e","titleFont":"storybook","cover":{"cast":["boo","starry","snooze"],"line":{"who":"starry","says":"Make a wish!"}},"pages":5},
+{"date":"2026-12-17","title":"Petal's Flower Mix-Up","color":"#ff9ecf","titleFont":"storybook","cover":{"cast":["petal","blossom"],"line":{"who":"petal","says":"What a pretty flower!"}},"pages":5}
 ]}
