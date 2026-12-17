@@ -1,0 +1,261 @@
+{
+  "title": "Bowtie's Very Polite Tea Party",
+  "color": "#2fc4a0",
+  "titleFont": "fancy",
+  "cover": {
+    "cast": [
+      "bowtie",
+      "chomp",
+      "royal"
+    ],
+    "line": {
+      "who": "bowtie",
+      "says": "Tea, anyone?"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Friday afternoon, Bowtie got ready for a tea party.",
+          "cast": [
+            {
+              "who": "bowtie",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "bowtie",
+              "says": "Cups, cakes and a teapot."
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            {
+              "who": "bowtie",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "bowtie",
+              "says": "Everything is just right!"
+            },
+            {
+              "who": "bowtie",
+              "thinks": "I hope my friends come!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Knock, knock! Royal came first.",
+          "cast": [
+            {
+              "who": "royal",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "royal",
+              "says": "Hello, Bowtie!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then Giggle came.",
+          "cast": [
+            "giggle"
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Hee hee! Cake!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then Chomp came.",
+          "cast": [
+            "chomp"
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "I'M HUNGRY!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": {
+            "text": "Everybody sat down.",
+            "at": "bottom"
+          },
+          "cast": [
+            "bowtie"
+          ],
+          "lines": [
+            {
+              "who": "bowtie",
+              "says": "Welcome, welcome!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Bowtie held out the cakes.",
+          "cast": [
+            "bowtie",
+            {
+              "who": "royal",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "bowtie",
+              "says": "After you, Royal."
+            },
+            {
+              "who": "royal",
+              "says": "No, you first!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            "giggle",
+            {
+              "who": "chomp",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "After you, Chomp!"
+            },
+            {
+              "who": "chomp",
+              "thinks": "But I'm SO hungry…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Nobody wanted to go first. Then…",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "RUMBLE!",
+              "size": "max"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            "royal"
+          ],
+          "lines": [
+            {
+              "who": "royal",
+              "says": "Oh my!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            "giggle"
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Hee hee hee!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Chomp's tummy made everybody laugh.",
+          "cast": [
+            "bowtie",
+            {
+              "who": "chomp",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "bowtie",
+              "says": "Let's ALL start together!"
+            },
+            {
+              "who": "chomp",
+              "says": "Yes, please!"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "One, two, three… CAKE!",
+            {
+              "text": "It was the best tea party ever.",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            "royal",
+            "bowtie",
+            "chomp",
+            "giggle"
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Yum, yum, YUM!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
