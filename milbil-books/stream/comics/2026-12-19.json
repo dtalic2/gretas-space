@@ -1,0 +1,133 @@
+{
+  "title": "Hattie's Hats for Everybody",
+  "color": "#ff8a3c",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["hattie", "bobbin"],
+    "line": { "who": "hattie", "says": "Hats for everybody!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Saturday morning, Hattie had a big idea.",
+          "cast": [{ "who": "hattie", "size": 0.9 }],
+          "lines": [{ "who": "hattie", "thinks": "A new hat for every friend!" }]
+        },
+        {
+          "bg": "room",
+          "cast": ["hattie", { "who": "bobbin", "flip": true }],
+          "lines": [
+            { "who": "hattie", "says": "Will you help me, Bobbin?" },
+            { "who": "bobbin", "says": "Yes! I love making things." }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "They cut and they stuck.",
+          "cast": ["bobbin"],
+          "lines": [{ "who": "bobbin", "says": "Snip, snip!" }]
+        },
+        {
+          "bg": "room",
+          "caption": "They added flowers and feathers.",
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "says": "So pretty!" }]
+        },
+        {
+          "bg": "room",
+          "caption": "Gus tried his hat first.",
+          "cast": ["gus"],
+          "lines": [{ "who": "gus", "says": "Oh! It's a bit tiny." }]
+        },
+        {
+          "bg": "room",
+          "caption": "So Bobbin made a GIANT one.",
+          "cast": ["gus"],
+          "lines": [{ "who": "gus", "says": "Just right!" }]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Snooze got a big, floppy hat.",
+          "cast": [{ "who": "snooze", "size": 1.1 }],
+          "lines": [
+            { "who": "snooze", "says": "So soft… so snug…" },
+            { "who": "snooze", "thinks": "Zzz…" }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Giggle got a tall one.",
+          "cast": ["giggle"],
+          "lines": [{ "who": "giggle", "says": "Hee hee! It tickles!" }]
+        },
+        {
+          "bg": "room",
+          "caption": "Hattie clapped.",
+          "cast": ["hattie"],
+          "lines": [{ "who": "hattie", "says": "Everybody has a hat!" }]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Then Bobbin looked at Hattie.",
+          "cast": ["bobbin", { "who": "hattie", "flip": true }],
+          "lines": [
+            { "who": "bobbin", "says": "Where is YOUR new hat?" },
+            { "who": "hattie", "says": "Oh! I forgot mine!" }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": ["gus"],
+          "lines": [{ "who": "gus", "says": "We'll make you one!" }]
+        },
+        {
+          "bg": "room",
+          "cast": ["giggle"],
+          "lines": [{ "who": "giggle", "says": "Hee hee! Yes!" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Everybody gave something for Hattie's hat.",
+          "cast": ["gus", "snooze", "giggle"],
+          "lines": [
+            { "who": "gus", "says": "A feather!" },
+            { "who": "snooze", "says": "A flower…" },
+            { "who": "giggle", "says": "A bell!" }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "It was the biggest, silliest hat ever.",
+            { "text": "Hattie wore it all day long.", "at": "bottom" }
+          ],
+          "cast": ["bobbin", { "who": "hattie", "size": 1.1 }, "gus"],
+          "lines": [{ "who": "hattie", "shouts": "TA-DA!", "size": "max" }]
+        }
+      ]
+    }
+  ]
+}

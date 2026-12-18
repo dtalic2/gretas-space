@@ -10,5 +10,6 @@
 {"date":"2026-12-15","title":"Scoop's Brand-New Flavour","color":"#ff9ecf","titleFont":"bubbly","cover":{"cast":["scoop","chomp"],"line":{"who":"scoop","says":"A brand-new flavour!"}},"pages":5},
 {"date":"2026-12-16","title":"Starry's Shooting Star Wish","color":"#2b2a5e","titleFont":"storybook","cover":{"cast":["boo","starry","snooze"],"line":{"who":"starry","says":"Make a wish!"}},"pages":5},
 {"date":"2026-12-17","title":"Petal's Flower Mix-Up","color":"#ff9ecf","titleFont":"storybook","cover":{"cast":["petal","blossom"],"line":{"who":"petal","says":"What a pretty flower!"}},"pages":5},
-{"date":"2026-12-18","title":"Bowtie's Very Polite Tea Party","color":"#2fc4a0","titleFont":"fancy","cover":{"cast":["bowtie","chomp","royal"],"line":{"who":"bowtie","says":"Tea, anyone?"}},"pages":5}
+{"date":"2026-12-18","title":"Bowtie's Very Polite Tea Party","color":"#2fc4a0","titleFont":"fancy","cover":{"cast":["bowtie","chomp","royal"],"line":{"who":"bowtie","says":"Tea, anyone?"}},"pages":5},
+{"date":"2026-12-19","title":"Hattie's Hats for Everybody","color":"#ff8a3c","titleFont":"bubbly","cover":{"cast":["hattie","bobbin"],"line":{"who":"hattie","says":"Hats for everybody!"}},"pages":5}
 ]}
