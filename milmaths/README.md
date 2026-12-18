@@ -17,13 +17,15 @@ python3 milmaths/serve.py      # http://localhost:8134
 
 ---
 
-## Three tabs
+## Five tabs
 
 | | | |
 | --- | --- | --- |
 | 🏠 | **Home** | Your stage: the lesson you are on, the comics in front of it, the test at the end, and the time scale for today. |
 | 📚 | **Library** | All forty comics. Anything you have unlocked can be read again whenever you like. |
 | 👾 | **Milbils** | The shop, the workshop where you build your own, and the features. |
+| 🎮 | **Games** | The arcade: six games, none of which pays anything. |
+| ⏳ | **Time** | Where your hours actually went — lessons, games, everywhere else. |
 
 ## Four walks
 
@@ -218,7 +220,47 @@ pedestal in the park, in your colour.
 | 🌙 | Night Mode | 300 | Dark everything. |
 | 🟩 | Blackboard Theme | 700 | Chalk on green. |
 
-## Two different clocks
+## The arcade
+
+Six games behind the 🎮 tab. Four are written here and drill something the
+lessons teach; two are whole games from elsewhere in Greta's Space, loaded from
+their own folders so you never leave MilMATHS.
+
+| | Game | Drills | Kept |
+| --- | --- | --- | --- |
+| 🐍 | **Snake Edition** | times tables, division facts, integers | most right |
+| 🔢 | **Milbil Place Value** | place value, whole numbers and decimals | most right in 60s |
+| ✖️ | **Times Table Tap** | multiples of 3 to 12 | most found |
+| 🫧 | **Fraction Catch** | equivalent fractions, decimals, percentages | most caught |
+| 🟩 | **Snake** | nothing — it is a break | its own high score |
+| 🥚 | **Egg Heist 3D** | nothing — it is a break | its own |
+
+**Nothing in the arcade pays.** No XP, no coins, no stars, no rank, and games
+do not move the maths scale on Home either. A game keeps exactly one number —
+your best run — and that is all it keeps. This is deliberate: grinding Times
+Table Tap for an hour should never out-earn doing a lesson, and a child who
+notices that games are the faster way to XP will stop doing lessons. The code
+backs it up rather than relying on care: nothing in `games.js` or
+`minigames.js` imports `earn`.
+
+The two linked-in games open in a frame from `../snake-3d/` and
+`../3x3-eggs-3d/`, which is also why `serve.py` serves the whole of Greta's
+Space and opens at `/milmaths/` — from inside `milmaths/` alone those two are
+a 404 locally while working perfectly on GitHub Pages.
+
+### Being offered a game
+
+Every third lesson of the day, and again the first time a day's maths goes past
+twenty minutes, the results screen offers a game on the way out. It picks the
+one that drills what the lesson just taught — a place value lesson offers
+Milbil Place Value, an integers lesson offers Snake Edition — and it says
+plainly that the game pays no XP, because a break offered honestly is not the
+same as a reward dangled.
+
+It never offers one after a lesson you failed. Being sent off to play right
+after missing three questions reads as a consolation prize.
+
+## Three different clocks
 
 They measure different things, and the game keeps them apart on purpose.
 
@@ -230,8 +272,19 @@ screen. It stops when you switch away from the tab, and it resets at midnight.
 
 **The 0–300 minute scale (on Home)** is how long you have actually spent on
 maths. It only counts time in a **lesson, a test or a comic**. Browsing the
-shop, building a milbil and reading the settings do not move it at all. The
-little gold mark on the scale is today's suggestion.
+shop, building a milbil, playing a game and reading the settings do not move it
+at all. The little gold mark on the scale is today's suggestion.
+
+**The ⏳ tab** splits the whole visit three ways, for today and for all time:
+
+| | |
+| --- | --- |
+| **Lessons** | a lesson, a test or a comic was on screen — the same number the Home scale shows |
+| **Games** | a game was on screen |
+| **Everywhere else** | the map, the library shelf, the shop, the workshop, settings |
+
+The three add up to the time MilMATHS was actually in front of you. All of them
+stop when you switch away from the tab or put the tablet down.
 
 ### What it suggests, and why
 
@@ -310,7 +363,7 @@ milmaths/
 ├── index.html
 ├── manifest.json        installable, works offline once loaded
 ├── icon.svg
-├── serve.py             local server with no-cache headers
+├── serve.py             local server: whole site, no-cache, opens at /milmaths/
 ├── art/                 Greta's drawings: Chomp, Petal, Sunny, Hattie, Scoop
 ├── vendor/              three.js r160, vendored — nothing is fetched
 ├── css/style.css        three themes out of one set of variables
@@ -319,13 +372,15 @@ milmaths/
     ├── books.js         the 40 comics, their cast and their pictures
     ├── places.js        the four walks: scenes, landmarks and where they sit
     ├── world3d.js       The four walks as three.js scenes
-    ├── shop.js          18 milbils, 39 workshop parts, 12 features, 8 ranks
+    ├── games.js         the arcade shelf, the ⏳ tab, and when to offer a game
+    ├── minigames.js     the four maths games. Nothing here can earn XP
+    ├── shop.js          18 milbils, 51 workshop parts, 12 features, 8 ranks
     ├── clock.js         holidays, recommendations and the countdown
     ├── state.js         everything saved, and all the locking rules
     ├── lesson.js        running a lesson or a test: marking, XP, stars
     ├── milbil.js        drawing milbils (shared with Milbil Café)
     ├── ui.js            sheets, toasts, cards, confetti, sound
-    └── main.js          the three tabs and every screen
+    └── main.js          the five tabs and every screen
 ```
 
 Everything is saved to `localStorage` under `milmaths-v2`. The key moved from

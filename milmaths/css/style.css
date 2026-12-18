@@ -688,3 +688,172 @@ svg.stop-svg { width: 32px; height: 24px; display: block; }
   pointer-events: none;
 }
 @media (max-width: 380px) { .world3d { height: 200px; } }
+
+/* ======================================================== the arcade shelf */
+.arcade-top h2 { margin: 0 0 6px; font-size: 20px; }
+.arcade-top p { margin: 0 0 7px; font-size: 13.5px; line-height: 1.45; }
+.arcade-free {
+  background: var(--tint); border-radius: 12px; padding: 8px 10px;
+  margin: 0 !important; font-size: 12.5px !important;
+}
+.shelf-head {
+  margin: 16px 2px 7px; font-size: 13px; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted);
+}
+.shelf-head small {
+  background: var(--line); color: var(--muted); border-radius: 9px;
+  padding: 1px 7px; margin-left: 6px; font-size: 11px; letter-spacing: 0;
+}
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gcard { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+.gcard:active { transform: scale(.99); }
+.gcard-icon { font-size: 30px; line-height: 1; flex: none; }
+.gcard-txt { flex: 1; min-width: 0; }
+.gcard-txt b { display: block; font-size: 15px; }
+.gcard-txt p { margin: 2px 0 4px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.gcard-skill { font-size: 11.5px; color: var(--muted); }
+.gcard-end { display: grid; justify-items: end; gap: 6px; flex: none; }
+.gcard-best { font-size: 12px; font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+.gcard-best i { font-style: normal; font-weight: 700; color: var(--muted); margin-left: 3px; }
+.arcade-foot { margin: 16px 4px 4px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* ========================================================= a game, playing */
+.arcade-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(var(--safe-t) + 10px) 12px 8px;
+}
+.arcade-bar b { flex: 1; min-width: 0; font-size: 15px; }
+.no-xp {
+  background: var(--line); color: var(--muted); border-radius: 10px;
+  padding: 3px 9px; font-size: 11px; font-weight: 800;
+}
+.arcade-body { position: relative; max-width: 580px; margin: 0 auto; padding: 0 12px 20px; }
+.arcade-frame {
+  display: block; width: 100%; height: calc(100vh - var(--safe-t) - 70px);
+  border: 0; border-radius: 16px; background: var(--card);
+}
+.g-wrap { display: grid; gap: 12px; }
+.g-hud {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--card); border-radius: 14px; padding: 9px 13px;
+  box-shadow: 0 3px 0 var(--shade);
+  font-size: 15px; font-weight: 800;
+}
+.g-hud b { font-size: 17px; color: var(--accent); }
+.g-hud .low { color: var(--red); }
+.g-flash { animation: gshake .22s; }
+@keyframes gshake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* snake edition */
+.sf-board {
+  display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px;
+  aspect-ratio: 1; background: var(--line); border-radius: 14px; padding: 5px;
+  touch-action: none; user-select: none;
+}
+.sf-board i {
+  border-radius: 4px; background: color-mix(in srgb, var(--card) 70%, transparent);
+  display: grid; place-items: center;
+  font-style: normal; font-size: clamp(9px, 2.6vw, 13px); font-weight: 900; color: var(--ink);
+}
+.sf-board i.sf-pellet { background: var(--gold); color: #3a2a00; }
+.sf-board i.sf-body { background: color-mix(in srgb, var(--green) 65%, var(--card)); }
+.sf-board i.sf-head { background: var(--green); box-shadow: inset 0 0 0 2px var(--card); }
+.sf-pad { display: grid; justify-items: center; gap: 6px; }
+.sf-row { display: flex; gap: 6px; }
+.sf-key {
+  width: 62px; height: 46px; border-radius: 13px; background: var(--card);
+  box-shadow: 0 3px 0 var(--shade); font-size: 17px; color: var(--ink);
+}
+.sf-key:active { transform: translateY(2px); box-shadow: none; }
+
+/* place value */
+.pv-card { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.pv-ask { margin: 0; font-size: 14.5px; }
+.pv-ask b { color: var(--accent); font-size: 17px; }
+.pv-num { font-size: clamp(32px, 11vw, 48px); font-weight: 900; letter-spacing: .04em; }
+.pv-num b { color: var(--accent); background: var(--tint); border-radius: 8px; padding: 0 4px; }
+.pv-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.pv-pick {
+  padding: 16px 8px; border-radius: 16px; background: var(--card);
+  box-shadow: 0 3px 0 var(--shade); font-size: 20px; font-weight: 900; color: var(--ink);
+}
+.pv-pick:active { transform: translateY(2px); box-shadow: none; }
+.pv-pick.right { background: var(--green); color: #fff; }
+.pv-pick.wrong { background: var(--red); color: #fff; opacity: .7; }
+
+/* times table tap */
+.tt-ask { margin: 0; text-align: center; font-size: 15px; }
+.tt-ask b { font-size: 22px; color: var(--accent); }
+.tt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tt-cell {
+  aspect-ratio: 1; border-radius: 14px; background: var(--card);
+  box-shadow: 0 3px 0 var(--shade); font-size: clamp(15px, 5vw, 21px); font-weight: 900; color: var(--ink);
+}
+.tt-cell:active { transform: translateY(2px); box-shadow: none; }
+.tt-cell.right { background: var(--green); color: #fff; box-shadow: none; }
+.tt-cell.wrong { background: var(--red); color: #fff; box-shadow: none; opacity: .65; }
+
+/* fraction catch */
+.fc-sky {
+  position: relative; overflow: hidden;
+  height: min(62vh, 440px); border-radius: 18px;
+  background: linear-gradient(180deg, var(--tint), var(--card));
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.fc-bubble {
+  position: absolute; min-width: 58px; padding: 10px 12px; border-radius: 999px;
+  background: var(--card); box-shadow: 0 2px 0 var(--shade), 0 0 0 2px var(--line) inset;
+  font-size: 16px; font-weight: 900; color: var(--ink);
+}
+.fc-bubble.right { background: var(--green); color: #fff; }
+.fc-bubble.wrong { background: var(--red); color: #fff; }
+
+/* the end of a run */
+.g-over { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: #0006; }
+.g-over-card { width: min(360px, 100%); display: grid; gap: 8px; justify-items: center; text-align: center; }
+.g-over-card h3 { margin: 0; font-size: 21px; }
+.g-score { margin: 0; display: grid; justify-items: center; }
+.g-score b { font-size: 52px; line-height: 1; font-weight: 900; color: var(--accent); }
+.g-score small { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.g-noxp { margin: 2px 0 4px; font-size: 12px; color: var(--muted); }
+
+/* a game offered on the way out of a lesson */
+.suggest {
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  background: var(--tint); border-radius: 15px; padding: 10px 11px; margin: 10px 0 0;
+}
+.suggest-icon { font-size: 26px; flex: none; }
+.suggest-txt { flex: 1; min-width: 0; }
+.suggest-txt b { font-size: 13.5px; }
+.suggest-txt p { margin: 1px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+
+/* ====================================================== where the time went */
+.time-card { margin-bottom: 12px; }
+.time-card h2 { margin: 0 0 4px; font-size: 20px; }
+.time-card h3 { margin: 0 0 2px; font-size: 15px; }
+.time-big { margin: 0 0 10px; font-size: 32px; font-weight: 900; line-height: 1.1; color: var(--accent); }
+.time-big small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+.split {
+  display: flex; height: 18px; border-radius: 9px; overflow: hidden;
+  background: var(--line); margin-bottom: 10px;
+}
+.split i { display: block; height: 100%; }
+.split-learn { background: var(--blue); }
+.split-game { background: var(--purple); }
+.split-rest { background: var(--line); }
+.split-key { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 5px; }
+.split-key li { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.split-key li i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.split-key li span { flex: 1; min-width: 0; color: var(--muted); }
+.split-key li b { font-weight: 800; }
+
+/* five tabs want a little less room each */
+@media (max-width: 430px) {
+  .tab i { font-size: 19px; }
+  .tab span { font-size: 10px; }
+  .tab { padding: 5px 2px 4px; border-radius: 13px; }
+  .tabbar { gap: 2px; padding-left: 6px; padding-right: 6px; }
+}
+.pv-who { display: flex; align-items: center; gap: 10px; }
+.pv-buddy svg { width: 46px; height: 46px; display: block; }
+.pv-who .pv-ask { text-align: left; }
