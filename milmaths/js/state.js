@@ -15,8 +15,15 @@
 //   S.clock  the countdown you set yourself. It runs wherever you are in the
 //            game, including the shop, because it is measuring how long you
 //            have been sitting here.
-//   S.log.secs  how long you have actually spent *learning* — in a lesson, a
-//            test or a book. Time in the shop does not count towards it.
+//
+// And three separate tallies of where the time actually went:
+//
+//   S.log.secs      *learning*: in a lesson, a test or a book. The shop does
+//                   not count, and neither does the arcade.
+//   S.log.gameSecs  in the arcade. Games teach things, but they are not
+//                   lessons and they are counted apart from them.
+//   S.log.appSecs   everything: the two above plus the map, the library
+//                   shelf, the shop and the workshop. The whole visit.
 
 import { STAGES, STAGE, ALL_LESSONS, lessonKey, getLesson, getTest, testKey, PASS_WRONG } from './curriculum.js';
 import { ALL_BOOKS, getBook, bookBefore, booksOf } from './books.js';
@@ -68,12 +75,16 @@ const fresh = () => ({
   clock: null,             // today's countdown, see freshClock()
   log: null,               // today's tally, see freshLog()
   totalSecs: 0,            // learning seconds, all time
+  gameSecs: 0,             // arcade seconds, all time
+  appSecs: 0,              // seconds in MilMATHS at all, all time
+  plays: 0,                // games played, all time
+  best: {},                // game id -> your best score. Worth no XP, ever.
   days: 0,                 // days you have turned up at all
   lastPlayed: null,        // 'YYYY-MM-DD' of the last day you were here
 });
 
 const freshClock = (date) => ({ date, set:0, left:0, running:false, chosen:false, added:0 });
-const freshLog = (date) => ({ date, questions:0, right:0, xp:0, lessons:0, secs:0 });
+const freshLog = (date) => ({ date, questions:0, right:0, xp:0, lessons:0, secs:0, gameSecs:0, appSecs:0, games:0 });
 
 export const S = fresh();
 
@@ -90,7 +101,8 @@ export function load(){
   // back into shape rather than trusting it.
   S.xp = Math.max(0, Math.round(Number(S.xp) || 0));
   S.total = Math.max(S.xp, Math.round(Number(S.total) || 0));
-  S.totalSecs = Math.max(0, Math.round(Number(S.totalSecs) || 0));
+  for (const k of ['totalSecs', 'gameSecs', 'appSecs', 'plays']) S[k] = Math.max(0, Math.round(Number(S[k]) || 0));
+  S.best = (S.best && typeof S.best === 'object') ? S.best : {};
   S.owned = [...new Set(['common', ...(Array.isArray(S.owned) ? S.owned : []).filter(id => MILBIL[id] || id === 'custom')])];
   S.features = [...new Set((Array.isArray(S.features) ? S.features : []).filter(id => FEATURE[id]))];
   S.parts = [...new Set([...FREE_PARTS, ...(Array.isArray(S.parts) ? S.parts : []).filter(id => PART[id])])];
@@ -107,7 +119,7 @@ export function load(){
   if (!['day', 'night', 'board'].includes(S.theme)) S.theme = 'day';
   if (S.theme === 'night' && !has('night')) S.theme = 'day';
   if (S.theme === 'board' && !has('board')) S.theme = 'day';
-  if (!['home', 'library', 'milbils'].includes(S.tab)) S.tab = 'home';
+  if (!['home', 'library', 'milbils', 'games', 'time'].includes(S.tab)) S.tab = 'home';
 
   const today = ymd(new Date());
   lapsedDays = S.lastPlayed && S.lastPlayed !== today ? daysBetween(S.lastPlayed, today) : 0;
@@ -432,8 +444,54 @@ export function learned(seconds){
   save();
 }
 
+/**
+ * Count arcade time.
+ *
+ * Kept well away from learned(). A game can drill a times table beautifully
+ * and still not be a lesson, so the maths gauge never moves for it and the
+ * arcade keeps its own tally.
+ */
+export function played(seconds){
+  S.log.gameSecs += seconds;
+  S.gameSecs += seconds;
+  save();
+}
+
+/** Count time here at all — the map and the shop included. */
+export function here(seconds){
+  S.log.appSecs += seconds;
+  S.appSecs += seconds;
+  save();
+}
+
+/** A game was opened. Counted on the way in, so the two linked-in games —
+ *  which have no score of their own to hand back — are counted too. */
+export function startedGame(){
+  S.log.games += 1;
+  S.plays += 1;
+  saveNow();
+}
+
+/**
+ * Put a game's score away.
+ *
+ * Deliberately pays nothing. No XP, no coins, no rank — the arcade is for
+ * playing, and the only thing a good run changes is the number next to it.
+ */
+export function scoredGame(id, score){
+  const was = S.best[id] | 0;
+  const beat = score > was;
+  if (beat) S.best[id] = score;
+  saveNow();
+  return { beat, was };
+}
+
+export const bestScore = (id) => S.best[id] | 0;
+
 export const todayMinutes = () => Math.floor(S.log.secs / 60);
 export const totalMinutes = () => Math.floor(S.totalSecs / 60);
+export const gameMinutes = () => Math.floor(S.gameSecs / 60);
+export const appMinutes = () => Math.floor(S.appSecs / 60);
 
 /** Where today sits on the 0–300 minute scale, as a fraction. */
 export const scalePos = () => Math.min(1, S.log.secs / (SCALE_MINUTES * 60));

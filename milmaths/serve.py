@@ -2,7 +2,7 @@
 """
 Local server for MilMATHS.
 
-Two jobs beyond `python3 -m http.server`:
+Three jobs beyond `python3 -m http.server`:
 
 1. No-cache headers. Browsers cache ES modules aggressively, so without this an
    edit to js/data.js often won't show up on a plain reload and it looks like
@@ -10,6 +10,10 @@ Two jobs beyond `python3 -m http.server`:
 2. It prints the address to type on your phone. The server already listens on
    every interface, but you need the Mac's LAN IP to reach it, and that isn't
    something you can guess.
+3. It serves the whole of Greta's Space, not just this folder, and opens at
+   /milmaths/. The arcade loads Snake and Egg Heist from their own folders
+   next door, exactly as GitHub Pages does, and from inside milmaths/ alone
+   those two are a 404.
 
     python3 serve.py [port]        # defaults to $PORT, else 8134
 """
@@ -20,7 +24,9 @@ import socket
 import sys
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get('PORT', 8134))
-ROOT = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)              # the whole site, so ../snake-3d/ resolves
+HOME = '/' + os.path.basename(HERE) + '/'
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
@@ -60,13 +66,13 @@ def lan_ips():
 def banner():
     line = '─' * 46
     print(f'\n  🧮 MilMATHS\n  {line}')
-    print(f'  On this Mac   http://localhost:{PORT}')
+    print(f'  On this Mac   http://localhost:{PORT}{HOME}')
 
     ips = lan_ips()
     if ips:
         print('\n  On your phone (same Wi-Fi):')
         for ip in ips:
-            print(f'                http://{ip}:{PORT}')
+            print(f'                http://{ip}:{PORT}{HOME}')
         print('\n  If the phone times out, macOS is probably firewalling')
         print('  Python: System Settings → Network → Firewall → Options.')
     else:

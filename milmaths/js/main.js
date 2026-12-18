@@ -1,8 +1,9 @@
 // ---------- MilMATHS ----------
 //
-// Wires the whole thing together. There are three tabs along the bottom —
-// **Home** (your stage), **Library** (every comic) and **Milbils** (the shop
-// and the workshop) — one of which is showing in #view at any time.
+// Wires the whole thing together. There are five tabs along the bottom —
+// **Home** (your stage), **Library** (every comic), **Milbils** (the shop and
+// the workshop), **Games** (the arcade) and **Time** (where your hours went) —
+// one of which is showing in #view at any time.
 //
 // Over the top of that there can be one full screen (a lesson, a test, a comic,
 // a set of results) and at most one sheet sliding up from the bottom.
@@ -15,6 +16,7 @@ import {
   testRecord, testPassed, testOpen, current, allDone, counts,
   buyMilbil, buyFeature, buyPart, saveCustom, wear,
   setClock, clockLeft, addMinutes, learned, todayMinutes, totalMinutes, scalePos, readBook, XP,
+  played, here, startedGame, scoredGame, bestScore, gameMinutes,
   STAGES, STAGE, ALL_LESSONS, getLesson, getTest, PASS_WRONG,
   ALL_BOOKS, getBook, bookBefore, booksOf,
 } from './state.js';
@@ -28,10 +30,11 @@ import { pageHTML, castHTML } from './books.js';
 import { placeOf, stopAfter, glyphFor } from './places.js';
 import { World, canDo3D } from './world3d.js';
 import { Lesson, buddyHTML } from './lesson.js';
+import { GAME, gamesHTML, timeHTML, suggestAfter } from './games.js';
 import { $, esc, Sheet, card, toast, floatText, sfx, setSound, buzz, setBuzz, confetti } from './ui.js';
 
 const el = {};
-let sheet, clock, running = null, learnTimer = null;
+let sheet, clock, running = null, learnTimer = null, playTimer = null, hereTimer = null, arcade = null;
 
 const NAMES = ['Greta', 'Milly', 'Bil', 'Pip', 'Sprout', 'Nugget', 'Pickle', 'Bean', 'Tilly', 'Ro', 'Mo', 'Dot'];
 
@@ -127,6 +130,35 @@ function stopLearning(){
   saveNow();
 }
 
+/**
+ * Count arcade time.
+ *
+ * The twin of startLearning, kept separate on purpose: a game can drill a
+ * times table all afternoon and the maths gauge will not move for it.
+ */
+function startPlaying(){
+  if (playTimer) return;
+  playTimer = setInterval(() => {
+    if (document.hidden) return;
+    played(1);
+  }, 1000);
+}
+
+function stopPlaying(){
+  clearInterval(playTimer);
+  playTimer = null;
+  saveNow();
+}
+
+/** Count being here at all — the map and the shop included. Never stops. */
+function startHere(){
+  if (hereTimer) return;
+  hereTimer = setInterval(() => {
+    if (document.hidden) return;
+    here(1);
+  }, 1000);
+}
+
 async function timesUp(){
   sfx('times'); buzz([60, 60, 60]);
   paintClock();
@@ -167,6 +199,8 @@ const TABS = {
   home: paintHome,
   library: () => { closeWorlds(); paintLibrary(); },
   milbils: () => { closeWorlds(); paintMilbils(); },
+  games: () => { closeWorlds(); el.view.innerHTML = gamesHTML(); },
+  time: () => { closeWorlds(); el.view.innerHTML = timeHTML(); },
 };
 
 function setTab(name, { remember = true } = {}){
@@ -263,7 +297,8 @@ function gaugeHTML(){
       ${rec.minutes ? `<i class="scale-mark" style="left:${target.toFixed(2)}%" title="today's suggestion"></i>` : ''}
     </div>
     <div class="scale-ends"><span>0</span><span>75</span><span>150</span><span>225</span><span>${SCALE_MINUTES} min</span></div>
-    <p class="gauge-note">Only lessons, tests and comics count towards this. Time in the shop does not.</p>
+    <p class="gauge-note">Only lessons, tests and comics count towards this. The shop and the
+      arcade do not — see the ⏳ tab for where the rest of the time went.</p>
   </section>`;
 }
 
@@ -611,6 +646,84 @@ function runIt(what, replay){
   });
 }
 
+// ================================================================= arcade ===
+
+/**
+ * Open a game over the top of everything.
+ *
+ * Two kinds. One we wrote, which gets a host element and hands back a score;
+ * one from elsewhere on this account, which gets a frame and is left to get
+ * on with it. Either way the arcade clock runs and the XP purse does not
+ * move — nothing in here can call earn().
+ */
+function openGame(id){
+  const g = GAME[id];
+  if (!g) return;
+  sheet.close();
+  closeGame();
+  clock?.play();                       // the countdown measures sitting here
+  startedGame();
+  el.arcade.hidden = false;
+  el.arcade.innerHTML = `
+    <div class="arcade-bar">
+      <button type="button" class="round" data-x aria-label="Leave the game">✕</button>
+      <b>${g.icon} ${esc(g.name)}</b>
+      <span class="no-xp" title="Games never pay XP">no XP</span>
+    </div>
+    <div class="arcade-body" id="arcadeBody"></div>`;
+  const body = $('#arcadeBody');
+
+  el.arcade.onclick = (e) => {
+    if (e.target.closest('[data-x]')) return closeGame({ back: true });
+    const r = e.target.closest('[data-g]');
+    if (!r) return;
+    if (r.dataset.g === 'again') return openGame(id);
+    closeGame({ back: true });
+  };
+
+  startPlaying();
+  if (g.kind === 'link'){
+    body.innerHTML = `<iframe class="arcade-frame" src="${esc(g.path)}" title="${esc(g.name)}"
+      allow="autoplay; fullscreen; gamepad"></iframe>`;
+    return;
+  }
+  arcade = new g.Game(body, { onEnd: (score) => gameOver(g, score), buddy: buddyHTML() });
+}
+
+function gameOver(g, score){
+  const { beat, was } = scoredGame(g.id, score);
+  stopPlaying();
+  sfx(beat ? 'cheer' : 'tap');
+  if (beat) confetti(40);
+  const body = $('#arcadeBody');
+  if (!body) return;
+  body.insertAdjacentHTML('beforeend', `
+    <div class="g-over">
+      <div class="card g-over-card">
+        <h3>${beat ? '🏅 A new best!' : '🏁 Game over'}</h3>
+        <p class="g-score"><b>${fmt(score)}</b><small>${esc(g.unit || 'score')}</small></p>
+        <p class="muted">${beat
+          ? (was ? `Your old best was ${fmt(was)}.` : 'The first one on the board.')
+          : `Your best is ${fmt(bestScore(g.id))}.`}</p>
+        <p class="g-noxp">Games pay no XP — that is what the lessons are for.</p>
+        <div class="result-btns">
+          <button type="button" class="btn ghost" data-g="done">Done</button>
+          <button type="button" class="btn go" data-g="again">Play again →</button>
+        </div>
+      </div>
+    </div>`);
+}
+
+function closeGame({ back = false } = {}){
+  arcade?.destroy();
+  arcade = null;
+  stopPlaying();
+  el.arcade.hidden = true;
+  el.arcade.onclick = null;
+  el.arcade.innerHTML = '';
+  if (back){ sfx('tap'); repaint(); }
+}
+
 // ================================================================ results ===
 
 function showResult(what, res){
@@ -625,6 +738,7 @@ function showResult(what, res){
     el.result.hidden = true;
     el.result.onclick = null;
     repaint();
+    if (act === 'play') return openGame(b.dataset.play);
     if (act === 'again') return what.isTest ? openTest(what.stage) : openLesson(what.stage, what.n);
     if (act === 'next') return openLesson(what.stage, what.n + 1);
     if (act === 'test') return openTest(what.stage);
@@ -672,6 +786,7 @@ function lessonResultHTML(l, res){
         ? `All ${res.of} first time, so that's the ${XP.perfect} XP bonus as well.`
         : 'Go back over it any time — the stars can still go up, even though the XP cannot.'}</p>`}
       ${toTest ? `<p class="result-unlock">📝 <b>That's all twenty lessons.</b> The Stage ${l.stage} test is open.</p>` : ''}
+      ${suggestHTML(l, res)}
       <div class="result-btns">
         <button type="button" class="btn ghost" data-r="map">The map</button>
         ${toTest ? '<button type="button" class="btn go" data-r="test">Sit the test →</button>'
@@ -679,6 +794,25 @@ function lessonResultHTML(l, res){
           : '<button type="button" class="btn go" data-r="map">Back to the map</button>'}
       </div>
     </div>`;
+}
+
+/**
+ * Every so often, point at a game on the way out of a lesson.
+ *
+ * It picks the one that drills what the lesson just taught, and says plainly
+ * that it pays nothing — a break offered honestly, not a reward dangled.
+ */
+function suggestHTML(l, res){
+  const s = suggestAfter(l, res);
+  if (!s) return '';
+  return `<div class="suggest">
+    <span class="suggest-icon">${s.game.icon}</span>
+    <div class="suggest-txt">
+      <b>Fancy a break?</b>
+      <p>${esc(s.why)} <b>${esc(s.game.name)}</b> practises the same thing, and pays no XP.</p>
+    </div>
+    <button type="button" class="btn go sm" data-r="play" data-play="${s.game.id}">Play</button>
+  </div>`;
 }
 
 function testResultHTML(test, res){
@@ -996,15 +1130,26 @@ function openHelp(){
       </ul>
       <p class="sheet-note">Spending never costs you a rank: your rank goes on every XP you
         have <i>ever</i> earned, and that number only goes up.</p>
+      <h4 class="sheet-h">Games</h4>
+      <p class="sheet-note">Six of them behind the 🎮 tab. Four drill what the lessons teach —
+        Snake Edition, Milbil Place Value, Times Table Tap and Fraction Catch — and two are
+        whole games from the rest of Greta's Space, in here for a proper break.</p>
+      <p class="sheet-note"><b>Games pay nothing at all.</b> No XP, no stars, no rank, and they do
+        not move the maths scale either. All a good run changes is your best score beside that
+        game's name. Every so often a lesson will offer you one on the way out.</p>
       <h4 class="sheet-h">The clock, and the scale</h4>
       <p class="sheet-note">Tap ⏱ to set how long you are here for today. That countdown runs
-        <b>everywhere</b>, shop included. The 0–${SCALE_MINUTES} minute scale on the Home tab is
-        different: it only counts time in a lesson, a test or a comic.</p>
-      <h4 class="sheet-h">The three tabs</h4>
+        <b>everywhere</b>, shop and arcade included. The 0–${SCALE_MINUTES} minute scale on the
+        Home tab is different: it only counts time in a lesson, a test or a comic.</p>
+      <p class="sheet-note">The ⏳ tab splits the whole visit three ways — lessons, games, and
+        everywhere else — for today and for all time.</p>
+      <h4 class="sheet-h">The five tabs</h4>
       <ul class="tally flat">
         <li>🏠 <b>Home</b> — your stage, and the lesson you are on</li>
         <li>📚 <b>Library</b> — all forty comics, readable any time</li>
         <li>👾 <b>Milbils</b> — the shop, the workshop and the features</li>
+        <li>🎮 <b>Games</b> — the arcade. Earns nothing, on purpose</li>
+        <li>⏳ <b>Time</b> — where your hours have actually gone</li>
       </ul>`,
   });
 }
@@ -1132,6 +1277,7 @@ function showWelcome(){
 function boot(){
   for (const [k, id] of Object.entries({
     view:'view', tabbar:'tabbar', lesson:'lesson', reader:'reader', result:'result', welcome:'welcome',
+    arcade:'arcade',
     avatar:'meAvatar', name:'meName', rank:'meRank', xp:'xpNum', xpPill:'xpPill',
     clockPill:'clockPill', clockNum:'clockNum', libBadge:'libBadge', milBadge:'milBadge',
   })) el[k] = document.getElementById(id);
@@ -1157,9 +1303,10 @@ function boot(){
   });
 
   el.view.addEventListener('click', (e) => {
-    const hit = e.target.closest('[data-lesson],[data-test],[data-book],[data-buy],[data-wear],[data-open]');
+    const hit = e.target.closest('[data-lesson],[data-test],[data-book],[data-buy],[data-wear],[data-open],[data-play],[data-game]');
     if (!hit) return;
     const d = hit.dataset;
+    if (d.play || d.game){ sfx('tap'); return openGame(d.play || d.game); }
     if (d.open){ sfx('tap'); return d.open === 'workshop' ? openWorkshop() : d.open === 'features' ? openFeatures() : el.view.scrollTo({ top: 260, behavior:'smooth' }); }
     if (d.wear){ wear(d.wear); sfx('tap'); paintHud(); repaint(); return; }
     if (d.buy){
@@ -1190,6 +1337,7 @@ function boot(){
   paintHud();
   setTab(S.tab, { remember: false });
   startClock();
+  startHere();                         // how long you have been here at all
 
   if (!S.started) return showWelcome();
   if (lapsedDays >= LAPSE_DAYS) lapseNotice().then(() => askTheDay());
