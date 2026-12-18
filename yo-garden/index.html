@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#3ab88a">
+  <title>Yo Garden</title>
+  <meta name="description" content="Make your gardener, push a trolley round Yo Market, and grow flowers and fruit that take real days. Pick them, sell them, bake with them, or turn the best into perfume.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="pill money"><span class="coin">$</span><b id="money">0</b></div>
+      <button class="pill trolley hidden" id="trolleyPill"><span>🛒</span><b id="trolleyCount">0</b><small id="trolleyTotal">$0</small></button>
+      <div class="pill next hidden" id="nextReady"></div>
+    </div>
+    <div class="hud-tr">
+      <button class="round" id="btnBag" title="Your bag (B)" aria-label="Your bag">🎒</button>
+      <button class="round" id="btnBook" title="Plant and recipe book (P)" aria-label="Book">📖</button>
+      <button class="round" id="btnLook" title="Change your look" aria-label="Change your look">👕</button>
+      <button class="round" id="btnSound" title="Sound (M)" aria-label="Sound">🔊</button>
+      <button class="round" id="btnHelp" title="How to play" aria-label="How to play">❓</button>
+    </div>
+    <div id="place" class="placebar hidden"></div>
+    <button id="prompt" class="prompt hidden"><kbd>E</kbd><span></span></button>
+    <div id="toasts"></div>
+    <div id="help" class="help">WASD or arrows walk · drag to look around · click a pot or plant · E to use things</div>
+    <div id="labels"></div>
+  </div>
+
+  <div id="shelfbar" class="shelfbar hidden">
+    <button class="sb" id="shelfLeft" aria-label="Along the shelf">◀</button>
+    <button class="sb wide" id="shelfFlip">↺ Other side</button>
+    <button class="sb wide back" id="shelfBack">✕ Done looking</button>
+    <button class="sb" id="shelfRight" aria-label="Along the shelf">▶</button>
+  </div>
+  <div id="prodCard" class="prodcard hidden"></div>
+
+  <div id="touch">
+    <div id="stickBase"><div id="stickKnob"></div></div>
+    <button id="tAct" class="tbtn act hidden" aria-label="Use">E</button>
+  </div>
+
+  <div id="panel" class="panel hidden"><button class="x" id="panelX" aria-label="Close">✕</button><div id="panelBody"></div></div>
+  <div id="modal" class="overlay hidden"><div class="card" id="modalCard"></div></div>
+
+  <div id="creator" class="creator hidden">
+    <div class="cr-side">
+      <h2>Make your gardener</h2>
+      <label class="namebox">Name <input id="crName" maxlength="14" autocomplete="off" spellcheck="false"></label>
+      <div class="tabs" id="crTabs"></div>
+      <div class="cr-opts" id="crOpts"></div>
+      <div class="cr-foot">
+        <button class="ghost" id="crRandom">🎲 Surprise me</button>
+        <button class="big-btn" id="crDone">Let's garden!</button>
+      </div>
+    </div>
+    <div class="cr-turn"><button id="crSpinL" aria-label="Turn">⟲</button><button id="crSpinR" aria-label="Turn">⟳</button></div>
+  </div>
+
+  <div id="title" class="overlay title hidden">
+    <div class="title-card">
+      <div class="logo"><span>🌻</span><h1>Yo <em>Garden</em></h1></div>
+      <p class="tag">Make your gardener, push a trolley round <b>Yo Market</b>, and grow flowers and fruit that take <b>real days</b>. Pick them, sell them, bake with them, or turn the very best into perfume.</p>
+      <div id="titleStats" class="title-stats"></div>
+      <button id="btnPlay" class="big-btn">Play</button>
+    </div>
+  </div>
+
+  <div id="fade"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

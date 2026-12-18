@@ -189,6 +189,15 @@
         "8148"
       ],
       "port": 8148
+    },
+    {
+      "name": "yo-garden",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "yo-garden/serve.py",
+        "8150"
+      ],
+      "port": 8150
     }
   ]
 }

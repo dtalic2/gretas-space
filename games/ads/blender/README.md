@@ -40,3 +40,11 @@ To look at a few frames without making the whole video:
 Every ad runs 15 s at 24 fps, 1280 × 720: the game scene for 9.75 s, then the
 end card. To add a new game, copy an `@ad` block in a `scenes_*.py` file, give
 it the game's folder name, and add a button for it in `games/index.html`.
+
+An ad can be longer: `@ad(..., seconds=30, scene_end=26.0)` gives a 30 s ad
+whose scene runs to 26 s. Pass explicit times to `bake()` and `cam_follow()`
+there, as their defaults are the 15 s ones. Longer ads can also use
+`music_cut=(t0, t1)` (the music stops for a cliffhanger), `play_now=True` (a
+PLAY NOW button on the end card that a hand taps), `sound(t, name)` for extra
+effects, and `tap_hand()` / `tap_path()` to show where to tap.
+`scenes_yogarden.py` is a 30 s example.

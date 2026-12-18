@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd4ff"/>
+      <stop offset="1" stop-color="#d9f4ff"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a5c"/>
+      <stop offset="1" stop-color="#e0603a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <ellipse cx="256" cy="470" rx="250" ry="90" fill="#6fcf6a"/>
+  <!-- stem and leaves -->
+  <path d="M256 400 C252 330 262 270 256 200" stroke="#2f9a4a" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M254 330 C210 300 170 310 150 340 C190 360 230 355 254 330 Z" fill="#45c45a"/>
+  <path d="M258 290 C300 250 345 255 368 280 C330 310 290 310 258 290 Z" fill="#3ab84f"/>
+  <!-- sunflower -->
+  <g transform="translate(256 170)">
+    <g fill="#ffd23a" stroke="#f0a91a" stroke-width="4">
+      <ellipse rx="26" ry="62" transform="rotate(0) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(30) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(60) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(90) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(120) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(150) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(180) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(210) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(240) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(270) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(300) translate(0 -58)"/>
+      <ellipse rx="26" ry="62" transform="rotate(330) translate(0 -58)"/>
+    </g>
+    <circle r="56" fill="#7a4a24"/>
+    <circle r="40" fill="#5a3418"/>
+    <!-- happy face -->
+    <circle cx="-16" cy="-8" r="7" fill="#fff4d8"/>
+    <circle cx="16" cy="-8" r="7" fill="#fff4d8"/>
+    <path d="M-20 14 Q0 32 20 14" stroke="#fff4d8" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- pot -->
+  <path d="M168 380 H344 L326 478 H186 Z" fill="url(#pot)"/>
+  <rect x="154" y="362" width="204" height="36" rx="14" fill="#ff9d6e"/>
+</svg>
