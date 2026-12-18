@@ -24,8 +24,11 @@
 //    together are worth exactly the levels it had. Anyone can eat them.
 //  * A level can be part-way: 4.5 is halfway from 4 to 5, and the bar under
 //    your level shows how far.
-//  * Coins are money, not food. They never give levels. Bitten and eaten
-//    snakes burst into coins, and the bigger the snake the bigger the pile.
+//  * Gold coins on the board are food too: each one is a level, for any
+//    snake that eats it. They keep appearing, a few a second, which is
+//    where new levels come from.
+//  * Gems sometimes appear on the board, at most a couple at a time. Only
+//    you can pick them up: they're money for the shop, not levels.
 //  * A snake that has just spawned is protected for a few seconds: it can't
 //    eat or be eaten, and everything passes through it.
 
@@ -44,6 +47,13 @@ export const BALL_LIFE = 45;
 /** A dead snake splits into at most this many balls; bigger ones are worth more. */
 const MAX_BALLS = 40;
 export const ballRadius = (v) => 0.62 + 0.3 * Math.sqrt(v);
+/** Levels in one gold coin. */
+export const COIN_LEVELS = 1;
+/** New gold coins per second, up to the board's target. */
+const COIN_RATE = 2.5;
+/** Gems: at most this many on the board, a new one every GEM_EVERY seconds or so. */
+const GEM_MAX = 2;
+const GEM_EVERY = 50;
 /** Sprint multiplier. Yours is a little stronger than a rival's: you are the
  *  one being hunted by forty snakes, so you get the better escape. */
 export const BOOST = 1.75;
@@ -101,7 +111,7 @@ export class World {
    * @param {object} o
    * @param {number} [o.seed]
    * @param {number} [o.enemies]   how many rivals share the arena
-   * @param {number} [o.coins]     how many coins to keep on the board
+   * @param {number} [o.coins]     how many gold coins the board fills up to
    * @param {import('./brain.js').GenePool} [o.pool]  where rival brains come from
    * @param {boolean} [o.learn]    report rival results back to the pool
    * @param {boolean} [o.headless] no one is watching: skip render-only events
@@ -112,13 +122,16 @@ export class World {
     this.R = o.radius ?? ARENA_R;
     this.enemyCount = o.enemies ?? 44;
     this.bossCount = o.bosses ?? 3;
-    this.coinTarget = o.coins ?? 200;
+    this.coinTarget = o.coins ?? 70;
+    this.coinClock = 0;
     this.pool = o.pool || null;
     this.learn = o.learn !== false;
     this.headless = !!o.headless;
 
     this.snakes = [];
     this.coins = [];
+    this.gems = [];
+    this.gemClock = GEM_EVERY * 0.4;
     this.balls = [];
     this.respawns = [];
     this.events = [];
@@ -146,6 +159,7 @@ export class World {
     this.hero.protect = 4;
     this.hero.curve = [level];
     this.hero.coinsGot = 0;
+    this.hero.gemsGot = 0;
     this.snakes.push(this.hero);
     return this.hero;
   }
@@ -243,14 +257,23 @@ export class World {
     return s;
   }
 
-  _spawnCoin(x, z, v = 1, scatter = false){
-    if (x === undefined){
+  _spawnCoin(){
+    const a = this.rng() * Math.PI * 2;
+    const d = Math.sqrt(this.rng()) * (this.R - 3);
+    this.coins.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, v: COIN_LEVELS, t: this.time });
+  }
+
+  /** A gem somewhere you can see it coming: not on top of you, not in the wall. */
+  _spawnGem(){
+    const h = this.hero;
+    let x = 0, z = 0;
+    for (let tries = 0; tries < 10; tries++){
       const a = this.rng() * Math.PI * 2;
-      const d = Math.sqrt(this.rng()) * (this.R - 3);
+      const d = Math.sqrt(this.rng()) * (this.R - 6);
       x = Math.cos(a) * d; z = Math.sin(a) * d;
-      v = this.rng() < 0.06 ? 5 : 1;
+      if (!h || Math.hypot(x - h.x, z - h.z) > 18) break;
     }
-    this.coins.push({ x, z, v, t: this.time, drop: scatter });
+    this.gems.push({ x, z, t: this.time });
   }
 
   // ------------------------------------------------------------------ a tick
@@ -265,9 +288,22 @@ export class World {
     this._collide();
     this._pickCoins();
     this._pickBalls();
+    this._pickGems();
 
-    // Keep the board stocked.
-    for (let k = 0; k < 3 && this.coins.length < this.coinTarget; k++) this._spawnCoin();
+    // Keep the board stocked, a few coins a second.
+    this.coinClock += dt * COIN_RATE;
+    while (this.coinClock >= 1){
+      this.coinClock -= 1;
+      if (this.coins.length < this.coinTarget) this._spawnCoin();
+    }
+    // Now and then a gem, for a hero to find. Simulations skip them.
+    if (this.hero && !this.headless && this.hero.alive){
+      this.gemClock -= dt;
+      if (this.gemClock <= 0){
+        this.gemClock = GEM_EVERY * (0.7 + this.rng() * 0.6);
+        if (this.gems.length < GEM_MAX) this._spawnGem();
+      }
+    }
 
     // Bring eaten rivals back after a short pause.
     for (let i = this.respawns.length - 1; i >= 0; i--){
@@ -482,7 +518,6 @@ export class World {
       const step = Math.max(1, Math.floor((b.sx.length - from) / 10));
       for (let i = from; i < b.sx.length; i += step) piece.push(b.sx[i], b.sz[i]);
     }
-    this._dropCoins(b, take, from);
     b.sx.length = b.sz.length = from;
     this.events.push({ type: 'bite', eater: a, victim: b, x: bx, z: bz, take, piece, levelUp: a.level - before });
     return true;
@@ -496,7 +531,6 @@ export class World {
     eater.kills++;
 
     const worth = progressOf(victim);
-    this._dropCoins(victim);
     const balls = this._dropBalls(victim, worth);
 
     this.events.push({ type: 'eat', eater, victim, x: victim.x, z: victim.z, worth, balls });
@@ -506,22 +540,6 @@ export class World {
     } else {
       this._report(victim);
       this.respawns.push({ at: this.time + 1.5 + this.rng() * 3, boss: victim.boss });
-    }
-  }
-
-  /** Coins for `levels` of snake (all of it if not given), from bead `from` back. */
-  _dropCoins(s, levels = s.level, from = 0){
-    const value = (from === 0 ? 2 : 0) + Math.round(levels * 1.6);
-    let gems = Math.floor(value / 10);
-    let ones = value - gems * 5;
-    const pieces = gems + ones;
-    const n = s.sx.length;
-    for (let p = 0; p < pieces && p < 46; p++){
-      const i = Math.min(n - 1, from + Math.floor((p / pieces) * (n - from)));
-      const jx = (this.rng() - 0.5) * s.r * 2.2, jz = (this.rng() - 0.5) * s.r * 2.2;
-      const v = gems > 0 ? 5 : 1;
-      if (gems > 0) gems--; else ones--;
-      this._spawnCoin(s.sx[i] + jx, s.sz[i] + jz, v, true);
     }
   }
 
@@ -590,11 +608,28 @@ export class World {
         if (dx * dx + dz * dz < pr * pr){
           coins[i] = coins[coins.length - 1];
           coins.pop();
+          const before = s.level;
+          addLevels(s, c.v);
           if (s.hero){
-            s.coinsGot += c.v;
-            this.events.push({ type: 'coin', v: c.v, x: c.x, z: c.z });
+            s.coinsGot++;
+            this.events.push({ type: 'coin', v: c.v, x: c.x, z: c.z, levelUp: s.level - before });
           }
         }
+      }
+    }
+  }
+
+  /** Gems are only for the hero. */
+  _pickGems(){
+    const h = this.hero;
+    if (!h || !h.alive || !this.gems.length) return;
+    const pr = headRadius(h) + 1.1;
+    for (let i = this.gems.length - 1; i >= 0; i--){
+      const g = this.gems[i];
+      if (Math.hypot(g.x - h.x, g.z - h.z) < pr){
+        this.gems.splice(i, 1);
+        h.gemsGot = (h.gemsGot || 0) + 1;
+        this.events.push({ type: 'gem', x: g.x, z: g.z });
       }
     }
   }

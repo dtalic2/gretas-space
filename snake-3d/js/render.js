@@ -182,14 +182,22 @@ export class Scene3D {
       this.coinMesh = new THREE.InstancedMesh(coinGeo, new THREE.MeshStandardMaterial({
         color: 0xffc531, metalness: 0.75, roughness: 0.28, emissive: 0x6b4200, emissiveIntensity: 0.35, envMap: this.kit.env,
       }), 900);
-      this.gemMesh = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.75), new THREE.MeshStandardMaterial({
-        color: 0x2ee58a, metalness: 0.3, roughness: 0.15, emissive: 0x0d6b3c, emissiveIntensity: 0.6,
-      }), 300);
+      // Gems: a big blue diamond with a pale beam of light over it, so you
+      // can spot one from across the arena.
+      this.gemMesh = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1.15).scale(1, 1.35, 1), new THREE.MeshStandardMaterial({
+        color: 0x4fb8ff, metalness: 0.2, roughness: 0.08, emissive: 0x1d5cff, emissiveIntensity: 0.75, envMap: this.kit.env, flatShading: true,
+      }), 8);
       for (const im of [this.coinMesh, this.gemMesh]){
         im.frustumCulled = false;
         im.castShadow = true;
         this.scene.add(im);
       }
+      this.gemBeam = new THREE.InstancedMesh(
+        new THREE.CylinderGeometry(0.5, 1.1, 16, 14, 1, true).translate(0, 8, 0),
+        new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }),
+        8);
+      this.gemBeam.frustumCulled = false;
+      this.scene.add(this.gemBeam);
     }
     if (!this.ballMesh){
       // Snake balls: shiny, softly glowing, in the colours of the snake they
@@ -248,7 +256,12 @@ export class Scene3D {
         this.particles.burst(e.x, 1, e.z, e.col ?? 0xffd84d, e.s.hero ? 8 : 3, 4, 0.35);
         if (e.s.hero && e.levelUp > 0) this.ring(e.s.x, e.s.z, 0xffe066);
       } else if (e.type === 'coin'){
-        this.particles.burst(e.x, 1, e.z, e.v > 1 ? 0x46f29b : 0xffd84d, e.v > 1 ? 10 : 5, 4, 0.4);
+        this.particles.burst(e.x, 1, e.z, 0xffd84d, 5, 4, 0.4);
+        if (e.levelUp > 0 && this.world.hero && Math.hypot(e.x - this.world.hero.x, e.z - this.world.hero.z) < 4) this.ring(e.x, e.z, 0xffe066);
+      } else if (e.type === 'gem'){
+        this.particles.burst(e.x, 1.6, e.z, 0x6fc4ff, 26, 7, 0.7);
+        this.particles.burst(e.x, 1.6, e.z, 0xffffff, 10, 5, 0.5);
+        this.ring(e.x, e.z, 0x6fc4ff);
       } else if (e.type === 'bump'){
         this.particles.burst(e.x, 1, e.z, 0xffffff, 8, 5, 0.3);
         if (e.a.hero || e.b.hero) this.shake = Math.max(this.shake, 0.18);
@@ -357,20 +370,27 @@ export class Scene3D {
         k = age / 0.3;
       }
       const y = 0.95 + Math.sin(t * 3 + c.x * 0.7 + c.z * 0.3) * 0.15 + lift;
-      if (c.v > 1){
-        if (ng >= 300) continue;
-        writeSpin(ga, ng * 16, c.x, y + 0.2, c.z, t * 1.6 + c.x, k);
-        ng++;
-      } else {
-        if (nc >= 900) continue;
-        writeSpin(ca, nc * 16, c.x, y, c.z, t * 2.4 + c.x, k);
-        nc++;
-      }
+      if (nc >= 900) continue;
+      writeSpin(ca, nc * 16, c.x, y, c.z, t * 2.4 + c.x, k);
+      nc++;
+    }
+    const ba = this.gemBeam.instanceMatrix.array;
+    for (const g of this.world.gems || []){
+      if (ng >= 8) break;
+      const age = wt - g.t;
+      const k = Math.min(1, age / 0.5);
+      writeSpin(ga, ng * 16, g.x, 1.9 + Math.sin(t * 2.2 + g.x) * 0.3, g.z, t * 1.4 + g.x, k);
+      writeSpin(ba, ng * 16, g.x, 0, g.z, 0, k);
+      ng++;
+      // A sparkle now and then.
+      if (Math.random() < 0.08) this.particles.emit(g.x + (Math.random() - 0.5) * 2, 1.4 + Math.random() * 1.6, g.z + (Math.random() - 0.5) * 2, 0, 0.8, 0, 0xcfeaff, 0.5, 0.6, 0);
     }
     this.coinMesh.count = nc;
     this.gemMesh.count = ng;
+    this.gemBeam.count = ng;
     this.coinMesh.instanceMatrix.needsUpdate = true;
     this.gemMesh.instanceMatrix.needsUpdate = true;
+    this.gemBeam.instanceMatrix.needsUpdate = true;
   }
 
   _balls(t){

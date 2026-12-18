@@ -7,8 +7,8 @@
 // high `fear` and a big `fearR` gives bigger snakes a wide berth.
 //
 // Nothing here is hand-tuned to play well. The starting genome is deliberately
-// a bit naive (short-sighted, more interested in shiny coins than in eating,
-// which is how levels are actually won) and the learning has to find better:
+// a bit naive (short-sighted, and slow to go for snake balls, the biggest
+// meals on the board) and the learning has to find better:
 //
 //  * The gene pool is a population of genomes with a fitness score each. A
 //    rival that spawns in your game takes a parent from the pool (the fitter of
@@ -31,7 +31,7 @@ export const GENES = [
   { key: 'fear',      label: 'Caution',            min: 0,   max: 4,   def: 1.0,  tip: 'How hard it steers away from bigger snakes' },
   { key: 'fearR',     label: 'Danger distance',    min: 3,   max: 28,  def: 7,    tip: 'How close a bigger snake gets before it worries' },
   { key: 'vision',    label: 'Vision',             min: 8,   max: 50,  def: 14,   tip: 'How far away it notices food' },
-  { key: 'greed',     label: 'Coin chasing',       min: 0,   max: 2,   def: 1.1,  tip: 'Coins never level you up. Does it learn that?' },
+  { key: 'greed',     label: 'Coin chasing',       min: 0,   max: 2,   def: 1.1,  tip: 'Each gold coin is a level. How far is one worth going for?' },
   { key: 'balls',     label: 'Snake-ball eating',  min: 0,   max: 3,   def: 0.5,  tip: 'How hard it goes for snake balls, which are pure levels' },
   { key: 'lead',      label: 'Cutting off',        min: 0,   max: 1.5, def: 0.05, tip: 'Aims where its prey is going, not where it is' },
   { key: 'bigPrey',   label: 'Picks big prey',     min: 0,   max: 1,   def: 0.1,  tip: 'Prefers bites worth more levels' },
@@ -172,7 +172,7 @@ export function decide(s, w){
   ax += preyX * preyW;
   az += preyZ * preyW;
 
-  // Coins: the most tempting one in reach (a gem is worth a detour).
+  // Gold coins: a level each. The nearest is the most tempting.
   if (g.greed > 0.02){
     const cr = Math.min(vis * 0.7, 26);
     let cw = 0, cx = 0, cz = 0;
@@ -180,7 +180,7 @@ export function decide(s, w){
       const dx = c.x - hx, dz = c.z - hz;
       if (Math.abs(dx) > cr || Math.abs(dz) > cr) continue;
       const d = Math.hypot(dx, dz) || 0.001;
-      const wgt = g.greed * (c.v > 1 ? 2 : 1) * 1.6 / (1 + d * 0.3);
+      const wgt = g.greed * 1.6 / (1 + d * 0.3);
       if (d < cr && wgt > cw){ cw = wgt; cx = dx / d; cz = dz / d; }
     }
     ax += cx * cw;
