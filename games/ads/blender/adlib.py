@@ -1,8 +1,10 @@
 """adlib: a small toolkit for making Greta's Space video ads in Blender 5.2.
 
-Every ad is 15 seconds at 24 fps:
+Most ads are 15 seconds at 24 fps:
   0.0 - 9.75 s  the game's own scene, with three big captions and a narrator
   9.75 - 15 s   the end card: icon, title, "Play free in Greta's Space!"
+An ad can be longer: give @ad seconds=30 and scene_end=25.5 (say), and pass
+explicit times to bake() and cam_follow(), whose defaults are the 15 s ones.
 
 A scene file registers a builder with @ad(...). The builder makes the 3D world
 and moves the camera; this file adds the captions, end card, music, narration
@@ -29,6 +31,7 @@ ICONS = os.path.join(BUILD, 'icons')
 FPS = 24
 SECONDS = 15
 SCENE_END = 9.75          # seconds of game scene before the end card
+_STANDARD = (SECONDS, SCENE_END)
 W, H = 1280, 720
 LENS = 35
 HUD_DIST = 0.6
@@ -42,7 +45,10 @@ def ad(game_id, **spec):
     """Register a scene builder for a game. spec keys:
     title, url (folder path after /gretas-space/), icon (folder for icon png or None),
     tint, tint2, captions [(text, spoken)], end_voice, music dict(bpm, root, minor, seed),
-    font (title font), poster (seconds)."""
+    font (title font), poster (seconds).
+    Longer ads: seconds, scene_end. Hook-style extras: music_cut (t0, t1) to drop
+    the music for a cliffhanger, play_now (a PLAY NOW button and a tapping hand
+    on the end card)."""
     def wrap(fn):
         spec['build'] = fn
         spec['id'] = game_id
@@ -734,6 +740,7 @@ class Ctx:
     spec = None
     voice = []      # (time, text)
     pops = []       # times of caption pops (sound)
+    sounds = []     # (time, name): extra effects, see sound()
 
 
 def look_rot(frm, to):
@@ -883,6 +890,76 @@ def caption(body, t0, t1, y=-3.05, size=1.2, color='#ffffff', plate=None, spoken
     return root
 
 
+# ---------------------------------------------------------------- tapping hand
+
+def tap_hand(parent=None, size=1.0, rot=(0, 0, 0)):
+    """A white cartoon hand pointing up-left with its index finger, outlined in
+    ink, for showing where to tap. Its fingertip is at the origin; with no
+    rotation it lies in the XY plane facing +Z (the HUD). Returns the root."""
+    root = empty((0, 0, 0), parent, rot, name='TapHand')
+    k = 0.9 * size
+    skin = toon('#ffffff', 0.8)
+    ink = toon(INK, 1.0)
+    body = empty((0, 0, 0), root, rot=(0, 0, 0.5), name='HandBody')
+    # finger, palm, thumb and three folded fingers; the tip at (0, 0)
+    parts = [(cyl, dict(r=0.16 * k, depth=0.9 * k, loc=(0, -0.45 * k, 0))),
+             (sphere, dict(r=0.16 * k, loc=(0, -0.02 * k, 0))),
+             (sphere, dict(r=1, loc=(0.12 * k, -1.15 * k, 0), scale=(0.5 * k, 0.48 * k, 0.16 * k))),
+             (sphere, dict(r=1, loc=(-0.42 * k, -1.05 * k, 0), scale=(0.15 * k, 0.32 * k, 0.15 * k)))]
+    for i in range(3):
+        parts.append((sphere, dict(r=1, loc=((0.3 + 0.18 * i) * k, (-0.78 - 0.02 * i) * k, 0), scale=(0.13 * k, 0.2 * k, 0.15 * k))))
+    for fn, kw in parts:
+        o = fn(m=skin, parent=body, **kw)
+        if fn is cyl:
+            o.rotation_euler = (math.pi / 2, 0, 0)
+    # the ink outline: the same shapes, a bit fatter, behind
+    for fn, kw in parts:
+        kw = dict(kw)
+        kw['loc'] = (kw['loc'][0], kw['loc'][1], -0.06 * k)
+        if 'scale' in kw:
+            sx, sy, sz = kw['scale']
+            kw['scale'] = (sx + 0.06 * k, sy + 0.06 * k, sz)
+        elif fn is cyl:
+            kw['r'] = kw['r'] + 0.06 * k
+            kw['depth'] = kw['depth'] + 0.06 * k
+        else:
+            kw['r'] = kw['r'] + 0.06 * k
+        o = fn(m=ink, parent=body, **kw)
+        if fn is cyl:
+            o.rotation_euler = (math.pi / 2, 0, 0)
+    # a ring that ripples out from the fingertip on each tap
+    ring = torus(0.35 * k, 0.06 * k, (0, 0, -0.05 * k), toon('#ffffff', 0.9), (0, 0, 0), root)
+    root['ring'] = ring.name
+    root['body'] = body.name
+    hud_obj(root)
+    for o in root.children_recursive:
+        o.visible_shadow = False
+    return root
+
+
+def tap_path(hand, points, taps=()):
+    """Move a tap_hand: points [(t, (x, y, z)), ...] in its parent's space,
+    gliding between them; at each time in taps it presses down and a ring
+    ripples out. Hidden before the first point."""
+    t_first = points[0][0]
+    key(hand, max(0, t_first - 1 / FPS), scale=0.0001)
+    key(hand, t_first, loc=points[0][1], scale=1.0)
+    for t, p in points[1:]:
+        key(hand, t, loc=p)
+    ring = bpy.data.objects[hand['ring']]
+    key(ring, 0, scale=0.0001)
+    body = bpy.data.objects[hand['body']]
+    for tt in taps:
+        key(body, tt - 0.12, scale=1.0)
+        key(body, tt, scale=0.82)
+        key(body, tt + 0.16, scale=1.0)
+        key(ring, tt - 0.01, scale=0.0001)
+        key(ring, tt, scale=0.4)
+        key(ring, tt + 0.3, scale=1.6)
+        key(ring, tt + 0.31, scale=0.0001)
+    set_interp(ring, 'LINEAR', 'scale')
+
+
 # ---------------------------------------------------------------- end card
 
 END_AT = Vector((10000, 0, 0))
@@ -952,6 +1029,26 @@ def end_card(spec, t0=SCENE_END):
     url = text('dtalic2.github.io/gretas-space', 0.36, (0, -0.4, title_y - 2.35), toon('#ffffff', 0.7), 'chewy',
                extrude=0.06, parent=root, outline=INK, outline_w=0.09)
     pop(url, t0 + 1.35, 0.3)
+    if spec.get('play_now'):
+        # a big PLAY NOW button that a hand comes and taps
+        bx, bz = 5.3, -2.45
+        btn = empty((bx, -0.7, bz), root, rot=(math.pi / 2, 0, 0), name='PlayNow')
+        inner = empty((0, 0, 0), btn, name='PlayNowPulse')
+        label = text('PLAY NOW', 0.55, (0, 0, 0.12), toon('#ffffff', 0.6), 'chewy', extrude=0.1, rot=(0, 0, 0),
+                     parent=inner, outline=INK, outline_w=0.07)
+        bw = local_width(label) + 0.9
+        pill(bw, 1.0, (0, 0, 0), toon('#2fb344', 0.75), inner, 0.16)
+        pill(bw + 0.18, 1.18, (0.06, -0.1, -0.1), toon(INK, 1.0), inner, 0.1)
+        pop(btn, t0 + 1.6, 0.35, 1.0)
+        drive(inner, 'scale', 0, '1+0.05*sin(frame*0.35)')
+        drive(inner, 'scale', 1, '1+0.05*sin(frame*0.35)')
+        hand = tap_hand(root, rot=(math.pi / 2, 0, 0))
+        taps = [t0 + 2.6, t0 + 3.6]
+        tip = (bx + 0.95, -1.4, bz - 0.2)
+        tap_path(hand, [(t0 + 2.0, (bx + 3.2, -1.4, bz - 2.6)), (t0 + 2.45, tip)] +
+                 [(tt, tip) for tt in taps] + [(SECONDS, (tip[0] + 0.15, -1.4, tip[2] - 0.1))], taps)
+        for tt in taps:
+            sound(tt, 'tap')
     # sparkles
     rnd = random.Random(7)
     for i in range(9):
@@ -1170,6 +1267,44 @@ def music(seconds=SECONDS, bpm=120, root=60, minor=False, seed=0, end_t=SCENE_EN
     return buf
 
 
+def sound(t, name):
+    """Queue an extra sound effect at time t: tap, coin, ding, whoosh, dig,
+    uhoh, sparkle, boom."""
+    Ctx.sounds.append((t, name))
+
+
+def _sound(buf, t, name, rng):
+    if name == 'tap':
+        pop_sfx(buf, t, 0.22)
+        note(buf, t, 96, 0.06, 'sine', 0.12, decay=0.03)
+    elif name == 'coin':
+        note(buf, t, 88, 0.09, 'square', 0.07, decay=0.06)
+        note(buf, t + 0.07, 95, 0.35, 'square', 0.07, decay=0.2)
+    elif name == 'ding':
+        note(buf, t, 84, 0.8, 'bell', 0.12, decay=0.5)
+        note(buf, t, 91, 0.8, 'bell', 0.06, decay=0.5)
+    elif name == 'whoosh':
+        whoosh(buf, t, 0.45, 0.3, rng)
+    elif name == 'dig':
+        n = int(0.16 * SR)
+        tt = np.arange(n) / SR
+        noise = rng.uniform(-1, 1, n)
+        noise = np.convolve(noise, np.ones(6) / 6, mode='same')
+        _add(buf, t, noise * np.exp(-tt * 20) * 0.5)
+        kick(buf, t, 0.35)
+    elif name == 'uhoh':
+        note(buf, t, 67, 0.22, 'square', 0.1, decay=0.2)
+        note(buf, t + 0.24, 62, 0.5, 'square', 0.1, decay=0.4)
+    elif name == 'sparkle':
+        for i, m in enumerate([84, 88, 91, 96, 100]):
+            note(buf, t + i * 0.05, m, 0.3, 'bell', 0.045, decay=0.2)
+    elif name == 'boom':
+        kick(buf, t, 1.0)
+        crash(buf, t, 0.2, rng)
+    else:
+        raise ValueError(name)
+
+
 def tts(textline, path, voice='Karen', rate=180):
     if not os.path.exists(path):
         subprocess.run(['say', '-v', voice, '-r', str(rate), '-o', path, '--data-format=LEI16@44100', textline], check=True)
@@ -1183,11 +1318,26 @@ def tts(textline, path, voice='Karen', rate=180):
 
 def soundtrack(spec, path):
     """Music + caption pops + narrator, with the music ducked under the voice."""
-    mus = music(**spec.get('music', {}))
+    mspec = dict(seconds=SECONDS, end_t=SCENE_END)
+    mspec.update(spec.get('music', {}))
+    mus = music(**mspec)
     n = mus.shape[1]
+    cut = spec.get('music_cut')
+    if cut:
+        # the music stops dead for the cliffhanger, then comes back
+        g = np.ones(n)
+        a, b = int(cut[0] * SR), int(cut[1] * SR)
+        f = int(0.04 * SR)
+        g[a:b] = 0
+        g[a - f:a] = np.linspace(1, 0, f)
+        g[b:b + f] = np.linspace(0, 1, f)
+        mus = mus * g[None, :]
     fx = np.zeros_like(mus)
     for t in Ctx.pops:
         pop_sfx(fx, t)
+    srng = np.random.default_rng(3)
+    for t, name in Ctx.sounds:
+        _sound(fx, t, name, srng)
     vo = np.zeros(n)
     duck = np.ones(n)
     vdir = os.path.join(BUILD, 'voice')
@@ -1267,6 +1417,7 @@ def setup_scene():
     Ctx.hud = empty((0, 0, -HUD_DIST), cam, scale=s, name='HUD')
     Ctx.voice = []
     Ctx.pops = []
+    Ctx.sounds = []
     # bloom
     ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree')
     sc.compositing_node_group = ng
@@ -1285,8 +1436,11 @@ def setup_scene():
 
 
 def build(game_id):
+    global SECONDS, SCENE_END
     spec = REGISTRY[game_id]
     Ctx.spec = spec
+    SECONDS = spec.get('seconds', _STANDARD[0])
+    SCENE_END = spec.get('scene_end', _STANDARD[1])
     random.seed(hash(game_id) & 0xffff)
     sc = setup_scene()
     spec['build']()
@@ -1294,7 +1448,7 @@ def build(game_id):
     times = spec.get('caption_times') or [(0.45, 3.4), (3.5, 6.45), (6.55, SCENE_END - 0.05)][:len(caps)]
     for (body, spoken), (t0, t1) in zip(caps, times):
         caption(body, t0, t1, spoken=spoken)
-    end_card(spec)
+    end_card(spec, SCENE_END)
     return sc
 
 
