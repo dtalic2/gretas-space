@@ -1374,6 +1374,9 @@ def soundtrack(spec, path):
     mix = mix[:, :end]
     f = int(0.6 * SR)
     mix[:, -f:] *= np.linspace(1, 0, f)
+    if Ctx.sfx:
+        # hooklib's booms: a soft limiter, so one big hit doesn't make everything else quiet
+        mix = 0.97 * np.tanh(mix / 0.97)
     peak = np.abs(mix).max()
     if peak > 0.98:
         mix *= 0.98 / peak

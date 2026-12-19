@@ -59,7 +59,9 @@ def ease(x):
 
 
 def lerp(a, b, k):
-    if isinstance(a, (tuple, list, Vector)):
+    if isinstance(a, Vector):
+        return a + (Vector(b) - a) * k
+    if isinstance(a, (tuple, list)):
         return tuple(a[i] + (b[i] - a[i]) * k for i in range(len(a)))
     return a + (b - a) * k
 
@@ -272,8 +274,8 @@ def tap(h, t, x, y, hold=0.0, ring=True, sound=True):
         L.torus(0.5, 0.08, (0, 0, 0), L.toon('#ffffff', 0.9), parent=r)
         L.hud_obj(r)
         L.key(r, max(0, t - 1 / L.FPS), scale=0.0001)
-        L.key(r, t, scale=0.3 * h.scale.x / 0.8)
-        L.key(r, t + 0.3, scale=1.9 * h.scale.x / 0.8)
+        L.key(r, t, scale=0.3)
+        L.key(r, t + 0.3, scale=1.7)
         L.key(r, t + 0.32, scale=0.0001)
     if sound:
         sfx(t, 'tap')
