@@ -48,3 +48,13 @@ there, as their defaults are the 15 s ones. Longer ads can also use
 PLAY NOW button on the end card that a hand taps), `sound(t, name)` for extra
 effects, and `tap_hand()` / `tap_path()` to show where to tap.
 `scenes_yogarden.py` is a 30 s example.
+
+`hooklib.py` has more hook tools for 30 s ads: `slam()` (huge words that crash
+onto the screen), `card()` (a cut-away title card), `shake()`, `flash()`,
+`punch()` (a quick zoom), `overlay()`, `hand()` and `tap()`, `counter()` (a
+number that climbs), `shots()` (hard camera cuts), `hush()` (the music stops,
+as many times as you like), `sfx()` with about twenty sound effects (boom, hit,
+thud, gulp, scratch, riser, sad trombone...), and `end_card`, an end card with
+a challenge line (`end_hook`) and a PLAY NOW button a finger taps. Use it with
+`@ad(..., end_card=H.end_card)`. The Milbil Clash ad in `scenes_snakes.py` is
+built with it.

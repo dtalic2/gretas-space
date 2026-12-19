@@ -48,7 +48,8 @@ def ad(game_id, **spec):
     font (title font), poster (seconds).
     Longer ads: seconds, scene_end. Hook-style extras: music_cut (t0, t1) to drop
     the music for a cliffhanger, play_now (a PLAY NOW button and a tapping hand
-    on the end card)."""
+    on the end card). end_card: a function (spec, t0) to use instead of this
+    file's end card, e.g. hooklib.end_card (which also shows end_hook)."""
     def wrap(fn):
         spec['build'] = fn
         spec['id'] = game_id
@@ -741,6 +742,8 @@ class Ctx:
     voice = []      # (time, text)
     pops = []       # times of caption pops (sound)
     sounds = []     # (time, name): extra effects, see sound()
+    sfx = []        # (time, synth, kwargs): hooklib's sound effects
+    breaks = []     # (t0, t1): hooklib.hush, the music stops
 
 
 def look_rot(frm, to):
@@ -1332,12 +1335,23 @@ def soundtrack(spec, path):
         g[a - f:a] = np.linspace(1, 0, f)
         g[b:b + f] = np.linspace(0, 1, f)
         mus = mus * g[None, :]
+    if Ctx.breaks:
+        # hooklib.hush: held breaths, the music stops and comes back
+        gate = np.ones(n)
+        for a, b in Ctx.breaks:
+            gate[int(a * SR):int(b * SR)] = 0.0
+        k = int(0.03 * SR)
+        gate = np.convolve(gate, np.ones(k) / k, mode='same')
+        mus = mus * gate[None, :]
     fx = np.zeros_like(mus)
     for t in Ctx.pops:
         pop_sfx(fx, t)
     srng = np.random.default_rng(3)
     for t, name in Ctx.sounds:
         _sound(fx, t, name, srng)
+    hrng = np.random.default_rng(11)
+    for t, synth, kw in sorted(Ctx.sfx, key=lambda e: e[0]):
+        synth(fx, t, rng=hrng, **kw)
     vo = np.zeros(n)
     duck = np.ones(n)
     vdir = os.path.join(BUILD, 'voice')
@@ -1418,6 +1432,10 @@ def setup_scene():
     Ctx.voice = []
     Ctx.pops = []
     Ctx.sounds = []
+    Ctx.sfx = []
+    Ctx.breaks = []
+    for h_ in [h_ for h_ in bpy.app.handlers.frame_change_pre if getattr(h_, 'ad_counter', False)]:
+        bpy.app.handlers.frame_change_pre.remove(h_)   # hooklib counters from an earlier build
     # bloom
     ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree')
     sc.compositing_node_group = ng
@@ -1448,7 +1466,7 @@ def build(game_id):
     times = spec.get('caption_times') or [(0.45, 3.4), (3.5, 6.45), (6.55, SCENE_END - 0.05)][:len(caps)]
     for (body, spoken), (t0, t1) in zip(caps, times):
         caption(body, t0, t1, spoken=spoken)
-    end_card(spec, SCENE_END)
+    (spec.get('end_card') or end_card)(spec, SCENE_END)
     return sc
 
 
