@@ -1,7 +1,8 @@
 # 📺 The ads
 
-Fifteen-second video ads for every game in Greta's Space, made in
-Blender 5.2 from Python scripts. They play on the
+Video ads for every game in Greta's Space, made in Blender 5.2 from Python
+scripts. Most are 15 seconds; Milbil Clash and Yo Garden have 30-second ones
+that tell a little story. They play on the
 games page: <https://dtalic2.github.io/gretas-space/games/#ads>
 
 Each ad is a little 3D scene from its game (with a few things the games don't
@@ -37,7 +38,7 @@ To look at a few frames without making the whole video:
   function that builds the scene and moves the camera.
 - `make_ad.py` renders one ad; `render_all.sh` renders many.
 
-Every ad runs 15 s at 24 fps, 1280 × 720: the game scene for 9.75 s, then the
+Most ads run 15 s at 24 fps, 1280 × 720: the game scene for 9.75 s, then the
 end card. To add a new game, copy an `@ad` block in a `scenes_*.py` file, give
 it the game's folder name, and add a button for it in `games/index.html`.
 

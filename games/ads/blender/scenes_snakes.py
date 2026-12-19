@@ -367,10 +367,11 @@ def milbil_clash():
            spoken='Can YOU beat the King?')
     h2 = H.hand(scale=0.75)
     L.pop(h2, 22.9, 0.25, 0.75, out=END - 0.2, out_dur=0.15)
-    for tt, x, y in ((22.9, 3.6, 0.6), (23.4, 1.6, 1.4), (24.6, 1.6, 1.4)):
+    # the tap point sits high enough that the hand's cuff stays clear of the words
+    for tt, x, y in ((22.9, 3.8, 2.6), (23.4, 1.6, 2.2), (24.6, 1.6, 2.2)):
         L.key(h2, tt, loc=(x, y, 1.2))
-    H.tap(h2, 23.55, 1.6, 1.4)
-    H.tap(h2, 24.35, 1.6, 1.4)
+    H.tap(h2, 23.55, 1.6, 2.2)
+    H.tap(h2, 24.35, 1.6, 2.2)
 
 
 # ------------------------------------------------------------------ Snake (3D)
