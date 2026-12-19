@@ -3,7 +3,9 @@ import math
 import random
 
 import adlib as L
+import hooklib as H
 from adlib import ad, F, SCENE_END
+from mathutils import Vector
 
 
 def lift(p, h):
@@ -98,63 +100,278 @@ def snake_clash():
 
 
 # ------------------------------------------------------------------ Milbil Clash
+# A 30 s hook ad, first made on 2026-12-13 and remade from its own code on
+# 2026-12-20 after the video was lost.
+# Story: a giant gulps you (GAME OVER?!) - NOT SO FAST! - swipe to escape and
+# eat berries - gobble little Milbils, x2 x5 x10 MEGA - rematch and revenge -
+# the music stops, the ground shakes, the Milbil King rises - can YOU beat him?
+
+END = 25.5      # the story runs to here, then the end card to 30 s
 
 @ad('millbill', title='Milbil Clash', url='millbill/', icon='millbill', tint='#15803d', tint2='#22c55e',
-    captions=[('Eat berries!', 'Eat the berries!'),
-              ('Grow BIG!', 'Grow bigger, and bigger!'),
-              ('Gobble little Milbils!', 'Then gobble up the smaller Milbils!')],
-    end_voice="Play Milbil Clash, free, in Greta's Space!",
-    music=dict(bpm=124, root=62, seed=3, lead='square'),
-    bloom=dict(threshold=0.7, strength=0.9, size=0.75), poster=5.0)
+    seconds=30, scene_end=END, end_card=H.end_card,
+    end_hook='Only ONE Milbil can be King.',
+    end_voice="Play Milbil Clash now. It's free!",
+    music=dict(bpm=128, root=62, minor=True, seed=2, lead='square'),
+    bloom=dict(threshold=0.7, strength=0.9, size=0.75), poster=23.2)
 def milbil_clash():
     L.sky('#050508', '#0b0b16', ambient='#1a1a30', strength=0.5)
     L.sun(energy=1.2)
     grid_floor(30, 1.5, '#1e1b4b', 1.5)
     L.torus(12, 0.12, (0, 0, 0.1), L.glow('#4ade80', 3))
     rnd = random.Random(5)
+    V = Vector
 
-    def path(t):
-        return (4.0 * math.sin(0.42 * t), 3.0 * math.sin(0.7 * t + 0.4), 0)
+    T_GULP, B0, C0, D0, E0, F0 = 2.62, 4.9, 9.0, 14.5, 18.5, 22.0
+    T_EAT = 16.75
 
-    eat_times = [0.6 + i * 0.55 for i in range(15)]
-    # Chomp grows a little with every berry
-    def size_at(t):
-        return 1.6 + 0.12 * sum(1 for e in eat_times if e <= t) + (1.0 if t > 7.4 else 0) * min(1, (t - 7.4) * 3)
+    def p_b(t):
+        u = max(0.0, t - B0)
+        return V((2.0 * u, 0.9 * u + 1.4 * math.sin(0.9 * u), 0))
+    pc = p_b(C0)
+    r0, th0 = pc.length, math.atan2(pc.y, pc.x)
 
-    chomp_holder = L.empty(name='ChompHolder')
-    L.bake(chomp_holder, lambda t: {'loc': path(t), 'scale': size_at(t)}, scale=True)
-    chomp = L.drawing('chomp', 1.0, (0, 0, 0), parent=chomp_holder, strength=1.2)
-    L.billboard(chomp)
-    for tt in eat_times:
-        p = path(tt + 0.08)
-        b = L.sphere(0.22, (p[0] + rnd.uniform(-0.15, 0.15), p[1] - 0.3, 0.22), L.mat('#dc2626', rough=0.25, emit=1.2))
+    def p_c(t):
+        th = th0 + 0.36 * (t - C0)
+        return V((r0 * math.cos(th), r0 * math.sin(th), 0))
+    Q0 = p_c(D0)
+    D = (-Q0).normalized()                 # from Chomp towards the middle
+    N = V((-D.y, D.x, 0))                  # sideways
+    GP = Q0 + D * 9.0                       # where the giant waits for the rematch
+    Q1 = GP - D * 0.6                       # where Chomp ends up
+    KP = Q1 + D * 24.0 + N * 8.0            # the King
+
+    berry_t = [5.25 + i * 0.33 for i in range(11)]
+    gob_t = [9.6, 10.5, 11.3, 12.0, 12.6, 13.15, 13.65]
+
+    def steps(t, times, inc, dur=0.15):
+        return sum(inc * H.ease((t - te) / dur) for te in times)
+
+    def P(t):
+        if t < B0:
+            return V((0, 0, 0))
+        if t < C0:
+            return p_b(t)
+        if t < D0:
+            return p_c(t)
+        if t < 16.0:
+            return Q0 + V((0, 0, 0.6 * abs(math.sin((t - D0) * 5.0))))
+        if t < 16.2:
+            return Q0 - D * 0.8 * H.span(t, 16.0, 16.2)
+        if t < T_EAT:
+            return H.lerp(Q0 - D * 0.8, Q1, H.span(t, 16.2, T_EAT))
+        if t < E0:
+            return Q1
+        jit = 0.07 * math.sin(t * 37.0) if t < F0 else 0.0
+        return Q1 + N * jit
+
+    def S(t):
+        if t < T_GULP:
+            return 1.0
+        if t < 4.8:
+            return max(0.0001, 1 - (t - T_GULP) / 0.08)
+        s_ = 1.0 + steps(t, berry_t, 0.1) + steps(t, gob_t, 0.56) + 1.5 * H.ease((t - T_EAT) / 0.25)
+        return s_ + 0.7 * math.sin(math.pi * H.clamp01((t - T_EAT) / 0.35))
+
+    chomp_h = L.empty(name='Chomp')
+    L.bake(chomp_h, lambda t: {'loc': P(t), 'scale': S(t)}, 0.0, END, scale=True)
+    L.billboard(L.drawing('chomp', 1.0, (0, 0, 0), parent=chomp_h, strength=1.2))
+
+    # the giant: hattie, 4.5 tall
+    d0 = p_b(B0 + 0.02).normalized() if p_b(B0 + 0.02).length else V((1, 1, 0)).normalized()
+    d0 = (p_b(B0 + 0.05) - p_b(B0)).normalized()
+
+    def G(t):
+        if t < B0 - 0.1:
+            k = H.span(t, 0.3, 2.5)
+            return H.lerp(V((9.0, 3.5, 0)), V((0.0, 0.8, 0)), k)
+        if t < C0:
+            return p_b(B0 + 0.8 * max(0.0, t - B0)) - d0 * 4.0
+        return GP
+
+    def Gs(t):
+        if t < T_GULP:
+            return 4.5
+        if t < 2.95:
+            return 4.5 + 0.6 * math.sin(math.pi * (t - T_GULP) / 0.33)
+        if C0 <= t < D0 - 0.05:
+            return 0.0001
+        if t < 15.4:
+            return 4.5
+        if t < T_EAT:
+            return 4.5 - 0.5 * H.span(t, 15.4, 15.8) + 0.12 * math.sin(t * 40)
+        return max(0.0001, 4.0 * (1 - (t - T_EAT) / 0.08))
+
+    giant = L.empty(name='Giant')
+    L.bake(giant, lambda t: {'loc': G(t), 'scale': Gs(t)}, 0.0, END, scale=True)
+    L.billboard(L.drawing('hattie', 1.0, (0, 0, 0), parent=giant, strength=1.25))
+
+    # berries along the escape
+    for tb in berry_t:
+        p = p_b(tb)
+        b = L.sphere(0.24, (p.x, p.y, 0.24), L.mat('#dc2626', rough=0.25, emit=1.2))
         L.sphere(0.05, (0, 0, 1.05), L.mat('#22c55e', emit=1), b, scale=(0.5, 0.2, 0.3))
-        L.pop(b, 0.0, 0.01, 0.22, out=tt, out_dur=0.12)
-    # little Milbils wandering, one gets gobbled at 7.4 s
-    for i, name in enumerate(['petal', 'scoop', 'sunny', 'hattie']):
-        ph = i * 1.6
+        L.pop(b, 4.8, 0.01, 0.24, out=tb, out_dur=0.1)
+        H.sfx(tb, 'pop', vol=0.3)
+    for i in range(40):
+        a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(2, 11)
+        L.sphere(0.2, (r * math.cos(a), r * math.sin(a), 0.2), L.mat('#ef4444', rough=0.3, emit=1.0))
 
-        def wander(t, ph=ph, i=i):
-            if i == 0 and t > 6.6:
-                # caught: slides into Chomp
-                k = min(1, (t - 6.6) / 0.8)
-                a = (6.0 * math.cos(0.3 * 6.6 + ph), 4.5 * math.sin(0.5 * 6.6 + ph), 0)
-                b = path(t)
-                return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 0)
-            return (6.0 * math.cos(0.3 * t + ph), 4.5 * math.sin(0.5 * t + ph), 0)
+    # little Milbils to gobble, each a bit smaller than Chomp
+    for i, te in enumerate(gob_t):
+        home = p_c(te + 0.05)
+        out = V((home.x, home.y, 0)).normalized()
+        size = 0.5 * S(te - 0.2)
+        start = home + out * (1.0 + S(te - 0.2) * 0.5)
+
+        def little(t, te=te, start=start, ph=i * 1.3):
+            if t < te - 0.3:
+                return {'loc': start + V((0.25 * math.sin(t * 3 + ph), 0.25 * math.cos(t * 2.3 + ph), 0))}
+            return {'loc': H.lerp(start, P(te), H.span(t, te - 0.3, te))}
         h = L.empty(name='Little')
-        L.bake(h, lambda t, w=wander: {'loc': w(t)})
-        d = L.drawing(name, 0.9, (0, 0, 0), parent=h, strength=1.1)
-        L.billboard(d)
-        if i == 0:
-            L.key(h, 7.2, scale=1.0)
-            L.key(h, 7.45, scale=0.0001)
+        L.bake(h, little, C0 - 0.1, te + 0.1)
+        L.billboard(L.drawing(['petal', 'scoop'][i % 2], 1.0, (0, 0, 0), parent=h, strength=1.1))
+        L.key(h, C0 - 0.1, scale=0.0001)
+        L.key(h, C0, scale=size)
+        L.key(h, te - 0.02, scale=size)
+        L.key(h, te + 0.06, scale=0.0001)
+        L.set_interp(h, 'CONSTANT', 'scale')
+        H.sfx(te, 'gulp')
+        H.punch(te, 1.07, 0.22)
 
-    def cam(t):
-        p = path(t)
-        s = size_at(t)
-        return ((p[0] * 0.7, p[1] * 0.7 - 6.5 - s * 1.6, 4.0 + s * 1.5), (p[0] * 0.8, p[1] * 0.8, s * 0.45))
-    L.cam_follow(cam)
+    # the Milbil King rises from beyond the arena, with a crown
+    def kz(t):
+        return -20.0 + 20.0 * H.span(t, 19.0, 21.2)
+    king = L.empty(name='King')
+    L.bake(king, lambda t: {'loc': KP + V((0, 0, kz(t)))}, E0, END)
+    L.key(king, 0.0, scale=18.0)
+    L.billboard(L.drawing('sunny', 1.0, (0, 0, 0), parent=king, strength=2.3))
+    crown = L.empty(name='Crown')
+    L.bake(crown, lambda t: {'loc': KP + V((0, 0, kz(t) + 18.3))}, E0, END)
+    gold = L.glow('#ffd43b', 2.2)
+    L.cyl(3.0, 1.6, (0, 0, 0.8), gold, parent=crown)
+    for j in range(6):
+        a = j * math.pi / 3
+        L.cone(0.75, 2.6, (2.6 * math.cos(a), 2.6 * math.sin(a), 2.9), gold, parent=crown)
+        L.sphere(0.4, (2.6 * math.cos(a), 2.6 * math.sin(a), 4.3), L.glow('#ff4d6d', 2.5), parent=crown)
+    L.key(crown, 0.0, scale=0.0001)
+    L.key(crown, 20.45, scale=1.0)
+    L.set_interp(crown, 'CONSTANT', 'scale')
+
+    # ---- camera: hard cuts between moves
+    def tangent(fn, t):
+        a, b = fn(t - 0.05), fn(t + 0.05)
+        d = b - a
+        return d.normalized() if d.length > 1e-6 else V((1, 0, 0))
+
+    def shot_a(t):
+        k = H.span(t, 0.4, 2.4)
+        return (H.lerp(V((0, -4.6, 1.1)), V((0.2, -4.1, 1.0)), k), H.lerp(V((0, 0, 0.8)), V((0.5, 1.0, 1.9)), k))
+
+    def shot_b(t):
+        p, s_, d = P(t), S(t), tangent(p_b, t)
+        return (p + d * (5.5 + 1.6 * s_) + V((0, 0, 2.2 + 0.9 * s_)), p - d * 1.5 + V((0, 0, 0.9 * s_)))
+
+    def shot_c1(t):
+        p, s_ = P(t), S(t)
+        return (p + V((0, -(7 + s_), 9 + 1.2 * s_)), p + V((0, 0, 0.4 * s_)))
+
+    def shot_c2(t):
+        p, s_, d = P(t), S(t), tangent(p_c, t)
+        n = V((-d.y, d.x, 0))
+        return (p - n * (6 + 1.4 * s_) + V((0, 0, 1.4 + 0.5 * s_)), p + V((0, 0, 0.5 * s_)))
+
+    def shot_c3(t):
+        p, s_, d = P(t), S(t), tangent(p_c, t)
+        return (p + d * (6.5 + 1.4 * s_) + V((0, 0, 1.2 + 0.45 * s_)), p + V((0, 0, 0.5 * s_)))
+
+    mid = (Q0 + GP) * 0.5
+
+    def shot_d1(t):
+        k = H.span(t, D0, 16.0)
+        return (mid - N * (17 - 2 * k) + V((0, 0, 4.5)), mid + V((0, 0, 3.0)))
+
+    def shot_d2(t):
+        k = H.span(t, 16.0, T_EAT, smooth=False)
+        return (GP - D * 1.5 - N * (12 - 1.5 * k) + V((0, 0, 3.5)), GP - D * 1.5 + V((0, 0, 2.8)))
+
+    def shot_d3(t):
+        k = H.span(t, T_EAT, E0)
+        return (Q1 - N * (14 + 3 * k) - D * 3 + V((0, 0, 5.5 + k)), Q1 + V((0, 0, 3.8)))
+
+    CAM_E = Q1 - D * 14 + N * 4 + V((0, 0, 2.5))
+
+    def shot_e(t):
+        k = H.span(t, 19.0, 21.2)
+        return (CAM_E, H.lerp(Q1 + V((0, 0, 4.0)), H.lerp(Q1, KP, 0.5) + V((0, 0, 8.0)), k))
+
+    def shot_f(t):
+        k = H.span(t, F0, END)
+        return (H.lerp(CAM_E, CAM_E + D * 4 + V((0, 0, 0.6)), k), H.lerp(Q1, KP, 0.5) + V((0, 0, 8.5)))
+
+    H.shots((0.0, shot_a), (B0, shot_b), (C0, shot_c1), (11.0, shot_c2), (12.8, shot_c3),
+            (D0, shot_d1), (16.0, shot_d2), (T_EAT, shot_d3), (E0, shot_e), (F0, shot_f))
+
+    # ---- the hook: a giant stomps in, and gulps you
+    for tt in (0.5, 1.1, 1.7, 2.2):
+        H.sfx(tt, 'thud')
+        H.shake(tt, 0.25, 0.01)
+    H.slam('UH OH...', 0.75, 2.45, y=2.7, size=2.0, sound='scratch', hit=False, spoken='Uh oh.')
+    H.sfx(T_GULP, 'gulp', vol=0.8)
+    H.punch(T_GULP, 1.18, 0.35)
+    H.shake(T_GULP, 0.5, 0.028)
+    H.hush(T_GULP, 3.8, drop=False)
+    H.overlay(T_GULP + 0.04, 3.8)
+    H.sfx(2.75, 'sad')
+    H.slam('GAME OVER?!', 2.85, 3.78, y=0.4, size=2.2, sound='hit', spoken='Game over?')
+    H.card('NOT SO FAST!', 3.8, B0, sound='drop', spoken='Not so fast!')
+
+    # ---- swipe to steer, eat berries
+    hand = H.hand(scale=0.8)
+    L.pop(hand, 4.95, 0.25, 0.8, out=8.7, out_dur=0.2)
+    for tt, x, y in ((4.95, 3.4, -2.2), (5.25, 3.4, -2.2), (6.7, 5.2, -1.0), (8.0, 4.2, -2.7), (8.7, 4.6, -2.0)):
+        L.key(hand, tt, loc=(x, y, 1.2))
+    H.tap(hand, 5.25, 3.4, -2.2, hold=3.2)
+    H.counter('SIZE %d', lambda t: int(round(10 * max(1.0, S(t)) ** 2)), 5.0, 18.4)
+    L.caption('Swipe to steer!', 5.15, 8.75, spoken='Swipe to steer, and eat the berries!')
+
+    # ---- gobble, combos
+    L.caption('Gobble the little ones!', 9.1, 11.2, spoken='Gobble up the little ones!')
+    H.slam('x2!', 9.62, 10.45, x=4.6, y=2.3, size=1.8, sound='hit', hit=False, tilt=0.12)
+    H.slam('x5!', 11.32, 12.0, x=-4.6, y=2.1, size=2.0, sound='hit', hit=False, tilt=-0.12)
+    L.caption('Bigger and BIGGER!', 11.85, 14.4, spoken='Bigger, and bigger!')
+    H.slam('x10!', 12.62, 13.4, x=4.2, y=2.4, size=2.2, sound='hit', hit=False, tilt=0.1)
+    H.slam('MEGA!', 13.67, 14.45, y=2.3, size=2.5, sound='boom')
+
+    # ---- rematch and revenge
+    H.slam('REMATCH!', 14.6, 15.95, x=1.2, y=2.2, size=2.2, sound='boom', spoken='Rematch!')
+    H.sfx(16.0, 'riser', dur=0.75)
+    H.sfx(T_EAT, 'boom')
+    H.sfx(T_EAT, 'gulp', vol=0.9)
+    H.flash(T_EAT)
+    H.shake(T_EAT, 0.7, 0.035)
+    H.punch(T_EAT, 1.22, 0.45)
+    H.slam('REVENGE!!', 16.95, 18.4, x=1.2, y=2.2, size=2.4, sound='hit', spoken='Revenge!')
+
+    # ---- the cliffhanger: silence, footsteps, the King
+    H.hush(E0, F0, drop=True)
+    for tt in (18.9, 19.6, 20.3, 21.0):
+        H.sfx(tt, 'thud', vol=1.0)
+        H.shake(tt, 0.3, 0.014)
+    L.caption("Wait... what's that?", 18.7, 20.3, spoken="Wait. What's that?")
+    H.sfx(20.6, 'riser', dur=1.4)
+    H.slam('THE MILBIL KING?!', 20.45, 21.95, y=2.9, size=1.7, sound='scratch', hit=False, spoken='The Milbil King?!')
+
+    # ---- the challenge
+    H.slam('CAN YOU BEAT\nTHE KING?', F0 + 0.05, END - 0.15, y=-2.2, size=1.75, sound=None,
+           spoken='Can YOU beat the King?')
+    h2 = H.hand(scale=0.75)
+    L.pop(h2, 22.9, 0.25, 0.75, out=END - 0.2, out_dur=0.15)
+    # the tap point sits high enough that the hand's cuff stays clear of the words
+    for tt, x, y in ((22.9, 3.8, 2.6), (23.4, 1.6, 2.2), (24.6, 1.6, 2.2)):
+        L.key(h2, tt, loc=(x, y, 1.2))
+    H.tap(h2, 23.55, 1.6, 2.2)
+    H.tap(h2, 24.35, 1.6, 2.2)
 
 
 # ------------------------------------------------------------------ Snake (3D)

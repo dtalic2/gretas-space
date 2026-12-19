@@ -1,7 +1,8 @@
 # 📺 The ads
 
-Fifteen-second video ads for every game in Greta's Space, made in
-Blender 5.2 from Python scripts. They play on the
+Video ads for every game in Greta's Space, made in Blender 5.2 from Python
+scripts. Most are 15 seconds; Milbil Clash and Yo Garden have 30-second ones
+that tell a little story. They play on the
 games page: <https://dtalic2.github.io/gretas-space/games/#ads>
 
 Each ad is a little 3D scene from its game (with a few things the games don't
@@ -37,7 +38,7 @@ To look at a few frames without making the whole video:
   function that builds the scene and moves the camera.
 - `make_ad.py` renders one ad; `render_all.sh` renders many.
 
-Every ad runs 15 s at 24 fps, 1280 × 720: the game scene for 9.75 s, then the
+Most ads run 15 s at 24 fps, 1280 × 720: the game scene for 9.75 s, then the
 end card. To add a new game, copy an `@ad` block in a `scenes_*.py` file, give
 it the game's folder name, and add a button for it in `games/index.html`.
 
@@ -48,3 +49,13 @@ there, as their defaults are the 15 s ones. Longer ads can also use
 PLAY NOW button on the end card that a hand taps), `sound(t, name)` for extra
 effects, and `tap_hand()` / `tap_path()` to show where to tap.
 `scenes_yogarden.py` is a 30 s example.
+
+`hooklib.py` has more hook tools for 30 s ads: `slam()` (huge words that crash
+onto the screen), `card()` (a cut-away title card), `shake()`, `flash()`,
+`punch()` (a quick zoom), `overlay()`, `hand()` and `tap()`, `counter()` (a
+number that climbs), `shots()` (hard camera cuts), `hush()` (the music stops,
+as many times as you like), `sfx()` with about twenty sound effects (boom, hit,
+thud, gulp, scratch, riser, sad trombone...), and `end_card`, an end card with
+a challenge line (`end_hook`) and a PLAY NOW button a finger taps. Use it with
+`@ad(..., end_card=H.end_card)`. The Milbil Clash ad in `scenes_snakes.py` is
+built with it.
