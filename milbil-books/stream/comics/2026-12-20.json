@@ -1,0 +1,128 @@
+{
+  "title": "Puddle and the Biggest Puddle Ever",
+  "color": "#38b6ff",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["fizz", "puddle", "floaty"],
+    "line": { "who": "puddle", "shouts": "The biggest puddle ever!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One sunny Sunday, Puddle packed her bag.",
+          "cast": ["puddle"],
+          "lines": [{ "who": "puddle", "says": "My duck? Yes! My bucket? Yes!" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "Fizz and Floaty were waiting.",
+          "cast": ["fizz", "floaty", { "who": "puddle", "flip": true }],
+          "lines": [
+            { "who": "fizz", "shouts": "Beach day!" },
+            { "who": "puddle", "says": "I hope there are puddles!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Then Puddle saw the sea.",
+          "cast": [{ "who": "puddle", "size": 0.9 }],
+          "lines": [{ "who": "puddle", "shouts": "The BIGGEST puddle ever!" }]
+        },
+        {
+          "bg": "beach",
+          "cast": ["fizz", "floaty", { "who": "puddle", "flip": true }],
+          "lines": [
+            { "who": "fizz", "says": "That's the sea, Puddle!" },
+            { "who": "puddle", "says": "A sea puddle! Hooray!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Puddle put her duck in the water.",
+          "cast": ["puddle"],
+          "lines": [{ "who": "puddle", "says": "Swim, little duck!" }]
+        },
+        {
+          "bg": "beach",
+          "caption": "A little wave came along.",
+          "cast": ["puddle"],
+          "lines": [{ "who": "puddle", "thinks": "Oh! Where is it going?" }]
+        },
+        {
+          "bg": "beach",
+          "caption": "The duck bobbed far away.",
+          "cast": ["fizz"],
+          "lines": [{ "who": "fizz", "shouts": "I'll get it!" }]
+        },
+        {
+          "bg": "beach",
+          "caption": "But the water was too cold!",
+          "cast": ["fizz"],
+          "lines": [{ "who": "fizz", "says": "Eek! Chilly toes!" }]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Floaty had an idea.",
+          "cast": ["floaty", { "who": "puddle", "flip": true }],
+          "lines": [
+            { "who": "floaty", "says": "My balloon can help!" },
+            { "who": "puddle", "says": "How?" }
+          ]
+        },
+        {
+          "bg": "sky",
+          "caption": "Up, up, over the water!",
+          "cast": [{ "who": "floaty", "size": 0.8 }],
+          "lines": [{ "who": "floaty", "says": "Wheee!" }]
+        },
+        {
+          "bg": "beach",
+          "caption": "Floaty scooped up the duck.",
+          "cast": ["floaty"],
+          "lines": [{ "who": "floaty", "says": "Got it!" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Floaty floated back down.",
+          "cast": ["floaty", { "who": "puddle", "flip": true }, { "who": "fizz", "flip": true }],
+          "lines": [
+            { "who": "floaty", "says": "One duck, safe and sound!" },
+            { "who": "puddle", "says": "Thank you, Floaty!" }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "Then they all jumped in the waves.",
+            { "text": "It was the best beach day ever.", "at": "bottom" }
+          ],
+          "cast": ["fizz", { "who": "puddle", "size": 1.1 }, "floaty"],
+          "lines": [{ "who": "puddle", "shouts": "SPLASH!", "size": "max" }]
+        }
+      ]
+    }
+  ]
+}
