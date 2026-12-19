@@ -155,6 +155,7 @@ const creator = new Creator((look) => player.setLook(look), (look) => {
   if (!state.tutorial) {
     state.tutorial = 1;
     setTimeout(() => toast(`Welcome to your garden, <b>${esc(look.name)}</b>! The last owner left you strawberries and lavender. Tap them to pick ✨`, 'good', 6000), 400);
+    setTimeout(() => toast('🕹️ Walk with the joystick. Drag the screen to look around.', '', 6000), 6800);
   }
 });
 $('btnLook').addEventListener('click', () => { sfx.tap(); openCreator(); });
@@ -583,9 +584,8 @@ function handleTap(t) {
   const { c, r } = cellAt(hit.x, hit.z);
   if (inGarden(c, r) && !potAt(c, r)) {
     const hasStuff = Object.keys(state.bag).some((k) => k.startsWith('pot:') || k.startsWith('tile:'));
-    if (hasStuff || state.tiles[`${c},${r}`]) { sfx.tap(); cellPanel(c, r); return; }
+    if (hasStuff || state.tiles[`${c},${r}`]) { sfx.tap(); cellPanel(c, r); }
   }
-  walkTo(hit, null);
 }
 
 // ── Moving ─────────────────────────────────────────────────────────────────
@@ -768,6 +768,7 @@ function frame(now) {
   for (const tp of input.consumeTaps()) if (!modal.isOpen) handleTap(tp);
   const act = input.consumeAction();
 
+  if (document.body.dataset.mode !== mode) document.body.dataset.mode = mode;
   if (mode === 'play') {
     if (!modal.isOpen) movePlayer(dt);
     else player.update(dt, 0);

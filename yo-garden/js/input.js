@@ -1,8 +1,9 @@
 // Keyboard, mouse and touch boiled down: a move vector, look drags, zoom,
 // taps (a press that didn't drag) and where the pointer is.
 //
-//   WASD / arrows walk · drag to look · wheel or pinch to zoom · E to use
-//   Touch: left-thumb joystick, drag elsewhere to look, tap to pick.
+//   Walk with the joystick (bottom left: grab it with a finger or the mouse)
+//   or WASD / arrows. Drag anywhere else to turn the view. Wheel or pinch to
+//   zoom. E to use. A tap (a press that didn't drag) picks things.
 
 export class Input {
   constructor(canvas, hooks = {}) {
@@ -52,7 +53,7 @@ export class Input {
   }
 
   onDown(e) {
-    this.canvas.setPointerCapture?.(e.pointerId);
+    try { this.canvas.setPointerCapture(e.pointerId); } catch (err) { /* not a live pointer */ }
     const touch = e.pointerType === 'touch' || e.pointerType === 'pen';
     if (touch) {
       if (!document.body.classList.contains('touch')) document.body.classList.add('touch');
@@ -63,17 +64,39 @@ export class Input {
         this.drag = null;
         return;
       }
-      const leftZone = e.clientX < innerWidth * 0.4 && e.clientY > innerHeight * 0.45 && !(this.hooks.noStick && this.hooks.noStick());
-      if (leftZone && !this.stick) {
-        this.stick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY };
-        this.base.style.left = `${e.clientX}px`;
-        this.base.style.top = `${e.clientY}px`;
-        this.base.classList.add('active');
-        return;
-      }
     }
+    if (this.startStick(e, touch)) return;
     this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: 0, t: performance.now(), button: e.button };
     this.pointer = { x: e.clientX, y: e.clientY, inside: true };
+  }
+
+  // The joystick sits at its home spot, bottom left. Pressing on it (finger or
+  // mouse) grabs it there; a thumb anywhere in the bottom-left corner of a
+  // touch screen grabs it too, and the stick jumps under the thumb.
+  startStick(e, touch) {
+    if (this.stick || (this.hooks.noStick && this.hooks.noStick())) return false;
+    const r = this.base.getBoundingClientRect();
+    if (!r.width) return false;
+    const hx = r.left + r.width / 2, hy = r.top + r.height / 2;
+    const onBase = Math.hypot(e.clientX - hx, e.clientY - hy) < r.width * 0.75;
+    const corner = touch && e.clientX < innerWidth * 0.4 && e.clientY > innerHeight * 0.45;
+    if (!onBase && !corner) return false;
+    const ox = onBase ? hx : e.clientX, oy = onBase ? hy : e.clientY;
+    this.stick = { id: e.pointerId, ox, oy, x: e.clientX, y: e.clientY };
+    if (!onBase) {
+      this.base.style.left = `${ox}px`;
+      this.base.style.top = `${oy}px`;
+    }
+    this.base.classList.add('active');
+    this.showKnob();
+    return true;
+  }
+
+  showKnob() {
+    let dx = this.stick.x - this.stick.ox, dy = this.stick.y - this.stick.oy;
+    const d = Math.hypot(dx, dy), max = 50;
+    if (d > max) { dx *= max / d; dy *= max / d; }
+    this.knob.style.transform = `translate(${dx}px, ${dy}px)`;
   }
 
   onMove(e) {
@@ -87,10 +110,7 @@ export class Input {
     }
     if (this.stick && e.pointerId === this.stick.id) {
       this.stick.x = e.clientX; this.stick.y = e.clientY;
-      let dx = this.stick.x - this.stick.ox, dy = this.stick.y - this.stick.oy;
-      const d = Math.hypot(dx, dy), max = 50;
-      if (d > max) { dx *= max / d; dy *= max / d; }
-      this.knob.style.transform = `translate(${dx}px, ${dy}px)`;
+      this.showKnob();
       return;
     }
     if (this.drag && e.pointerId === this.drag.id) {
@@ -105,15 +125,21 @@ export class Input {
     this.touches.delete(e.pointerId);
     if (this.touches.size < 2) this.pinch = null;
     if (this.stick && e.pointerId === this.stick.id) {
-      this.stick = null;
-      this.knob.style.transform = '';
-      this.base.classList.remove('active');
+      this.dropStick();
       return;
     }
     if (this.drag && e.pointerId === this.drag.id) {
       if (!cancel && this.drag.moved < 10 && performance.now() - this.drag.t < 600) this.taps.push({ x: e.clientX, y: e.clientY, button: this.drag.button });
       this.drag = null;
     }
+  }
+
+  dropStick() {
+    this.stick = null;
+    this.knob.style.transform = '';
+    this.base.style.left = '';
+    this.base.style.top = '';
+    this.base.classList.remove('active');
   }
 
   // movement as { x: right, y: forward }, length 0..1
@@ -128,6 +154,7 @@ export class Input {
       const dx = this.stick.x - this.stick.ox, dy = this.stick.y - this.stick.oy;
       const d = Math.hypot(dx, dy);
       if (d > 6) { x = dx / Math.max(d, 50); y = -dy / Math.max(d, 50); }
+      if (this.hooks.noStick && this.hooks.noStick()) { this.dropStick(); x = 0; y = 0; }
     }
     const l = Math.hypot(x, y);
     if (l > 1) { x /= l; y /= l; }
