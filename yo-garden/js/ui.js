@@ -402,7 +402,7 @@ export function sellModal() {
 export function helpModal() {
   modal.open(`<h2>How to play</h2>
     <div class="uses" style="margin-top:10px">
-      <div class="use"><span>🚶</span><div><b>Walk</b>WASD or the arrow keys, or the joystick on a phone. Drag to look around; scroll or pinch to zoom.</div></div>
+      <div class="use"><span>🚶</span><div><b>Walk</b>Push the joystick in the bottom corner (with a finger or the mouse), or use WASD or the arrow keys. Drag anywhere else on the screen to look around; scroll or pinch to zoom.</div></div>
       <div class="use"><span>🛒</span><div><b>Shop at Yo Market</b>Follow the path. Take a trolley by the door, walk up to a shelf and press <kbd>E</kbd> to look at it. Tap things to put them in the trolley, then pay at the checkout.</div></div>
       <div class="use"><span>🪴</span><div><b>Set up your garden</b>Open your bag 🎒 and place pots and tiles on your squares. Tap a pot to fill it with potting mix and plant seeds.</div></div>
       <div class="use"><span>🌱</span><div><b>Give them room</b>Each plant needs room (shown as dots). Bigger pots hold more. Squash them in and they grow slower and lose stars.</div></div>

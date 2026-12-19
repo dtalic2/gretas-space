@@ -45,9 +45,11 @@ Play it at <https://dtalic2.github.io/gretas-space/yo-garden/>.
 
 ## Controls
 
-- Walk: <kbd>WASD</kbd> or arrow keys, or drag on the left of the screen on a
-  phone. Click the ground to walk there.
-- Look around: drag. Zoom: scroll or pinch.
+- Walk: the joystick in the bottom-left corner (push it with a finger or drag
+  it with the mouse; on a touch screen a thumb anywhere in that corner works),
+  or <kbd>WASD</kbd> / arrow keys.
+- Look around: drag anywhere else on the screen. Zoom: scroll or pinch.
+- Tap a pot, a plant, a shelf or a person to use it; you walk over by yourself.
 - Use what's in front of you: <kbd>E</kbd>, <kbd>Space</kbd> or the big button.
 - Bag <kbd>B</kbd>, garden book <kbd>P</kbd>, sound <kbd>M</kbd>,
   <kbd>Esc</kbd> to close things.
