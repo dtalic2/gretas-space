@@ -1452,12 +1452,12 @@ def farm_story():
 
 
 # ------------------------------------------------------------------ 3x3 Garden 3D
-# Story: up in the sky, one fruit costs a googol googol (a 1 and 200 zeros!) -
-# you have 10 coins - start small: tap to plant a carrot, water it, harvest -
-# thousands, millions, decillions, vigintillions as the farm and the realms
-# grow (Magic Tree, Dragon Cave, Candy Kingdom, Planet Orchard) - search for
-# anything: the Googol Fruit at the Cloud Castle, A GOOGOL! - the music stops,
-# the view tips up: fifteen sky realms - can YOU reach the top of the sky?
+# Story: up at the Cloud Castle, the Googol Fruit costs a googol (a 1 and
+# 100 zeros!) - you have 10 coins - start small: tap to plant a carrot,
+# water it, harvest - thousands, millions, decillions, vigintillions as the
+# farm and the realms grow (Magic Tree, Dragon Cave, Candy Kingdom, Planet
+# Orchard) - tap the Cloud Castle, buy the Googol Fruit - the music stops:
+# plant it... it sells for 3 googol! - can YOU grow a googol?
 
 G_UNITS = [(1e99, 'Dtg'), (1e96, 'Utg'), (1e93, 'Tg'), (1e90, 'Nv'), (1e87, 'Ov'), (1e84, 'Spv'), (1e81, 'Sv'),
            (1e78, 'Qiv'), (1e75, 'Qav'), (1e72, 'Tv'), (1e69, 'Dv'), (1e66, 'Uv'), (1e63, 'V'), (1e60, 'Nd'),
@@ -1655,137 +1655,24 @@ def _cloud_castle(loc):
     return root
 
 
-def _sky_island(loc, grass, rock, s=1.6):
-    root = L.empty(loc, scale=s, name='SkyIsland')
-    L.cyl(2.5, 0.45, (0, 0, -0.22), L.mat(grass, rough=0.8), parent=root, seg=16)
-    L.cone(2.25, 3.25, (0, 0, -0.45 - 1.62), L.mat(rock, rough=0.9), rot=(PI, 0, 0), parent=root, seg=12)
-    for i in range(3):
-        a = i * 2.1 + 0.4
-        L.sphere(0.4, (1.4 * math.cos(a), 1.4 * math.sin(a), -0.9 - 0.3 * i), L.mat(rock, rough=0.9), root, seg=6)
-    return root
-
-
-def _landmark(k, root):
-    """A small take on each sky realm's landmark, in order up the spiral."""
-    g = lambda c, s=2.0: L.glow(c, s)
-    m = lambda c: L.mat(c, rough=0.5)
-    if k == 0:      # Balloon Isle: a cottage carried up by balloons
-        L.box((1.3, 1.1, 1.0), (0, 0, 0.5), m('#fff0d8'), parent=root)
-        L.cone(1.1, 0.8, (0, 0, 1.4), m('#e8433a'), parent=root, seg=4)
-        for i, c in enumerate(['#ff4f6a', '#ffd93d', '#4fd8ff', '#b06cff', '#7ed957', '#ff9a2e']):
-            a = i * 2.4
-            p = (0.6 * math.cos(a) * (i % 3) / 2, 0.6 * math.sin(a) * (i % 3) / 2, 3.6 + 0.4 * (i % 3))
-            L.sphere(1, p, m(c), root, seg=12, scale=(0.42, 0.42, 0.5))
-            L.tube([(0, 0, 1.7), (p[0], p[1], p[2] - 0.5)], 0.015, m('#ffffff'), root)
-    elif k == 1:    # Kite Meadow
-        L.cone(1.8, 1.3, (0, 0, 0.65), m('#6fc24a'), parent=root, seg=12)
-        for c, a, h in (('#ff4f6a', 0.3, 3.2), ('#ffd93d', 2.4, 2.6), ('#4fd8ff', 4.4, 3.8)):
-            p = (2.3 * math.cos(a), 2.3 * math.sin(a), h)
-            L.box((0.7, 0.06, 0.9), p, m(c), bevel=0.02, rot=(0, 0.78, a), parent=root)
-            L.tube([(0, 0, 1.3), p], 0.015, m('#ffffff'), root)
-    elif k == 2:    # Butterfly Gardens
-        for x, c in ((-0.9, '#ff8fd0'), (0.4, '#ffd43b'), (1.2, '#b197fc')):
-            L.tube([(x, 0, 0), (x, 0, 2.2)], 0.07, m('#40c057'), root)
-            for a in range(5):
-                L.sphere(1, (x + 0.45 * math.cos(a * 1.26), 0.45 * math.sin(a * 1.26), 2.3), m(c), root, seg=10,
-                         scale=(0.35, 0.35, 0.1))
-        for i in range(3):
-            L.box((0.5, 0.04, 0.35), (-0.5 + i, -1.2, 3.0 + 0.3 * i), m('#4dabf7'), bevel=0.02, rot=(0, 0, 0.3), parent=root)
-    elif k == 3:    # Bubble Isle
-        L.sphere(2.6, (0, 0, 0.6), L.mat('#a5d8ff', rough=0.05, alpha=0.25, emit=0.2), root, seg=24)
-        L.cyl(0.05, 1.2, (0.5, -0.5, 0.6), m('#ff8fd0'), parent=root, seg=6)
-        L.torus(0.3, 0.05, (0.5, -0.5, 1.3), m('#ff8fd0'), (PI / 2, 0, 0), root)
-    elif k == 4:    # Rainbow Falls
-        for i, c in enumerate(RAINBOW):
-            _arc_tube((0, 0.2, 0), 2.3 - i * 0.17, 0, PI, 0.08, g(c, 1.6), root)
-            L.box((0.17, 0.08, 4.0), (-0.45 + i * 0.18, -2.45, -2.0), g(c, 1.4), bevel=0, parent=root)
-    elif k == 5:    # Sky Carnival: a carousel
-        L.cyl(1.6, 0.25, (0, 0, 0.12), m('#ffe066'), parent=root, seg=20)
-        L.cyl(0.35, 2.4, (0, 0, 1.4), m('#ff6b6b'), parent=root, seg=12)
-        L.cone(1.9, 1.0, (0, 0, 2.9), m('#e64980'), parent=root, seg=16)
-        for i in range(6):
-            a = i * PI / 3
-            L.cyl(0.04, 1.9, (1.2 * math.cos(a), 1.2 * math.sin(a), 1.2), m('#ffd43b'), parent=root, seg=6)
-            L.box((0.3, 0.6, 0.4), (1.2 * math.cos(a), 1.2 * math.sin(a), 0.9 + 0.3 * (i % 2)), m('#ffffff'),
-                  bevel=0.1, rot=(0, 0, a + PI / 2), parent=root)
-    elif k == 6:    # Sky Nest
-        L.torus(1.2, 0.45, (0, 0, 0.4), m('#8d5a2b'), parent=root)
-        for i in range(3):
-            L.sphere(1, (0.4 * math.cos(i * 2.1), 0.4 * math.sin(i * 2.1), 0.45), m('#fff4e0'), root, seg=12,
-                     scale=(0.3, 0.3, 0.4))
-        L.sphere(1, (2.0, -0.5, 3.0), m('#4dabf7'), root, seg=12, scale=(0.5, 0.35, 0.3))
-    elif k == 7:    # Snow Cloud: a snowman
-        for z, r in ((0.5, 0.6), (1.3, 0.42), (1.9, 0.3)):
-            L.sphere(r, (0, 0, z), m('#ffffff'), root, seg=14)
-        L.cone(0.07, 0.4, (0, -0.4, 1.9), m('#ff922b'), (PI / 2, 0, 0), root, seg=8)
-        for x in (-1.4, 1.5):
-            L.cone(0.6, 1.8, (x, 0.6, 0.9), m('#2f9e44'), parent=root, seg=8)
-            L.cone(0.35, 0.6, (x, 0.6, 1.6), m('#ffffff'), parent=root, seg=8)
-    elif k == 8:    # Thunder Peak
-        L.cone(0.9, 1.6, (-0.8, 0.2, 0.8), m('#868e96'), parent=root, seg=6)
-        L.cyl(0.05, 2.6, (0.6, 0, 1.3), m('#adb5bd'), parent=root, seg=6)
-        for i in range(5):
-            L.sphere(1, (-1.0 + 0.5 * i, 0.3, 4.2 + 0.2 * (i % 2)), L.mat('#495057', rough=0.9), root, seg=10,
-                     scale=(0.7, 0.6, 0.45))
-        L.tube([(0.2, 0.3, 3.9), (0.7, 0.3, 3.4), (0.3, 0.3, 3.2), (0.6, 0.0, 2.6)], 0.07, g('#ffe066', 3), root)
-    elif k == 9:    # Sunset Isle
-        _semi(1.8, g('#ff922b', 1.6), root, (0.4, 0.6, 0.0))
-        L.tube([(-0.9, -0.2, 0), (-1.0, -0.2, 1.5), (-0.7, -0.2, 2.7)], 0.13, m('#8a5a3b'), root)
-        for a in range(5):
-            L.box((1.1, 0.3, 0.06), (-0.7 + 0.55 * math.cos(a * 1.26), -0.2 + 0.55 * math.sin(a * 1.26), 2.75),
-                  m('#2f9e44'), bevel=0.02, rot=(0, -0.3, a * 1.26), parent=root)
-    elif k == 10:   # Moon Garden: a crescent with a swing
-        _arc_tube((0, 0, 2.4), 1.3, -PI / 2 - 0.9, PI / 2 + 0.2, 0.3, g('#fff3a0', 1.6), root, axis='xz')
-        for x in (-0.35, 0.35):
-            L.tube([(x, 0, 1.1), (x, 0, 0.4)], 0.015, m('#ffffff'), root)
-        L.box((0.9, 0.3, 0.08), (0, 0, 0.4), m('#8a5a3b'), bevel=0.02, parent=root)
-        for i in range(4):
-            L.sphere(0.1, (-1.5 + i, -1.2, 0.2), g('#ffd43b', 2.5), root, seg=8)
-    elif k == 11:   # Star Isle
-        L.cyl(0.6, 0.5, (0, 0, 0.25), m('#e8e0ff'), parent=root, seg=8)
-        st = L.star_mesh(loc=(0, 0, 2.6), m=g('#ffd13a', 2.0), parent=root, scale=1.3)
-        L.spin(st, 0.04, axis=2)
-    elif k == 12:   # Comet Harbour: an observatory and a comet
-        L.cyl(0.9, 1.0, (0, 0, 0.5), m('#e9ecef'), parent=root, seg=16)
-        L.sphere(0.9, (0, 0, 1.0), m('#adb5bd'), root, seg=16, scale=(0.9, 0.9, 0.75))
-        L.cyl(0.14, 1.2, (0.5, -0.4, 1.6), m('#495057'), (0.7, 0.4, 0), root, seg=8)
-        L.sphere(0.25, (1.8, -0.8, 3.2), g('#99e9f2', 3), root, seg=10)
-        L.cone(0.22, 1.6, (2.6, -0.3, 3.6), g('#d0ebff', 1.5), (0, -1.2, 0.5), root, seg=8)
-    elif k == 13:   # Aurora Peaks
-        for x, h in ((-0.9, 2.0), (0.4, 2.6), (1.3, 1.6)):
-            L.cone(0.9, h, (x, 0.3, h / 2), m('#dee2e6'), parent=root, seg=6)
-            L.cone(0.4, h * 0.35, (x, 0.3, h * 0.83), m('#ffffff'), parent=root, seg=6)
-        for i, c in enumerate(('#69db7c', '#63e6be', '#9775fa')):
-            L.tube([(-2.0 + 0.8 * j, 0.8 + 0.2 * i, 3.4 + 0.5 * math.sin(j * 1.3 + i) + 0.35 * i) for j in range(6)],
-                   0.08, g(c, 2.0), root)
-    else:           # Top of the Sky: a white and gold temple, its gem in a halo
-        gold = L.mat('#ffd166', rough=0.3, metal=0.4, emit=0.25)
-        L.cyl(2.0, 0.3, (0, 0, 0.15), m('#ffffff'), parent=root, seg=20)
-        L.cyl(1.7, 0.3, (0, 0, 0.45), m('#f4f0ff'), parent=root, seg=20)
-        for i in range(8):
-            a = 2 * PI * i / 8
-            L.cyl(0.14, 1.8, (1.3 * math.cos(a), 1.3 * math.sin(a), 1.5), m('#ffffff'), parent=root, seg=8)
-        L.cyl(1.6, 0.25, (0, 0, 2.5), gold, parent=root, seg=20)
-        L.sphere(1.25, (0, 0, 2.6), gold, root, seg=20, scale=(1.25, 1.25, 1.0))
-        L.cone(0.25, 1.6, (0, 0, 4.4), gold, parent=root, seg=8)
-        gem = L.empty((0, 0, 6.0), root)
-        L.sphere(1, (0, 0, 0), g('#ff9ef0', 2.5), gem, seg=4, scale=(0.4, 0.4, 0.56))
-        L.spin(gem, 0.05, axis=2)
-        L.torus(0.85, 0.06, (0, 0, 6.0), g('#fff3a0', 2.5), (1.3, 0, 0), root)
-
-
-SKY_LOOK = [('#8fd14f', '#b08a68'), ('#7ed957', '#9a7a58'), ('#7ed957', '#a08060'), ('#9fe7c9', '#8aa0b8'),
-            ('#7ed957', '#9a8a78'), ('#ffe3ec', '#b08a98'), ('#a9d86e', '#8a6a48'), ('#ffffff', '#c8d4e0'),
-            ('#868e96', '#5c636a'), ('#ffd8a8', '#b07a58'), ('#3b5bdb', '#4c4f78'), ('#fff3c8', '#b8a8d8'),
-            ('#cfd8ff', '#7a82a8'), ('#e7f5ff', '#8ea8c8'), ('#fff6e0', '#d8c8a8')]
+def _googol_fruit(loc, name='GoogolFruit'):
+    """The Googol Fruit as the game draws it: a crowned fruit on its own
+    little cloud, under a rainbow."""
+    gf = L.empty(loc, name=name)
+    _cloud_puff(gf, (0, 0, 0), 0.9, n=6, seed=8)
+    L.sphere(0.75, (0, 0, 1.1), L.mat('#ffd43b', rough=0.2, emit=0.35), gf, seg=24)
+    _crown(gf, (0, 0, 1.78), 0.9)
+    for i, c in enumerate(RAINBOW):
+        _arc_tube((0, 0.4, 0.2), 1.9 - i * 0.12, 0, PI, 0.05, L.glow(c, 1.4), gf)
+    return gf
 
 
 @ad('3x3-garden-3d', title='3x3 Garden 3D', url='3x3-garden-3d/', icon='3x3-garden-3d', tint='#e67700',
     tint2='#ffd43b', seconds=30, scene_end=END, end_card=H.end_card, captions=[],
-    end_hook='Can you grow a googol googol?',
+    end_hook='Can you grow a googol?',
     end_voice="Play Three by three Garden now. It's free!",
     music=dict(bpm=108, root=67, seed=8, lead='bell'),
-    poster=21.0)
+    poster=21.3)
 def garden_story():
     L.sky('#4dabf7', '#e7f5ff')
     L.sun((0.7, 0.2, 0.5), energy=3.8)
@@ -1917,44 +1804,53 @@ def garden_story():
     _cloud_castle(CC)
     for i, c in enumerate(RAINBOW):
         _arc_tube((CC[0] - 2.0, CC[1] + 0.5, 0), 11.0 - i * 0.32, 0.02, PI / 2, 0.17, L.glow(c, 1.3))
-    gf = L.empty((CC[0] - 5.0, CC[1] - 1.5, CC[2] + 1.5), name='GoogolFruit')
-    _cloud_puff(gf, (0, 0, 0), 0.9, n=6, seed=8)
-    L.sphere(0.75, (0, 0, 1.1), L.mat('#ffd43b', rough=0.2, emit=0.35), gf, seg=24)
-    _crown(gf, (0, 0, 1.78), 0.9)
-    for i, c in enumerate(RAINBOW):
-        _arc_tube((0, 0.4, 0.2), 1.9 - i * 0.12, 0, PI, 0.05, L.glow(c, 1.4), gf)
-    L.key(gf, 0.0, scale=0.0001)
+    GF = V3((CC[0] - 5.0, CC[1] - 1.5, CC[2] + 1.5))
+    gf = _googol_fruit(tuple(GF))
+    L.key(gf, 0.0, scale=1.0)
+    L.key(gf, 2.55, scale=1.0)
+    L.key(gf, 2.6, scale=0.0001)
     L.key(gf, 16.15, scale=0.0001)
     L.key(gf, 16.4, scale=1.25)
     L.key(gf, 16.55, scale=1.0)
-
-    # ---- the fifteen sky realms, spiralling up round the garden
-    xs = [-20, 0, 20, -10, 10, -20, 0, 20, -10, 10, -20, 20, -10, 10, 0]
-    isles = []
-    for k_ in range(15):
-        p = (xs[k_], 35.0 + 3.0 * (-1) ** k_, 38.0 + 3.4 * k_)
-        isl = _sky_island(p, *SKY_LOOK[k_], s=1.6)
-        isl.rotation_euler = (0, 0, math.atan2(-30 - p[1], 0 - p[0]) + PI / 2)
-        _landmark(k_, isl)
-        isles.append(p)
-    TOP = V3(isles[-1])
-    # the Googol Googol Fruit, on a little cloud beside the temple
-    ggf = L.empty(tuple(TOP + V3((-2.2, -4.6, 1.8))), name='GoogolGoogolFruit')
-    _cloud_puff(ggf, (0, 0, 0), 1.0, n=6, seed=2)
-    L.sphere(0.85, (0, 0, 1.2), L.mat('#ffc93c', rough=0.15, emit=0.4), ggf, seg=24)
-    _crown(ggf, (0, 0, 2.0), 1.0)
-    L.torus(1.3, 0.06, (0, 0, 1.2), L.glow('#ffe066', 1.6), (1.2, 0.2, 0), ggf)
-    sp = L.empty((0, 0, 1.2), ggf)
-    for i in range(6):
-        a = 2 * PI * i / 6
-        L.star_mesh(loc=(1.6 * math.cos(a), 1.6 * math.sin(a), 0.3 * math.sin(2 * a)), m=L.glow('#fff3bf', 3),
-                    parent=sp, scale=0.18)
-    L.spin(sp, 0.04, axis=2)
+    # ...and planted in the middle of the bed: it grows, sells, and is planted again
+    GS = 0.8
+    gb = _googol_fruit((0, 0, 0.47), 'GoogolFruitBed')
+    L.key(gb, 0.0, scale=0.0001)
+    L.key(gb, 18.85, scale=0.0001)
+    L.key(gb, 19.0, scale=0.2 * GS)
+    L.key(gb, 19.1, scale=0.16 * GS)
+    L.key(gb, 19.5, scale=0.4 * GS)
+    L.key(gb, 20.15, scale=1.1 * GS)
+    L.key(gb, 20.3, scale=1.0 * GS)
+    L.key(gb, 23.6, loc=(0, 0, 0.47), scale=1.0 * GS)
+    L.key(gb, 23.75, loc=(0, 0, 1.2), scale=0.9 * GS)
+    L.key(gb, 23.9, loc=(0, 0, 1.6), scale=0.0001)
+    label3d('50%', (0, 0.2, 2.2), 19.3, 19.9, plate='#a5d8ff', size=0.32)
+    label3d('100%', (0, 0.2, 2.75), 19.95, 20.35, plate='#b2f2bb', size=0.32)
+    M._burst(18.9, (0, -0.4, 0.8), n=8, r=1.0, size=0.18, colors=('#b2f2bb', '#ffd43b'))
+    M._burst(20.15, (0, -0.4, 1.4), n=10, r=1.5, size=0.24, colors=('#fff3bf', '#ffd43b', '#ff8fd0'))
+    for t0c in (20.4, 23.62):
+        for i in range(8):
+            cn = L.coin((0, 0, 1.2), 0.28)
+            a = i * 2 * PI / 8
+            L.bake(cn, lambda t, a=a, t0=t0c: {'loc': (2.1 * H.span(t, t0, t0 + 0.6) * math.cos(a), -0.2,
+                                                       1.2 + 2.0 * H.span(t, t0, t0 + 0.6) + 0.9 * math.sin(a))},
+                   t0c, t0c + 0.7, step=2)
+            L.key(cn, 0.0, scale=0.0001)
+            L.pop(cn, t0c, 0.1, 1.0, out=t0c + 0.6, out_dur=0.15)
+            L.spin(cn, 0.3, axis=2, base=i)
+    sprout = L.empty((0, 0, 0.47), name='GoogolSprout')
+    L.cyl(0.04, 0.4, (0, 0, 0.2), L.mat('#40c057'), parent=sprout, seg=6)
+    for sx in (-1, 1):
+        L.sphere(1, (0.13 * sx, 0, 0.38), L.mat('#69db7c', rough=0.6), sprout, seg=10,
+                 scale=(0.16, 0.08, 0.05))
+    L.key(sprout, 0.0, scale=0.0001)
+    L.pop(sprout, 24.4, 0.25, 1.4)
 
     # ---- camera
-    def shot_top(t):
+    def shot_hook(t):
         k = H.span(t, 0.0, 2.6)
-        f = TOP + V3((-2.2, -4.6, 3.0))
+        f = GF + V3((0, 0, 1.1))
         return (tuple(f + V3((2.6 - 1.0 * k, -7.5 + 1.2 * k, 0.6 + 0.3 * k))), tuple(f + V3((1.3, 0, 1.4))))
 
     def shot_farm(t):
@@ -1990,32 +1886,27 @@ def garden_story():
 
     def shot_castle(t):
         k = H.span(t, 14.45, 16.3)
-        return ((1.0, 8.0 + 2.0 * k, 9.0), (CC[0] - 1.5, CC[1], CC[2] + 7.0))
+        return ((1.0 + 1.0 * k, 10.0 + 2.0 * k, 10.0), (CC[0] - 0.5, CC[1], CC[2] + 3.0))
 
     def shot_fruit(t):
         k = H.span(t, 16.3, 18.45)
         f = V3((CC[0] - 5.0, CC[1] - 1.5, CC[2] + 2.6))
         return (tuple(f + V3((2.6 - 0.8 * k, -6.5 + 0.8 * k, 0.6))), tuple(f + V3((0.3, 0, 0.0))))
 
-    def shot_up(t):
-        k = H.span(t, 18.6, 20.6)
-        return ((0.0, -60.0, 10.0), tuple(H.lerp(V3((CC[0], CC[1], CC[2])), V3((0.0, 35.0, 62.0)), k)))
+    def shot_grow(t):
+        k = H.span(t, 18.45, END)
+        return ((2.0 - 0.3 * k, -6.2 + 0.5 * k, 5.4 - 0.2 * k), (0.05, 0.3, 2.05))
 
-    def shot_rise(t):
-        k = H.span(t, 22.0, END)
-        return (tuple(H.lerp(V3((0.0, -60.0, 10.0)), TOP + V3((5.0, -18.0, 3.5)), k)),
-                tuple(H.lerp(V3((0.0, 35.0, 62.0)), TOP + V3((-0.8, 0, 3.0)), k)))
-
-    H.shots((0.0, shot_top), (2.6, shot_farm), (4.9, shot_plot), (8.8, shot_bed), (10.15, shot_tree),
+    H.shots((0.0, shot_hook), (2.6, shot_farm), (4.9, shot_plot), (8.8, shot_bed), (10.15, shot_tree),
             (11.45, shot_cave), (12.75, shot_candy), (13.6, shot_planet), (14.45, shot_castle), (16.3, shot_fruit),
-            (18.45, shot_up), (22.0, shot_rise))
+            (18.45, shot_grow))
 
-    # ---- the hook: a googol googol... you have 10
-    H.slam('THIS FRUIT COSTS\n1 GOOGOL GOOGOL!', 0.35, 1.6, y=1.4, size=1.6, sound='boom',
-           spoken='This fruit costs a googol googol!')
+    # ---- the hook: a googol... you have 10
+    H.slam('THIS FRUIT COSTS\n1 GOOGOL!', 0.35, 1.6, y=1.4, size=1.7, sound='boom',
+           spoken='This fruit costs a googol!')
     strip = hud(0, -1.7, 0.5, 'Zeros')
     hud_plate(strip, 17.5, 1.9, '#2b2140', ink=False)
-    zeros = '100 ' + ' '.join(['000'] * 66)
+    zeros = '10 ' + ' '.join(['000'] * 33)   # a 1 and 100 zeros
     roll = L.empty((0, 0, 0.1), strip, name='Roll')
     zt = L.text(zeros, 1.25, (0, 0, 0.1), L.toon('#ffd43b', 0.6), 'chewy', extrude=0.1, rot=(0, 0, 0), parent=roll,
                 align='LEFT')
@@ -2026,7 +1917,7 @@ def garden_story():
     L.set_interp(roll, 'LINEAR', 'location')
     L.pop(strip, 1.5, 0.15, 1.0, out=2.5, out_dur=0.1)
     tag = hud(0, -3.3, 0.55, 'ZeroTag')
-    hud_txt(tag, "That's 200 zeros!", 0.9, (0, 0, 0.1), color='#ffffff')
+    hud_txt(tag, "That's 100 zeros!", 0.9, (0, 0, 0.1), color='#ffffff')
     L.hud_obj(tag)
     L.pop(tag, 1.65, 0.2, 1.0, out=2.45, out_dur=0.12)
     H.sfx(1.55, 'riser', dur=1.0)
@@ -2076,67 +1967,89 @@ def garden_story():
     for i in range(30):
         H.sfx(8.9 + 0.18 * i, 'coin', vol=0.06)
 
-    # ---- search for anything: the Googol Fruit
-    sb = hud(0, 2.3, 0.8, 'Search')
-    hud_plate(sb, 10.4, 1.15, '#ffffff')
-    mg = L.empty((-4.6, 0.02, 0.1), sb)
-    L.torus(0.22, 0.06, (0, 0.06, 0), L.toon('#495057', 1.0), parent=mg)
-    L.box((0.1, 0.3, 0.06), (0.2, -0.2, 0), L.toon('#495057', 1.0), bevel=0, rot=(0, 0, 0.7), parent=mg)
-    ph = L.text('Search for anything to buy...', 0.5, (-4.1, 0, 0.12), L.toon('#adb5bd', 1.0), 'chewy', extrude=0.05,
-                rot=(0, 0, 0), parent=sb, align='LEFT')
-    cut(ph, 0.0, 14.85)
-    word = 'googol fruit'
-    for n_ in range(1, len(word) + 1):
-        tt = 14.85 + 0.07 * n_
-        o = L.text(word[:n_], 0.62, (-4.1, 0, 0.12), L.toon('#2b2140', 1.0), 'chewy', extrude=0.05, rot=(0, 0, 0),
-                   parent=sb, align='LEFT')
-        cut(o, tt, 14.85 + 0.07 * (n_ + 1) if n_ < len(word) else None)
-        if n_ % 2:
-            H.sfx(tt, 'tap', vol=0.2)
-    row = L.empty((0, -1.45, 0.0), sb, name='Result')
-    hud_plate(row, 10.4, 1.4, '#fff9db')
-    L.text('Googol Fruit', 0.62, (-4.6, 0.22, 0.12), L.toon('#2b2140', 1.0), 'chewy', extrude=0.05, rot=(0, 0, 0),
-           parent=row, align='LEFT')
-    L.text('Cloud Castle  ·  1 googol', 0.4, (-4.6, -0.35, 0.12), L.toon('#868e96', 1.0), 'chewy', extrude=0.05,
-           rot=(0, 0, 0), parent=row, align='LEFT')
-    buy = L.empty((3.8, 0, 0.1), row, name='Buy')
-    hud_plate(buy, 2.0, 0.95, '#40c057')
-    hud_txt(buy, 'BUY', 0.6, (0, 0, 0.12))
-    cut(row, 15.75, None)
-    L.key(buy, 16.05, scale=1.0)
-    L.key(buy, 16.1, scale=0.85)
-    L.key(buy, 16.25, scale=1.0)
-    L.hud_obj(sb)
-    L.pop(sb, 14.5, 0.28, 1.0, out=16.3, out_dur=0.15)
-    L.Ctx.pops.append(14.5)
+    # ---- tap the Cloud Castle: its shop, and the Googol Fruit for 1 googol
     h2 = H.hand(scale=0.72)
-    L.pop(h2, 15.4, 0.2, 0.72, out=16.3, out_dur=0.1)
-    L.key(h2, 15.4, loc=(6.0, -1.5, 1.2))
-    L.key(h2, 15.9, loc=(3.9, 0.95, 1.2))
-    H.tap(h2, 16.05, 3.9, 0.85)
-    L.caption('Search for anything!', 14.55, 16.3, spoken='Search for anything!')
-    H.sfx(16.1, 'levelup')
+    L.pop(h2, 14.5, 0.2, 0.72, out=16.0, out_dur=0.1)
+    CX, CY = 0.3, -0.4
+    L.key(h2, 14.5, loc=(CX + 2.6, CY - 1.4, 1.2))
+    L.key(h2, 14.65, loc=(CX + 0.3, CY + 0.2, 1.2))
+    L.key(h2, 14.85, loc=(CX, CY, 1.2))
+    H.tap(h2, 14.85, CX, CY)
+    shop = hud(0, 0.1, 0.8, 'Shop')
+    ink = L.toon('#2b2140', 1.0)
+    L.pill(11.6, 5.6, (0, 0, 0), L.toon('#fff9db', 0.8), shop, 0.1, r=0.6)
+    L.pill(11.82, 5.82, (0.08, -0.12, -0.08), L.toon(L.INK, 1.0), shop, 0.08, r=0.7)
+    hud_txt(shop, 'Cloud Castle', 0.75, (0, 2.05, 0.12), color='#74c0fc')
+    cards = (('Ruby Cherry', '100Utg', '#ff3a5c'), ('Sky King Melon', '1Dtg', '#9ad0ff'),
+             ('Googol Fruit', '1 googol', '#ffd43b'))
+    for n_, (nm, price, col) in enumerate(cards):
+        cd = L.empty((-3.8 + 3.8 * n_, -0.55, 0.05), shop, name='Card')
+        L.pill(3.4, 3.75, (0, 0, 0), L.toon('#fff3bf' if n_ == 2 else '#ffffff', 0.8), cd, 0.1, r=0.4)
+        L.pill(3.56, 3.91, (0.05, -0.08, -0.05), L.toon('#ffd43b' if n_ == 2 else '#ced4da', 1.0), cd, 0.08, r=0.48)
+        L.cyl(0.62, 0.08, (0, 0.62, 0.14), L.toon(col, 0.8), rot=(0, 0, 0), parent=cd, seg=32)
+        L.cyl(0.7, 0.06, (0.05, 0.56, 0.1), ink, rot=(0, 0, 0), parent=cd, seg=32)
+        if n_ == 2:   # every fruit up there wears a little gold crown
+            gold = L.toon('#fcc419', 0.8)
+            pts = [(-0.42, 0), (0.42, 0), (0.42, 0.42), (0.21, 0.2), (0, 0.5), (-0.21, 0.2), (-0.42, 0.42)]
+            for m, dz, k in ((gold, 0.2, 1.0), (ink, 0.17, 1.18)):
+                L.mesh_from([(x * k, y * k - 0.04 * (k - 1), dz) for x, y in pts], [tuple(range(7))],
+                            (0, 1.1, 0), m, parent=cd, name='Crown')
+        L.text(nm, 0.42, (0, -0.45, 0.12), ink, 'chewy', extrude=0.05, rot=(0, 0, 0), parent=cd, max_w=3.0)
+        L.cyl(0.17, 0.06, (-1.05, -1.25, 0.14), L.toon('#fcc419', 0.8), rot=(0, 0, 0), parent=cd, seg=20)
+        L.text(price, 0.5, (-0.78, -1.25, 0.12), L.toon('#e67700', 1.0), 'chewy', extrude=0.05, rot=(0, 0, 0),
+               parent=cd, align='LEFT', max_w=2.2)
+        if n_ == 2:
+            L.key(cd, 15.75, scale=1.0)
+            L.key(cd, 15.82, scale=0.88)
+            L.key(cd, 15.98, scale=1.08)
+            L.key(cd, 16.1, scale=1.0)
+    L.hud_obj(shop)
+    L.pop(shop, 14.95, 0.28, 1.0, out=16.3, out_dur=0.15)
+    L.Ctx.pops.append(14.95)
+    GX, GY = 4.25, 0.45
+    L.key(h2, 15.1, loc=(CX + 0.4, CY - 0.3, 1.2))
+    L.key(h2, 15.3, loc=(CX + 0.9, CY - 0.5, 1.2))
+    L.key(h2, 15.55, loc=(GX + 0.3, GY + 0.25, 1.2))
+    L.key(h2, 15.75, loc=(GX, GY, 1.2))
+    H.tap(h2, 15.75, GX, GY)
+    L.key(h2, 16.05, loc=(GX + 3.0, GY - 2.6, 1.2))
+    L.caption('Tap the Cloud Castle to shop!', 14.5, 15.8, spoken='Tap the Cloud Castle to shop!', y=-3.35)
+    toast = hud(0, -3.4, 0.9, 'Toast')
+    hud_plate(toast, 8.4, 0.95, '#fff6df')
+    L.text('Googol Fruit acquired!', 0.55, (0, 0, 0.12), ink, 'chewy', extrude=0.05, rot=(0, 0, 0), parent=toast)
+    L.hud_obj(toast)
+    L.pop(toast, 15.85, 0.18, 1.0, out=16.3, out_dur=0.1)
+    H.sfx(15.8, 'coin')
+    H.sfx(15.85, 'levelup')
     H.flash(16.3, '#fff6a8')
-    H.slam('A GOOGOL!', 16.4, 17.7, y=-1.9, size=2.6, sound='boom', spoken='A googol!')
+    H.slam('YOU GOT IT!', 16.4, 17.7, y=-1.9, size=2.4, sound='boom', spoken='You got it!', max_w=12.5)
     sub = hud(0, 3.4, 0.55, 'GoogolSub')
-    hud_txt(sub, 'That\'s a 1 and 100 zeros!', 0.85, (0, 0, 0.1), color='#fff6a8', max_w=13)
+    hud_txt(sub, 'Nothing in the game costs more!', 0.85, (0, 0, 0.1), color='#fff6a8', max_w=13)
     L.hud_obj(sub)
     L.pop(sub, 16.9, 0.25, 1.0, out=18.3, out_dur=0.15)
     H.sfx(16.45, 'sparkle')
 
-    # ---- the cliffhanger: the view tips up to the sky realms
+    # ---- the cliffhanger: plant it... and it sells for 3 googol
     H.hush(18.45, 22.0, drop=True)
-    L.caption("Wait... what's up there?", 18.7, 20.3, spoken="Wait. What's up there?")
-    H.sfx(19.0, 'whoosh', dur=1.2)
-    H.sfx(20.6, 'riser', dur=1.4)
-    H.slam('15 SKY REALMS?!', 20.45, 21.95, y=2.9, size=2.0, sound='scratch', hit=False, spoken='Fifteen sky realms?!')
+    L.caption('Wait... what if you plant it?', 18.6, 20.1, spoken='Wait. What if you plant it?', y=3.25)
+    H.sfx(18.9, 'pop')
+    H.sfx(19.2, 'riser', dur=1.0)
+    H.sfx(20.15, 'sparkle')
+    H.slam('IT SELLS FOR\n3 GOOGOL?!', 20.35, 21.95, y=1.95, size=1.45, sound='scratch', hit=False,
+           spoken='It sells for three googol?!')
+    for i in range(10):
+        H.sfx(20.42 + 0.07 * i, 'coin', vol=0.12)
 
-    # ---- the challenge
-    H.slam('CAN YOU REACH\nTHE TOP OF THE SKY?', 22.05, END - 0.15, y=-2.2, size=1.5, sound=None,
-           spoken='Can YOU reach the top of the sky?')
+    # ---- the challenge: harvest it, and plant again
+    H.slam('CAN YOU GROW\nA GOOGOL?', 22.05, END - 0.15, y=1.95, size=1.45, sound=None,
+           spoken='Can YOU grow a googol?')
     h3 = H.hand(scale=0.75)
     L.pop(h3, 22.9, 0.25, 0.75, out=END - 0.2, out_dur=0.15)
-    for tt, x, y in ((22.9, 4.6, 2.6), (23.4, 3.0, 2.2), (24.6, 3.0, 2.2)):
+    FX, FY = -0.2, -1.45
+    for tt, x, y in ((22.9, 2.8, -1.6), (23.35, FX + 0.3, FY + 0.25), (23.6, FX, FY), (23.95, FX + 0.4, FY + 0.1),
+                     (24.2, FX + 0.3, FY - 1.1), (24.4, FX, FY - 1.3), (24.8, FX + 0.6, FY - 1.0)):
         L.key(h3, tt, loc=(x, y, 1.2))
-    H.tap(h3, 23.55, 3.0, 2.2)
-    H.tap(h3, 24.35, 3.0, 2.2)
+    H.tap(h3, 23.6, FX, FY)
+    H.tap(h3, 24.4, FX, FY - 1.3)
+    H.sfx(23.65, 'coin')
+    H.sfx(23.7, 'sparkle')
