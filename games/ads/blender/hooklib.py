@@ -530,6 +530,11 @@ def end_card(spec, t0):
     cam.data.clip_start = 0.05
     L.link(cam)
     d = 16 * L.LENS / 36.0
+    # Flat (orthographic), sized so the words are as big as through the lens.
+    # Through a lens, a long title's far end sits well off to one side, and
+    # its dark outline (just behind the letters) slid out from under them.
+    cam.data.type = 'ORTHO'
+    cam.data.ortho_scale = 36.0 / L.LENS * (d - 0.4)
     cam.location = L.END_AT + Vector((0, -d, 0))
     cam.rotation_euler = (math.pi / 2, 0, 0)
     mk = bpy.context.scene.timeline_markers.new('end', frame=L.F(t0))
