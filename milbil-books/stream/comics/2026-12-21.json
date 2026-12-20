@@ -1,0 +1,281 @@
+{
+  "title": "Chomp's Treasure Hunt",
+  "color": "#e5484d",
+  "titleFont": "marker",
+  "cover": {
+    "cast": [
+      "zig",
+      "chomp"
+    ],
+    "line": {
+      "who": "chomp",
+      "says": "Is the treasure yummy?"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "One Monday morning, Zig had a game for Chomp.",
+          "cast": [
+            "zig",
+            {
+              "who": "chomp",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "zig",
+              "says": "Let's play Treasure Hunt!"
+            },
+            {
+              "who": "chomp",
+              "says": "Is the treasure yummy?"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Zig gave Chomp the first clue.",
+          "cast": [
+            "zig",
+            {
+              "who": "chomp",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "zig",
+              "says": "Look under the big green bush."
+            },
+            {
+              "who": "chomp",
+              "thinks": "I hope it's a cake bush."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Chomp looked under the bush.",
+          "cast": [
+            "chomp"
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "A clue!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "It said: Look where it's snug and warm.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "thinks": "The oven! Muffins!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Chomp ran to the kitchen.",
+          "cast": [
+            "chef"
+          ],
+          "lines": [
+            {
+              "who": "chef",
+              "says": "No clues here, Chomp!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Chef Bil gave him a muffin anyway.",
+          "cast": [
+            "chomp"
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Yum! Thank you!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Snug and warm... Cosy's scarf!",
+          "cast": [
+            "chomp",
+            {
+              "who": "cosy",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Cosy, have you got a clue?"
+            },
+            {
+              "who": "cosy",
+              "says": "Yes! It's in my scarf!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "It said: Look where Puddle splashes.",
+          "cast": [
+            "chomp",
+            {
+              "who": "cosy",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "The pond!"
+            },
+            {
+              "who": "cosy",
+              "says": "Run, Chomp, run!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "At the pond, Puddle was waiting with a big box.",
+          "cast": [
+            "chomp",
+            {
+              "who": "puddle",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Is that the treasure?"
+            },
+            {
+              "who": "puddle",
+              "says": "Yes! It's for you!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Chomp opened the box.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "thinks": "What's inside?"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Sandwiches, apples and cake!",
+          "cast": [
+            "chomp"
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "A picnic!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Then everybody jumped out of the bushes.",
+          "cast": [
+            "zig",
+            "cosy",
+            "chef"
+          ],
+          "lines": [
+            {
+              "who": "zig",
+              "shouts": "SURPRISE!",
+              "size": "max"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "It was a treasure picnic for everybody.",
+            {
+              "text": "And Chomp shared every crumb.",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            },
+            {
+              "who": "zig",
+              "flip": true
+            },
+            {
+              "who": "puddle",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "The best treasure ever!"
+            },
+            {
+              "who": "zig",
+              "says": "Let's share it!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
