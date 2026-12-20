@@ -2723,6 +2723,7 @@ def meadowvale_story():
     H.sfx(22.05, 'sparkle')
     H.slam('CAN YOU BUILD\nTHE MANOR?', 22.1, END - 0.15, y=-2.05, size=1.6, sound=None, spoken='Can you build the Manor?')
     mx, my = hud_of(MN + V((-1.0, -1.0, 3.6)), *shotJ(23.3))
+    my += 1.0   # tap higher up the blueprint, so the hand's cuff stays off the words
     h2 = H.hand(scale=0.7)
     L.pop(h2, 22.6, 0.25, 0.7, out=END - 0.2, out_dur=0.15)
     L.key(h2, 22.6, loc=(mx + 2.0, my - 1.2, 1.2))
