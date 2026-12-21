@@ -150,6 +150,11 @@ Object.assign(sfx, {
     tone({ type: 'sine', f: 300, f2: 900, dur: 0.2, vol: 0.2 });
   },
   whoosh() { noise({ dur: 0.7, vol: 0.16, freq: 600, f2: 2400, q: 0.8 }); },
+  // Diving through the World Portal: a rush of water and a rising chime.
+  portal() {
+    noise({ dur: 1.4, vol: 0.22, freq: 300, f2: 1800, q: 0.7 });
+    [60, 64, 67, 72, 76, 79].forEach((m, i) => tone({ type: 'sine', f: NOTE(m), dur: 0.6, vol: 0.09, at: 0.1 + i * 0.09 }));
+  },
 });
 
 // Hatch fanfare for any of the seven rarities (0 Common .. 6 Secret).
@@ -177,6 +182,16 @@ const SCALES = [
   [0, 3, 5, 7, 10],
   [0, 1, 5, 7, 8],          // spooky
   [0, 4, 6, 7, 11],         // starry lydian
+  // The Sunken Deep: watery and dreamy, then darker, then grand at the end.
+  [0, 2, 4, 7, 9],
+  [0, 2, 5, 7, 9],
+  [0, 4, 7, 9, 11],         // major 7th shimmer
+  [0, 3, 5, 7, 10],
+  [0, 2, 4, 7, 11],
+  [0, 2, 3, 7, 10],
+  [0, 3, 6, 7, 10],         // jellyfish strange
+  [0, 1, 5, 7, 8],
+  [0, 4, 7, 9, 14],         // the palace
 ];
 let beat = 0;
 let nextBeat = 0;
@@ -186,9 +201,10 @@ let scale = SCALES[0];
 let slow = 1;
 
 export function setMusicDepth(realmIndex) {
-  root = [62, 60, 58, 57, 55, 53, 52, 50, 57][realmIndex] || 60;
+  root = [62, 60, 58, 57, 55, 53, 52, 50, 57, 64, 62, 60, 58, 57, 55, 54, 52, 59][realmIndex] || 60;
   scale = SCALES[realmIndex] || SCALES[0];
-  slow = 1 + realmIndex * 0.06;
+  // Under the sea everything is a little slower.
+  slow = 1 + (realmIndex % 9) * 0.06 + (realmIndex >= 9 ? 0.12 : 0);
 }
 
 export function musicTick(chasing) {

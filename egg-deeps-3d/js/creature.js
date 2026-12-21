@@ -54,7 +54,7 @@ export function buildCreature(c, { shiny = false } = {}) {
   const root = new THREE.Group();
   const bob = new THREE.Group();
   root.add(bob);
-  const parts = { ears: [], tails: [], wings: [], eyes: [], flames: [], tentacles: [], spin: [], legs: [] };
+  const parts = { ears: [], tails: [], wings: [], eyes: [], flames: [], tentacles: [], spin: [], legs: [], claws: [], lids: [] };
   root.userData.parts = parts;
   root.userData.bob = bob;
   root.userData.float = !!L.float || ['fish', 'jelly', 'ray', 'whale'].includes(L.shape);
@@ -162,10 +162,96 @@ export function buildCreature(c, { shiny = false } = {}) {
       part(w, G.sphere(), bodyMat, s * 0.25, 0, 0, 0.36, 0.06, 0.32, 0, s * 0.5);
       parts.wings.push({ obj: w, side: s, kind: 'ray' });
     }
+  // Sea creatures from the Sunken Deep.
+  } else if (shape === 'crab') {
+    // A wide, low shell of a body, six walking legs and two big claws.
+    const b = blob(bob, 0, 0.34, 0, 0.42, 1.3, 0.62, 0.95, -1.2);
+    head = body = b.f;
+    headY = 0.34;
+    const legMat = M(darker(bodyCol, 0.12));
+    for (const s of [-1, 1]) {
+      [0.12, -0.08, -0.28].forEach((z, k) => {
+        const lg = new THREE.Group();
+        lg.position.set(s * 0.44, 0.24, z);
+        lg.rotation.y = s * (k - 1) * -0.25;
+        bob.add(lg);
+        part(lg, G.cyl(6), legMat, 0, 0, 0, 0.04, 0.26, 0.04, 0, 0, s * -0.9);
+        part(lg, G.cyl(6), legMat, s * 0.204, 0.161, 0, 0.035, 0.4, 0.035, 0, 0, s * -2.7);
+        parts.legs.push({ obj: lg, side: s * (k % 2 ? -1 : 1), crab: true });
+      });
+      const cg = new THREE.Group();
+      cg.position.set(s * 0.36, 0.36, 0.3);
+      cg.rotation.y = s * 0.45;
+      bob.add(cg);
+      part(cg, G.cyl(8), M(bodyCol), 0, 0, 0, 0.05, 0.24, 0.05, Math.PI / 2, 0, 0);
+      part(cg, G.sphere(), M(accent), 0, 0.02, 0.32, 0.12, 0.1, 0.16);
+      part(cg, G.sphere(), M(accent), 0, -0.05, 0.46, 0.06, 0.035, 0.1);
+      const pin = new THREE.Group();
+      pin.position.set(0, 0.06, 0.38);
+      cg.add(pin);
+      part(pin, G.sphere(), M(accent), 0, 0.02, 0.08, 0.07, 0.04, 0.12);
+      parts.claws.push({ obj: pin, side: s });
+    }
+  } else if (shape === 'star') {
+    // A starfish, tipped up a little so its face looks at you.
+    const g = new THREE.Group();
+    g.position.y = 0.2;
+    g.rotation.x = 0.55;
+    bob.add(g);
+    const b = blob(g, 0, 0, 0, 0.27, 1, 0.55, 1, 0.9);
+    head = body = b.f;
+    headY = 0.28;
+    for (let k = 0; k < 5; k++) {
+      const ag = new THREE.Group();
+      ag.rotation.y = Math.PI / 2 + (k * Math.PI * 2) / 5;
+      g.add(ag);
+      part(ag, G.cone(10), bodyMat, 0.14, 0, 0, 0.1, 0.48, 0.16, 0, 0, -Math.PI / 2);
+      part(ag, G.sphere(10, 8), bodyMat, 0.6, 0, 0, 0.05, 0.04, 0.05);
+      parts.legs.push({ obj: ag, side: k % 2 ? 1 : -1, star: true });
+    }
+  } else if (shape === 'octo') {
+    // A round head on eight curly arms.
+    const b = blob(bob, 0, 0.66, 0, 0.42, 1, 1.1, 0.95, -0.55);
+    head = body = b.f;
+    headY = 0.66;
+    const armMat = bodyMat;
+    const tipMat = M(L.belly || lighter(bodyCol, 0.3));
+    const curl = [[0, 0.02, 0.11], [-0.1, 0.13, 0.095], [-0.18, 0.25, 0.08], [-0.21, 0.37, 0.066], [-0.16, 0.46, 0.054], [-0.08, 0.49, 0.042]];
+    for (let i = 0; i < 8; i++) {
+      const yawG = new THREE.Group();
+      yawG.position.y = 0.36;
+      yawG.rotation.y = (i / 8) * Math.PI * 2 + Math.PI / 8;
+      bob.add(yawG);
+      const arm = new THREE.Group();
+      arm.position.z = 0.24;
+      yawG.add(arm);
+      curl.forEach(([y, z, r], k) => part(arm, G.sphere(10, 8), k === curl.length - 1 ? tipMat : armMat, 0, y, z, r));
+      parts.tentacles.push({ obj: arm, i });
+    }
+  } else if (shape === 'clam') {
+    // A clam with someone shy inside, and a pearl.
+    const shellMat = M(accent);
+    part(bob, G.hemi(), shellMat, 0, 0.22, 0, 0.52, 0.22, 0.46, Math.PI, 0, 0);
+    const b = blob(bob, 0, 0.3, 0.04, 0.3, 1.15, 0.72, 0.95, -0.4, false);
+    head = body = b.f;
+    headY = 0.3;
+    const lid = new THREE.Group();
+    lid.position.set(0, 0.24, -0.4);
+    lid.rotation.x = -0.5;
+    bob.add(lid);
+    part(lid, G.hemi(), shellMat, 0, 0, 0.4, 0.52, 0.3, 0.46);
+    for (let k = 0; k < 5; k++) {
+      const a = -0.9 + k * 0.45;
+      part(lid, G.sphere(8, 6), M(lighter(accent, 0.3)), Math.sin(a) * 0.4, 0.15 + Math.cos(a) * 0.06, 0.4 + Math.cos(a) * 0.12, 0.05, 0.12, 0.05, 0.6, 0, -a).userData.noOutline = true;
+    }
+    parts.lids.push(lid);
+    part(bob, G.sphere(14, 10), Glow(glowCol || '#ffffff'), 0.3, 0.27, 0.26, 0.075);
+    if (glowCol) { const sp = glowSprite(glowCol, 0.5, 0.7); sp.position.set(0.3, 0.27, 0.26); bob.add(sp); }
   }
 
   // ── Feet ────────────────────────────────────────────────────────────────
-  const feet = L.feet || (root.userData.float ? 'none' : (shape === 'long' || shape === 'low' ? 'legs' : 'nubs'));
+  const legless = ['crab', 'star', 'octo', 'clam'].includes(shape);
+  const feet = L.feet || (root.userData.float || legless ? 'none' : (shape === 'long' || shape === 'low' ? 'legs' : 'nubs'));
   const footMat = M(darker(bodyCol, 0.12));
   if (feet === 'nubs') {
     for (const s of [-1, 1]) {
@@ -190,13 +276,19 @@ export function buildCreature(c, { shiny = false } = {}) {
 
   // ── Face ────────────────────────────────────────────────────────────────
   const hg = head.g;
-  const eyeR = L.eyes === 'big' ? 0.12 : 0.085;
-  const eyeYaw = L.eyes === 'big' ? 0.38 : 0.34;
-  const eyePitch = L.eyes === 'top' ? 0.55 : 0.12;
+  const eyes = L.eyes || (shape === 'crab' ? 'top' : null);
+  const eyeR = eyes === 'big' ? 0.12 : 0.085;
+  const eyeYaw = eyes === 'big' ? 0.38 : eyes === 'top' && shape === 'crab' ? 0.3 : 0.34;
+  const eyePitch = eyes === 'top' ? (shape === 'crab' ? 0.75 : 0.55) : shape === 'star' ? 0.75 : 0.12;
   if (shape !== 'gem') {
     for (const s of [-1, 1]) {
       const { p, n } = head.at(s * eyeYaw, eyePitch, -0.012);
-      if (L.eyes === 'top') {
+      if (eyes === 'top' && shape === 'crab') {
+        // Eyes on stalks.
+        part(hg, G.cyl(6), M(bodyCol), p.x, p.y - 0.04, p.z - 0.02, 0.03, 0.2, 0.03);
+        part(hg, G.sphere(), M(bodyCol), p.x, p.y + 0.2, p.z - 0.01, 0.09);
+        p.y += 0.2; p.z += 0.06;
+      } else if (eyes === 'top') {
         const ball = part(hg, G.sphere(), M(bodyCol), p.x, p.y + 0.02, p.z - 0.02, 0.12);
         ball.userData.noOutline = false;
         p.y += 0.06; p.z += 0.08;
@@ -209,12 +301,12 @@ export function buildCreature(c, { shiny = false } = {}) {
       ball.userData.noOutline = true;
       const hl = part(eye, G.sphere(8, 6), glow('#ffffff'), eyeR * 0.28, eyeR * 0.38, eyeR * 0.36, eyeR * 0.3);
       hl.userData.noOutline = true;
-      if (L.eyes === 'big') part(eye, G.sphere(8, 6), glow('#ffffff'), -eyeR * 0.25, -eyeR * 0.3, eyeR * 0.36, eyeR * 0.14);
+      if (eyes === 'big') part(eye, G.sphere(8, 6), glow('#ffffff'), -eyeR * 0.25, -eyeR * 0.3, eyeR * 0.36, eyeR * 0.14);
       parts.eyes.push(eye);
     }
     // Rosy cheeks.
     for (const s of [-1, 1]) {
-      const { p, n } = head.at(s * 0.6, shape === 'jelly' ? 0.05 : -0.1, -0.015);
+      const { p, n } = head.at(s * (shape === 'star' ? 0.62 : 0.6), shape === 'jelly' ? 0.05 : shape === 'star' ? 0.45 : -0.1, -0.015);
       const ck = part(hg, G.sphere(12, 8), glow(L.rainbow ? '#ffc0d8' : blush(bodyCol), 0.75), p.x, p.y, p.z, 0.07, 0.045, 0.02);
       orient(ck, n, FWD);
       ck.userData.noOutline = true;
@@ -256,7 +348,7 @@ export function buildCreature(c, { shiny = false } = {}) {
       }
     }
   } else if (shape !== 'gem' && shape !== 'jelly') {
-    mouth(hg, head, -0.14, 0.05);
+    mouth(hg, head, shape === 'star' ? 0.5 : -0.14, 0.05);
   }
 
   // ── Ears ────────────────────────────────────────────────────────────────
@@ -327,6 +419,23 @@ export function buildCreature(c, { shiny = false } = {}) {
       part(a, G.cyl(6), mat(1), 0, 0.14, 0, 0.022, 0.2, 0.022, 0.2, 0, s * -0.9);
       part(a, G.cyl(6), mat(2), 0, 0.26, 0, 0.02, 0.16, 0.02, -0.5, 0, s * 0.6);
       if (L.horns === 'aurora') { const sp = glowSprite(cols[0], 0.9, 0.55); sp.position.y = 0.25; a.add(sp); }
+    }
+  } else if (L.horns === 'coral') {
+    // Branching coral with glowing tips.
+    const cm = M(L.accent), tip = glowCol ? Glow(glowCol) : M(lighter(L.accent, 0.4));
+    for (const s of [-1, 1]) {
+      const { p, n } = head.at(s * 0.4, 0.75, -0.02);
+      const a = pivot(hg, p, n.clone().add(new THREE.Vector3(s * 0.4, 1, 0)));
+      part(a, G.cyl(6), cm, 0, 0, 0, 0.035, 0.3, 0.035);
+      part(a, G.sphere(8, 6), tip, 0, 0.31, 0, 0.045);
+      [[0.1, s * -0.9, 0.18], [0.2, s * 0.7, 0.15], [0.05, s * 0.5, 0.12]].forEach(([y, rz, h]) => {
+        const b = new THREE.Group();
+        b.position.y = y;
+        b.rotation.set(y > 0.15 ? 0.4 : -0.3, 0, rz);
+        a.add(b);
+        part(b, G.cyl(6), cm, 0, 0, 0, 0.026, h, 0.026);
+        part(b, G.sphere(8, 6), tip, 0, h, 0, 0.038);
+      });
     }
   }
 
@@ -418,6 +527,53 @@ export function buildCreature(c, { shiny = false } = {}) {
       }
       parts.spin.push(ring);
       ring.userData.wobble = true;
+    } else if (top === 'lure') {
+      // An angler's lure: a stalk curling forward to a glowing bulb.
+      const stalk = M(darker(bodyCol, 0.2));
+      const a = new THREE.Group();
+      a.rotation.x = 0.5;
+      t.add(a);
+      part(a, G.cyl(6), stalk, 0, 0, 0, 0.02, 0.3, 0.02);
+      const b = new THREE.Group();
+      b.position.y = 0.3;
+      b.rotation.x = 1.0;
+      a.add(b);
+      part(b, G.cyl(6), stalk, 0, 0, 0, 0.017, 0.2, 0.017);
+      part(b, G.sphere(12, 10), Glow(glowCol || accent), 0, 0.24, 0, 0.065).userData.noOutline = true;
+      const sp = glowSprite(glowCol || accent, 0.9, 0.75); sp.position.y = 0.24; b.add(sp);
+      parts.ears.push({ obj: a, side: 1, base: a.quaternion.clone() });
+    } else if (top === 'anemone') {
+      // A crown of soft wavy tentacles.
+      const tm = M(L.accent), tip = glowCol ? Glow(glowCol) : M(lighter(L.accent, 0.4));
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 7) * Math.PI * 2;
+        const tg = new THREE.Group();
+        if (k < 7) tg.rotation.set(Math.sin(a) * 0.6, 0, Math.cos(a) * 0.6);
+        t.add(tg);
+        for (let j = 0; j < 3; j++) part(tg, G.sphere(10, 8), tm, 0, 0.04 + j * 0.07, 0, 0.04 - j * 0.005);
+        part(tg, G.sphere(10, 8), tip, 0, 0.25, 0, 0.038).userData.noOutline = !!glowCol;
+        parts.ears.push({ obj: tg, side: k % 2 ? 1 : -1, base: tg.quaternion.clone() });
+      }
+    } else if (top === 'tricorn') {
+      // A little pirate hat.
+      const hat = M('#2a2a3a');
+      part(t, G.cyl(3), hat, 0, 0, 0, 0.32, 0.04, 0.32);
+      part(t, G.cyl(12), hat, 0, 0.03, 0, 0.16, 0.12, 0.16);
+      part(t, G.hemi(), hat, 0, 0.15, 0, 0.16, 0.07, 0.16);
+      part(t, G.torus(Math.PI * 2, 0.22), M('#ffd23f'), 0, 0.06, 0, 0.162, 0.162, 0.162, Math.PI / 2).userData.noOutline = true;
+      part(t, G.sphere(10, 8), M('#ffffff'), 0, 0.1, 0.155, 0.035, 0.035, 0.02).userData.noOutline = true;
+    } else if (top === 'crown') {
+      const gold = M('#ffd23f');
+      part(t, G.cyl(14), gold, 0, -0.01, 0, 0.15, 0.08, 0.15);
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * Math.PI * 2;
+        part(t, G.cone(6), gold, Math.sin(a) * 0.12, 0.06, Math.cos(a) * 0.12, 0.04, 0.11, 0.04);
+        part(t, G.sphere(8, 6), gold, Math.sin(a) * 0.12, 0.18, Math.cos(a) * 0.12, 0.025);
+      }
+      ['#ff4fae', '#43a8ff', '#62d672'].forEach((c, k) => {
+        const a = (k - 1) * 0.7;
+        part(t, G.sphere(8, 6), Glow(c), Math.sin(a) * 0.15, 0.03, Math.cos(a) * 0.15, 0.03).userData.noOutline = true;
+      });
     } else if (top === 'pearl') {
       part(t, G.sphere(), Glow(glowCol || '#ffffff'), 0, 0.06, 0, 0.07);
       const sp = glowSprite(glowCol || '#ffffff', 0.5, 0.8); sp.position.y = 0.06; t.add(sp);
@@ -461,6 +617,11 @@ export function buildCreature(c, { shiny = false } = {}) {
     part(sh, G.torus(Math.PI * 2, 0.22), M(lighter(L.accent, 0.25)), 0.31, 0, 0, 0.17, 0.17, 0.17, 0, Math.PI / 2).userData.noOutline = true;
     part(sh, G.torus(Math.PI * 2, 0.3), M(lighter(L.accent, 0.4)), 0.36, 0, 0, 0.07, 0.07, 0.07, 0, Math.PI / 2).userData.noOutline = true;
     part(sh, G.torus(Math.PI * 2, 0.22), M(lighter(L.accent, 0.25)), -0.31, 0, 0, 0.17, 0.17, 0.17, 0, Math.PI / 2).userData.noOutline = true;
+  } else if (back === 'dorsal') {
+    // One tall fin, like a shark's or a dolphin's.
+    const { p, n } = body.at(Math.PI, 1.05, -0.04);
+    const f = pivot(bg, p, n.clone().add(new THREE.Vector3(0, 0, -0.5)));
+    part(f, G.cone(10), M(darker(bodyCol, 0.08)), 0, 0, 0, 0.17, 0.34, 0.045);
   } else if (back === 'mane') {
     const cols = L.mane || [L.accent];
     for (let k = 0; k < 5; k++) {
@@ -582,6 +743,15 @@ export function buildCreature(c, { shiny = false } = {}) {
       orient(s, n, FWD);
       s.userData.noOutline = true;
     }
+  } else if (L.pattern === 'prickles') {
+    // Spines all over, like a puffer or an urchin.
+    const mat = M(L.accent);
+    for (let k = 0; k < 26; k++) {
+      const yaw = k * 2.39996, pitch = Math.asin(1 - (2 * (k + 0.5)) / 26) * 0.92;
+      if (Math.cos(yaw) > 0.55 && Math.abs(pitch) < 0.55) continue; // keep the face clear
+      const { p, n } = body.at(yaw, pitch, -0.03);
+      part(pivot(bg, p, n), G.cone(6), mat, 0, 0, 0, 0.04, 0.15, 0.04);
+    }
   } else if (L.pattern === 'stripes') {
     const s = new THREE.Group();
     s.scale.set(body.r * body.sx, body.r * body.sy, body.r * body.sz);
@@ -702,6 +872,8 @@ export function animateCreature(m, t, moving = 0, excite = 0) {
     else w.obj.rotation.z = w.side * (Math.sin(tt * (moving ? 16 : 3.2)) * (moving ? 0.6 : 0.25) - 0.1);
   }
   for (const l of P.legs) {
+    if (l.crab) { l.obj.rotation.z = moving ? Math.sin(tt * 14 + (l.side > 0 ? 0 : Math.PI)) * 0.25 : 0; continue; }
+    if (l.star) { l.obj.rotation.z = Math.sin(tt * 1.6 + l.obj.rotation.y * 2) * 0.08; continue; }
     if (l.leg) l.obj.rotation.x = moving ? Math.sin(tt * 11 + (l.side > 0 ? 0 : Math.PI)) * 0.6 : 0;
     else if (l.arm) l.obj.rotation.x = moving ? Math.sin(tt * 11 + (l.side > 0 ? Math.PI : 0)) * 0.5 : Math.sin(tt * 2) * 0.1;
   }
@@ -710,6 +882,8 @@ export function animateCreature(m, t, moving = 0, excite = 0) {
     f.scale.set(1 / k, k, 1 / k);
   }
   for (const tc of P.tentacles) tc.obj.rotation.x = Math.sin(tt * 3 + tc.i) * 0.35;
+  for (const c of P.claws) c.obj.rotation.x = -0.15 - Math.max(0, Math.sin(tt * (moving ? 9 : 2.2) + c.side)) * 0.5;
+  for (const l of P.lids) l.rotation.x = -0.42 - Math.sin(tt * 1.4) * 0.14;
   for (const s of P.spin) {
     if (s.userData.wobble) s.rotation.z = tt * 0.6;
     else s.rotation.z = tt * 1.5;
@@ -819,6 +993,7 @@ export function portrait(c, silhouette = false, shiny = false) {
   const { renderer, scene, camera, black } = portraitRig();
   const model = makeCreature(c, { shiny });
   model.rotation.y = 0.5;
+  model.userData.phase = 0;      // the same pose every time, never mid-blink
   animateCreature(model, 0.3, 0);
   if (model.userData.aura) model.userData.aura.visible = !silhouette;
   scene.add(model);

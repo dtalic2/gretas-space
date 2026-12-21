@@ -2,7 +2,7 @@
 // hatch, buy, open a gate or ride the lift.
 
 import * as THREE from '../vendor/three.module.js';
-import { REALMS, NESTS, RARITIES, BY_ID, rollCreature, earnOf, GATE_QUESTIONS } from './data.js';
+import { REALMS, NESTS, RARITIES, BY_ID, rollCreature, earnOf, GATE_QUESTIONS, WORLDS, PER_WORLD, worldOf, localOf } from './data.js';
 import { state, load, save, reset, income, offlineEarnings, addCoins, upgradeCost, gateCost, carryMax, addCreature, runSpeed } from './save.js';
 import { Hollow, HOLLOW } from './hollow.js';
 import { Player, FollowCam, OUTFITS } from './player.js';
@@ -59,29 +59,49 @@ load();
 const offline = offlineEarnings();
 const world = new Hollow(scene);
 world.setUnlocked(state.unlocked);
+const startRealm = () => Math.min(state.realm || 0, state.unlocked);
 const player = new Player(scene);
 const cam = new FollowCam(camera);
 const fx = new FX(scene);
 const pets = new Pets(scene);
 const ui = new UI();
 
+// Giants and their nests' eggs, made a world at a time as you get there.
 const giants = [];
 const nests = [];
-world.L.forEach((l) => {
-  const realm = REALMS[l.index];
-  l.nests.forEach((ns) => {
-    const info = NESTS[ns.k];
-    const speed = (4.9 + l.index * 0.42) * info.speed;
-    const g = new Giant(realm.giant, ns, l.index, l, info.hear, speed, info.scale);
-    scene.add(g.model);
-    giants.push(g);
-    ns.giant = g;
-    ns.has = true;
-    ns.refillAt = 0;
-    ns.egg = makeNestEgg(l.index, ns);
-    nests.push(ns);
+const actorsBuilt = new Set();
+function buildActors(w) {
+  if (actorsBuilt.has(w)) return;
+  actorsBuilt.add(w);
+  world.L.filter((l) => l.world === w).forEach((l) => {
+    const realm = REALMS[l.index];
+    l.nests.forEach((ns) => {
+      const info = NESTS[ns.k];
+      const hard = l.local + w * 2;
+      const speed = (4.9 + hard * 0.42) * info.speed;
+      const g = new Giant(realm.giant, ns, l.index, l, info.hear, speed, info.scale);
+      scene.add(g.model);
+      giants.push(g);
+      ns.realm = l.index;
+      ns.info = info;
+      ns.giant = g;
+      ns.has = true;
+      ns.refillAt = 0;
+      ns.egg = makeNestEgg(l.index, ns);
+      nests.push(ns);
+    });
   });
-});
+}
+
+// Show one world: its scenery, its giants, and the explorer dressed for it.
+let curWorld = -1;
+function enterWorld(w) {
+  world.setWorld(w);
+  buildActors(w);
+  curWorld = w;
+  player.setDiving(w === 1);
+  for (const ns of nests) if (ns.egg) ns.egg.visible = worldOf(ns.realm) === w;
+}
 
 function makeNestEgg(realmIndex, ns) {
   const e = buildEgg(realmIndex, { golden: ns.info.golden });
@@ -93,6 +113,7 @@ function makeNestEgg(realmIndex, ns) {
 }
 
 const L = (i) => world.L[i];
+enterWorld(worldOf(startRealm()));
 const campY = (i) => world.islandHeight(L(i), L(i).camp.x, L(i).camp.z);
 
 // ── Input ──────────────────────────────────────────────────────────────────
@@ -134,12 +155,14 @@ ui.onModalClose = () => { if (mode === 'modal') mode = 'play'; save(); };
 ui.onGaugeClick = (i) => {
   if (mode !== 'play') return;
   if (i > state.unlocked) { ui.toast(`🔒 ${REALMS[i].name} is behind a Deep Gate further up.`); sfx.deny(); return; }
+  if (worldOf(i) !== curWorld) return;
   openLift();
 };
 
 // ── Starting and travelling ────────────────────────────────────────────────
 
 function spawnAt(i) {
+  if (worldOf(i) !== curWorld) enterWorld(worldOf(i));
   const l = L(i);
   const y = campY(i);
   const yaw = Math.atan2(l.fwd.x, l.fwd.z);
@@ -163,7 +186,7 @@ function startGame() {
   ui.showHUD(true);
   setTimeout(() => document.getElementById('help').classList.add('gone'), 14000);
   pets.refresh(player);
-  spawnAt(Math.min(state.realm || 0, state.unlocked));
+  spawnAt(startRealm());
   ui.banner(player.realm, false);
   if (offline > 0) {
     addCoins(offline);
@@ -182,11 +205,15 @@ async function travelTo(i) {
   ui.closeModal();
   mode = 'travel';
   sfx.whoosh();
-  ui.fade(true);
-  await wait(450);
+  const newWorld = worldOf(i) !== curWorld;
+  ui.fade(true, newWorld);
+  await wait(newWorld ? 900 : 450);
   state.realm = i;
   spawnAt(i);
-  ui.banner(i, false);
+  const first = !state.visited.includes(i);
+  if (first) { state.visited.push(i); sfx.depth(); }
+  if (newWorld && first && localOf(i) === 0) ui.worldBanner(worldOf(i));
+  else ui.banner(i, first);
   await wait(150);
   ui.fade(false);
   mode = 'play';
@@ -211,6 +238,7 @@ function nearest() {
   if (d(l.shop) < 2.6) return { kind: 'shop' };
   if (d(l.lift) < 2.3) return { kind: 'lift' };
   if (l.gateObj && !l.gateObj.open && d(l.gate) < 5.2) return { kind: 'gate', i };
+  if (l.portalObj && d(l.portal) < 5.5) return { kind: 'portal', i };
   return null;
 }
 
@@ -225,6 +253,10 @@ function promptFor(n) {
   if (n.kind === 'shop') return 'Upgrades';
   if (n.kind === 'lift') return 'Lift Stone: travel between realms';
   if (n.kind === 'gate') return `Open the Deep Gate (<span class="coin"></span>${fmt(gateCost(n.i))})`;
+  if (n.kind === 'portal') {
+    if (!L(n.i).portalObj.open) return `Open the World Portal (<span class="coin"></span>${fmt(gateCost(n.i))})`;
+    return player.carry.length ? 'Hatch your egg before you dive' : '🌊 Dive into the Sunken Deep';
+  }
   return null;
 }
 
@@ -240,6 +272,18 @@ function act() {
   } else if (n.kind === 'shop') openShop();
   else if (n.kind === 'lift') openLift();
   else if (n.kind === 'gate') openGate(n.i);
+  else if (n.kind === 'portal') {
+    if (!L(n.i).portalObj.open) openGate(n.i);
+    else if (player.carry.length) { ui.toast('Hatch the egg you are carrying first: it belongs up here.'); sfx.deny(); }
+    else diveThroughPortal();
+  }
+}
+
+function diveThroughPortal() {
+  if (traveling) return;
+  sfx.portal();
+  fx.burst(new THREE.Vector3(L(8).portal.x, player.pos.y + 3.5, L(8).portal.z), '#5ae0ff', 50);
+  travelTo(PER_WORLD);
 }
 
 function steal(ns) {
@@ -279,7 +323,7 @@ function caught(g) {
   state.stats.caught++;
   sfx.caught();
   fx.dust(player.pos, 14);
-  ui.toast(had ? `Bonk! The ${REALMS[g.realm].giant.name} took the egg back and tossed you home.` : `Bonk! Tossed back to camp.`, 'warn', 3200);
+  ui.toast(had ? `Bonk! The ${REALMS[g.realm].giant.name} took ${had > 1 ? 'the eggs' : 'the egg'} back and tossed you home.` : `Bonk! Tossed back to camp.`, 'warn', 3200);
   shake = 0.6;
 }
 
@@ -468,17 +512,23 @@ function openGate(i) {
     if (state.coins < cost) return;
     ui.closeModal();
     mode = 'modal';
-    const ok = await ui.ask({ title: 'Unlock the Deep Gate', icon: '🔓', count: GATE_QUESTIONS });
+    const ok = await ui.ask({ title: i === PER_WORLD - 1 ? 'Unlock the World Portal' : 'Unlock the Deep Gate', icon: i === PER_WORLD - 1 ? '🌊' : '🔓', count: GATE_QUESTIONS });
     mode = 'play';
     if (!ok || state.coins < cost) return;
     state.coins -= cost;
     state.unlocked = Math.max(state.unlocked, i + 1);
-    const g = L(i).gateObj;
+    const g = L(i).gateObj || L(i).portalObj;
     g.setOpen(true, true);
     world.unlocked = state.unlocked;
     sfx.gate();
-    fx.burst(new THREE.Vector3(g.x, g.y + 2.5, g.z), REALMS[i + 1].glow, 60);
-    ui.toast(`The way down to <b>${REALMS[i + 1].emoji} ${REALMS[i + 1].name}</b> is open!`, 'gold', 4000);
+    if (g.portal) {
+      fx.burst(new THREE.Vector3(g.x, g.y + 3.7, g.z), '#5ae0ff', 90);
+      fx.confetti(new THREE.Vector3(g.x, g.y + 4, g.z), 120, ['#5ae0ff', '#ffffff', '#ffd23f']);
+      ui.toast(`The <b>World Portal</b> is open! Step through it to dive into <b>🌊 the Sunken Deep</b>.`, 'gold', 5200);
+    } else {
+      fx.burst(new THREE.Vector3(g.x, g.y + 2.5, g.z), REALMS[i + 1].glow, 60);
+      ui.toast(`The way down to <b>${REALMS[i + 1].emoji} ${REALMS[i + 1].name}</b> is open!`, 'gold', 4000);
+    }
     shake = 0.3;
     save();
   });
@@ -489,7 +539,7 @@ function openLift() {
   ui.lift(player.realm, player.carry.length > 0, (i) => travelTo(i));
 }
 
-function openBook() { mode = 'modal'; ui.book(); }
+function openBook() { mode = 'modal'; ui.book(curWorld); }
 function openSettings() {
   mode = 'modal';
   ui.settings({
@@ -504,9 +554,10 @@ const _c1 = new THREE.Color(), _c2 = new THREE.Color();
 const realmCols = REALMS.map((r) => ({
   fog: new THREE.Color(r.fog), hs: new THREE.Color(r.hemiSky), hg: new THREE.Color(r.hemiGround), sun: new THREE.Color(r.sun),
 }));
+// d is a realm number, with fractions on the stairs between two realms.
 function ambience(d) {
-  d = clamp(d, 0, 8);
-  const a = Math.floor(d), b = Math.min(8, a + 1), f = d - a;
+  d = clamp(d, 0, REALMS.length - 1);
+  const a = Math.floor(d), b = Math.min(REALMS.length - 1, a + 1), f = d - a;
   const A = realmCols[a], B = realmCols[b];
   scene.fog.color.copy(A.fog).lerp(B.fog, f);
   scene.background.copy(scene.fog.color);
@@ -515,14 +566,16 @@ function ambience(d) {
   hemi.intensity = lerp(REALMS[a].hemi, REALMS[b].hemi, f);
   sun.color.copy(A.sun).lerp(B.sun, f);
   sun.intensity = lerp(REALMS[a].sunI, REALMS[b].sunI, f);
-  scene.fog.near = 40 - d * 2;
-  scene.fog.far = 360 - d * 14;
+  const ld = d - worldOf(a) * PER_WORLD;
+  scene.fog.near = 40 - ld * 2 - (worldOf(a) ? 10 : 0);
+  scene.fog.far = 360 - ld * 14 - (worldOf(a) ? 60 : 0);
 }
 
 // ── The loop ───────────────────────────────────────────────────────────────
 
 let clock = 0;
 let lastIsland = 0;
+let portalNag = false;
 let shake = 0;
 let saveT = 0;
 let wasSafe = true;
@@ -552,7 +605,7 @@ function step(dt) {
     if (e === 'step') sfx.step(false);
     else if (e === 'stepSoft') sfx.step(true);
     else if (e === 'jump') sfx.jump();
-    else if (e === 'land') { sfx.land(); fx.dust(player.pos, 6, REALMS[Math.round(clamp(player.depth, 0, 8))].path); }
+    else if (e === 'land') { sfx.land(); fx.dust(player.pos, 6, REALMS[Math.round(clamp(player.depth, 0, REALMS.length - 1))].path); }
   }
   player.events.length = 0;
 
@@ -561,8 +614,9 @@ function step(dt) {
   let chasing = false;
   const frozen = mode !== 'play';
   for (const g of giants) {
-    const near = Math.abs(g.realm - pd) < 1.6;
-    g.model.visible = near || Math.abs(g.realm - pd) < 2.6;
+    const here = g.world === curWorld;
+    const near = here && Math.abs(g.realm - pd) < 1.6;
+    g.model.visible = here && Math.abs(g.realm - pd) < 2.6;
     if (!near) continue;
     g.update(frozen ? 0 : dt, t, player, player.noise, world);
     if (g.chasing && g.realm === player.realm) chasing = true;
@@ -583,6 +637,16 @@ function step(dt) {
     const dx = player.pos.x - g.pos.x, dz = player.pos.z - g.pos.z;
     const d = Math.hypot(dx, dz), min = g.radius + 0.4;
     if (d < min && d > 1e-4) { player.pos.x = g.pos.x + (dx / d) * min; player.pos.z = g.pos.z + (dz / d) * min; }
+  }
+
+  // Walking into the open World Portal.
+  const l8 = L(PER_WORLD - 1);
+  if (mode === 'play' && player.realm === PER_WORLD - 1 && l8.portalObj && l8.portalObj.open && !player.tossed) {
+    const dp = Math.hypot(player.pos.x - l8.portal.x, player.pos.z - l8.portal.z);
+    if (dp < 1.5) {
+      if (!player.carry.length) diveThroughPortal();
+      else if (!portalNag) { portalNag = true; ui.toast('Hatch the egg you are carrying first: it belongs up here.'); sfx.deny(); }
+    } else if (dp > 4) portalNag = false;
   }
 
   // Safe in camp?
@@ -636,7 +700,7 @@ function step(dt) {
 
   // Look and feel.
   ambience(pd);
-  player.setDepthLight(pd);
+  player.setDepthLight(pd - curWorld * PER_WORLD + (curWorld ? 1.5 : 0));
   sun.position.set(player.pos.x - 30, player.pos.y + 70, player.pos.z + 25);
   sun.target.position.copy(player.pos);
   fx.update(dt, player.pos, pd, t);
@@ -692,6 +756,15 @@ function updateLabels(t) {
         if (s && s.on) ui.label('gate', s.x, s.y, `🔒 <span class="coin"></span>${fmt(gateCost(l.index))}`, state.coins >= gateCost(l.index) ? 'gate ready' : 'gate');
       }
     }
+    if (l && l.portalObj && !l.portalObj.open) {
+      const g = l.portalObj;
+      const d = Math.hypot(g.x - player.pos.x, g.z - player.pos.z);
+      if (d < 26) {
+        _p.set(g.x, g.y + 9.6, g.z);
+        const s = project(_p);
+        if (s && s.on) ui.label('gate', s.x, s.y, `🔒 <span class="coin"></span>${fmt(gateCost(l.index))}`, state.coins >= gateCost(l.index) ? 'gate ready' : 'gate');
+      }
+    }
   }
   ui.labelsEnd();
 
@@ -715,9 +788,10 @@ function updateLabels(t) {
 // The title screen looks down the Hollow, slowly turning.
 function titleCam(t) {
   const a = t * 0.05 + 0.6;
-  camera.position.set(Math.cos(a) * 205, 70, Math.sin(a) * 205);
-  camera.lookAt(0, -62, 0);
-  ambience(0);
+  const ox = curWorld * HOLLOW.WORLD_DX;
+  camera.position.set(ox + Math.cos(a) * 205, 70, Math.sin(a) * 205);
+  camera.lookAt(ox, -62, 0);
+  ambience(curWorld * PER_WORLD);
   scene.fog.far = 520;
   scene.fog.near = 120;
 }

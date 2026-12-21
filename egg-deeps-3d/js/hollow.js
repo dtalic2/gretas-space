@@ -4,6 +4,11 @@
 // The last stairway leaves the spiral and runs out over the middle to the
 // Starcore at the very bottom.
 //
+// The second world, the Sunken Deep, is the same shape again under the sea,
+// built far off to the side (WORLD_DX) and only when you first go there. You
+// reach it through the World Portal at the Starcore. Realm numbers run
+// straight on: 0..8 are the Hollow, 9..17 the Sunken Deep.
+//
 // Every realm is laid out the same way, from its entrance to its exit:
 //
 //   stairs in → camp (hatching stone, upgrades, lift) → Mossy Nest →
@@ -13,9 +18,10 @@
 // thing: rarer eggs, warier giants.
 
 import * as THREE from '../vendor/three.module.js';
-import { REALMS, NESTS } from './data.js';
+import { REALMS, NESTS, WORLDS, PER_WORLD } from './data.js';
 import { Baker, GlowSet, G, toon, glow, part, outline, glowSprite, textTexture, mulberry32, smooth, clamp, lerp } from './toon.js';
 import { PROPS, RIMS, decor, hanging, LP, shade } from './props.js';
+import { seaBackdrop, palaceCrown } from './sea.js';
 
 export const HOLLOW = {
   S: 120,        // radius of the spiral the shelves sit on
@@ -28,6 +34,8 @@ export const HOLLOW = {
   CAMP_R: 6.5,
   WALK_IN: 1.6,  // how far inside its rim a shelf is walkable
   BRIDGE_W: 2.0, // half width you can walk on a stairway
+  WORLD_DX: 4000, // how far to the side the second world is built
+  PORTAL_R: 32,   // how far out from the Starcore's middle the World Portal stands
 };
 const A0 = Math.PI * 0.62;
 const TAU = Math.PI * 2;
@@ -38,17 +46,20 @@ const norm2 = (x, z) => { const l = Math.hypot(x, z) || 1; return v2(x / l, z / 
 // Where everything is, before anything is built.
 function layout() {
   const L = [];
-  for (let i = 0; i < 9; i++) {
-    const core = i === 8;
-    const a = A0 - i * (Math.PI / 4);
-    const c = core ? new THREE.Vector3(0, HOLLOW.CORE_Y, 0) : new THREE.Vector3(Math.cos(a) * HOLLOW.S, -i * HOLLOW.H, Math.sin(a) * HOLLOW.S);
-    L.push({ index: i, realm: REALMS[i], c, R: core ? HOLLOW.CORE_R : HOLLOW.R, angle: a });
+  for (let w = 0; w < WORLDS.length; w++) {
+    const ox = w * HOLLOW.WORLD_DX;
+    for (let i = 0; i < PER_WORLD; i++) {
+      const core = i === 8;
+      const a = A0 - i * (Math.PI / 4);
+      const c = core ? new THREE.Vector3(ox, HOLLOW.CORE_Y, 0) : new THREE.Vector3(ox + Math.cos(a) * HOLLOW.S, -i * HOLLOW.H, Math.sin(a) * HOLLOW.S);
+      L.push({ index: w * PER_WORLD + i, local: i, world: w, ox, realm: REALMS[w * PER_WORLD + i], c, R: core ? HOLLOW.CORE_R : HOLLOW.R, angle: a });
+    }
   }
   for (const l of L) {
-    const i = l.index;
-    if (i === 0) l.entry = norm2(l.c.x, l.c.z);
+    const i = l.index, li = l.local;
+    if (li === 0) l.entry = norm2(l.c.x - l.ox, l.c.z);
     else l.entry = norm2(L[i - 1].c.x - l.c.x, L[i - 1].c.z - l.c.z);
-    if (i < 8) l.exit = norm2(L[i + 1].c.x - l.c.x, L[i + 1].c.z - l.c.z);
+    if (li < 8) l.exit = norm2(L[i + 1].c.x - l.c.x, L[i + 1].c.z - l.c.z);
     else l.exit = null;
     l.te = Math.atan2(l.entry.z, l.entry.x);
     const at = (th, r) => v2(l.c.x + Math.cos(th) * r, l.c.z + Math.sin(th) * r);
@@ -63,7 +74,7 @@ function layout() {
     l.hatch = off(0.4, 0);
     l.shop = off(-2.4, 3.6);
     l.lift = off(-2.4, -3.6);
-    l.sign = i === 0 ? off(5.6, 2.4) : off(-4.6, 6.0);
+    l.sign = li === 0 ? off(5.6, 2.4) : off(-4.6, 6.0);
     l.entryPt = at(l.te, l.R - 0.5);
 
     // Nests along the long way round from the entrance to the exit.
@@ -100,12 +111,23 @@ function layout() {
       ...l.nests.map((n) => ({ x: n.gx, z: n.gz, r: 3.5 })),
     ];
     if (l.gate) l.flats.push({ x: l.gate.x, z: l.gate.z, r: 5.5 });
+    // The World Portal stands out near the Starcore's rim, between the
+    // Twiggy and Golden Nests, with a little path out to it from the ring.
+    if (i === 8) {
+      const th = l.te + Math.PI * 0.78;
+      const pp = at(th, HOLLOW.PORTAL_R);
+      l.portal = { x: pp.x, z: pp.z, th };
+      l.flats.push({ x: pp.x, z: pp.z, r: 6 });
+      l.spur = [at(th, 21), at(th, HOLLOW.PORTAL_R - 2)];
+    }
     l.seed = [i * 1.7 + 0.3, i * 2.3 + 1.1, i * 0.9 + 2.2];
-    l.amp = ['grotto', 'core'].includes(l.realm.id) ? 0.45 : 0.75;
+    l.amp = ['grotto', 'core', 'pearl', 'crown'].includes(l.realm.id) ? 0.45 : 0.75;
   }
   // The stairways, each starting at a gate.
-  for (let i = 0; i < 8; i++) {
-    const a = L[i], b = L[i + 1];
+  for (const a of L) {
+    if (!a.exit) continue;
+    const i = a.index;
+    const b = L[i + 1];
     const s = v2(a.c.x + a.exit.x * (a.R - 1), a.c.z + a.exit.z * (a.R - 1));
     const e = v2(b.c.x + b.entry.x * (b.R - 1), b.c.z + b.entry.z * (b.R - 1));
     const dx = e.x - s.x, dz = e.z - s.z;
@@ -119,6 +141,7 @@ export class Hollow {
   constructor(scene) {
     this.scene = scene;
     this.L = layout();
+    this.bridges = this.L.filter((l) => l.bridge).map((l) => l.bridge);
     this.root = new THREE.Group();
     scene.add(this.root);
     this.unlocked = 0;
@@ -126,9 +149,35 @@ export class Hollow {
     this.gates = [];
     this.colliders = this.L.map(() => []);
     this.glowSets = [];
-    this.buildBackdrop();
-    for (const l of this.L) this.buildRealm(l);
-    for (let i = 0; i < 8; i++) this.buildBridge(this.L[i]);
+    // Heights are known before anything is built, so nests and giants can be
+    // placed in a world that hasn't been built yet.
+    for (const l of this.L) for (const ns of l.nests) ns.y = this.islandHeight(l, ns.x, ns.z);
+    this.worlds = WORLDS.map((w, i) => ({ index: i, root: null, built: false }));
+    this.current = -1;
+  }
+
+  // Build a world's scenery the first time it's needed.
+  ensureWorld(w) {
+    const W = this.worlds[w];
+    if (W.built) return;
+    W.built = true;
+    W.root = new THREE.Group();
+    W.root.name = WORLDS[w].id;
+    W.root.visible = false;
+    this.root.add(W.root);
+    this.buildRoot = W.root;
+    this.buildBackdrop(w);
+    const ls = this.L.filter((l) => l.world === w);
+    for (const l of ls) this.buildRealm(l);
+    for (const l of ls) if (l.bridge) this.buildBridge(l);
+  }
+
+  // Show one world and hide the other.
+  setWorld(w) {
+    this.ensureWorld(w);
+    if (this.current === w) return;
+    this.current = w;
+    this.worlds.forEach((W, i) => { if (W.root) W.root.visible = i === w; });
   }
 
   // ── Heights and walking ──────────────────────────────────────────────────
@@ -163,12 +212,11 @@ export class Hollow {
       const d = Math.hypot(x - l.c.x, z - l.c.z);
       if (d < l.R + 0.9) return { h: this.islandHeight(l, x, z), realm: l.index, depth: l.index, d };
     }
-    for (let i = 0; i < 8; i++) {
-      const br = this.L[i].bridge;
+    for (const br of this.bridges) {
       const { t, lat } = this.bridgeAt(br, x, z);
       if (t >= -0.02 && t <= 1.02 && Math.abs(lat) < HOLLOW.BRIDGE_W + 0.6) {
         const tt = clamp(t, 0, 1);
-        return { h: lerp(br.sy, br.ey, tt) + 0.05, realm: null, bridge: i, depth: i + tt, t: tt };
+        return { h: lerp(br.sy, br.ey, tt) + 0.05, realm: null, bridge: br.i, depth: br.i + tt, t: tt };
       }
     }
     return null;
@@ -180,8 +228,9 @@ export class Hollow {
       const d = Math.hypot(x - l.c.x, z - l.c.z);
       if (d < l.R - HOLLOW.WALK_IN) return true;
     }
-    for (let i = 0; i < Math.min(8, this.unlocked); i++) {
-      const { t, lat } = this.bridgeAt(this.L[i].bridge, x, z);
+    for (const br of this.bridges) {
+      if (br.i >= this.unlocked) continue;
+      const { t, lat } = this.bridgeAt(br, x, z);
       if (t >= -0.05 && t <= 1.05 && Math.abs(lat) < HOLLOW.BRIDGE_W) return true;
     }
     return false;
@@ -204,7 +253,7 @@ export class Hollow {
     }
     // Closed gates are solid.
     for (const g of this.gates) {
-      if (g.open) continue;
+      if (g.open || g.i !== realmIndex) continue;
       const dx = pos.x - g.x, dz = pos.z - g.z;
       const d = Math.hypot(dx, dz);
       if (d < 3.2 + rad && d > 1e-6) {
@@ -227,7 +276,8 @@ export class Hollow {
 
   // ── Building ─────────────────────────────────────────────────────────────
 
-  buildBackdrop() {
+  buildBackdrop(w) {
+    if (w === 1) { seaBackdrop(this, this.buildRoot, this.L.filter((l) => l.world === 1)); return; }
     // The sky above the mouth of the Hollow.
     const skyGeo = new THREE.SphereGeometry(900, 32, 16);
     const sky = new THREE.Mesh(skyGeo, new THREE.ShaderMaterial({
@@ -238,11 +288,11 @@ export class Hollow {
     }));
     sky.renderOrder = -10;
     this.sky = sky;
-    this.root.add(sky);
+    this.buildRoot.add(sky);
     const sun = glowSprite('#fff6d0', 160, 0.9);
     sun.material.fog = false;
     sun.position.set(-260, 520, -120);
-    this.root.add(sun);
+    this.buildRoot.add(sun);
     this.sun = sun;
 
     // The wall of the Hollow, banded like rock strata, getting darker and
@@ -253,7 +303,7 @@ export class Hollow {
     const pos = geo.attributes.position;
     const col = new Float32Array(pos.count * 3);
     const c = new THREE.Color(), c2 = new THREE.Color();
-    const cliffs = REALMS.map((r) => new THREE.Color(r.cliff));
+    const cliffs = REALMS.slice(0, PER_WORLD).map((r) => new THREE.Color(r.cliff));
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
       const th = Math.atan2(z, x);
@@ -271,7 +321,7 @@ export class Hollow {
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     const wall = new THREE.Mesh(geo.toNonIndexed(), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }));
-    this.root.add(wall);
+    this.buildRoot.add(wall);
     this.wall = wall;
 
     // Crystals glittering in the wall, more of them deeper down.
@@ -286,7 +336,7 @@ export class Hollow {
       gs.add(Math.cos(th) * r, y, Math.sin(th) * r, realm.glow, 4 + rng() * 6);
     }
     // Lights round the rim up top.
-    this.wallGlow = gs.build(this.root);
+    this.wallGlow = gs.build(this.buildRoot);
 
     // A glow far below everything, so the bottom of the pit isn't black.
     const c3 = document.createElement('canvas');
@@ -301,7 +351,7 @@ export class Hollow {
     const deep = new THREE.Mesh(new THREE.PlaneGeometry(520, 520), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c3), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
     deep.rotation.x = -Math.PI / 2;
     deep.position.y = -230;
-    this.root.add(deep);
+    this.buildRoot.add(deep);
   }
 
   buildRealm(l) {
@@ -310,7 +360,7 @@ export class Hollow {
     const rng = mulberry32(1234 + l.index * 9973);
     const group = new THREE.Group();
     group.name = realm.id;
-    this.root.add(group);
+    this.buildRoot.add(group);
     l.group = group;
     const b = new Baker();
     const gl = new GlowSet();
@@ -333,7 +383,7 @@ export class Hollow {
         tpos.push(x, H(x, z), z);
         const n = 0.5 + 0.5 * Math.sin(x * 0.21 + Math.sin(z * 0.17) * 2) * Math.cos(z * 0.19 - x * 0.05);
         cc.copy(g0).lerp(g1, n * 0.85);
-        const pd = distToPath(path, x, z);
+        const pd = Math.min(distToPath(path, x, z), l.spur ? distToPath(l.spur, x, z) : Infinity);
         cc.lerp(gp, smooth(1.9, 0.9, pd) * 0.9);
         const cd = Math.hypot(x - l.camp.x, z - l.camp.z);
         cc.lerp(gp, smooth(7.5, 6.0, cd) * 0.55);
@@ -355,7 +405,7 @@ export class Hollow {
     b.addColored(tgeo, 'toon');
 
     // ── The rocky root underneath ────────────────────────────────────────
-    const depth = (l.index === 8 ? 46 : 30) + rng() * 8;
+    const depth = (l.local === 8 ? 46 : 30) + rng() * 8;
     const prof = [[1.0, -0.85], [1.04, -1.8], [1.01, -3.2], [0.93, -5.4], [0.82, -8.5], [0.66, -12.5], [0.5, -17], [0.33, -22], [0.17, -27], [0.04, -31]];
     const usegs = 56;
     const upos = [], ucol = [];
@@ -397,7 +447,7 @@ export class Hollow {
     }
 
     // ── Rim ─────────────────────────────────────────────────────────────
-    const gapPts = [l.index > 0 ? l.entryPt : null, l.gate ? { x: l.gate.x, z: l.gate.z } : null].filter(Boolean);
+    const gapPts = [l.local > 0 ? l.entryPt : null, l.gate ? { x: l.gate.x, z: l.gate.z } : null, l.portal ? { x: l.portal.x, z: l.portal.z } : null].filter(Boolean);
     const n = Math.floor((TAU * R) / 2.3);
     for (let s = 0; s < n; s++) {
       const a = (s / n) * TAU + rng() * 0.03;
@@ -410,6 +460,7 @@ export class Hollow {
     const lmR = PROPS[realm.landmark](b, gl, l.c.x, H(l.c.x, l.c.z), l.c.z, 1, rng, th);
     if (lmR) cols.push({ x: l.c.x, z: l.c.z, r: lmR });
     if (realm.landmark === 'heart') this.heartRings(group, l.c.x, H(l.c.x, l.c.z), l.c.z);
+    if (realm.landmark === 'palace') palaceCrown(this, group, l.c.x, H(l.c.x, l.c.z), l.c.z);
 
     // ── Scenery ─────────────────────────────────────────────────────────
     const keepOut = [
@@ -420,11 +471,13 @@ export class Hollow {
       { x: l.c.x, z: l.c.z, r: (lmR || 2) + 3 },
     ];
     if (l.gate) keepOut.push({ x: l.gate.x, z: l.gate.z, r: 6.5 });
+    if (l.portal) keepOut.push({ x: l.portal.x, z: l.portal.z, r: 7 });
     if (l.index === 0) keepOut.push({ x: l.camp.x - l.fwd.x * 3.6 - l.side.x * 8.2, z: l.camp.z - l.fwd.z * 3.6 - l.side.z * 8.2, r: 3 });
     const free = (x, z, pad) => {
       if (Math.hypot(x - l.c.x, z - l.c.z) > R - 3.2) return false;
       for (const k of keepOut) if (Math.hypot(x - k.x, z - k.z) < k.r + pad) return false;
       if (distToPath(path, x, z) < 1.8 + pad) return false;
+      if (l.spur && distToPath(l.spur, x, z) < 1.8 + pad) return false;
       for (const c of cols) if (Math.hypot(x - c.x, z - c.z) < c.r + pad + 0.6) return false;
       return true;
     };
@@ -465,6 +518,7 @@ export class Hollow {
     b.build(group);
     this.glowSets.push(gl.build(group));
     if (l.gate) this.buildGate(l, H);
+    if (l.portal) this.buildPortal(l, H);
   }
 
   // Three glowing rainbow rings that turn slowly round the Starcore's heart.
@@ -616,10 +670,10 @@ export class Hollow {
     const sny = H(sn.x, sn.z);
     const sgp = new THREE.Group();
     sgp.position.set(sn.x, sny, sn.z);
-    sgp.rotation.y = Math.atan2(l.fwd.x, l.fwd.z) + (l.index === 0 ? Math.PI : 0);
+    sgp.rotation.y = Math.atan2(l.fwd.x, l.fwd.z) + (l.local === 0 ? Math.PI : 0);
     group.add(sgp);
     part(sgp, G.cyl(8), toon('#7a5a3a'), 0, 0, 0, 0.08, 2.4, 0.08);
-    const tt = textTexture([`${realm.emoji} ${realm.name}`, `Depth ${l.index + 1} of 9`], { w: 640, h: 220, size: 62 });
+    const tt = textTexture([`${realm.emoji} ${realm.name}`, `Depth ${l.local + 1} of 9`], { w: 640, h: 220, size: 62 });
     // Two boards back to back, so it reads the right way round from both sides.
     const bm = new THREE.MeshBasicMaterial({ map: tt, alphaTest: 0.5 });
     for (const side of [0, 1]) {
@@ -664,7 +718,7 @@ export class Hollow {
     }
     part(grp, G.torus(Math.PI, 0.18), stone, 0, 4.4, 0, 2.7, 1.6, 1.4);
     // The sign on the arch, both ways round.
-    const tex = textTexture([`⬇ Depth ${l.index + 2}`, `${next.emoji} ${next.name}`], { w: 640, h: 240, size: 64, bg: '#2a2040', fg: '#ffffff', border: next.glow });
+    const tex = textTexture([`⬇ Depth ${l.local + 2}`, `${next.emoji} ${next.name}`], { w: 640, h: 240, size: 64, bg: '#2a2040', fg: '#ffffff', border: next.glow });
     for (const s of [-1, 1]) {
       const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.27), new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5 }));
       sign.position.set(0, 6.25, s * 0.16);
@@ -711,6 +765,7 @@ export class Hollow {
       },
     };
     this.gates.push(gate);
+    gate.setOpen(l.index < this.unlocked, false);
     this.animated.push((t, dt) => {
       const target = gate.open ? 1 : 0;
       if (gate.openT !== target) {
@@ -721,6 +776,112 @@ export class Hollow {
       if (!gate.open) barrier.material.opacity = 0.7 + Math.sin(t * 3) * 0.15;
     });
     l.gateObj = gate;
+  }
+
+  // The World Portal: a great stone ring at the far side of the Starcore with
+  // the sea swirling inside it. Opened like a Deep Gate; step through it to
+  // go down to the Sunken Deep.
+  buildPortal(l, H) {
+    const p = l.portal;
+    const y = H(p.x, p.z);
+    const grp = new THREE.Group();
+    grp.position.set(p.x, y, p.z);
+    // Face the middle of the Starcore, where you come from.
+    grp.rotation.y = Math.atan2(l.c.x - p.x, l.c.z - p.z);
+    l.group.add(grp);
+    const stone = toon('#3a3070');
+    const stoneL = toon('#5a4ca0');
+    part(grp, G.cyl(10), stoneL, 0, 0, 0, 3.6, 0.4, 2.2, 0, 0, 0);
+    part(grp, G.cyl(10), stone, 0, 0.4, 0, 3.0, 0.3, 1.7);
+    part(grp, G.torus(Math.PI * 2, 0.16), stone, 0, 3.7, 0, 3.0, 3.0, 2.2);
+    for (let k = 0; k < 10; k++) {
+      const a = (k / 10) * TAU;
+      part(grp, G.dodec(), toon(k % 2 ? '#6a5cc0' : '#4a3c90', { flat: true }), Math.cos(a) * 3.0, 3.7 + Math.sin(a) * 3.0, 0, 0.42, 0.42, 0.5, k, k * 0.7, 0);
+    }
+    outline(grp, 0.04);
+    // The sea inside the ring: two swirls turning opposite ways.
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g2 = c.getContext('2d');
+    const grd = g2.createRadialGradient(128, 128, 10, 128, 128, 128);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.5, 'rgba(160,240,255,0.7)');
+    grd.addColorStop(1, 'rgba(40,120,200,0.35)');
+    g2.fillStyle = grd;
+    g2.fillRect(0, 0, 256, 256);
+    g2.strokeStyle = 'rgba(255,255,255,0.8)';
+    g2.lineWidth = 7;
+    for (let arm = 0; arm < 4; arm++) {
+      g2.beginPath();
+      for (let k = 0; k <= 60; k++) {
+        const t = k / 60;
+        const a = arm * (TAU / 4) + t * 5;
+        const r = 12 + t * 112;
+        const x = 128 + Math.cos(a) * r, yy = 128 + Math.sin(a) * r;
+        if (k === 0) g2.moveTo(x, yy); else g2.lineTo(x, yy);
+      }
+      g2.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    const swirlMat = (col, op) => new THREE.MeshBasicMaterial({ map: tex, color: col, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+    const sw1 = new THREE.Mesh(new THREE.CircleGeometry(2.85, 48), swirlMat('#3ac8ff', 0.9));
+    const sw2 = new THREE.Mesh(new THREE.CircleGeometry(2.85, 48), swirlMat('#a0fff0', 0.5));
+    sw1.position.y = sw2.position.y = 3.7;
+    sw2.position.z = 0.05;
+    grp.add(sw1, sw2);
+    const halo = glowSprite('#5ae0ff', 11, 0.45);
+    halo.position.y = 3.7;
+    grp.add(halo);
+    // The lock, while it's shut: chains of light across the ring.
+    const lock = new THREE.Group();
+    lock.position.y = 3.7;
+    grp.add(lock);
+    for (const r of [-0.7, 0.7]) {
+      const bar = part(lock, G.box(), glow('#ffd23f'), 0, 0, 0.12, 5.6, 0.12, 0.08, 0, 0, r);
+      bar.userData.noOutline = true;
+    }
+    const lockBox = part(lock, G.rbox(), toon('#ffd23f'), 0, 0, 0.2, 0.9, 0.8, 0.3);
+    part(lock, G.torus(Math.PI, 0.22), toon('#ffd23f'), 0, 0.4, 0.2, 0.3, 0.35, 0.3);
+    part(lock, G.sphere(10, 8), toon('#3a2616'), 0, 0.02, 0.36, 0.1, 0.12, 0.04);
+    lockBox.userData.lock = true;
+    // The sign above.
+    const signT = textTexture(['🌊 World Portal', 'to the Sunken Deep'], { w: 640, h: 240, size: 62, bg: '#14305a', fg: '#ffffff', border: '#5ae0ff' });
+    for (const sd of [-1, 1]) {
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.57), new THREE.MeshBasicMaterial({ map: signT, alphaTest: 0.5 }));
+      sign.position.set(0, 8.1, sd * 0.12);
+      sign.rotation.y = sd > 0 ? 0 : Math.PI;
+      grp.add(sign);
+    }
+    part(grp, G.box(), stone, 0, 8.1, 0, 4.4, 1.7, 0.2);
+    const portal = {
+      i: l.index, x: p.x, z: p.z, y, group: grp, open: false, openT: 0, portal: true,
+      setOpen(open, animate = true) {
+        this.open = open;
+        if (!animate) { this.openT = open ? 1 : 0; this.apply(); }
+      },
+      apply() {
+        lock.visible = this.openT < 0.99;
+        lock.scale.setScalar(1 - this.openT * 0.6);
+        lock.position.y = 3.7 - this.openT * 3;
+        sw1.material.opacity = 0.35 + this.openT * 0.55;
+        sw2.material.opacity = 0.15 + this.openT * 0.4;
+        halo.material.opacity = 0.2 + this.openT * 0.3;
+      },
+    };
+    this.gates.push(portal);
+    portal.setOpen(l.index < this.unlocked, false);
+    this.animated.push((t, dt) => {
+      const target = portal.open ? 1 : 0;
+      if (portal.openT !== target) {
+        portal.openT = clamp(portal.openT + (target ? dt * 0.7 : -dt * 3), 0, 1);
+        portal.apply();
+      }
+      const sp = 0.4 + portal.openT * 1.2;
+      sw1.rotation.z = -t * sp;
+      sw2.rotation.z = t * sp * 0.7;
+      halo.scale.setScalar(11 * (1 + Math.sin(t * 2) * 0.05));
+    });
+    l.portalObj = portal;
   }
 
   buildBridge(l) {
@@ -738,6 +899,10 @@ export class Hollow {
       ice: { step: '#cfe8ff', step2: '#b8d8f4', post: '#8ab4dc', rail: '#e6f6ff', lamp: '#9ae6ff' },
       obsidian: { step: '#3a2a2e', step2: '#2e2226', post: '#1e1418', rail: '#ff7a2a', lamp: '#ff8a3a', glowRail: true },
       star: { step: '#3a2c6c', step2: '#2e2258', post: '#1c1234', rail: '#d6c6ff', lamp: '#fff4a0', glowRail: true },
+      driftwood: { step: '#d8c4a0', step2: '#c8b48e', post: '#a08868', rail: '#e8dcc0', lamp: '#9af0ff' },
+      kelp: { step: '#8a7a4a', step2: '#7a6a3e', post: '#4a6a3a', rail: '#7ab85a', lamp: '#d8ff8a' },
+      pearl: { step: '#8a94c0', step2: '#7a84b0', post: '#4a5080', rail: '#f0f0ff', lamp: '#ffffff', glowRail: true },
+      marble: { step: '#e8e4dc', step2: '#d8d4cc', post: '#c8a848', rail: '#ffe27a', lamp: '#fff0b0', glowRail: true },
     }[style];
     for (let k = 0; k < steps; k++) {
       const t = (k + 0.5) / steps;

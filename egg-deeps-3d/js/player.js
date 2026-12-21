@@ -99,6 +99,18 @@ export function buildExplorer(outfit) {
   head.add(lampGlow);
   R.lampGlow = lampGlow;
 
+  // A diving helmet for the Sunken Deep: a glass bubble on a brass collar.
+  const helmet = new THREE.Group();
+  head.add(helmet);
+  const glass = part(helmet, G.sphere(24, 16), toon('#d8fbff', { opacity: 0.3 }), 0, 0.33, 0.03, 0.52, 0.5, 0.5);
+  glass.userData.noOutline = true;
+  glass.castShadow = false;
+  part(helmet, G.torus(Math.PI * 2, 0.25), toon('#d8a04a'), 0, -0.06, 0, 0.36, 0.36, 0.36, Math.PI / 2);
+  for (const s of [-1, 1]) part(helmet, G.sphere(8, 6), toon('#d8a04a'), s * 0.5, 0.33, 0.03, 0.06);
+  part(helmet, G.sphere(8, 6), glow('#ffffff', 0.7), -0.22, 0.58, 0.33, 0.09, 0.05, 0.03).userData.noOutline = true;
+  helmet.visible = false;
+  R.helmet = helmet;
+
   outline(root, 0.022);
   root.userData.rig = R;
   return root;
@@ -114,6 +126,8 @@ export class Player {
     this.scene = scene;
     this.pos = new THREE.Vector3();
     this.vel = new THREE.Vector3();
+    this.gravity = 22;
+    this.jumpV = 7.4;
     this.vy = 0;
     this.yaw = 0;
     this.onGround = true;
@@ -141,6 +155,15 @@ export class Player {
     this.R = this.model.userData.rig;
     this.scene.add(this.model);
     this.model.position.copy(this.pos);
+    this.R.helmet.visible = !!this.diving;
+  }
+
+  // Under the sea: a glass helmet on, and slower, floatier jumps.
+  setDiving(on) {
+    this.diving = on;
+    this.R.helmet.visible = on;
+    this.gravity = on ? 13 : 22;
+    this.jumpV = on ? 6.2 : 7.4;
   }
 
   place(x, y, z, yaw) {
@@ -212,11 +235,11 @@ export class Player {
     const g = world.groundAt(this.pos.x, this.pos.z);
     const gh = g ? g.h : this.pos.y - 50;
     if (controls && inp.jump && this.onGround) {
-      this.vy = 7.4;
+      this.vy = this.jumpV;
       this.onGround = false;
       this.events.push('jump');
     }
-    this.vy -= 22 * dt;
+    this.vy -= this.gravity * dt;
     this.pos.y += this.vy * dt;
     if (this.pos.y <= gh) {
       if (!this.onGround && this.vy < -6) { this.squash = Math.min(1, -this.vy / 14); this.thump = 1.2; this.events.push('land'); }

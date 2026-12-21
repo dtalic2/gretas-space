@@ -307,3 +307,16 @@ body.touch .gauge { bottom: 250px; }
   .banner span { font-size: 14px; }
   .reveal b { font-size: 24px; }
 }
+
+/* ── Two worlds ─────────────────────────────────────────────────────────── */
+.wtabs { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+.wtab { flex: 1; min-width: 150px; padding: 10px 12px; border-radius: 14px; background: #efe8da; color: var(--ink-soft); font-weight: 900; font-size: 15px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08); }
+.wtab.on { background: #fff; color: var(--ink); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 3px var(--gold); }
+.wtab.locked { opacity: 0.6; }
+.wsub { margin: 8px 0 0; font-weight: 700; color: var(--ink-soft); }
+#fade.slow { background: #0b3a6e; transition: opacity 0.85s; }
+.banner.world b { font-size: clamp(38px, 7vw, 74px); }
+.banner .b-note { font-size: 15px; opacity: 0.95; }
+.gauge.sea .g-title { color: #c8faff; }
+.print-link { display: inline-block; margin-top: 14px; font-weight: 800; font-size: 14px; color: var(--deep); text-decoration: none; padding: 6px 12px; border-radius: 12px; }
+.print-link:hover { background: rgba(106, 74, 216, 0.08); }

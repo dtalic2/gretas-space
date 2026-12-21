@@ -147,6 +147,117 @@ export function buildGiant(look) {
     sp.position.y = 0.2;
     hat.add(sp);
   }
+  // ── The Sunken Deep's giants ──
+  else if (H === 'bucket') {
+    // A seaside bucket worn upside down, with a starfish stuck on the front.
+    part(hat, G.taper(0.72, 16), toon('#ff6a4a'), 0, -0.28, 0, 0.6, 0.66, 0.6);
+    part(hat, G.torus(Math.PI * 2, 0.12), toon('#ffd23f'), 0, -0.24, 0, 0.6, 0.6, 0.6, Math.PI / 2);
+    part(hat, G.torus(Math.PI, 0.1), toon('#ffd23f'), 0, 0.12, 0, 0.42, 0.42, 0.42, 0, 0.4, 0);
+    part(hat, G.star(), toon('#ffa04a'), 0.05, 0.0, 0.5, 0.16, 0.16, 0.16, -0.25, 0, 0.3);
+  } else if (H === 'kelp') {
+    // A mop of kelp flopping down all round, with bubbles caught in it.
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * Math.PI * 2 + 0.2;
+      if (Math.abs(Math.sin(a)) < 0.35 && Math.cos(a) > 0 && i % 2) continue;
+      const col = ['#3f8a3a', '#5aa848', '#2f7a3a', '#7ab84a'][i % 4];
+      const len = 0.5 + (i % 3) * 0.12;
+      part(hat, G.sphere(10, 8), toon(col), Math.cos(a) * 0.6, -0.42 - len * 0.3, Math.sin(a) * 0.6, 0.13, len, 0.05, -Math.sin(a) * 0.3, -a + Math.PI / 2, Math.cos(a) * 0.3);
+    }
+    for (let i = 0; i < 6; i++) part(hat, G.sphere(10, 8), toon(i % 2 ? '#4f9a3c' : '#6ab04a'), (Math.sin(i * 2.3)) * 0.35, -0.05 + (i % 2) * 0.08, Math.cos(i * 2.3) * 0.3, 0.26, 0.16, 0.26);
+    for (let i = 0; i < 3; i++) part(hat, G.sphere(10, 8), glow('#d8fbff', 0.7), -0.3 + i * 0.28, 0.12 + (i % 2) * 0.1, 0.25, 0.05).userData.noOutline = true;
+  } else if (H === 'coral') {
+    // Branching coral antlers.
+    const cc = toon('#ff7a8a');
+    for (const s of [-1, 1]) {
+      part(hat, G.cyl(7), cc, s * 0.3, -0.2, 0, 0.08, 0.85, 0.08, 0, 0, s * -0.5);
+      part(hat, G.cyl(7), cc, s * 0.52, 0.18, 0, 0.06, 0.45, 0.06, 0, 0, s * -1.15);
+      part(hat, G.cyl(7), cc, s * 0.6, 0.3, 0, 0.055, 0.4, 0.055, 0, 0, s * 0.15);
+      part(hat, G.cyl(7), cc, s * 0.42, 0.1, 0.05, 0.05, 0.35, 0.05, 0.5, 0, s * -0.2);
+      for (const [x, y, z] of [[0.7, 0.53, 0], [0.92, 0.37, 0], [0.55, 0.7, 0], [0.47, 0.42, 0.2]]) {
+        part(hat, G.sphere(8, 6), toon('#ffb0c0'), s * x, y, z, 0.08);
+      }
+    }
+    for (let i = 0; i < 5; i++) part(hat, G.sphere(8, 6), toon(['#ffd23f', '#ff9ad0', '#8fe0ff'][i % 3]), (i - 2) * 0.2, -0.05, 0.3 - Math.abs(i - 2) * 0.08, 0.09);
+  } else if (H === 'pirate') {
+    // A three-cornered hat, gold trim, and a patch over one eye.
+    const blk = toon('#2a1e24');
+    part(hat, G.hemi(), blk, 0, -0.08, 0, 0.62, 0.52, 0.6);
+    part(hat, G.cyl(24), blk, 0, -0.12, 0, 0.92, 0.06, 0.86);
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 + Math.PI / 2;
+      part(hat, G.rbox(), blk, Math.cos(a) * 0.72, 0.05, Math.sin(a) * 0.66, 0.55, 0.42, 0.08, 0, -a + Math.PI / 2, 0);
+      part(hat, G.box(), toon('#ffd23f'), Math.cos(a) * 0.76, 0.25, Math.sin(a) * 0.7, 0.55, 0.04, 0.09, 0, -a + Math.PI / 2, 0);
+    }
+    part(hat, G.sphere(12, 8), toon('#fff6e0'), 0, 0.15, 0.62, 0.14, 0.14, 0.05);
+    for (const s of [-1, 1]) part(hat, G.box(), toon('#fff6e0'), 0, 0.02, 0.62, 0.3, 0.04, 0.03, 0, 0, s * 0.6);
+    part(head, G.sphere(14, 10), toon('#1a1418'), 0.24, 0.68, 0.6, 0.16, 0.16, 0.07).userData.noOutline = true;
+    part(head, G.torus(Math.PI * 2, 0.04), toon('#1a1418'), 0, 0.7, 0, 0.66, 0.66, 0.66, Math.PI / 2, 0, -0.3).userData.noOutline = true;
+  } else if (H === 'pearls') {
+    // A pearl tiara with a big pearl sitting in an open shell.
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2;
+      part(hat, G.sphere(10, 8), toon('#f8f4ff', { emissive: '#c8c0ff', ei: 0.25 }), Math.cos(a) * 0.55, -0.12, Math.sin(a) * 0.52, 0.09);
+    }
+    part(hat, G.hemi(), toon('#ffc8d8'), 0, 0.02, 0.36, 0.34, 0.2, 0.26, Math.PI, 0, 0);
+    part(hat, G.hemi(), toon('#ffc8d8'), 0, 0.08, 0.22, 0.34, 0.24, 0.26, -1.2, 0, 0);
+    part(hat, G.sphere(14, 10), glow('#ffffff'), 0, 0.12, 0.4, 0.16).userData.noOutline = true;
+    const sp = glowSprite('#e8e0ff', 1.2, 0.5);
+    sp.position.set(0, 0.12, 0.4);
+    hat.add(sp);
+  } else if (H === 'angler') {
+    // A glowing lure on a bendy stalk, like an angler fish.
+    for (let k = 0; k <= 10; k++) {
+      const th = Math.PI - (k / 10) * (Math.PI - 0.15);
+      part(hat, G.sphere(8, 6), toon(look.skin), 0, -0.1 + Math.sin(th) * 0.62, 0.45 + Math.cos(th) * 0.45, 0.065);
+    }
+    const bulb = part(hat, G.sphere(14, 10), glow('#bff8ff'), 0, -0.12, 0.92, 0.16);
+    bulb.userData.noOutline = true;
+    const sp = glowSprite('#5ff2ff', 2.2, 0.8);
+    sp.position.set(0, -0.12, 0.92);
+    hat.add(sp);
+    R.lure = [bulb, sp];
+  } else if (H === 'jellyhat') {
+    // A friendly jellyfish has settled on its head.
+    part(hat, G.hemi(), toon('#ff9af0', { emissive: '#ff6ad5', ei: 0.4, opacity: 0.85 }), 0, -0.1, 0, 0.75, 0.6, 0.75);
+    for (let i = 0; i < 6; i++) part(hat, G.sphere(8, 6), glow('#ffe0ff'), Math.cos(i * 1.05) * 0.4, 0.25, Math.sin(i * 1.05) * 0.4, 0.06).userData.noOutline = true;
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      if (Math.cos(a) > 0.2 && Math.abs(Math.sin(a)) < 0.6) continue;
+      part(hat, G.cyl(5), glow('#ffb0f0', 0.8), Math.cos(a) * 0.68, -0.85, Math.sin(a) * 0.68, 0.03, 0.75, 0.03, Math.sin(a) * 0.15, 0, -Math.cos(a) * 0.15).userData.noOutline = true;
+    }
+    const sp = glowSprite('#ff9af0', 2.4, 0.45);
+    sp.position.y = 0.1;
+    hat.add(sp);
+  } else if (H === 'tubeworms') {
+    // A clump of white tube worms with red feathery tips.
+    for (let i = 0; i < 8; i++) {
+      const a = i * 2.4, r = 0.12 + (i % 3) * 0.14, h = 0.45 + ((i * 7) % 5) * 0.12;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r - 0.05;
+      part(hat, G.cyl(8), toon('#f4ece0'), x, -0.2, z, 0.07, h, 0.07, z * 0.4, 0, -x * 0.4);
+      part(hat, G.sphere(8, 6), glow('#ff3a3a'), x * (1 + h * 0.4), -0.2 + h, z * (1 + h * 0.4), 0.11, 0.14, 0.11).userData.noOutline = true;
+    }
+    const sp = glowSprite('#ff5a3a', 2, 0.5);
+    sp.position.y = 0.5;
+    hat.add(sp);
+  } else if (H === 'seacrown') {
+    // The Sea King's crown: a gold band, tall spikes, pearls and a trident peak.
+    const gold = toon('#ffd23f', { emissive: '#ffa000', ei: 0.35 });
+    part(hat, G.cyl(18), gold, 0, -0.15, 0, 0.58, 0.28, 0.56);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.PI / 2;
+      const tall = i === 0 ? 0.85 : 0.42 + (i % 2) * 0.12;
+      part(hat, G.cone(6), gold, Math.cos(a) * 0.5, 0.1, Math.sin(a) * 0.48, 0.09, tall, 0.09);
+      part(hat, G.sphere(8, 6), glow('#e8f8ff'), Math.cos(a) * 0.5, 0.12 + tall, Math.sin(a) * 0.48, 0.06).userData.noOutline = true;
+    }
+    for (const s of [-1, 1]) part(hat, G.cone(6), gold, s * 0.15, 0.55, 0.48, 0.06, 0.3, 0.06, 0, 0, s * -0.4);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      part(hat, G.sphere(8, 6), glow(['#5ae0ff', '#ff6ad5', '#5aff9a'][i % 3]), Math.cos(a) * 0.59, 0, Math.sin(a) * 0.57, 0.06).userData.noOutline = true;
+    }
+    const sp = glowSprite('#bff8ff', 2.8, 0.5);
+    sp.position.y = 0.3;
+    hat.add(sp);
+  }
 
   // Arms: shoulder → elbow → big hand.
   R.arms = [];
@@ -203,8 +314,12 @@ export class Giant {
     this.R = this.model.userData.rig;
     this.nest = nest;
     this.realm = realmIndex;
+    this.world = Math.floor(realmIndex / 9);
+    // How hard it is: how deep in its world, plus two for the second world
+    // (which starts a little harder than the top of the first).
+    this.depth = (realmIndex % 9) + this.world * 2;
     this.L = layout;
-    this.scale = scale * (1 + realmIndex * 0.045);
+    this.scale = scale * (1 + this.depth * 0.045);
     this.model.scale.setScalar(this.scale);
     this.home = new THREE.Vector3(nest.gx, nest.y, nest.gz);
     this.homeYaw = Math.atan2(nest.x - nest.gx, nest.z - nest.gz);
@@ -214,7 +329,7 @@ export class Giant {
     this.meter = 0;
     this.sit = 1;
     this.timer = 0;
-    this.hearR = (9.5 + realmIndex * 0.5) * hearMul;
+    this.hearR = (9.5 + this.depth * 0.5) * hearMul;
     this.speed = speed;
     this.walk = 0;
     this.chaseT = 0;
@@ -251,7 +366,7 @@ export class Giant {
         this.meter += noise * Math.pow(k, 0.8) * 2.6 * dt;
       }
       // Deeper giants sleep lighter: the meter drains more slowly down there.
-      this.meter = Math.max(0, this.meter - (0.28 - this.realm * 0.012) * dt);
+      this.meter = Math.max(0, this.meter - (0.28 - this.depth * 0.012) * dt);
       if (this.meter >= 1) this.alarm();
       else if (this.meter > 0.45 && this.state === 'sleep') { this.state = 'stir'; this.events.push('stir'); }
       else if (this.meter < 0.3 && this.state === 'stir') this.state = 'sleep';
@@ -357,6 +472,12 @@ export class Giant {
     // and only open it: a snore when asleep, a roar when it wakes.
     R.mouth.scale.set(0.16, 0.08 * (asleep ? 0.8 + br * 0.4 : this.state === 'wake' ? 2.6 : 1.2), 0.06);
     for (const b of R.brows) b.m.rotation.z = b.s * (this.chasing ? 0.35 : -0.2);
+    // The angler's lure pulses slowly while it sleeps and flashes when awake.
+    if (R.lure) {
+      const k = asleep ? 0.85 + Math.sin(t * 1.6) * 0.15 : 1 + Math.abs(Math.sin(t * 9)) * 0.4;
+      R.lure[0].scale.setScalar(0.16 * k);
+      R.lure[1].scale.setScalar(2.2 * k);
+    }
     if (stir) {
       R.head.rotation.y = Math.sin(t * 2.2) * 0.6;
       R.head.rotation.x = 0.05;

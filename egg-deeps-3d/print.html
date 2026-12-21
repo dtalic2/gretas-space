@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6a4ad8">
+  <title>Egg Deeps figurines: 3D-print the creatures</title>
+  <meta name="description" content="Every creature from Egg Deeps as a 3D-printable model. Pick one, choose a size and download an STL file for your slicer.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="./">← Back to the game</a>
+    <h1>🖨️ Egg Deeps <em>figurines</em></h1>
+    <p class="lede">Every creature from both worlds as a model you can 3D-print. Pick one to see it turn round, then download an <b>STL</b> file for your slicer. Each model is one solid piece, standing on its own feet or on a round base.</p>
+  </header>
+
+  <section class="controls">
+    <div class="ctl">
+      <span class="ctl-l">Size</span>
+      <div class="seg" id="sizePick">
+        <button data-h="40">Small · 4 cm</button>
+        <button data-h="60" class="on">Medium · 6 cm</button>
+        <button data-h="80">Large · 8 cm</button>
+      </div>
+    </div>
+    <label class="ctl check"><input type="checkbox" id="basePick" checked><span>Round base (stands up better)</span></label>
+  </section>
+
+  <nav class="wtabs" id="worldTabs"></nav>
+
+  <section class="bulk">
+    <button class="big" id="zipAll">Download all 45 as a zip</button>
+    <div class="prog hidden" id="zipProg"><div class="bar"><i id="zipBar"></i></div><span id="zipText"></span></div>
+  </section>
+
+  <main id="realms"></main>
+
+  <section class="tips">
+    <h2>Printing tips</h2>
+    <ul>
+      <li>Any slicer opens these files: Cura, PrusaSlicer, Bambu Studio, OrcaSlicer.</li>
+      <li>They are in millimetres, standing up, facing forward. They come in at the size you picked here, so don't rescale in the slicer.</li>
+      <li>PLA at 0.2 mm layers with 15% infill works well. Turn on tree supports for wings, tails and ears that stick out.</li>
+      <li>Print them in white and paint them, or use the coloured picture on each card as a guide.</li>
+      <li>Small parts can break off. These are for display, not for very young children to chew.</li>
+    </ul>
+  </section>
+
+  <div id="viewer" class="overlay hidden">
+    <div class="vcard">
+      <button class="x" id="vClose" aria-label="Close">✕</button>
+      <div class="vstage"><canvas id="vCanvas"></canvas><div class="vbusy" id="vBusy">Shaping the model…</div></div>
+      <div class="vinfo">
+        <div class="vhead"><img id="vPic" alt=""><div><h2 id="vName"></h2><p id="vWhere"></p></div></div>
+        <p class="vsize" id="vSize"></p>
+        <button class="big" id="vDownload" disabled>Download STL</button>
+        <p class="vhint">Drag to turn it round.</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/print.js"></script>
+</body>
+</html>

@@ -1,7 +1,8 @@
-// Scenery for the nine realms. Every prop is baked into its realm's merged
-// meshes through a Baker (see toon.js), so a realm full of trees and crystals
-// still draws in three calls. A prop returns the radius of the circle the
-// player bumps into, or 0 if you can walk through it.
+// Scenery for the Hollow's nine realms (the Sunken Deep's is in sea.js).
+// Every prop is baked into its realm's merged meshes through a Baker (see
+// toon.js), so a realm full of trees and crystals still draws in three calls.
+// A prop returns the radius of the circle the player bumps into, or 0 if you
+// can walk through it.
 
 import * as THREE from '../vendor/three.module.js';
 import { G } from './toon.js';
@@ -526,9 +527,14 @@ export const RIMS = {
   },
 };
 
+// Extra ground scatter and under-island hangings, filled in by sea.js.
+export const DECOR_EXTRA = {};
+export const HANGING_EXTRA = {};
+
 // Small things scattered over the ground: flowers, ferns, pebbles, shards.
 export function decor(b, gl, kind, x, y, z, rng, colors) {
   const c = pick(rng, colors);
+  if (DECOR_EXTRA[kind]) { DECOR_EXTRA[kind](b, gl, x, y, z, rng, c); return; }
   switch (kind) {
     case 'flower': {
       const h = 0.18 + rng() * 0.2;
@@ -571,6 +577,7 @@ export function decor(b, gl, kind, x, y, z, rng, colors) {
 // Things that hang from the rocky root under each island.
 export function hanging(b, gl, realm, x, y, z, rng) {
   const id = realm.id;
+  if (HANGING_EXTRA[id]) { HANGING_EXTRA[id](b, gl, realm, x, y, z, rng); return; }
   const len = 1.5 + rng() * 4;
   if (id === 'sunny' || id === 'woods' || id === 'toadstool') {
     b.add(LP.cyl6, id === 'toadstool' ? '#8a6a9a' : '#6a5a3a', x, y - len, z, 0.08, len, 0.08);

@@ -173,9 +173,10 @@ class Motes {
   }
 
   update(dt, p, depth, t) {
-    const realm = REALMS[Math.max(0, Math.min(8, Math.round(depth)))];
+    const realm = REALMS[Math.max(0, Math.min(REALMS.length - 1, Math.round(depth)))];
     const m = realm.motes;
-    if (this.kind !== m.kind) {
+    if (this.realmId !== realm.id) {
+      this.realmId = realm.id;
       this.kind = m.kind;
       this.mat.color.set(m.color);
       this.mat.size = m.size * 2.2;

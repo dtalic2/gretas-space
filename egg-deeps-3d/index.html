@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#6a4ad8">
   <title>Egg Deeps</title>
-  <meta name="description" content="Nine realms spiral down into the Hollow. Sneak past the giants, steal their eggs and hatch them with your times tables. The deeper you go, the rarer they get.">
+  <meta name="description" content="Nine realms spiral down into the Hollow, and nine more lie under the sea beyond it. Sneak past the giants, steal their eggs and hatch them with your times tables. The deeper you go, the rarer they get.">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -17,7 +17,7 @@
   <div id="hud" class="hidden">
     <div class="hud-tl">
       <div class="pill coins"><span class="coin"></span><b id="coins">0</b><small id="income">+0/s</small></div>
-      <div class="pill dex"><span>📖</span><b id="dexCount">0</b><small>/45</small></div>
+      <div class="pill dex"><span>📖</span><b id="dexCount">0</b><small id="dexTotal">/90</small></div>
     </div>
     <div class="hud-tc">
       <div class="pill realm"><span id="realmEmoji">🌼</span><div><small id="realmDepth">Depth 1 of 9</small><b id="realmName">Sunny Shelf</b></div></div>
@@ -47,7 +47,7 @@
   <div id="title" class="overlay">
     <div class="title-card">
       <div class="logo"><span class="logo-egg">🥚</span><h1>Egg <em>Deeps</em></h1></div>
-      <p class="tag">Nine realms spiral down into the Hollow. Sneak past the sleeping giants, steal their eggs, and hatch them with your times tables. <b>The deeper you go, the rarer they get.</b></p>
+      <p class="tag">Nine realms spiral down into the Hollow, and a portal at the bottom leads to nine more under the sea. Sneak past the sleeping giants, steal their eggs, and hatch them with your times tables. <b>The deeper you go, the rarer they get.</b></p>
       <div id="titleStats" class="title-stats"></div>
       <h3>Your explorer</h3>
       <div id="explorers" class="explorers"></div>
@@ -55,6 +55,7 @@
       <div id="tablePick" class="tables"></div>
       <label class="check"><input type="checkbox" id="to12"><span>Go up to ×12</span></label>
       <button id="btnPlay" class="big-btn">Start exploring</button>
+      <a class="print-link" href="print.html">🖨️ 3D-print the creatures</a>
     </div>
   </div>
 

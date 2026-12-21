@@ -75,7 +75,7 @@ function eggTextures(realm) {
     for (let i = 0; i < 5; i++) {
       const y = 40 + i * 42;
       for (const ctx of [g, ge]) {
-        ctx.strokeStyle = ctx === g ? spot : '#5ff2e6'; ctx.lineWidth = 6;
+        ctx.strokeStyle = ctx === g ? spot : (realm.egg.shine || '#5ff2e6'); ctx.lineWidth = 6;
         ctx.beginPath();
         for (let x = 0; x <= W; x += 8) ctx.lineTo(x, y + Math.sin((x / W) * TAU * 3 + i) * 10);
         ctx.stroke();
@@ -108,6 +108,39 @@ function eggTextures(realm) {
         ctx.stroke();
       }
     }
+  } else if (pattern === 'waves') {
+    // Scalloped bands like a seashell, with a few sandy flecks.
+    for (let i = 0; i < 7; i++) {
+      const y = 22 + i * 34;
+      g.strokeStyle = i % 2 ? spot : '#ffd0a8'; g.lineWidth = 5;
+      g.beginPath();
+      for (let x = 0; x <= W; x += 4) g.lineTo(x, y + Math.abs(Math.sin((x / W) * TAU * 4)) * -12);
+      g.stroke();
+    }
+    for (let i = 0; i < 50; i++) dot(g, rng() * W, rng() * H, 1.2 + rng() * 2, '#c8a070');
+  } else if (pattern === 'pearl') {
+    // Soft rainbow sheen, like the inside of a shell, and a few glints.
+    emissive = true;
+    for (let i = 0; i < 14; i++) {
+      const x = rng() * W, y = rng() * H, r = 30 + rng() * 50;
+      const grd = g.createRadialGradient(x, y, 0, x, y, r);
+      const col = ['rgba(255,190,230,0.45)', 'rgba(180,220,255,0.45)', 'rgba(220,255,230,0.4)', 'rgba(255,240,200,0.4)'][i % 4];
+      grd.addColorStop(0, col); grd.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    for (let i = 0; i < 30; i++) { const x = rng() * W, y = rng() * H; dot(g, x, y, 1.6, '#ffffff'); dot(ge, x, y, 1.6, '#c8c0ff'); }
+  } else if (pattern === 'royal') {
+    // Gold bands and a row of diamonds, glinting.
+    emissive = true;
+    for (const ctx of [g, ge]) {
+      ctx.fillStyle = spot;
+      for (const y of [70, 186]) ctx.fillRect(0, y, W, 10);
+      for (let i = 0; i < 8; i++) {
+        const x = i * 32 + 16, y = 128;
+        ctx.beginPath(); ctx.moveTo(x, y - 16); ctx.lineTo(x + 11, y); ctx.lineTo(x, y + 16); ctx.lineTo(x - 11, y); ctx.closePath(); ctx.fill();
+      }
+    }
+    for (let i = 0; i < 40; i++) { const x = rng() * W, y = rng() * H; dot(g, x, y, 1.4, '#ffffff'); }
   } else if (pattern === 'galaxy') {
     emissive = true;
     for (let i = 0; i < 9; i++) {
