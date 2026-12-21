@@ -1,0 +1,265 @@
+{
+  "title": "Cosy's Great Big Blanket Fort",
+  "color": "#7b5cff",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "cosy",
+      "gus",
+      "snooze"
+    ],
+    "line": {
+      "who": "cosy",
+      "says": "Welcome to my fort!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One windy Tuesday, Cosy made a blanket fort.",
+          "cast": [
+            "cosy"
+          ],
+          "lines": [
+            {
+              "who": "cosy",
+              "says": "So snug and warm!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Knock, knock! It was Gus.",
+          "cast": [
+            "gus",
+            {
+              "who": "cosy",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "gus",
+              "says": "Can I come in too?"
+            },
+            {
+              "who": "cosy",
+              "says": "Yes! Squeeze in!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Then Snooze came in.",
+          "cast": [
+            "snooze"
+          ],
+          "lines": [
+            {
+              "who": "snooze",
+              "says": "Is it nap time?"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then Giggle came in.",
+          "cast": [
+            "giggle"
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Hee hee! Move over!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then Chomp came in, with snacks.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Room for one more?"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "The fort was very full.",
+          "cast": [
+            {
+              "who": "cosy",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "cosy",
+              "thinks": "Uh oh. It's wobbling!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "lilac",
+          "caption": "The blankets slid down on top of everybody.",
+          "cast": [
+            {
+              "who": "gus",
+              "size": 0.8
+            },
+            {
+              "who": "giggle",
+              "size": 0.8
+            },
+            {
+              "who": "chomp",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "shouts": "FLUMP!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Everybody popped out of the blanket pile.",
+          "cast": [
+            "giggle",
+            "gus",
+            {
+              "who": "cosy",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Ha ha! Again!"
+            },
+            {
+              "who": "cosy",
+              "says": "We need a bigger fort!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Gus held up the big sheet.",
+          "cast": [
+            "gus"
+          ],
+          "lines": [
+            {
+              "who": "gus",
+              "says": "I've got it!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Chomp found more cushions.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "Cushions!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "They built the biggest fort ever.",
+          "cast": [
+            "cosy",
+            "gus",
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "cosy",
+              "says": "Room for everybody!"
+            },
+            {
+              "who": "chomp",
+              "says": "And snacks for everybody!"
+            }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": [
+            "They shared stories and snacks till bedtime.",
+            {
+              "text": "And Snooze had the snuggest nap of all.",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "snooze",
+              "size": 0.85
+            },
+            {
+              "who": "cosy",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "snooze",
+              "thinks": "Zzz..."
+            },
+            {
+              "who": "cosy",
+              "says": "Sweet dreams, Snooze."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
