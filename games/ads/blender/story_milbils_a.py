@@ -577,7 +577,8 @@ def town_story():
     H.slam('MAIL IT!', 11.2, 12.6, x=-3.4, y=1.9, size=1.8, sound='hit', hit=False, spoken='Mail it, and get paid!')
 
     # ---- level up, the town grows
-    for t, txt, x, s in ((13.15, 'LEVEL 3!', -3.8, 1.8), (14.5, 'LEVEL 6!', 3.8, 2.0)):
+    # 'LEVEL UP!', not a number: the counter keeps climbing while these are up
+    for t, txt, x, s in ((13.15, 'LEVEL UP!', -3.8, 1.8), (14.5, 'LEVEL UP!', 3.8, 2.0)):
         H.slam(txt, t, t + 0.85, x=x, y=2.0, size=s, sound='hit', hit=False)
         H.sfx(t, 'levelup')
     L.caption('Grow your town!', 13.2, 15.7, spoken='Grow your town, level by level!')
