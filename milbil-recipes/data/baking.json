@@ -1,0 +1,1641 @@
+[
+ {
+  "id": "banana-bread",
+  "name": "Easy Banana Bread",
+  "level": "medium",
+  "mins": 15,
+  "wait": "50 minutes baking",
+  "serves": 10,
+  "cat": "baking",
+  "tags": [
+   "banana bread",
+   "banana",
+   "loaf",
+   "bread",
+   "quick bread",
+   "vegetarian",
+   "morning tea",
+   "lunchbox",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#a8662e",
+   "crumb": "#d8b074",
+   "shape": "loaf",
+   "deco": "none"
+  },
+  "ing": [
+   "3 very ripe bananas",
+   "100 g butter, melted",
+   "3/4 cup brown sugar",
+   "2 eggs",
+   "1 tsp vanilla extract",
+   "1 1/2 cups self-raising flour",
+   "1 tsp cinnamon"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 170°C and line a loaf tin with baking paper.",
+   "Mash the bananas in a big bowl until smooth.",
+   "Stir in the melted butter, sugar, eggs and vanilla.",
+   "Sift in the flour and cinnamon and fold gently until just combined.",
+   "Pour into the tin.",
+   "Ask a grown-up to bake for 50 to 55 minutes. A skewer in the middle should come out clean.",
+   "Cool in the tin for 10 minutes, then lift out onto a rack."
+  ],
+  "variants": [
+   {
+    "name": "Choc Chip Banana Bread",
+    "add": [
+     "1/2 cup chocolate chips"
+    ],
+    "tags": [
+     "chocolate",
+     "choc chip"
+    ],
+    "step": "Fold the chocolate chips in with the flour.",
+    "pic": {
+     "deco": "chips"
+    }
+   },
+   {
+    "name": "Walnut Banana Bread",
+    "add": [
+     "1/2 cup chopped walnuts"
+    ],
+    "tags": [
+     "walnut",
+     "nuts"
+    ],
+    "step": "Fold in the walnuts and sprinkle a few on top.",
+    "pic": {
+     "deco": "nuts"
+    }
+   },
+   {
+    "name": "Blueberry Banana Bread",
+    "add": [
+     "1 cup blueberries"
+    ],
+    "tags": [
+     "blueberry",
+     "berries"
+    ],
+    "step": "Fold in the blueberries gently.",
+    "pic": {
+     "deco": "blueberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "zucchini-bread",
+  "name": "Zucchini Bread",
+  "level": "medium",
+  "mins": 20,
+  "wait": "55 minutes baking",
+  "serves": 10,
+  "cat": "baking",
+  "tags": [
+   "zucchini bread",
+   "courgette",
+   "loaf",
+   "vegetable bread",
+   "sneaky veggies",
+   "vegetarian",
+   "quick bread",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#a2733a",
+   "crumb": "#d0b27c",
+   "shape": "loaf",
+   "deco": "none"
+  },
+  "ing": [
+   "2 medium zucchinis",
+   "2 eggs",
+   "1/2 cup vegetable oil",
+   "3/4 cup brown sugar",
+   "1 tsp vanilla extract",
+   "2 cups self-raising flour",
+   "2 tsp cinnamon"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 175°C and line a loaf tin.",
+   "Grate the zucchini and squeeze out the extra water in a tea towel.",
+   "Whisk the eggs, oil, sugar and vanilla in a big bowl.",
+   "Stir in the zucchini.",
+   "Fold in the flour and cinnamon until just combined.",
+   "Pour into the tin and ask a grown-up to bake for 50 to 55 minutes.",
+   "Cool in the tin 10 minutes, then lift out."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Zucchini Bread",
+    "add": [
+     "1/4 cup cocoa powder",
+     "1/2 cup chocolate chips"
+    ],
+    "tags": [
+     "chocolate",
+     "choc"
+    ],
+    "step": "Add the cocoa with the flour and scatter chips on top.",
+    "pic": {
+     "crust": "#5a3a22",
+     "crumb": "#6a4430",
+     "deco": "chips"
+    }
+   }
+  ]
+ },
+ {
+  "id": "white-bread",
+  "name": "Simple White Bread Loaf",
+  "level": "hard",
+  "mins": 30,
+  "wait": "2 hours rising + 35 minutes baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "white bread",
+   "bread",
+   "loaf",
+   "yeast bread",
+   "homemade bread",
+   "sandwich bread",
+   "vegan",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#c9873a",
+   "crumb": "#f6ead0",
+   "shape": "loaf",
+   "deco": "none"
+  },
+  "ing": [
+   "4 cups bread flour",
+   "2 tsp dried yeast",
+   "2 tsp salt",
+   "1 tbsp sugar",
+   "1 1/2 cups warm water",
+   "2 tbsp olive oil"
+  ],
+  "steps": [
+   "Mix the flour, yeast, salt and sugar in a large bowl.",
+   "Pour in the warm water and oil and stir until a shaggy dough forms.",
+   "Knead on a floured bench for 10 minutes until smooth and stretchy.",
+   "Put in an oiled bowl, cover with a damp tea towel and leave somewhere warm for 1 hour until doubled.",
+   "Punch the air out, shape into a loaf and put in a greased loaf tin.",
+   "Cover and let it rise 45 minutes. Ask a grown-up to heat the oven to 220°C.",
+   "Ask a grown-up to bake for 30 to 35 minutes until golden and hollow-sounding when tapped."
+  ]
+ },
+ {
+  "id": "wholemeal-bread",
+  "name": "Wholemeal Bread Loaf",
+  "level": "hard",
+  "mins": 30,
+  "wait": "2 hours rising + 35 minutes baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "wholemeal bread",
+   "whole wheat",
+   "brown bread",
+   "bread",
+   "loaf",
+   "yeast bread",
+   "healthy",
+   "vegan",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#9a6430",
+   "crumb": "#c9a46e",
+   "shape": "loaf",
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups wholemeal flour",
+   "2 cups bread flour",
+   "2 tsp dried yeast",
+   "2 tsp salt",
+   "1 tbsp honey",
+   "1 1/2 cups warm water",
+   "2 tbsp olive oil"
+  ],
+  "steps": [
+   "Mix the flours, yeast and salt in a large bowl.",
+   "Stir the honey into the warm water, then add to the bowl with the oil.",
+   "Knead for 10 minutes until the dough is smooth.",
+   "Cover and leave to rise in a warm spot for 1 hour.",
+   "Shape into a loaf and place in a greased tin. Let it rise 45 minutes.",
+   "Ask a grown-up to heat the oven to 210°C and bake for 35 minutes until it sounds hollow."
+  ]
+ },
+ {
+  "id": "focaccia",
+  "name": "Rosemary Focaccia",
+  "level": "hard",
+  "mins": 25,
+  "wait": "2 hours rising + 25 minutes baking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "focaccia",
+   "italian bread",
+   "flatbread",
+   "rosemary",
+   "olive oil",
+   "vegan",
+   "yeast bread",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d49a3c",
+   "crumb": "#f3e3b8",
+   "shape": "round",
+   "deco": "herbs"
+  },
+  "ing": [
+   "3 cups bread flour",
+   "2 tsp dried yeast",
+   "2 tsp salt",
+   "1 1/4 cups warm water",
+   "1/3 cup olive oil",
+   "2 sprigs rosemary",
+   "flaky salt, for sprinkling"
+  ],
+  "steps": [
+   "Mix the flour, yeast and salt in a large bowl.",
+   "Stir in the water and 2 tbsp of the oil to make a sticky dough.",
+   "Cover and leave to rise for 1 1/2 hours until puffy.",
+   "Pour a little oil in a baking tray and tip the dough on. Stretch it out to fit.",
+   "Poke deep dimples all over with your fingertips and drizzle with the rest of the oil.",
+   "Press in rosemary leaves and sprinkle with salt. Let it rest 30 minutes.",
+   "Ask a grown-up to bake at 220°C for 22 to 25 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Tomato and Olive Focaccia",
+    "add": [
+     "1 cup cherry tomatoes",
+     "1/3 cup black olives"
+    ],
+    "tags": [
+     "tomato",
+     "olives",
+     "garden focaccia"
+    ],
+    "step": "Press halved tomatoes and olives into the dimples before baking.",
+    "pic": {
+     "deco": "tomato"
+    }
+   }
+  ]
+ },
+ {
+  "id": "damper",
+  "name": "Campfire Damper",
+  "level": "medium",
+  "mins": 15,
+  "wait": "30 minutes baking",
+  "serves": 6,
+  "cat": "baking",
+  "tags": [
+   "damper",
+   "australian bread",
+   "camping",
+   "bush bread",
+   "bread",
+   "no yeast",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#c78a3c",
+   "crumb": "#f2e2bc",
+   "shape": "round",
+   "deco": "none"
+  },
+  "ing": [
+   "3 cups self-raising flour",
+   "1 tsp salt",
+   "40 g butter, cold",
+   "1 cup milk",
+   "1/2 cup water",
+   "golden syrup, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C and flour a baking tray.",
+   "Mix the flour and salt in a bowl and rub in the butter with your fingers until it looks like crumbs.",
+   "Pour in the milk and water and mix to a soft dough.",
+   "Shape into a round, flatten slightly and cut a cross on top.",
+   "Ask a grown-up to bake for 25 to 30 minutes until golden and hollow when tapped.",
+   "Serve warm with butter and golden syrup."
+  ]
+ },
+ {
+  "id": "soda-bread",
+  "name": "Irish Soda Bread",
+  "level": "medium",
+  "mins": 10,
+  "wait": "40 minutes baking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "soda bread",
+   "irish bread",
+   "no yeast",
+   "buttermilk",
+   "bread",
+   "vegetarian",
+   "quick",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#b8803a",
+   "crumb": "#efe0bc",
+   "shape": "round",
+   "deco": "none"
+  },
+  "ing": [
+   "3 cups plain flour",
+   "1 tsp bicarbonate of soda",
+   "1 tsp salt",
+   "1 3/4 cups buttermilk"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Mix the flour, bicarb soda and salt in a big bowl.",
+   "Make a dip in the middle and pour in the buttermilk.",
+   "Mix quickly to a sticky dough, then shape into a round on a floured tray.",
+   "Cut a deep cross on top.",
+   "Ask a grown-up to bake for 35 to 40 minutes until it sounds hollow when tapped."
+  ],
+  "variants": [
+   {
+    "name": "Fruity Soda Bread",
+    "add": [
+     "3/4 cup sultanas",
+     "2 tbsp caster sugar"
+    ],
+    "tags": [
+     "raisin",
+     "sultana",
+     "sweet",
+     "fruit"
+    ],
+    "step": "Stir the sultanas and sugar into the flour before adding the buttermilk.",
+    "pic": {
+     "deco": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dinner-rolls",
+  "name": "Soft Dinner Rolls",
+  "level": "hard",
+  "mins": 30,
+  "wait": "2 hours rising + 20 minutes baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "dinner rolls",
+   "bread rolls",
+   "buns",
+   "soft rolls",
+   "yeast bread",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d49a48",
+   "crumb": "#f3e3bc",
+   "shape": "rolls",
+   "deco": "none"
+  },
+  "ing": [
+   "4 cups bread flour",
+   "2 tsp dried yeast",
+   "1/4 cup caster sugar",
+   "1 tsp salt",
+   "1 cup warm milk",
+   "60 g butter, melted",
+   "1 egg"
+  ],
+  "steps": [
+   "Mix the flour, yeast, sugar and salt in a large bowl.",
+   "Add the warm milk, melted butter and egg and stir to a dough.",
+   "Knead for 8 to 10 minutes until smooth and soft.",
+   "Cover and leave to rise for 1 hour until doubled.",
+   "Divide into 12 balls and place them close together in a greased tin.",
+   "Rise for 30 minutes more. Ask a grown-up to heat the oven to 190°C.",
+   "Ask a grown-up to bake for 18 to 20 minutes until golden. Brush with extra butter."
+  ],
+  "variants": [
+   {
+    "name": "Garlic Butter Rolls",
+    "add": [
+     "2 cloves of garlic",
+     "2 tbsp chopped parsley"
+    ],
+    "tags": [
+     "garlic",
+     "herbs",
+     "garlic bread"
+    ],
+    "step": "Brush the hot rolls with garlic butter and parsley.",
+    "pic": {
+     "deco": "herbs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "plain-scones",
+  "name": "Classic Scones with Jam and Cream",
+  "level": "medium",
+  "mins": 15,
+  "wait": "15 minutes baking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "scones",
+   "jam and cream",
+   "devonshire tea",
+   "afternoon tea",
+   "morning tea",
+   "vegetarian",
+   "baking",
+   "australian"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d9a45a",
+   "crumb": "#f3e3bc",
+   "shape": "scones",
+   "deco": "cream"
+  },
+  "ing": [
+   "3 cups self-raising flour",
+   "2 tbsp caster sugar",
+   "40 g butter, cold",
+   "1 cup milk",
+   "1/2 cup water",
+   "jam and whipped cream, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 220°C and flour a baking tray.",
+   "Mix the flour and sugar. Rub in the butter with your fingertips until crumbly.",
+   "Add the milk and water and cut through with a knife to make a soft dough.",
+   "Pat out on a floured bench to 3 cm thick.",
+   "Cut out rounds with a cutter and place them touching on the tray.",
+   "Brush the tops with milk. Ask a grown-up to bake for 12 to 15 minutes until golden.",
+   "Split and fill with jam and cream."
+  ],
+  "variants": [
+   {
+    "name": "Sultana Scones",
+    "add": [
+     "1/2 cup sultanas"
+    ],
+    "tags": [
+     "sultana",
+     "raisin",
+     "fruit scones"
+    ],
+    "step": "Stir the sultanas in with the milk.",
+    "pic": {
+     "deco": "none"
+    }
+   },
+   {
+    "name": "Cheese Scones",
+    "add": [
+     "1 cup grated cheese"
+    ],
+    "remove": [
+     "jam and whipped cream, to serve",
+     "2 tbsp caster sugar"
+    ],
+    "tags": [
+     "cheese",
+     "savoury",
+     "cheddar"
+    ],
+    "step": "Sprinkle cheese on top before baking.",
+    "pic": {
+     "deco": "cheese",
+     "crust": "#d6963a"
+    }
+   },
+   {
+    "name": "Date Scones",
+    "add": [
+     "3/4 cup chopped dates"
+    ],
+    "tags": [
+     "date",
+     "dates"
+    ],
+    "step": "Stir the dates in with the milk.",
+    "pic": {
+     "deco": "none"
+    }
+   },
+   {
+    "name": "Pumpkin Scones",
+    "add": [
+     "1 cup cooked mashed pumpkin",
+     "1 egg"
+    ],
+    "tags": [
+     "pumpkin",
+     "pumpkin scones",
+     "queen"
+    ],
+    "step": "Mix the pumpkin and egg in with the milk, adding a little extra flour if sticky.",
+    "pic": {
+     "crust": "#d98a3a",
+     "crumb": "#f0cf8a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lemonade-scones",
+  "name": "Three-Ingredient Lemonade Scones",
+  "level": "easy",
+  "mins": 10,
+  "wait": "15 minutes baking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "lemonade scones",
+   "scones",
+   "three ingredient",
+   "easy scones",
+   "cream",
+   "lemonade",
+   "vegetarian",
+   "afternoon tea",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d9a45a",
+   "crumb": "#f3e3bc",
+   "shape": "scones",
+   "deco": "cream"
+  },
+  "ing": [
+   "3 cups self-raising flour",
+   "1 cup thickened cream",
+   "1 cup lemonade",
+   "jam, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 220°C and flour a baking tray.",
+   "Mix the flour, cream and lemonade in a bowl with a butter knife until just combined.",
+   "Tip onto a floured bench and pat out to 3 cm thick.",
+   "Cut out rounds and place them on the tray.",
+   "Ask a grown-up to bake for 15 minutes until golden.",
+   "Serve warm with jam and extra cream."
+  ],
+  "variants": [
+   {
+    "name": "Cheesy Lemonade Scones",
+    "add": [
+     "1 cup grated cheese"
+    ],
+    "remove": [
+     "jam, to serve"
+    ],
+    "tags": [
+     "cheese",
+     "savoury"
+    ],
+    "step": "Mix the cheese into the dough.",
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "soft-pretzels",
+  "name": "Soft Pretzels",
+  "level": "hard",
+  "mins": 30,
+  "wait": "1 hour rising + 15 minutes baking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "pretzels",
+   "soft pretzel",
+   "german",
+   "twisted bread",
+   "yeast bread",
+   "salty",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#8a4a22",
+   "crumb": "#e8c98a",
+   "shape": "pretzels",
+   "deco": "sesame"
+  },
+  "ing": [
+   "3 cups bread flour",
+   "2 tsp dried yeast",
+   "1 tbsp brown sugar",
+   "1 tsp salt",
+   "1 cup warm water",
+   "1/4 cup bicarbonate of soda",
+   "1 egg yolk",
+   "coarse salt, for sprinkling"
+  ],
+  "steps": [
+   "Mix the flour, yeast, sugar and salt. Add the warm water and knead for 8 minutes.",
+   "Cover and rise for 1 hour until doubled.",
+   "Divide into 8 pieces and roll each into a long rope.",
+   "Twist each rope into a pretzel shape.",
+   "Ask a grown-up to boil 8 cups of water with the bicarb soda and dip each pretzel for 30 seconds.",
+   "Place on a lined tray, brush with egg yolk and sprinkle with salt.",
+   "Ask a grown-up to bake at 220°C for 12 to 15 minutes until deep brown."
+  ],
+  "variants": [
+   {
+    "name": "Cinnamon Sugar Pretzels",
+    "add": [
+     "1/2 cup caster sugar",
+     "2 tsp cinnamon",
+     "50 g butter, melted"
+    ],
+    "remove": [
+     "coarse salt, for sprinkling"
+    ],
+    "tags": [
+     "cinnamon",
+     "sweet",
+     "sugar"
+    ],
+    "step": "Brush with melted butter and roll in cinnamon sugar instead of coarse salt.",
+    "pic": {
+     "crust": "#a8602a",
+     "deco": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "croissants",
+  "name": "Homemade Croissants",
+  "level": "hard",
+  "mins": 60,
+  "wait": "overnight + 3 hours rising and baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "croissants",
+   "french pastry",
+   "butter",
+   "laminated dough",
+   "yeast",
+   "breakfast",
+   "pastry",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#c98a38",
+   "crumb": "#f1d598",
+   "shape": "croissants",
+   "deco": "none"
+  },
+  "ing": [
+   "3 1/2 cups bread flour",
+   "1/4 cup caster sugar",
+   "2 tsp dried yeast",
+   "2 tsp salt",
+   "1 cup cold milk",
+   "300 g cold butter",
+   "1 egg, for brushing"
+  ],
+  "steps": [
+   "Mix the flour, sugar, yeast and salt. Stir in the milk and knead for 5 minutes. Chill overnight.",
+   "Place the cold butter between baking paper and bash it into a flat square.",
+   "Roll the dough into a larger square, put the butter in the middle and fold the corners over it.",
+   "Roll out to a long rectangle and fold in thirds. Chill for 30 minutes. Repeat this twice more.",
+   "Roll the dough thin and cut into long triangles.",
+   "Roll each triangle up from the wide end into a crescent. Rise for 1 1/2 hours.",
+   "Brush with egg and ask a grown-up to bake at 200°C for 15 to 18 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Pain au Chocolat",
+    "add": [
+     "150 g dark chocolate"
+    ],
+    "tags": [
+     "chocolate",
+     "pain au chocolat",
+     "chocolate croissant"
+    ],
+    "step": "Cut the dough into rectangles instead and roll chocolate pieces up inside.",
+    "pic": {
+     "deco": "chocolate"
+    }
+   },
+   {
+    "name": "Ham and Cheese Croissants",
+    "add": [
+     "8 slices of ham",
+     "8 slices of cheese"
+    ],
+    "tags": [
+     "ham",
+     "cheese",
+     "savoury"
+    ],
+    "step": "Roll a slice of ham and cheese into each triangle before shaping.",
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cinnamon-scrolls",
+  "name": "Cinnamon Scrolls",
+  "level": "hard",
+  "mins": 40,
+  "wait": "2 hours rising + 25 minutes baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "cinnamon scrolls",
+   "cinnamon rolls",
+   "scrolls",
+   "scroll",
+   "buns",
+   "cream cheese icing",
+   "yeast",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d9a35a",
+   "crumb": "#f3dcaa",
+   "shape": "rolls",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "4 cups plain flour",
+   "2 tsp dried yeast",
+   "1/4 cup caster sugar",
+   "1 cup warm milk",
+   "60 g butter, melted",
+   "1 egg",
+   "1/2 cup brown sugar",
+   "2 tbsp cinnamon",
+   "100 g cream cheese",
+   "1 cup icing sugar"
+  ],
+  "steps": [
+   "Mix the flour, yeast and caster sugar. Add milk, half the butter and the egg to make a dough.",
+   "Knead for 8 minutes, then cover and rise for 1 hour.",
+   "Roll the dough into a big rectangle.",
+   "Brush with the rest of the butter and sprinkle with brown sugar and cinnamon.",
+   "Roll up tightly from the long side and cut into 12 slices.",
+   "Place in a greased tin and rise 30 minutes. Ask a grown-up to bake at 180°C for 22 to 25 minutes.",
+   "Beat the cream cheese and icing sugar and spread over the warm scrolls."
+  ],
+  "variants": [
+   {
+    "name": "Maple Pecan Scrolls",
+    "add": [
+     "1/2 cup chopped pecans",
+     "2 tbsp maple syrup"
+    ],
+    "tags": [
+     "maple",
+     "pecan",
+     "nuts"
+    ],
+    "step": "Add pecans to the filling and drizzle with maple syrup.",
+    "pic": {
+     "deco": "nuts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "nutella-scrolls",
+  "name": "Chocolate Spread Scrolls",
+  "level": "hard",
+  "mins": 35,
+  "wait": "2 hours rising + 20 minutes baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "nutella scrolls",
+   "chocolate scrolls",
+   "hazelnut",
+   "scrolls",
+   "buns",
+   "sweet",
+   "yeast",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d9a35a",
+   "crumb": "#e8c28a",
+   "shape": "rolls",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "4 cups plain flour",
+   "2 tsp dried yeast",
+   "1/4 cup caster sugar",
+   "1 cup warm milk",
+   "60 g butter, melted",
+   "1 egg",
+   "3/4 cup chocolate hazelnut spread",
+   "icing sugar, to dust"
+  ],
+  "steps": [
+   "Mix the flour, yeast and sugar. Add the warm milk, butter and egg and stir to a dough.",
+   "Knead for 8 minutes then rise for 1 hour until doubled.",
+   "Roll out into a large rectangle.",
+   "Spread all over with the chocolate hazelnut spread.",
+   "Roll up from the long side and slice into 12 scrolls.",
+   "Place in a greased tin, rise 30 minutes, then ask a grown-up to bake at 180°C for 20 minutes.",
+   "Dust with icing sugar while warm."
+  ]
+ },
+ {
+  "id": "cheese-vegemite-scrolls",
+  "name": "Cheese and Vegemite Scrolls",
+  "level": "medium",
+  "mins": 20,
+  "wait": "20 minutes baking",
+  "serves": 10,
+  "cat": "baking",
+  "tags": [
+   "vegemite scrolls",
+   "cheese and vegemite",
+   "scrolls",
+   "savoury",
+   "lunchbox",
+   "vegetarian",
+   "australian",
+   "baking",
+   "scone dough"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d6963a",
+   "crumb": "#f1dca8",
+   "shape": "rolls",
+   "deco": "cheese"
+  },
+  "ing": [
+   "2 cups self-raising flour",
+   "40 g butter, cold",
+   "3/4 cup milk",
+   "3 tbsp Vegemite",
+   "1 1/2 cups grated cheese"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C and grease a baking tin.",
+   "Rub the butter into the flour. Stir in the milk to make a soft dough.",
+   "Roll out on a floured bench into a rectangle.",
+   "Spread thinly with Vegemite and sprinkle with cheese.",
+   "Roll up from the long side and slice into 10 pieces.",
+   "Pack into the tin and ask a grown-up to bake for 18 to 20 minutes until golden."
+  ]
+ },
+ {
+  "id": "pizza-scrolls",
+  "name": "Pizza Scrolls",
+  "level": "medium",
+  "mins": 20,
+  "wait": "20 minutes baking",
+  "serves": 10,
+  "cat": "baking",
+  "tags": [
+   "pizza scrolls",
+   "pizza rolls",
+   "scrolls",
+   "lunchbox",
+   "savoury",
+   "cheese",
+   "tomato",
+   "vegetarian",
+   "kids",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d6963a",
+   "crumb": "#f1dca8",
+   "shape": "rolls",
+   "deco": "cheese"
+  },
+  "ing": [
+   "2 cups self-raising flour",
+   "40 g butter, cold",
+   "3/4 cup milk",
+   "1/3 cup tomato paste",
+   "1 1/2 cups grated cheese",
+   "1/2 cup chopped ham",
+   "1 tsp dried oregano"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C and grease a baking tin.",
+   "Rub the butter into the flour. Add the milk and stir to a soft dough.",
+   "Roll the dough out into a rectangle.",
+   "Spread with tomato paste and sprinkle with oregano, cheese and ham.",
+   "Roll up tightly and cut into 10 slices.",
+   "Pack into the tin and ask a grown-up to bake for 18 to 20 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Pizza Scrolls",
+    "add": [
+     "1/2 cup chopped capsicum",
+     "1/2 cup chopped olives"
+    ],
+    "remove": [
+     "1/2 cup chopped ham"
+    ],
+    "tags": [
+     "veggie",
+     "capsicum",
+     "olives"
+    ],
+    "step": "Use capsicum and olives instead of ham.",
+    "pic": {
+     "deco": "olives"
+    }
+   }
+  ]
+ },
+ {
+  "id": "hot-cross-buns",
+  "name": "Hot Cross Buns",
+  "level": "hard",
+  "mins": 45,
+  "wait": "2 hours rising + 20 minutes baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "hot cross buns",
+   "easter",
+   "buns",
+   "spiced buns",
+   "fruit buns",
+   "yeast",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#b8742e",
+   "crumb": "#e8c58a",
+   "shape": "rolls",
+   "deco": "none"
+  },
+  "ing": [
+   "4 cups plain flour",
+   "2 tsp dried yeast",
+   "1/3 cup brown sugar",
+   "2 tsp mixed spice",
+   "1 cup warm milk",
+   "60 g butter, melted",
+   "1 egg",
+   "3/4 cup sultanas",
+   "1/2 cup plain flour, for the crosses"
+  ],
+  "steps": [
+   "Mix the flour, yeast, sugar and spice in a large bowl.",
+   "Add the warm milk, butter and egg and stir to a dough.",
+   "Knead for 8 minutes, then knead in the sultanas.",
+   "Cover and rise for 1 hour until doubled.",
+   "Divide into 12 balls and place in a tin. Rise 40 minutes.",
+   "Mix the extra flour with water into a thick paste and pipe crosses on top.",
+   "Ask a grown-up to bake at 200°C for 18 to 20 minutes. Brush with warm honey or jam."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Hot Cross Buns",
+    "add": [
+     "1/2 cup chocolate chips"
+    ],
+    "remove": [
+     "3/4 cup sultanas"
+    ],
+    "tags": [
+     "chocolate",
+     "choc"
+    ],
+    "step": "Use chocolate chips in place of sultanas.",
+    "pic": {
+     "crumb": "#c9a070",
+     "deco": "chips"
+    }
+   }
+  ]
+ },
+ {
+  "id": "garlic-bread",
+  "name": "Garlic Bread",
+  "level": "easy",
+  "mins": 10,
+  "wait": "15 minutes baking",
+  "serves": 6,
+  "cat": "baking",
+  "tags": [
+   "garlic bread",
+   "garlic",
+   "bread",
+   "baguette",
+   "side",
+   "pasta night",
+   "vegetarian",
+   "party"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#c98a3a",
+   "crumb": "#f3e3b8",
+   "shape": "baguette",
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 baguette or long bread loaf",
+   "100 g butter, softened",
+   "3 cloves of garlic",
+   "2 tbsp chopped parsley",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Crush the garlic and mash it into the soft butter with the parsley and salt.",
+   "Cut the bread into thick slices without cutting all the way through (ask a grown-up to help).",
+   "Spread garlic butter between every slice.",
+   "Wrap in foil and ask a grown-up to bake for 12 to 15 minutes.",
+   "Open the foil for the last 3 minutes to crisp up."
+  ],
+  "variants": [
+   {
+    "name": "Cheesy Garlic Bread",
+    "add": [
+     "1 cup grated cheese"
+    ],
+    "tags": [
+     "cheese",
+     "cheesy"
+    ],
+    "step": "Sprinkle cheese between the slices and over the top before baking.",
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pull-apart-bread",
+  "name": "Cheese and Herb Pull-Apart Bread",
+  "level": "medium",
+  "mins": 20,
+  "wait": "25 minutes baking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "pull apart bread",
+   "cheesy bread",
+   "herb bread",
+   "party food",
+   "sourdough",
+   "sharing",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#cf9440",
+   "crumb": "#f3e2b6",
+   "shape": "round",
+   "deco": "cheese"
+  },
+  "ing": [
+   "1 round sourdough loaf",
+   "1 1/2 cups grated cheese",
+   "80 g butter, melted",
+   "2 cloves of garlic",
+   "2 tbsp chopped parsley",
+   "1 tsp dried oregano"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 190°C.",
+   "Ask a grown-up to cut the loaf in a criss-cross pattern, without cutting through the bottom.",
+   "Mix the melted butter, crushed garlic, parsley and oregano.",
+   "Drizzle the butter into all the cuts.",
+   "Stuff the cheese in between the cuts.",
+   "Wrap in foil and ask a grown-up to bake for 15 minutes, then open the foil and bake 10 minutes more."
+  ]
+ },
+ {
+  "id": "bagels",
+  "name": "Homemade Bagels",
+  "level": "hard",
+  "mins": 40,
+  "wait": "1 hour rising + 25 minutes baking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "bagels",
+   "bagel",
+   "new york bagels",
+   "breakfast",
+   "boiled bread",
+   "yeast",
+   "vegan",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#b8742e",
+   "crumb": "#f0dcaa",
+   "shape": "rolls",
+   "deco": "sesame"
+  },
+  "ing": [
+   "4 cups bread flour",
+   "2 tsp dried yeast",
+   "1 tbsp sugar",
+   "2 tsp salt",
+   "1 1/2 cups warm water",
+   "1 tbsp honey",
+   "1 egg, for brushing"
+  ],
+  "steps": [
+   "Mix the flour, yeast, sugar and salt. Add the warm water and knead for 10 minutes into a stiff dough.",
+   "Cover and rise for 1 hour.",
+   "Divide into 8 balls. Poke a hole through each and stretch into a ring.",
+   "Ask a grown-up to boil water with the honey in a wide pot.",
+   "Boil the bagels for 1 minute on each side and lift out with a slotted spoon.",
+   "Brush with egg and sprinkle with toppings.",
+   "Ask a grown-up to bake at 220°C for 20 to 25 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Sesame Bagels",
+    "add": [
+     "2 tbsp sesame seeds"
+    ],
+    "tags": [
+     "sesame"
+    ],
+    "step": "Dip the tops in sesame seeds before baking.",
+    "pic": {
+     "deco": "sesame"
+    }
+   },
+   {
+    "name": "Everything Bagels",
+    "add": [
+     "1 tbsp poppy seeds",
+     "1 tbsp sesame seeds",
+     "1 tsp dried onion flakes"
+    ],
+    "tags": [
+     "everything",
+     "seeds",
+     "poppy seed"
+    ],
+    "step": "Cover the tops with the seed mix before baking.",
+    "pic": {
+     "deco": "seeds"
+    }
+   }
+  ]
+ },
+ {
+  "id": "english-muffins",
+  "name": "English Muffins",
+  "level": "hard",
+  "mins": 30,
+  "wait": "1 hour rising + 15 minutes cooking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "english muffins",
+   "muffins",
+   "breakfast",
+   "eggs benedict",
+   "griddle bread",
+   "yeast",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#caa060",
+   "crumb": "#f3e3bc",
+   "shape": "round",
+   "deco": "none"
+  },
+  "ing": [
+   "3 cups bread flour",
+   "2 tsp dried yeast",
+   "1 tsp sugar",
+   "1 tsp salt",
+   "1 cup warm milk",
+   "2 tbsp butter, melted",
+   "1/2 cup semolina or polenta, for dusting"
+  ],
+  "steps": [
+   "Mix the flour, yeast, sugar and salt in a bowl.",
+   "Add the warm milk and butter and knead for 8 minutes.",
+   "Cover and rise for 1 hour until doubled.",
+   "Roll out 2 cm thick and cut rounds with a cutter.",
+   "Dust with semolina and rest for 20 minutes.",
+   "Ask a grown-up to cook them in a dry frying pan over low heat for 6 to 8 minutes each side.",
+   "Split with a fork and toast to serve."
+  ]
+ },
+ {
+  "id": "naan",
+  "name": "Soft Naan Bread",
+  "level": "medium",
+  "mins": 20,
+  "wait": "1 hour resting",
+  "serves": 6,
+  "cat": "baking",
+  "tags": [
+   "naan",
+   "indian bread",
+   "flatbread",
+   "curry",
+   "garlic naan",
+   "yoghurt",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d09a4c",
+   "crumb": "#f3e3bc",
+   "shape": "round",
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups plain flour",
+   "1 tsp baking powder",
+   "1/2 tsp salt",
+   "1/2 cup plain yoghurt",
+   "1/3 cup warm water",
+   "1 tbsp olive oil",
+   "butter, for brushing"
+  ],
+  "steps": [
+   "Mix the flour, baking powder and salt in a bowl.",
+   "Add the yoghurt, water and oil and mix into a soft dough. Knead 5 minutes.",
+   "Cover and rest for 1 hour.",
+   "Divide into 6 and roll each into an oval.",
+   "Ask a grown-up to cook in a hot dry frying pan for 2 minutes until bubbles appear, then flip and cook 1 minute more.",
+   "Brush with butter and serve warm."
+  ],
+  "variants": [
+   {
+    "name": "Garlic Butter Naan",
+    "add": [
+     "2 cloves of garlic",
+     "2 tbsp chopped coriander"
+    ],
+    "tags": [
+     "garlic",
+     "coriander",
+     "herbs"
+    ],
+    "step": "Brush with melted butter mixed with crushed garlic and coriander.",
+    "pic": {
+     "deco": "herbs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yoghurt-flatbreads",
+  "name": "Two-Ingredient Flatbreads",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "baking",
+  "tags": [
+   "flatbread",
+   "yoghurt flatbread",
+   "two ingredient",
+   "quick bread",
+   "no yeast",
+   "wraps",
+   "vegetarian",
+   "easy"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d9aa5c",
+   "crumb": "#f3e3bc",
+   "shape": "round",
+   "deco": "none"
+  },
+  "ing": [
+   "1 cup self-raising flour",
+   "1 cup plain yoghurt",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Mix the flour, yoghurt and salt into a dough.",
+   "Knead for 2 minutes on a floured bench.",
+   "Divide into 4 balls and roll each into a thin circle.",
+   "Ask a grown-up to cook each in a hot dry frying pan for 2 minutes each side until puffed and spotted.",
+   "Serve warm with dips or use as a wrap."
+  ]
+ },
+ {
+  "id": "pita-bread",
+  "name": "Puffy Pita Bread",
+  "level": "medium",
+  "mins": 25,
+  "wait": "1 hour rising + 10 minutes cooking",
+  "serves": 8,
+  "cat": "baking",
+  "tags": [
+   "pita bread",
+   "pita",
+   "pocket bread",
+   "flatbread",
+   "falafel",
+   "hummus",
+   "vegan",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#dcb070",
+   "crumb": "#f5e8c8",
+   "shape": "round",
+   "deco": "none"
+  },
+  "ing": [
+   "3 cups plain flour",
+   "1 tsp dried yeast",
+   "1 tsp salt",
+   "1 tsp sugar",
+   "1 cup warm water",
+   "2 tbsp olive oil"
+  ],
+  "steps": [
+   "Mix the flour, yeast, salt and sugar in a bowl.",
+   "Add the water and oil and knead for 8 minutes until smooth.",
+   "Cover and rise for 1 hour.",
+   "Divide into 8 balls and roll each into a flat circle.",
+   "Ask a grown-up to heat the oven to 250°C with a tray inside until very hot.",
+   "Bake the pitas on the hot tray for 3 to 5 minutes until puffed.",
+   "Wrap in a tea towel to keep them soft."
+  ]
+ },
+ {
+  "id": "brioche",
+  "name": "Buttery Brioche Loaf",
+  "level": "hard",
+  "mins": 45,
+  "wait": "3 hours rising + 35 minutes baking",
+  "serves": 10,
+  "cat": "baking",
+  "tags": [
+   "brioche",
+   "french bread",
+   "butter bread",
+   "sweet bread",
+   "french toast bread",
+   "yeast",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#c4762a",
+   "crumb": "#f2d89a",
+   "shape": "loaf",
+   "deco": "none"
+  },
+  "ing": [
+   "3 1/2 cups bread flour",
+   "1/3 cup caster sugar",
+   "2 tsp dried yeast",
+   "1 tsp salt",
+   "1/2 cup warm milk",
+   "4 eggs",
+   "150 g butter, softened"
+  ],
+  "steps": [
+   "Mix the flour, sugar, yeast and salt in a large bowl.",
+   "Add the milk and 3 eggs and mix to a sticky dough.",
+   "Knead for 5 minutes, then add the soft butter a little at a time, kneading until smooth and shiny.",
+   "Cover and rise for 2 hours.",
+   "Shape into balls and place side by side in a greased loaf tin. Rise 1 hour.",
+   "Brush with beaten egg. Ask a grown-up to bake at 180°C for 30 to 35 minutes."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Chip Brioche Buns",
+    "add": [
+     "3/4 cup chocolate chips"
+    ],
+    "tags": [
+     "chocolate",
+     "choc chip",
+     "buns"
+    ],
+    "step": "Knead the chocolate chips in at the end and bake as buns for 18 minutes.",
+    "pic": {
+     "shape": "rolls",
+     "deco": "chips"
+    }
+   }
+  ]
+ },
+ {
+  "id": "challah",
+  "name": "Plaited Challah",
+  "level": "hard",
+  "mins": 45,
+  "wait": "2 1/2 hours rising + 35 minutes baking",
+  "serves": 10,
+  "cat": "baking",
+  "tags": [
+   "challah",
+   "plait",
+   "braided bread",
+   "jewish bread",
+   "egg bread",
+   "sweet bread",
+   "yeast",
+   "vegetarian",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#c9822c",
+   "crumb": "#f3de9e",
+   "shape": "plait",
+   "deco": "seeds"
+  },
+  "ing": [
+   "4 cups bread flour",
+   "2 tsp dried yeast",
+   "1/3 cup caster sugar",
+   "1 tsp salt",
+   "3/4 cup warm water",
+   "1/4 cup vegetable oil",
+   "2 eggs",
+   "1 tbsp poppy or sesame seeds"
+  ],
+  "steps": [
+   "Mix the flour, yeast, sugar and salt in a bowl.",
+   "Add the water, oil and 1 egg and knead for 10 minutes until smooth.",
+   "Cover and rise for 1 1/2 hours.",
+   "Divide into 3 and roll each into a long rope.",
+   "Pinch the ropes together at the top and plait them. Tuck the ends under.",
+   "Rise for 45 minutes. Brush with beaten egg and sprinkle with seeds.",
+   "Ask a grown-up to bake at 180°C for 30 to 35 minutes until deep golden."
+  ]
+ },
+ {
+  "id": "cornbread",
+  "name": "Golden Cornbread",
+  "level": "easy",
+  "mins": 15,
+  "wait": "25 minutes baking",
+  "serves": 9,
+  "cat": "baking",
+  "tags": [
+   "cornbread",
+   "corn bread",
+   "corn",
+   "southern",
+   "bbq side",
+   "chilli side",
+   "vegetarian",
+   "baking",
+   "easy"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#d9a83a",
+   "crumb": "#f3d878",
+   "shape": "loaf",
+   "deco": "none"
+  },
+  "ing": [
+   "1 cup plain flour",
+   "1 cup polenta",
+   "1/4 cup caster sugar",
+   "2 tsp baking powder",
+   "1/2 tsp salt",
+   "1 cup milk",
+   "2 eggs",
+   "60 g butter, melted"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C and grease a square tin.",
+   "Mix the flour, polenta, sugar, baking powder and salt.",
+   "Whisk the milk, eggs and melted butter in a jug.",
+   "Pour into the dry mix and stir until just combined.",
+   "Pour into the tin and ask a grown-up to bake for 22 to 25 minutes.",
+   "Cut into squares and serve warm with butter."
+  ],
+  "variants": [
+   {
+    "name": "Cheesy Corn Cornbread",
+    "add": [
+     "1 cup corn kernels",
+     "1 cup grated cheese"
+    ],
+    "tags": [
+     "cheese",
+     "corn",
+     "sweetcorn",
+     "cheesy"
+    ],
+    "step": "Fold in the corn and cheese before pouring into the tin.",
+    "pic": {
+     "deco": "corn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sourdough-bread",
+  "name": "Sourdough Loaf",
+  "level": "hard",
+  "mins": 45,
+  "wait": "12 hours rising + 45 minutes baking",
+  "serves": 12,
+  "cat": "baking",
+  "tags": [
+   "sourdough",
+   "sourdough bread",
+   "starter",
+   "artisan bread",
+   "crusty bread",
+   "fermented",
+   "vegan",
+   "baking"
+  ],
+  "pic": {
+   "kind": "bread",
+   "crust": "#b87a34",
+   "crumb": "#f1e2c0",
+   "shape": "round",
+   "deco": "none"
+  },
+  "ing": [
+   "500 g bread flour",
+   "350 ml warm water",
+   "100 g active sourdough starter",
+   "10 g salt"
+  ],
+  "steps": [
+   "Mix the flour and water and rest for 30 minutes.",
+   "Add the starter and salt and squish it in with wet hands.",
+   "Every 30 minutes for 2 hours, stretch and fold the dough over itself.",
+   "Cover and leave on the bench for 6 to 8 hours until puffy.",
+   "Shape into a round and put in a floured bowl. Chill overnight.",
+   "Ask a grown-up to heat the oven to 240°C with a heavy pot inside.",
+   "Ask a grown-up to drop the dough into the hot pot, cut the top and bake with the lid on for 30 minutes, then without for 15."
+  ]
+ }
+]

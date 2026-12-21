@@ -198,6 +198,15 @@
         "8150"
       ],
       "port": 8150
+    },
+    {
+      "name": "milbil-recipes",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "milbil-recipes/serve.py",
+        "8152"
+      ],
+      "port": 8152
     }
   ]
 }

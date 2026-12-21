@@ -1,0 +1,4064 @@
+[
+ {
+  "id": "spaghetti-bolognese",
+  "name": "Spaghetti Bolognese",
+  "level": "medium",
+  "mins": 25,
+  "wait": "30 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "spaghetti",
+   "bolognese",
+   "spag bol",
+   "pasta",
+   "beef",
+   "mince",
+   "italian",
+   "family dinner",
+   "tomato"
+  ],
+  "pic": {
+   "kind": "pasta",
+   "pasta": "#e8c872",
+   "sauce": "#9c3a22",
+   "style": "spaghetti",
+   "deco": "cheese"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, finely chopped",
+   "2 cloves garlic, crushed",
+   "1 carrot, grated",
+   "500 g beef mince",
+   "700 g tomato passata",
+   "2 tbsp tomato paste",
+   "1 tsp dried oregano",
+   "375 g spaghetti",
+   "grated parmesan, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oil in a big pan and cook the onion, garlic and carrot until soft.",
+   "Add the mince and cook, breaking it up with a wooden spoon, until it is brown.",
+   "Stir in the passata, tomato paste and oregano.",
+   "Turn the heat down low and let it bubble gently for 30 minutes, stirring now and then.",
+   "Ask a grown-up to cook the spaghetti in boiling salted water until tender, then drain it.",
+   "Spoon the sauce over the spaghetti and sprinkle with parmesan."
+  ],
+  "variants": [
+   {
+    "name": "Vegie-Packed Spag Bol",
+    "add": [
+     "1 zucchini, grated",
+     "100 g mushrooms, finely chopped"
+    ],
+    "tags": [
+     "hidden veg",
+     "vegetables"
+    ],
+    "step": "Stir the grated zucchini and mushrooms in with the carrot at the start for extra veggies."
+   },
+   {
+    "name": "Lentil Spaghetti Bolognese (Vegan)",
+    "add": [
+     "2 cups cooked brown lentils"
+    ],
+    "remove": [
+     "500 g beef mince",
+     "grated parmesan, to serve"
+    ],
+    "tags": [
+     "vegetarian",
+     "vegan",
+     "lentils"
+    ],
+    "step": "Use the lentils instead of mince, adding them with the passata.",
+    "pic": {
+     "sauce": "#a2482a",
+     "deco": "herbs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "spaghetti-carbonara",
+  "name": "Spaghetti Carbonara",
+  "level": "medium",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "carbonara",
+   "spaghetti",
+   "pasta",
+   "bacon",
+   "egg",
+   "italian",
+   "creamy",
+   "quick",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "pasta",
+   "pasta": "#ecd28a",
+   "sauce": "#f3e3b8",
+   "style": "spaghetti",
+   "deco": "herbs"
+  },
+  "ing": [
+   "375 g spaghetti",
+   "200 g bacon, chopped",
+   "3 eggs",
+   "3/4 cup grated parmesan",
+   "2 cloves garlic, crushed",
+   "1/2 tsp black pepper",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the spaghetti in salted water until tender. Save a cup of the pasta water, then drain.",
+   "Ask a grown-up to fry the bacon and garlic in a big pan until crisp.",
+   "Whisk the eggs, parmesan and pepper in a bowl.",
+   "Take the pan off the heat and add the hot spaghetti to the bacon.",
+   "Quickly stir in the egg mix and a splash of pasta water until it makes a glossy creamy sauce.",
+   "Serve straight away with extra parmesan."
+  ],
+  "variants": [
+   {
+    "name": "Creamy Mushroom Carbonara (Vegetarian)",
+    "add": [
+     "250 g mushrooms, sliced"
+    ],
+    "remove": [
+     "200 g bacon, chopped"
+    ],
+    "tags": [
+     "vegetarian",
+     "mushroom"
+    ],
+    "step": "Fry the sliced mushrooms instead of bacon until golden, with a grown-up's help.",
+    "pic": {
+     "deco": "mushroom"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pesto-pasta",
+  "name": "Easy Pesto Pasta",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "pesto",
+   "pasta",
+   "green",
+   "italian",
+   "vegetarian",
+   "quick",
+   "basil",
+   "cheese",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "pasta",
+   "pasta": "#e8c872",
+   "sauce": "#4f8a3c",
+   "style": "bows",
+   "deco": "cheese"
+  },
+  "ing": [
+   "375 g bow-tie pasta",
+   "1/2 cup basil pesto",
+   "200 g cherry tomatoes, halved",
+   "1/2 cup grated parmesan",
+   "1 tbsp pine nuts",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the pasta in boiling salted water until tender, then drain it, keeping a splash of the water.",
+   "Tip the pasta back into the pot and stir in the pesto and a splash of pasta water.",
+   "Add the halved tomatoes and mix gently.",
+   "Serve topped with parmesan and pine nuts."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Pesto Pasta",
+    "add": [
+     "2 cooked chicken breasts, shredded"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "step": "Stir the shredded chicken through with the tomatoes."
+   },
+   {
+    "name": "Pesto Pasta with Peas",
+    "add": [
+     "1 cup peas"
+    ],
+    "tags": [
+     "peas"
+    ],
+    "pic": {
+     "deco": "peas"
+    }
+   }
+  ]
+ },
+ {
+  "id": "creamy-tomato-pasta",
+  "name": "Creamy Tomato Pasta",
+  "level": "easy",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "tomato",
+   "creamy",
+   "pasta",
+   "penne",
+   "vegetarian",
+   "quick",
+   "italian",
+   "pink sauce",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "pasta",
+   "pasta": "#e8c872",
+   "sauce": "#e0724f",
+   "style": "tubes",
+   "deco": "herbs"
+  },
+  "ing": [
+   "375 g penne",
+   "1 tbsp olive oil",
+   "1 onion, finely chopped",
+   "2 cloves garlic, crushed",
+   "400 g tin crushed tomatoes",
+   "1/2 cup thickened cream",
+   "1 tsp dried basil",
+   "grated parmesan, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the penne in boiling salted water until tender, then drain.",
+   "Ask a grown-up to cook the onion and garlic in the oil in a pan until soft.",
+   "Add the tomatoes and basil and simmer for 10 minutes.",
+   "Stir in the cream and heat gently.",
+   "Mix the sauce through the pasta and top with parmesan."
+  ],
+  "variants": [
+   {
+    "name": "Creamy Tomato Pasta with Spinach",
+    "add": [
+     "2 cups baby spinach"
+    ],
+    "tags": [
+     "spinach",
+     "greens"
+    ],
+    "step": "Stir the spinach through at the end until it wilts.",
+    "pic": {
+     "deco": "herbs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "stovetop-mac-and-cheese",
+  "name": "Stovetop Mac and Cheese",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "mac and cheese",
+   "macaroni",
+   "cheese",
+   "pasta",
+   "vegetarian",
+   "creamy",
+   "comfort food",
+   "family dinner",
+   "kids"
+  ],
+  "pic": {
+   "kind": "pasta",
+   "pasta": "#f0c040",
+   "sauce": "#f0b830",
+   "style": "tubes",
+   "deco": "none"
+  },
+  "ing": [
+   "250 g macaroni",
+   "40 g butter",
+   "3 tbsp plain flour",
+   "2 1/2 cups milk",
+   "2 cups grated tasty cheese",
+   "1/2 tsp mustard powder",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the macaroni until just tender, then drain.",
+   "Ask a grown-up to melt the butter in a saucepan. Stir in the flour and cook for 1 minute.",
+   "Slowly pour in the milk, whisking so there are no lumps, until it thickens.",
+   "Take the pan off the heat and stir in the cheese, mustard and salt until melted.",
+   "Stir the macaroni through the cheese sauce and serve hot."
+  ],
+  "variants": [
+   {
+    "name": "Broccoli Mac and Cheese",
+    "add": [
+     "1 cup small broccoli florets"
+    ],
+    "tags": [
+     "broccoli",
+     "vegetables"
+    ],
+    "step": "Add the broccoli to the pasta water for the last 3 minutes of cooking.",
+    "pic": {
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Bacon Mac and Cheese",
+    "add": [
+     "100 g bacon, chopped"
+    ],
+    "tags": [
+     "bacon"
+    ],
+    "step": "Ask a grown-up to fry the bacon until crisp and sprinkle it on top."
+   }
+  ]
+ },
+ {
+  "id": "baked-mac-and-cheese",
+  "name": "Baked Mac and Cheese",
+  "level": "medium",
+  "mins": 25,
+  "wait": "20 minutes baking",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "mac and cheese",
+   "macaroni",
+   "baked",
+   "cheese",
+   "pasta",
+   "vegetarian",
+   "oven",
+   "crispy top",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#f0b830",
+   "top": "#d9a35a",
+   "deco": "cheese"
+  },
+  "ing": [
+   "300 g macaroni",
+   "50 g butter",
+   "1/3 cup plain flour",
+   "3 cups milk",
+   "2 1/2 cups grated tasty cheese",
+   "1/2 cup breadcrumbs",
+   "1/2 tsp mustard powder",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Ask a grown-up to boil the macaroni until just tender, then drain.",
+   "Melt the butter in a saucepan, stir in the flour and cook for 1 minute, with a grown-up's help.",
+   "Whisk in the milk a little at a time until thick, then stir in 2 cups of the cheese, the mustard and salt.",
+   "Mix in the macaroni and pour it into a baking dish.",
+   "Top with the rest of the cheese and the breadcrumbs.",
+   "Ask a grown-up to bake it for 20 minutes until golden and bubbling."
+  ]
+ },
+ {
+  "id": "beef-lasagne",
+  "name": "Classic Beef Lasagne",
+  "level": "hard",
+  "mins": 45,
+  "wait": "45 minutes baking",
+  "serves": 8,
+  "cat": "dinner",
+  "tags": [
+   "lasagne",
+   "lasagna",
+   "pasta",
+   "beef",
+   "mince",
+   "bake",
+   "italian",
+   "cheese",
+   "family dinner",
+   "layers"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#b04a2a",
+   "top": "#e8b84a",
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, finely chopped",
+   "2 cloves garlic, crushed",
+   "500 g beef mince",
+   "700 g tomato passata",
+   "1 tsp dried oregano",
+   "40 g butter",
+   "1/3 cup plain flour",
+   "3 cups milk",
+   "2 cups grated mozzarella",
+   "9 fresh lasagne sheets"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C.",
+   "Ask a grown-up to cook the onion and garlic in the oil, then add the mince and cook until brown.",
+   "Stir in the passata and oregano and simmer for 20 minutes to make the meat sauce.",
+   "For the white sauce, ask a grown-up to melt the butter, stir in the flour, then slowly whisk in the milk until thick.",
+   "Spread a little meat sauce in a baking dish, then add a layer of lasagne sheets.",
+   "Add more meat sauce, then white sauce, then sheets. Keep layering and finish with white sauce.",
+   "Sprinkle the mozzarella over the top.",
+   "Ask a grown-up to bake it for 45 minutes until golden, then let it rest for 10 minutes before cutting."
+  ],
+  "variants": [
+   {
+    "name": "Vegetable Lasagne",
+    "add": [
+     "1 zucchini, sliced",
+     "1 eggplant, diced",
+     "150 g mushrooms, sliced"
+    ],
+    "remove": [
+     "500 g beef mince"
+    ],
+    "tags": [
+     "vegetarian",
+     "vegetables",
+     "veggie lasagne"
+    ],
+    "step": "Cook the zucchini, eggplant and mushrooms with the onion instead of mince, with a grown-up's help.",
+    "pic": {
+     "fill": "#c8582e"
+    }
+   },
+   {
+    "name": "Spinach and Ricotta Lasagne",
+    "add": [
+     "500 g ricotta",
+     "300 g frozen spinach, thawed"
+    ],
+    "remove": [
+     "500 g beef mince"
+    ],
+    "tags": [
+     "vegetarian",
+     "spinach",
+     "ricotta"
+    ],
+    "step": "Mix the ricotta with the squeezed spinach and layer it in place of the meat.",
+    "pic": {
+     "fill": "#6a9a4a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "easy-pasta-bake",
+  "name": "Cheesy Tomato Pasta Bake",
+  "level": "medium",
+  "mins": 20,
+  "wait": "25 minutes baking",
+  "serves": 5,
+  "cat": "dinner",
+  "tags": [
+   "pasta bake",
+   "pasta",
+   "cheese",
+   "tomato",
+   "vegetarian",
+   "oven",
+   "baked",
+   "family dinner",
+   "easy"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#c8402a",
+   "top": "#e8b84a",
+   "deco": "herbs"
+  },
+  "ing": [
+   "300 g penne",
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "2 cloves garlic, crushed",
+   "700 g tomato passata",
+   "1 tsp dried basil",
+   "1 cup frozen peas",
+   "1 1/2 cups grated mozzarella"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 190°C.",
+   "Ask a grown-up to cook the penne until nearly tender, then drain.",
+   "Cook the onion and garlic in the oil until soft, then stir in the passata and basil.",
+   "Mix the pasta, sauce and peas in a baking dish.",
+   "Sprinkle the mozzarella on top.",
+   "Ask a grown-up to bake for 25 minutes until bubbling and golden."
+  ],
+  "variants": [
+   {
+    "name": "Chicken and Bacon Pasta Bake",
+    "add": [
+     "2 cooked chicken breasts, diced",
+     "100 g bacon, chopped"
+    ],
+    "tags": [
+     "chicken",
+     "bacon"
+    ],
+    "step": "Stir the chicken and cooked bacon through with the pasta.",
+    "pic": {
+     "top": "#e8c060"
+    }
+   },
+   {
+    "name": "Tuna Pasta Bake",
+    "add": [
+     "2 tins tuna, drained"
+    ],
+    "tags": [
+     "tuna",
+     "fish"
+    ],
+    "step": "Flake the tuna through the pasta before topping with cheese."
+   }
+  ]
+ },
+ {
+  "id": "spaghetti-and-meatballs",
+  "name": "Spaghetti and Meatballs",
+  "level": "medium",
+  "mins": 30,
+  "wait": "20 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "meatballs",
+   "spaghetti",
+   "pasta",
+   "beef",
+   "italian",
+   "tomato",
+   "family dinner",
+   "kids"
+  ],
+  "pic": {
+   "kind": "pasta",
+   "pasta": "#e8c872",
+   "sauce": "#c8402a",
+   "style": "spaghetti",
+   "deco": "cheese"
+  },
+  "ing": [
+   "500 g beef mince",
+   "1/2 cup breadcrumbs",
+   "1 egg",
+   "1/4 cup grated parmesan",
+   "1 tsp dried oregano",
+   "1 tbsp olive oil",
+   "700 g tomato passata",
+   "2 cloves garlic, crushed",
+   "375 g spaghetti"
+  ],
+  "steps": [
+   "Mix the mince, breadcrumbs, egg, parmesan and oregano with clean hands.",
+   "Roll the mixture into balls about the size of a golf ball.",
+   "Ask a grown-up to fry the meatballs in the oil until brown all over.",
+   "Add the garlic and passata and simmer gently for 20 minutes.",
+   "Ask a grown-up to cook the spaghetti in boiling salted water, then drain.",
+   "Serve the meatballs and sauce over the spaghetti."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Meatballs and Pasta",
+    "add": [
+     "500 g chicken mince"
+    ],
+    "remove": [
+     "500 g beef mince"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "sauce": "#d4582f"
+    }
+   }
+  ]
+ },
+ {
+  "id": "meatballs-with-mash",
+  "name": "Meatballs with Mashed Potato",
+  "level": "medium",
+  "mins": 35,
+  "wait": "15 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "meatballs",
+   "mash",
+   "potato",
+   "beef",
+   "gravy",
+   "comfort food",
+   "family dinner",
+   "kids"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#7a4a2e",
+   "shape": "balls",
+   "side": "#f5e6b8",
+   "side2": "",
+   "sauce": "#6a3c22",
+   "deco": "herbs"
+  },
+  "ing": [
+   "500 g beef mince",
+   "1/2 cup breadcrumbs",
+   "1 egg",
+   "1 tbsp tomato sauce",
+   "1 tbsp olive oil",
+   "4 potatoes, peeled and chopped",
+   "30 g butter",
+   "1/4 cup milk",
+   "1 cup beef gravy"
+  ],
+  "steps": [
+   "Mix the mince, breadcrumbs, egg and tomato sauce with clean hands and roll into balls.",
+   "Ask a grown-up to boil the potatoes until soft, then drain.",
+   "Ask a grown-up to fry the meatballs in the oil until brown, then pour in the gravy and simmer for 15 minutes.",
+   "Mash the potatoes with the butter and milk until smooth.",
+   "Serve the meatballs and gravy on top of the mash."
+  ]
+ },
+ {
+  "id": "gnocchi-from-scratch",
+  "name": "Homemade Potato Gnocchi",
+  "level": "hard",
+  "mins": 60,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "gnocchi",
+   "potato",
+   "pasta",
+   "italian",
+   "vegetarian",
+   "from scratch",
+   "handmade",
+   "dumplings"
+  ],
+  "pic": {
+   "kind": "pasta",
+   "pasta": "#f1e2b0",
+   "sauce": "#d4582f",
+   "style": "shells",
+   "deco": "cheese"
+  },
+  "ing": [
+   "1 kg floury potatoes",
+   "1 egg yolk",
+   "1 1/4 cups plain flour",
+   "1/2 tsp salt",
+   "400 g tin crushed tomatoes",
+   "1 tbsp olive oil",
+   "2 cloves garlic, crushed",
+   "grated parmesan, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the whole potatoes until soft, then peel them while still warm and mash until smooth.",
+   "Let the mash cool a little, then mix in the egg yolk, salt and most of the flour to make a soft dough.",
+   "Roll the dough into long ropes and cut them into small pillows.",
+   "Press each one lightly with a fork to make ridges.",
+   "Ask a grown-up to cook the gnocchi in boiling water. They are ready when they float to the top.",
+   "Ask a grown-up to simmer the garlic, oil and tomatoes for 10 minutes to make a sauce.",
+   "Toss the gnocchi in the sauce and sprinkle with parmesan."
+  ],
+  "variants": [
+   {
+    "name": "Gnocchi with Pesto",
+    "add": [
+     "1/3 cup basil pesto"
+    ],
+    "remove": [
+     "400 g tin crushed tomatoes",
+     "1 tbsp olive oil",
+     "2 cloves garlic, crushed"
+    ],
+    "tags": [
+     "pesto"
+    ],
+    "pic": {
+     "sauce": "#4f8a3c"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mushroom-risotto",
+  "name": "Creamy Mushroom Risotto",
+  "level": "hard",
+  "mins": 45,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "risotto",
+   "mushroom",
+   "rice",
+   "italian",
+   "vegetarian",
+   "creamy",
+   "arborio",
+   "comfort food"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e8d9b0",
+   "style": "grains",
+   "chunks": [
+    "#9a7552",
+    "#c9a77c"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "30 g butter",
+   "1 onion, finely chopped",
+   "300 g mushrooms, sliced",
+   "2 cloves garlic, crushed",
+   "1 1/2 cups arborio rice",
+   "1 L hot vegetable stock",
+   "1/2 cup grated parmesan"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oil and half the butter and cook the onion and garlic until soft.",
+   "Add the mushrooms and cook until golden.",
+   "Stir in the rice for 1 minute.",
+   "Add the hot stock one ladle at a time, stirring until each is soaked in before adding the next.",
+   "After about 25 minutes the rice should be creamy and tender.",
+   "Stir in the parmesan and the rest of the butter, then serve."
+  ],
+  "variants": [
+   {
+    "name": "Chicken and Pea Risotto",
+    "add": [
+     "2 chicken breasts, diced",
+     "1 cup peas"
+    ],
+    "remove": [
+     "300 g mushrooms, sliced"
+    ],
+    "tags": [
+     "chicken",
+     "peas"
+    ],
+    "step": "Cook the diced chicken with the onion at the start, and stir in the peas for the last 5 minutes.",
+    "pic": {
+     "chunks": [
+      "#d9a35a",
+      "#7ab648"
+     ],
+     "deco": "peas"
+    }
+   },
+   {
+    "name": "Pumpkin Risotto",
+    "add": [
+     "2 cups diced pumpkin"
+    ],
+    "remove": [
+     "300 g mushrooms, sliced"
+    ],
+    "tags": [
+     "pumpkin",
+     "vegetarian"
+    ],
+    "step": "Roast or simmer the pumpkin until soft and stir it through.",
+    "pic": {
+     "fill": "#f0c070",
+     "chunks": [
+      "#e08a2a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "homemade-pizza",
+  "name": "Homemade Pizza",
+  "level": "hard",
+  "mins": 40,
+  "wait": "1 hour rising and 12 minutes baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "pizza",
+   "dough",
+   "italian",
+   "homemade",
+   "yeast",
+   "vegetarian",
+   "cheese",
+   "friday night",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "pizza",
+   "sauce": "#c8402a",
+   "cheese": "#f3d36a",
+   "toppings": [
+    "#7ab648"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "3 cups plain flour",
+   "7 g dried yeast",
+   "1 tsp sugar",
+   "1 tsp salt",
+   "1 cup warm water",
+   "2 tbsp olive oil",
+   "1/2 cup tomato pasta sauce",
+   "2 cups grated mozzarella",
+   "a handful of basil leaves"
+  ],
+  "steps": [
+   "Stir the yeast, sugar and warm water together and leave for 10 minutes until foamy.",
+   "Mix the flour and salt in a big bowl, then add the yeast water and oil to make a dough.",
+   "Knead on a floury bench for 8 minutes until smooth and stretchy.",
+   "Put the dough in an oiled bowl, cover and leave somewhere warm for 1 hour until doubled.",
+   "Ask a grown-up to heat the oven as hot as it goes, about 230°C.",
+   "Roll the dough into 2 circles and place on baking trays. Spread with sauce and sprinkle with mozzarella.",
+   "Ask a grown-up to bake for 12 minutes until the crust is golden. Top with basil."
+  ],
+  "variants": [
+   {
+    "name": "Pepperoni Pizza",
+    "add": [
+     "100 g sliced pepperoni"
+    ],
+    "remove": [
+     "a handful of basil leaves"
+    ],
+    "tags": [
+     "pepperoni",
+     "salami",
+     "meat"
+    ],
+    "step": "Lay the pepperoni slices over the cheese before baking.",
+    "pic": {
+     "toppings": [
+      "#a8321e",
+      "#a8321e"
+     ],
+     "deco": "none"
+    }
+   },
+   {
+    "name": "Ham and Pineapple Pizza",
+    "add": [
+     "150 g sliced ham",
+     "1 cup pineapple pieces"
+    ],
+    "remove": [
+     "a handful of basil leaves"
+    ],
+    "tags": [
+     "hawaiian",
+     "ham",
+     "pineapple"
+    ],
+    "step": "Scatter the ham and pineapple over the cheese before baking.",
+    "pic": {
+     "toppings": [
+      "#e8a0a0",
+      "#f2d040"
+     ],
+     "deco": "pineapple"
+    }
+   },
+   {
+    "name": "Veggie Pizza",
+    "add": [
+     "1 capsicum, sliced",
+     "100 g mushrooms, sliced",
+     "1/2 cup olives"
+    ],
+    "tags": [
+     "veggie",
+     "vegetables",
+     "capsicum"
+    ],
+    "step": "Top the cheese with the capsicum, mushrooms and olives before baking.",
+    "pic": {
+     "toppings": [
+      "#d8402a",
+      "#c9a77c",
+      "#3a3a2a"
+     ],
+     "deco": "olives"
+    }
+   },
+   {
+    "name": "BBQ Chicken Pizza",
+    "add": [
+     "2 cooked chicken breasts, shredded",
+     "1/4 cup BBQ sauce",
+     "1/2 red onion, sliced"
+    ],
+    "remove": [
+     "1/2 cup tomato pasta sauce",
+     "a handful of basil leaves"
+    ],
+    "tags": [
+     "bbq",
+     "chicken",
+     "barbecue"
+    ],
+    "step": "Spread BBQ sauce instead of tomato sauce, then add the chicken and onion before baking.",
+    "pic": {
+     "sauce": "#7a3a22",
+     "toppings": [
+      "#d9a35a",
+      "#b04aa0"
+     ],
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Homemade Margherita Pizza",
+    "add": [
+     "2 tomatoes, sliced"
+    ],
+    "tags": [
+     "margherita",
+     "tomato",
+     "basil"
+    ],
+    "step": "Lay the tomato slices on top before baking.",
+    "pic": {
+     "toppings": [
+      "#d8402a",
+      "#d8402a"
+     ],
+     "deco": "herbs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "beef-burgers",
+  "name": "Homemade Beef Burgers",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "burger",
+   "hamburger",
+   "beef",
+   "bbq",
+   "family dinner",
+   "cheeseburger",
+   "patty",
+   "kids"
+  ],
+  "pic": {
+   "kind": "burger",
+   "bun": "#d9a35a",
+   "patty": "#6a3c22",
+   "cheese": true,
+   "salad": true,
+   "deco": "sesame"
+  },
+  "ing": [
+   "500 g beef mince",
+   "1/2 cup breadcrumbs",
+   "1 egg",
+   "1 tbsp tomato sauce",
+   "1 tbsp olive oil",
+   "4 burger buns",
+   "4 slices cheese",
+   "1 tomato, sliced",
+   "lettuce leaves",
+   "4 tbsp tomato sauce, to serve"
+  ],
+  "steps": [
+   "Mix the mince, breadcrumbs, egg and 1 tbsp tomato sauce with clean hands.",
+   "Shape into 4 flat patties and chill for 15 minutes.",
+   "Ask a grown-up to cook the patties in the oil for 5 minutes each side until cooked right through.",
+   "Lay a slice of cheese on each patty for the last minute.",
+   "Toast the buns, then build the burgers with lettuce, tomato, patty and sauce."
+  ],
+  "variants": [
+   {
+    "name": "Bacon Cheeseburgers",
+    "add": [
+     "4 rashers bacon"
+    ],
+    "tags": [
+     "bacon"
+    ],
+    "step": "Ask a grown-up to fry the bacon until crisp and add a rasher to each burger."
+   },
+   {
+    "name": "Plain Cheeseburgers",
+    "remove": [
+     "1 tomato, sliced",
+     "lettuce leaves"
+    ],
+    "tags": [
+     "plain",
+     "simple"
+    ],
+    "pic": {
+     "salad": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "crispy-chicken-burgers",
+  "name": "Crispy Chicken Burgers",
+  "level": "medium",
+  "mins": 30,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "burger",
+   "chicken",
+   "chicken burger",
+   "crumbed",
+   "crispy",
+   "family dinner",
+   "kids"
+  ],
+  "pic": {
+   "kind": "burger",
+   "bun": "#d9a35a",
+   "patty": "#d49a4a",
+   "cheese": false,
+   "salad": true,
+   "deco": "sesame"
+  },
+  "ing": [
+   "2 chicken breasts, sliced in half to make 4 flat pieces",
+   "1/4 cup plain flour",
+   "1 egg, beaten",
+   "1 cup breadcrumbs",
+   "1/4 cup olive oil",
+   "4 burger buns",
+   "lettuce leaves",
+   "1 tomato, sliced",
+   "4 tbsp mayonnaise"
+  ],
+  "steps": [
+   "Put the flour, egg and breadcrumbs in 3 separate shallow bowls.",
+   "Dip each chicken piece in flour, then egg, then breadcrumbs, pressing on well.",
+   "Ask a grown-up to shallow fry the chicken in the oil for 5 minutes each side until golden and cooked right through.",
+   "Toast the buns and spread with mayonnaise.",
+   "Build the burgers with lettuce, tomato and chicken."
+  ],
+  "variants": [
+   {
+    "name": "Spicy Chicken Burgers",
+    "add": [
+     "1 tsp smoked paprika",
+     "1 tbsp sweet chilli sauce"
+    ],
+    "tags": [
+     "spicy"
+    ],
+    "step": "Mix the paprika into the breadcrumbs and drizzle sweet chilli sauce on each burger.",
+    "pic": {
+     "deco": "chilli"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bean-burgers",
+  "name": "Veggie Bean Burgers",
+  "level": "medium",
+  "mins": 30,
+  "wait": "15 minutes baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "burger",
+   "veggie burger",
+   "bean",
+   "vegetarian",
+   "vegan",
+   "patty",
+   "healthy",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "burger",
+   "bun": "#d9a35a",
+   "patty": "#7a4a35",
+   "cheese": false,
+   "salad": true,
+   "deco": "seeds"
+  },
+  "ing": [
+   "400 g tin black beans, drained",
+   "1/2 cup breadcrumbs",
+   "1 carrot, grated",
+   "1 tsp ground cumin",
+   "1 tbsp tomato paste",
+   "1 tbsp olive oil",
+   "4 burger buns",
+   "lettuce leaves",
+   "1 tomato, sliced",
+   "1 avocado, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Mash the beans in a bowl, leaving a few lumps.",
+   "Stir in the breadcrumbs, carrot, cumin and tomato paste and mix well.",
+   "Shape into 4 patties and place on a lined tray. Brush with the oil.",
+   "Ask a grown-up to bake for 15 minutes, turning halfway.",
+   "Toast the buns and fill with a patty, lettuce, tomato and avocado."
+  ]
+ },
+ {
+  "id": "beef-tacos",
+  "name": "Beef Tacos",
+  "level": "easy",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "tacos",
+   "taco",
+   "beef",
+   "mexican",
+   "mince",
+   "family dinner",
+   "taco night",
+   "kids"
+  ],
+  "pic": {
+   "kind": "tacos",
+   "shell": "#e0b050",
+   "fillings": [
+    "#7a4a2e",
+    "#7ab648",
+    "#d8402a"
+   ],
+   "deco": "cheese"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "500 g beef mince",
+   "1 packet taco seasoning",
+   "8 taco shells",
+   "1 cup grated cheese",
+   "2 cups shredded lettuce",
+   "2 tomatoes, diced",
+   "1/2 cup sour cream"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the mince in the oil in a frying pan until brown.",
+   "Stir in the taco seasoning and a splash of water and simmer for 5 minutes.",
+   "Ask a grown-up to warm the taco shells in the oven as the packet says.",
+   "Fill each shell with mince, lettuce, tomato, cheese and a spoon of sour cream."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Tacos",
+    "add": [
+     "500 g chicken mince"
+    ],
+    "remove": [
+     "500 g beef mince"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "fillings": [
+      "#d9a35a",
+      "#7ab648",
+      "#d8402a"
+     ]
+    }
+   },
+   {
+    "name": "Bean Tacos (Vegetarian)",
+    "add": [
+     "400 g tin black beans, drained"
+    ],
+    "remove": [
+     "500 g beef mince"
+    ],
+    "tags": [
+     "vegetarian",
+     "beans"
+    ],
+    "pic": {
+     "fillings": [
+      "#3a2a2a",
+      "#7ab648",
+      "#d8402a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "crispy-fish-tacos",
+  "name": "Crispy Fish Tacos",
+  "level": "medium",
+  "mins": 30,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "fish tacos",
+   "tacos",
+   "fish",
+   "mexican",
+   "crispy",
+   "lime",
+   "cabbage",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "tacos",
+   "shell": "#e8d4a0",
+   "fillings": [
+    "#e8b86a",
+    "#a8c868",
+    "#f5efdc"
+   ],
+   "deco": "lime"
+  },
+  "ing": [
+   "500 g white fish fillets, cut in strips",
+   "1/2 cup plain flour",
+   "1 tsp smoked paprika",
+   "2 tbsp olive oil",
+   "8 small tortillas",
+   "2 cups shredded red cabbage",
+   "1/2 cup sour cream",
+   "1 lime",
+   "a handful of coriander"
+  ],
+  "steps": [
+   "Mix the flour and paprika on a plate and coat the fish strips.",
+   "Ask a grown-up to fry the fish in the oil for 2–3 minutes each side until golden and cooked through.",
+   "Ask a grown-up to warm the tortillas in a dry pan.",
+   "Mix the sour cream with a squeeze of lime juice.",
+   "Fill the tortillas with fish, cabbage, lime cream and coriander."
+  ]
+ },
+ {
+  "id": "chicken-burritos",
+  "name": "Chicken Burritos",
+  "level": "medium",
+  "mins": 30,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "burrito",
+   "chicken",
+   "mexican",
+   "rice",
+   "beans",
+   "wrap",
+   "family dinner",
+   "cheese"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#e8d4a0",
+   "fillings": [
+    "#d9a35a",
+    "#f5efdc",
+    "#3a2a2a"
+   ],
+   "deco": "cheese"
+  },
+  "ing": [
+   "2 chicken breasts, sliced",
+   "1 tbsp olive oil",
+   "1 tsp ground cumin",
+   "1 tsp smoked paprika",
+   "2 cups cooked rice",
+   "400 g tin black beans, drained",
+   "4 large tortillas",
+   "1 cup grated cheese",
+   "1/2 cup salsa"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the chicken in the oil with the cumin and paprika until cooked through.",
+   "Warm the beans and rice in a pot or the microwave.",
+   "Ask a grown-up to warm the tortillas.",
+   "Spoon chicken, rice, beans, cheese and salsa down the middle of each tortilla.",
+   "Fold in the sides and roll up tightly, then cut in half."
+  ],
+  "variants": [
+   {
+    "name": "Beef Burritos",
+    "add": [
+     "400 g beef mince"
+    ],
+    "remove": [
+     "2 chicken breasts, sliced"
+    ],
+    "tags": [
+     "beef"
+    ],
+    "pic": {
+     "fillings": [
+      "#7a4a2e",
+      "#f5efdc",
+      "#3a2a2a"
+     ]
+    }
+   },
+   {
+    "name": "Veggie Burritos",
+    "add": [
+     "1 capsicum, sliced",
+     "1 cup corn kernels"
+    ],
+    "remove": [
+     "2 chicken breasts, sliced"
+    ],
+    "tags": [
+     "vegetarian",
+     "veggie"
+    ],
+    "pic": {
+     "fillings": [
+      "#d8402a",
+      "#f0c030",
+      "#3a2a2a"
+     ],
+     "deco": "corn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicken-fajitas",
+  "name": "Chicken Fajitas",
+  "level": "medium",
+  "mins": 30,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "fajitas",
+   "chicken",
+   "mexican",
+   "capsicum",
+   "tortilla",
+   "family dinner",
+   "sizzling"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#e8d4a0",
+   "fillings": [
+    "#d9a35a",
+    "#d8402a",
+    "#4f8a3c"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "2 chicken breasts, sliced",
+   "1 tbsp fajita seasoning",
+   "2 tbsp olive oil",
+   "1 red capsicum, sliced",
+   "1 green capsicum, sliced",
+   "1 onion, sliced",
+   "8 small tortillas",
+   "1/2 cup sour cream",
+   "1 cup grated cheese"
+  ],
+  "steps": [
+   "Toss the chicken with the fajita seasoning.",
+   "Ask a grown-up to cook the chicken in half the oil until golden and cooked through, then set aside.",
+   "Ask a grown-up to cook the capsicum and onion in the rest of the oil until soft.",
+   "Return the chicken to the pan and mix.",
+   "Ask a grown-up to warm the tortillas.",
+   "Fill them with the chicken mix, sour cream and cheese."
+  ],
+  "variants": [
+   {
+    "name": "Beef Fajitas",
+    "add": [
+     "400 g beef strips"
+    ],
+    "remove": [
+     "2 chicken breasts, sliced"
+    ],
+    "tags": [
+     "beef",
+     "steak"
+    ],
+    "pic": {
+     "fillings": [
+      "#7a4a2e",
+      "#d8402a",
+      "#4f8a3c"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cheesy-enchiladas",
+  "name": "Cheesy Chicken Enchiladas",
+  "level": "hard",
+  "mins": 40,
+  "wait": "20 minutes baking",
+  "serves": 5,
+  "cat": "dinner",
+  "tags": [
+   "enchiladas",
+   "mexican",
+   "chicken",
+   "cheese",
+   "baked",
+   "tortilla",
+   "family dinner",
+   "oven"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#c8402a",
+   "top": "#f0c040",
+   "deco": "herbs"
+  },
+  "ing": [
+   "2 cooked chicken breasts, shredded",
+   "400 g tin black beans, drained",
+   "2 cups enchilada sauce or tomato salsa",
+   "8 small tortillas",
+   "2 cups grated cheese",
+   "1/2 cup sour cream",
+   "1 tsp ground cumin",
+   "a handful of coriander"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 190°C.",
+   "Mix the chicken, beans, cumin and 1/2 cup of the sauce.",
+   "Spread a little sauce on the bottom of a baking dish.",
+   "Spoon the filling into each tortilla with some cheese and roll up.",
+   "Place seam-side down in the dish, cover with the rest of the sauce and the remaining cheese.",
+   "Ask a grown-up to bake for 20 minutes until bubbling.",
+   "Serve with sour cream and coriander."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Enchiladas",
+    "add": [
+     "1 cup corn kernels",
+     "1 red capsicum, diced"
+    ],
+    "remove": [
+     "2 cooked chicken breasts, shredded"
+    ],
+    "tags": [
+     "vegetarian",
+     "corn"
+    ],
+    "pic": {
+     "deco": "corn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chilli-con-carne",
+  "name": "Chilli Con Carne",
+  "level": "medium",
+  "mins": 25,
+  "wait": "40 minutes simmering",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "chilli",
+   "chili con carne",
+   "beef",
+   "beans",
+   "mexican",
+   "spicy",
+   "mince",
+   "family dinner",
+   "rice"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#8a2e1e",
+   "style": "chunky",
+   "chunks": [
+    "#7a4a2e",
+    "#3a2a2a",
+    "#d8402a"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "2 cloves garlic, crushed",
+   "500 g beef mince",
+   "1 tbsp chilli powder",
+   "2 tsp ground cumin",
+   "400 g tin crushed tomatoes",
+   "400 g tin kidney beans, drained",
+   "1 cup beef stock",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the onion and garlic in the oil until soft.",
+   "Add the mince and cook until brown.",
+   "Stir in the chilli powder and cumin and cook for 1 minute.",
+   "Add the tomatoes, beans and stock.",
+   "Simmer gently for 40 minutes, stirring now and then.",
+   "Serve over rice."
+  ],
+  "variants": [
+   {
+    "name": "Mild Kids' Chilli",
+    "add": [
+     "1 tsp sweet paprika"
+    ],
+    "remove": [
+     "1 tbsp chilli powder"
+    ],
+    "tags": [
+     "mild",
+     "not spicy"
+    ],
+    "pic": {
+     "fill": "#a8402a"
+    }
+   },
+   {
+    "name": "Three-Bean Veggie Chilli",
+    "add": [
+     "400 g tin black beans, drained",
+     "1 capsicum, diced"
+    ],
+    "remove": [
+     "500 g beef mince"
+    ],
+    "tags": [
+     "vegetarian",
+     "vegan"
+    ],
+    "pic": {
+     "chunks": [
+      "#3a2a2a",
+      "#d8402a",
+      "#4f8a3c"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "jacket-potatoes",
+  "name": "Loaded Jacket Potatoes",
+  "level": "easy",
+  "mins": 15,
+  "wait": "1 hour baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "jacket potato",
+   "baked potato",
+   "potato",
+   "cheese",
+   "vegetarian",
+   "oven",
+   "comfort food",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#c9985a",
+   "shape": "mound",
+   "side": "#f0c040",
+   "side2": "#7ab648",
+   "sauce": "",
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "4 large potatoes",
+   "1 tbsp olive oil",
+   "1 tsp salt",
+   "40 g butter",
+   "1 1/2 cups grated cheese",
+   "1/2 cup sour cream",
+   "2 spring onions, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Scrub the potatoes, prick them all over with a fork, rub with oil and salt.",
+   "Ask a grown-up to bake them for 1 hour until the skins are crisp and the middle is soft.",
+   "Ask a grown-up to cut each potato open. Add butter and cheese and let it melt.",
+   "Top with sour cream and spring onions."
+  ],
+  "variants": [
+   {
+    "name": "Baked Bean Jacket Potatoes",
+    "add": [
+     "400 g tin baked beans"
+    ],
+    "tags": [
+     "baked beans",
+     "beans"
+    ],
+    "step": "Warm the baked beans and spoon them on top.",
+    "pic": {
+     "side2": "#c8582e",
+     "deco": "cheese"
+    }
+   },
+   {
+    "name": "Tuna and Corn Jacket Potatoes",
+    "add": [
+     "1 tin tuna, drained",
+     "1/2 cup corn kernels"
+    ],
+    "tags": [
+     "tuna",
+     "corn"
+    ],
+    "pic": {
+     "side2": "#f0c030",
+     "deco": "corn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "butter-chicken",
+  "name": "Butter Chicken",
+  "level": "medium",
+  "mins": 30,
+  "wait": "20 minutes simmering",
+  "serves": 5,
+  "cat": "dinner",
+  "tags": [
+   "butter chicken",
+   "curry",
+   "indian",
+   "chicken",
+   "creamy",
+   "mild",
+   "rice",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#d9822b",
+   "style": "chunky",
+   "chunks": [
+    "#d9a35a",
+    "#e8b070"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "600 g chicken thigh, diced",
+   "1/2 cup plain yoghurt",
+   "1 tbsp olive oil",
+   "1 onion, finely chopped",
+   "2 cloves garlic, crushed",
+   "2 tbsp butter chicken curry paste",
+   "400 g tin crushed tomatoes",
+   "1/2 cup thickened cream",
+   "2 cups cooked basmati rice, to serve"
+  ],
+  "steps": [
+   "Mix the chicken with the yoghurt and half the curry paste and leave for 15 minutes.",
+   "Ask a grown-up to cook the onion and garlic in the oil until soft.",
+   "Add the rest of the paste and cook for 1 minute, then add the chicken and cook until sealed.",
+   "Stir in the tomatoes and simmer for 20 minutes.",
+   "Stir in the cream and heat gently.",
+   "Serve over rice."
+  ],
+  "variants": [
+   {
+    "name": "Chickpea Butter Curry (Vegetarian)",
+    "add": [
+     "2 x 400 g tins chickpeas, drained"
+    ],
+    "remove": [
+     "600 g chicken thigh, diced"
+    ],
+    "tags": [
+     "vegetarian",
+     "chickpeas"
+    ],
+    "pic": {
+     "chunks": [
+      "#d9b060",
+      "#c99a4a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "mild-chicken-curry",
+  "name": "Mild Chicken and Veggie Curry",
+  "level": "easy",
+  "mins": 25,
+  "wait": "20 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "chicken curry",
+   "curry",
+   "mild",
+   "chicken",
+   "rice",
+   "indian",
+   "vegetables",
+   "family dinner",
+   "kids"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e0a030",
+   "style": "chunky",
+   "chunks": [
+    "#d9a35a",
+    "#e8782a",
+    "#7ab648"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "500 g chicken breast, diced",
+   "2 tbsp mild curry paste",
+   "1 carrot, sliced",
+   "1 cup frozen peas",
+   "400 ml coconut milk",
+   "1/2 cup chicken stock",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the onion in the oil until soft, then add the chicken and cook until it turns white.",
+   "Stir in the curry paste for 1 minute.",
+   "Add the carrot, coconut milk and stock and simmer for 20 minutes.",
+   "Stir in the peas for the last 3 minutes.",
+   "Serve with rice."
+  ]
+ },
+ {
+  "id": "easy-dal",
+  "name": "Red Lentil Dal",
+  "level": "easy",
+  "mins": 15,
+  "wait": "25 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "dal",
+   "dahl",
+   "lentils",
+   "indian",
+   "vegetarian",
+   "vegan",
+   "curry",
+   "healthy",
+   "rice"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e8a82a",
+   "style": "smooth",
+   "chunks": [
+    "#d98a2a"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "2 cloves garlic, crushed",
+   "1 tbsp curry powder",
+   "1 1/2 cups red lentils, rinsed",
+   "1 L vegetable stock",
+   "400 ml coconut milk",
+   "a handful of coriander",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the onion and garlic in the oil until soft.",
+   "Stir in the curry powder for 1 minute.",
+   "Add the lentils, stock and coconut milk.",
+   "Simmer for 25 minutes, stirring, until the lentils are soft and thick.",
+   "Top with coriander and serve with rice."
+  ]
+ },
+ {
+  "id": "thai-green-curry",
+  "name": "Thai Green Chicken Curry",
+  "level": "medium",
+  "mins": 25,
+  "wait": "15 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "thai",
+   "green curry",
+   "curry",
+   "chicken",
+   "coconut",
+   "rice",
+   "spicy",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#8fb04a",
+   "style": "chunky",
+   "chunks": [
+    "#e8d4a0",
+    "#4f8a3c",
+    "#d8402a"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp oil",
+   "2 tbsp Thai green curry paste",
+   "500 g chicken breast, sliced",
+   "400 ml coconut milk",
+   "1/2 cup chicken stock",
+   "1 zucchini, sliced",
+   "1 cup green beans, trimmed",
+   "1 tbsp fish sauce",
+   "a handful of basil leaves",
+   "2 cups cooked jasmine rice, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the curry paste in the oil for 1 minute.",
+   "Add the chicken and cook until it turns white.",
+   "Pour in the coconut milk and stock and bring to a gentle simmer.",
+   "Add the zucchini and beans and cook for 10 minutes.",
+   "Stir in the fish sauce and basil.",
+   "Serve with jasmine rice."
+  ],
+  "variants": [
+   {
+    "name": "Thai Green Vegetable Curry",
+    "add": [
+     "200 g firm tofu, cubed",
+     "1 cup broccoli florets"
+    ],
+    "remove": [
+     "500 g chicken breast, sliced",
+     "1 tbsp fish sauce"
+    ],
+    "tags": [
+     "vegetarian",
+     "tofu"
+    ],
+    "pic": {
+     "chunks": [
+      "#f5efdc",
+      "#4f8a3c",
+      "#7ab648"
+     ]
+    }
+   },
+   {
+    "name": "Thai Red Prawn Curry",
+    "add": [
+     "2 tbsp Thai red curry paste",
+     "400 g peeled prawns"
+    ],
+    "remove": [
+     "2 tbsp Thai green curry paste",
+     "500 g chicken breast, sliced"
+    ],
+    "tags": [
+     "red curry",
+     "prawns",
+     "seafood"
+    ],
+    "pic": {
+     "fill": "#d85a2a",
+     "chunks": [
+      "#f0a090",
+      "#4f8a3c"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicken-katsu-curry",
+  "name": "Chicken Katsu Curry",
+  "level": "hard",
+  "mins": 45,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "katsu",
+   "katsu curry",
+   "japanese",
+   "curry",
+   "chicken",
+   "crumbed",
+   "panko",
+   "rice",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#d9a35a",
+   "shape": "slab",
+   "side": "#f5efdc",
+   "side2": "",
+   "sauce": "#a8641e",
+   "deco": "sesame"
+  },
+  "ing": [
+   "4 chicken breast fillets, flattened",
+   "1/2 cup plain flour",
+   "2 eggs, beaten",
+   "1 1/2 cups panko breadcrumbs",
+   "1/2 cup vegetable oil",
+   "1 onion, chopped",
+   "1 carrot, diced",
+   "2 tbsp curry powder",
+   "1 tbsp plain flour",
+   "2 cups chicken stock",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the onion and carrot in a little oil until soft, then stir in the curry powder and 1 tbsp flour.",
+   "Slowly add the stock, stirring, and simmer for 15 minutes. Ask a grown-up to blend it smooth.",
+   "Coat each chicken fillet in flour, then egg, then panko.",
+   "Ask a grown-up to shallow fry the chicken in hot oil for 4 minutes each side until golden and cooked through.",
+   "Drain on paper towel, then slice.",
+   "Serve the chicken on rice with the curry sauce poured next to it."
+  ],
+  "variants": [
+   {
+    "name": "Pork Katsu Curry",
+    "add": [
+     "4 pork loin steaks, flattened"
+    ],
+    "remove": [
+     "4 chicken breast fillets, flattened"
+    ],
+    "tags": [
+     "pork"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "egg-fried-rice",
+  "name": "Egg Fried Rice",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "fried rice",
+   "egg",
+   "rice",
+   "chinese",
+   "vegetarian",
+   "quick",
+   "peas",
+   "leftovers",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f0dc9a",
+   "style": "grains",
+   "chunks": [
+    "#f0c030",
+    "#7ab648",
+    "#e8782a"
+   ],
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "3 cups cooked, cold rice",
+   "2 tbsp vegetable oil",
+   "3 eggs, beaten",
+   "1 cup frozen peas and corn",
+   "1 carrot, finely diced",
+   "2 tbsp soy sauce",
+   "2 spring onions, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to heat 1 tbsp oil in a wok and scramble the eggs, then tip onto a plate.",
+   "Heat the rest of the oil and cook the carrot for 2 minutes.",
+   "Add the peas, corn and rice and stir-fry for 3 minutes.",
+   "Pour in the soy sauce and stir in the eggs.",
+   "Top with spring onions."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Fried Rice",
+    "add": [
+     "2 cooked chicken breasts, diced"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "step": "Stir the chicken in with the rice."
+   },
+   {
+    "name": "Bacon and Prawn Fried Rice",
+    "add": [
+     "100 g bacon, diced",
+     "150 g cooked prawns"
+    ],
+    "tags": [
+     "bacon",
+     "prawns"
+    ],
+    "step": "Fry the bacon first and add the prawns with the rice."
+   }
+  ]
+ },
+ {
+  "id": "chicken-stir-fry",
+  "name": "Chicken and Veggie Stir Fry",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "stir fry",
+   "chicken",
+   "vegetables",
+   "chinese",
+   "quick",
+   "rice",
+   "healthy",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f5efdc",
+   "style": "grains",
+   "chunks": [
+    "#d9a35a",
+    "#4f8a3c",
+    "#e8782a",
+    "#d8402a"
+   ],
+   "deco": "sesame"
+  },
+  "ing": [
+   "2 tbsp vegetable oil",
+   "500 g chicken breast, sliced",
+   "1 carrot, sliced",
+   "1 cup broccoli florets",
+   "1 red capsicum, sliced",
+   "2 cloves garlic, crushed",
+   "3 tbsp soy sauce",
+   "1 tbsp honey",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Mix the soy sauce and honey in a small bowl.",
+   "Ask a grown-up to heat half the oil in a wok and stir-fry the chicken until golden. Tip onto a plate.",
+   "Heat the rest of the oil and stir-fry the carrot and broccoli for 3 minutes.",
+   "Add the capsicum and garlic for 2 minutes.",
+   "Return the chicken and pour in the sauce. Toss until glossy.",
+   "Serve over rice."
+  ]
+ },
+ {
+  "id": "beef-and-broccoli",
+  "name": "Beef and Broccoli",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "beef",
+   "broccoli",
+   "stir fry",
+   "chinese",
+   "rice",
+   "quick",
+   "oyster sauce",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f5efdc",
+   "style": "grains",
+   "chunks": [
+    "#6a3c22",
+    "#3f8a3c"
+   ],
+   "deco": "sesame"
+  },
+  "ing": [
+   "400 g beef strips",
+   "1 tbsp cornflour",
+   "2 tbsp vegetable oil",
+   "2 cups broccoli florets",
+   "2 cloves garlic, crushed",
+   "3 tbsp soy sauce",
+   "2 tbsp oyster sauce",
+   "1/2 cup water",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Toss the beef in the cornflour.",
+   "Mix the soy sauce, oyster sauce and water in a jug.",
+   "Ask a grown-up to heat the oil in a wok and stir-fry the beef for 2 minutes until brown, then set aside.",
+   "Stir-fry the broccoli and garlic for 3 minutes.",
+   "Return the beef and pour in the sauce until it thickens.",
+   "Serve on rice."
+  ]
+ },
+ {
+  "id": "sweet-and-sour-chicken",
+  "name": "Sweet and Sour Chicken",
+  "level": "medium",
+  "mins": 30,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "sweet and sour",
+   "chicken",
+   "chinese",
+   "pineapple",
+   "rice",
+   "family dinner",
+   "crispy",
+   "capsicum"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e8542a",
+   "style": "chunky",
+   "chunks": [
+    "#d9a35a",
+    "#f2d040",
+    "#4f8a3c"
+   ],
+   "deco": "pineapple"
+  },
+  "ing": [
+   "500 g chicken breast, diced",
+   "1/4 cup cornflour",
+   "3 tbsp vegetable oil",
+   "1 red capsicum, chunked",
+   "1 cup pineapple pieces",
+   "1/4 cup tomato sauce",
+   "2 tbsp white vinegar",
+   "2 tbsp brown sugar",
+   "1 tbsp soy sauce",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Toss the chicken in the cornflour.",
+   "Ask a grown-up to fry the chicken in the oil until golden and cooked through. Set aside.",
+   "Stir the tomato sauce, vinegar, sugar and soy sauce in a pan and warm gently.",
+   "Add the capsicum and pineapple and cook for 3 minutes.",
+   "Return the chicken, toss in the sauce and serve with rice."
+  ],
+  "variants": [
+   {
+    "name": "Sweet and Sour Pork",
+    "add": [
+     "500 g pork fillet, diced"
+    ],
+    "remove": [
+     "500 g chicken breast, diced"
+    ],
+    "tags": [
+     "pork"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "honey-soy-chicken",
+  "name": "Honey Soy Chicken",
+  "level": "easy",
+  "mins": 15,
+  "wait": "30 minutes baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "honey soy chicken",
+   "chicken",
+   "honey",
+   "soy",
+   "sticky",
+   "asian",
+   "oven",
+   "drumsticks",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#a8641e",
+   "shape": "drumsticks",
+   "side": "#f5efdc",
+   "side2": "#4f8a3c",
+   "sauce": "",
+   "deco": "sesame"
+  },
+  "ing": [
+   "8 chicken drumsticks",
+   "1/4 cup soy sauce",
+   "1/4 cup honey",
+   "2 cloves garlic, crushed",
+   "1 tsp grated ginger",
+   "2 cups cooked rice, to serve",
+   "1 cup steamed broccoli, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Whisk the soy sauce, honey, garlic and ginger in a bowl.",
+   "Coat the drumsticks in the sauce and put them in a baking dish.",
+   "Ask a grown-up to bake for 30–35 minutes, turning once, until sticky and cooked through.",
+   "Serve with rice and broccoli."
+  ],
+  "variants": [
+   {
+    "name": "Honey Soy Chicken Wings Dinner",
+    "add": [
+     "12 chicken wings"
+    ],
+    "remove": [
+     "8 chicken drumsticks"
+    ],
+    "tags": [
+     "wings"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teriyaki-chicken",
+  "name": "Teriyaki Chicken",
+  "level": "medium",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "teriyaki",
+   "chicken",
+   "japanese",
+   "rice",
+   "sweet",
+   "quick",
+   "family dinner",
+   "sesame"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#8a4a1e",
+   "shape": "pieces",
+   "side": "#f5efdc",
+   "side2": "#4f8a3c",
+   "sauce": "#6a3c22",
+   "deco": "sesame"
+  },
+  "ing": [
+   "500 g chicken thigh, sliced",
+   "1 tbsp vegetable oil",
+   "1/4 cup soy sauce",
+   "2 tbsp honey",
+   "2 tbsp mirin",
+   "1 tsp grated ginger",
+   "1 tsp sesame seeds",
+   "2 cups cooked rice, to serve",
+   "1 cup steamed broccoli, to serve"
+  ],
+  "steps": [
+   "Mix the soy sauce, honey, mirin and ginger in a jug.",
+   "Ask a grown-up to cook the chicken in the oil until golden.",
+   "Pour in the sauce and let it bubble until thick and sticky.",
+   "Serve over rice with broccoli, sprinkled with sesame seeds."
+  ],
+  "variants": [
+   {
+    "name": "Teriyaki Salmon",
+    "add": [
+     "4 salmon fillets"
+    ],
+    "remove": [
+     "500 g chicken thigh, sliced"
+    ],
+    "tags": [
+     "salmon",
+     "fish"
+    ],
+    "pic": {
+     "main": "#e8825a",
+     "shape": "slab"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pad-thai",
+  "name": "Chicken Pad Thai",
+  "level": "medium",
+  "mins": 30,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "pad thai",
+   "noodles",
+   "thai",
+   "chicken",
+   "peanuts",
+   "rice noodles",
+   "family dinner",
+   "lime"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#d98a3a",
+   "style": "noodles",
+   "chunks": [
+    "#d9a35a",
+    "#f0c030",
+    "#7ab648"
+   ],
+   "deco": "lime"
+  },
+  "ing": [
+   "200 g rice noodles",
+   "2 tbsp vegetable oil",
+   "300 g chicken breast, sliced",
+   "2 eggs, beaten",
+   "2 cups bean sprouts",
+   "3 tbsp soy sauce",
+   "2 tbsp brown sugar",
+   "2 tbsp lime juice",
+   "1/4 cup crushed peanuts",
+   "2 spring onions, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to soak the noodles in hot water until soft, then drain.",
+   "Mix the soy sauce, sugar and lime juice in a jug.",
+   "Ask a grown-up to stir-fry the chicken in the oil until cooked, then push to one side and scramble the eggs.",
+   "Add the noodles, sauce and bean sprouts and toss for 2 minutes.",
+   "Top with peanuts and spring onions."
+  ],
+  "variants": [
+   {
+    "name": "Prawn Pad Thai",
+    "add": [
+     "300 g peeled prawns"
+    ],
+    "remove": [
+     "300 g chicken breast, sliced"
+    ],
+    "tags": [
+     "prawns",
+     "seafood"
+    ]
+   },
+   {
+    "name": "Tofu Pad Thai (Vegetarian)",
+    "add": [
+     "250 g firm tofu, cubed"
+    ],
+    "remove": [
+     "300 g chicken breast, sliced"
+    ],
+    "tags": [
+     "vegetarian",
+     "tofu"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chicken-ramen",
+  "name": "Homemade Chicken Ramen",
+  "level": "hard",
+  "mins": 45,
+  "wait": "20 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "ramen",
+   "noodles",
+   "japanese",
+   "soup",
+   "chicken",
+   "egg",
+   "broth",
+   "spring onion"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#c98a3a",
+   "style": "noodles",
+   "chunks": [
+    "#f5ebc8",
+    "#e8c872",
+    "#4f8a3c"
+   ],
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "4 eggs",
+   "1.5 L chicken stock",
+   "3 tbsp soy sauce",
+   "1 tbsp miso paste",
+   "2 cloves garlic, crushed",
+   "1 tsp grated ginger",
+   "300 g ramen noodles",
+   "2 cooked chicken breasts, sliced",
+   "1 cup baby spinach",
+   "2 spring onions, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the eggs for 7 minutes, then cool in cold water and peel. Cut in half.",
+   "Ask a grown-up to simmer the stock, soy sauce, miso, garlic and ginger for 20 minutes.",
+   "Ask a grown-up to cook the noodles in a separate pot, then drain.",
+   "Divide the noodles among four bowls and ladle over the hot broth.",
+   "Top with chicken, egg, spinach and spring onions."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Miso Ramen",
+    "add": [
+     "1.5 L vegetable stock",
+     "1 cup mushrooms, sliced",
+     "1 corn cob, kernels cut off"
+    ],
+    "remove": [
+     "2 cooked chicken breasts, sliced",
+     "1.5 L chicken stock"
+    ],
+    "tags": [
+     "vegetarian",
+     "miso",
+     "mushroom"
+    ],
+    "pic": {
+     "chunks": [
+      "#f5ebc8",
+      "#c9a77c",
+      "#f0c030"
+     ],
+     "deco": "corn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "san-choy-bow",
+  "name": "San Choy Bow",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "san choy bow",
+   "lettuce cups",
+   "pork",
+   "mince",
+   "chinese",
+   "quick",
+   "fresh",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#a8c868",
+   "style": "leafy",
+   "chunks": [
+    "#8a5a3a",
+    "#e8782a",
+    "#4f8a3c"
+   ],
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "1 tbsp vegetable oil",
+   "500 g pork mince",
+   "2 cloves garlic, crushed",
+   "1 carrot, finely diced",
+   "1 cup mushrooms, finely chopped",
+   "2 tbsp soy sauce",
+   "1 tbsp hoisin sauce",
+   "8 iceberg lettuce leaves",
+   "2 spring onions, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the mince in the oil in a wok, breaking it up, until brown.",
+   "Add the garlic, carrot and mushrooms and cook for 3 minutes.",
+   "Stir in the soy and hoisin sauces.",
+   "Spoon the mix into the lettuce leaves.",
+   "Top with spring onions and eat with your hands."
+  ],
+  "variants": [
+   {
+    "name": "Chicken San Choy Bow",
+    "add": [
+     "500 g chicken mince"
+    ],
+    "remove": [
+     "500 g pork mince"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "chunks": [
+      "#d9a35a",
+      "#e8782a",
+      "#4f8a3c"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "pork-and-cabbage-gyoza",
+  "name": "Pork and Cabbage Gyoza",
+  "level": "hard",
+  "mins": 60,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "gyoza",
+   "dumplings",
+   "potstickers",
+   "japanese",
+   "pork",
+   "chinese",
+   "dumpling",
+   "from scratch",
+   "party"
+  ],
+  "pic": {
+   "kind": "dumplings",
+   "body": "#f0e0b0",
+   "style": "fried",
+   "sauce": "#4a2a1a"
+  },
+  "ing": [
+   "300 g pork mince",
+   "1 cup finely shredded cabbage",
+   "2 spring onions, finely sliced",
+   "1 tbsp soy sauce",
+   "1 tsp sesame oil",
+   "1 tsp grated ginger",
+   "24 gyoza wrappers",
+   "2 tbsp vegetable oil",
+   "1/2 cup water",
+   "soy sauce, for dipping"
+  ],
+  "steps": [
+   "Mix the pork, cabbage, spring onions, soy sauce, sesame oil and ginger.",
+   "Put a teaspoon of filling in the middle of each wrapper.",
+   "Wet the edge with water, fold in half and pinch to seal, making little pleats.",
+   "Ask a grown-up to heat the oil in a frying pan and cook the gyoza flat-side down until golden.",
+   "Ask a grown-up to pour in the water, cover with a lid and steam for 5 minutes.",
+   "Serve with soy sauce for dipping."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Steamed Dumplings",
+    "add": [
+     "1 cup mushrooms, finely chopped",
+     "1 carrot, grated"
+    ],
+    "remove": [
+     "300 g pork mince"
+    ],
+    "tags": [
+     "vegetarian",
+     "steamed"
+    ],
+    "pic": {
+     "style": "steamed",
+     "sauce": "#4a2a1a"
+    }
+   },
+   {
+    "name": "Chicken Dumplings",
+    "add": [
+     "300 g chicken mince"
+    ],
+    "remove": [
+     "300 g pork mince"
+    ],
+    "tags": [
+     "chicken"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sushi-rolls",
+  "name": "Homemade Sushi Rolls",
+  "level": "hard",
+  "mins": 60,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "sushi",
+   "rolls",
+   "japanese",
+   "rice",
+   "nori",
+   "seaweed",
+   "cucumber",
+   "avocado",
+   "fish"
+  ],
+  "pic": {
+   "kind": "sushi",
+   "style": "rolls",
+   "fill": [
+    "#7ab648",
+    "#e8825a",
+    "#f5efdc"
+   ]
+  },
+  "ing": [
+   "2 cups sushi rice, cooked",
+   "3 tbsp sushi vinegar",
+   "4 nori sheets",
+   "1 cucumber, cut in sticks",
+   "1 avocado, sliced",
+   "2 cooked chicken breasts, cut in strips",
+   "soy sauce, for dipping"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the rice. Stir in the sushi vinegar and let it cool.",
+   "Lay a nori sheet shiny-side down on a sushi mat.",
+   "Spread a thin layer of rice over the nori, leaving a gap at the top edge.",
+   "Lay the cucumber, avocado and chicken in a line across the bottom.",
+   "Roll up tightly using the mat and seal the edge with a dab of water.",
+   "Ask a grown-up to slice with a wet sharp knife and serve with soy sauce."
+  ],
+  "variants": [
+   {
+    "name": "Tuna and Cucumber Sushi",
+    "add": [
+     "1 tin tuna, drained",
+     "2 tbsp mayonnaise"
+    ],
+    "remove": [
+     "2 cooked chicken breasts, cut in strips"
+    ],
+    "tags": [
+     "tuna"
+    ],
+    "step": "Mix the tuna with the mayonnaise and use it as the filling.",
+    "pic": {
+     "fill": [
+      "#7ab648",
+      "#e8a090",
+      "#f5efdc"
+     ]
+    }
+   },
+   {
+    "name": "Salmon Nigiri",
+    "add": [
+     "200 g sushi-grade salmon, sliced thin"
+    ],
+    "remove": [
+     "4 nori sheets",
+     "1 cucumber, cut in sticks",
+     "1 avocado, sliced",
+     "2 cooked chicken breasts, cut in strips"
+    ],
+    "tags": [
+     "salmon",
+     "nigiri"
+    ],
+    "step": "Shape the rice into small ovals and press a slice of salmon on each.",
+    "pic": {
+     "style": "nigiri",
+     "fill": [
+      "#f08a5a",
+      "#f5efdc"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicken-schnitzel",
+  "name": "Chicken Schnitzel",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "schnitzel",
+   "chicken",
+   "crumbed",
+   "crispy",
+   "german",
+   "family dinner",
+   "parmigiana",
+   "lemon"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#d9a35a",
+   "shape": "slab",
+   "side": "#f5e6b8",
+   "side2": "#7ab648",
+   "sauce": "",
+   "deco": "lemon"
+  },
+  "ing": [
+   "4 chicken breast fillets, flattened",
+   "1/2 cup plain flour",
+   "2 eggs, beaten",
+   "1 1/2 cups breadcrumbs",
+   "1/3 cup olive oil",
+   "1 lemon, cut in wedges",
+   "2 cups mashed potato, to serve",
+   "1 cup peas, to serve"
+  ],
+  "steps": [
+   "Put the flour, eggs and breadcrumbs in 3 bowls.",
+   "Coat each fillet in flour, then egg, then breadcrumbs.",
+   "Ask a grown-up to heat the oil in a frying pan and cook the schnitzels for 4 minutes each side until golden and cooked through.",
+   "Drain on paper towel.",
+   "Serve with lemon wedges, mash and peas."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Parmigiana",
+    "add": [
+     "1/2 cup tomato pasta sauce",
+     "1 cup grated mozzarella"
+    ],
+    "tags": [
+     "parmi",
+     "parma",
+     "italian",
+     "cheese"
+    ],
+    "step": "Top each schnitzel with sauce and mozzarella, then ask a grown-up to grill until melted.",
+    "pic": {
+     "sauce": "#c8402a",
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fish-and-chips",
+  "name": "Beer-Free Battered Fish and Chips",
+  "level": "hard",
+  "mins": 45,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "fish and chips",
+   "fish",
+   "chips",
+   "fried",
+   "battered",
+   "english",
+   "friday night",
+   "family dinner",
+   "deep fried"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#d9a35a",
+   "shape": "slab",
+   "side": "#e8c04a",
+   "side2": "",
+   "sauce": "",
+   "deco": "lemon"
+  },
+  "ing": [
+   "4 white fish fillets",
+   "1 cup self-raising flour",
+   "1 cup cold sparkling water",
+   "1 tsp salt",
+   "4 large potatoes, cut in chips",
+   "1 L vegetable oil, for frying",
+   "1 lemon, cut in wedges",
+   "tartare sauce, to serve"
+  ],
+  "steps": [
+   "Mix the flour, sparkling water and salt into a smooth batter.",
+   "Ask a grown-up to heat the oil to 180°C in a deep, heavy pot. Never leave hot oil alone.",
+   "Ask a grown-up to fry the chips in batches until golden, then drain on paper towel.",
+   "Dip the fish in the batter, then ask a grown-up to lower it carefully into the oil.",
+   "Fry for 5 minutes until crisp and golden, then drain.",
+   "Serve with chips, lemon wedges and tartare sauce."
+  ]
+ },
+ {
+  "id": "baked-salmon",
+  "name": "Lemon Baked Salmon",
+  "level": "medium",
+  "mins": 15,
+  "wait": "15 minutes baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "salmon",
+   "fish",
+   "baked",
+   "lemon",
+   "healthy",
+   "quick",
+   "oven",
+   "family dinner",
+   "vegetables"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#f08a5a",
+   "shape": "slab",
+   "side": "#7ab648",
+   "side2": "#f0d070",
+   "sauce": "",
+   "deco": "lemon"
+  },
+  "ing": [
+   "4 salmon fillets",
+   "2 tbsp olive oil",
+   "1 lemon",
+   "2 cloves garlic, crushed",
+   "1 tsp dried dill",
+   "300 g green beans, trimmed",
+   "500 g baby potatoes, halved"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Put the potatoes on a tray with half the oil and ask a grown-up to roast for 15 minutes.",
+   "Add the beans and the salmon to the tray.",
+   "Mix the rest of the oil with the garlic, dill and the juice of half the lemon and spoon over the salmon.",
+   "Ask a grown-up to bake for 12–15 minutes until the salmon flakes easily.",
+   "Serve with lemon wedges."
+  ]
+ },
+ {
+  "id": "roast-chicken-and-veggies",
+  "name": "Roast Chicken with Vegetables",
+  "level": "hard",
+  "mins": 25,
+  "wait": "1 hour 30 minutes roasting",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "roast chicken",
+   "roast",
+   "chicken",
+   "vegetables",
+   "potato",
+   "sunday roast",
+   "family dinner",
+   "oven"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#c88a3a",
+   "shape": "drumsticks",
+   "side": "#e8a04a",
+   "side2": "#e8782a",
+   "sauce": "#6a3c22",
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 whole chicken, about 1.6 kg",
+   "2 tbsp olive oil",
+   "1 tsp salt",
+   "1 tsp dried thyme",
+   "1 lemon, halved",
+   "6 potatoes, chopped",
+   "4 carrots, chopped",
+   "1 onion, cut in wedges",
+   "1 cup gravy"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Rub the chicken with oil, salt and thyme. Put the lemon halves inside.",
+   "Put the chicken in a deep roasting tin, surrounded by the potatoes, carrots and onion. Drizzle the veggies with oil.",
+   "Ask a grown-up to roast for about 1 hour 30 minutes, until the juices run clear.",
+   "Rest the chicken for 15 minutes before carving, with a grown-up's help.",
+   "Serve with the veggies and gravy."
+  ]
+ },
+ {
+  "id": "roast-lamb",
+  "name": "Roast Lamb with Potatoes",
+  "level": "hard",
+  "mins": 25,
+  "wait": "2 hours roasting",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "roast lamb",
+   "lamb",
+   "roast",
+   "potato",
+   "rosemary",
+   "sunday roast",
+   "family dinner",
+   "oven"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#8a4a32",
+   "shape": "slab",
+   "side": "#e8c04a",
+   "side2": "#4f8a3c",
+   "sauce": "#5a3220",
+   "deco": "herbs"
+  },
+  "ing": [
+   "1.5 kg leg of lamb",
+   "3 cloves garlic, sliced",
+   "2 tbsp olive oil",
+   "2 sprigs rosemary",
+   "1 tsp salt",
+   "6 potatoes, quartered",
+   "2 cups green beans",
+   "1 cup gravy"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C.",
+   "Ask a grown-up to cut little slits in the lamb. Push a slice of garlic and a bit of rosemary into each.",
+   "Rub the lamb with oil and salt and put it in a roasting tin.",
+   "Put the potatoes around the lamb.",
+   "Ask a grown-up to roast for about 2 hours for a medium roast.",
+   "Rest the lamb under foil for 15 minutes, then carve with a grown-up's help.",
+   "Serve with beans and gravy."
+  ]
+ },
+ {
+  "id": "shepherds-pie",
+  "name": "Shepherd's Pie",
+  "level": "medium",
+  "mins": 35,
+  "wait": "25 minutes baking",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "shepherds pie",
+   "cottage pie",
+   "lamb",
+   "beef",
+   "mince",
+   "potato",
+   "mash",
+   "family dinner",
+   "comfort food"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#8a5a32",
+   "top": "#f0dca0",
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "1 carrot, diced",
+   "500 g lamb mince",
+   "2 tbsp tomato paste",
+   "1 cup beef stock",
+   "1 cup frozen peas",
+   "1 kg potatoes, peeled and chopped",
+   "40 g butter",
+   "1/4 cup milk"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Ask a grown-up to boil the potatoes until soft, then drain and mash with the butter and milk.",
+   "Ask a grown-up to cook the onion and carrot in the oil, then add the mince and brown it.",
+   "Stir in the tomato paste, stock and peas and simmer for 10 minutes.",
+   "Spoon the meat into a baking dish and cover with the mash. Rough up the top with a fork.",
+   "Ask a grown-up to bake for 25 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Cottage Pie",
+    "add": [
+     "500 g beef mince"
+    ],
+    "remove": [
+     "500 g lamb mince"
+    ],
+    "tags": [
+     "beef cottage pie"
+    ]
+   },
+   {
+    "name": "Veggie Lentil Pie",
+    "add": [
+     "1 cup cooked brown lentils",
+     "1 cup mushrooms, chopped"
+    ],
+    "remove": [
+     "500 g lamb mince"
+    ],
+    "tags": [
+     "vegetarian",
+     "lentils"
+    ],
+    "pic": {
+     "fill": "#7a5a3a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sausages-mash-gravy",
+  "name": "Sausages with Mash and Gravy",
+  "level": "easy",
+  "mins": 30,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "sausages",
+   "bangers and mash",
+   "mash",
+   "gravy",
+   "peas",
+   "comfort food",
+   "family dinner",
+   "kids",
+   "easy"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#9a5a32",
+   "shape": "roll",
+   "side": "#f5e6b8",
+   "side2": "#7ab648",
+   "sauce": "#6a3c22",
+   "deco": "none"
+  },
+  "ing": [
+   "8 beef sausages",
+   "1 tbsp olive oil",
+   "1 kg potatoes, peeled and chopped",
+   "40 g butter",
+   "1/4 cup milk",
+   "1 cup frozen peas",
+   "1 cup gravy"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the potatoes until soft, then drain and mash with the butter and milk.",
+   "Ask a grown-up to cook the sausages in the oil, turning often, for 12 minutes until brown all over and cooked right through.",
+   "Cook the peas in the microwave or in hot water, with a grown-up's help.",
+   "Warm the gravy.",
+   "Serve the sausages on mash with peas and gravy."
+  ]
+ },
+ {
+  "id": "beef-rissoles",
+  "name": "Beef Rissoles with Veg",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "rissoles",
+   "beef",
+   "mince",
+   "patty",
+   "gravy",
+   "vegetables",
+   "family dinner",
+   "old fashioned",
+   "kids"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#7a4a2e",
+   "shape": "balls",
+   "side": "#e8782a",
+   "side2": "#7ab648",
+   "sauce": "#6a3c22",
+   "deco": "none"
+  },
+  "ing": [
+   "500 g beef mince",
+   "1 carrot, grated",
+   "1 onion, grated",
+   "1/2 cup breadcrumbs",
+   "1 egg",
+   "1 tbsp tomato sauce",
+   "1 tbsp olive oil",
+   "2 cups steamed veggies, to serve",
+   "1/2 cup gravy"
+  ],
+  "steps": [
+   "Mix the mince, carrot, onion, breadcrumbs, egg and tomato sauce.",
+   "Shape into 8 flat patties with clean hands.",
+   "Ask a grown-up to cook the rissoles in the oil for 5 minutes each side until brown and cooked through.",
+   "Serve with steamed veggies and gravy."
+  ]
+ },
+ {
+  "id": "baked-chicken-drumsticks",
+  "name": "Sticky BBQ Chicken Drumsticks",
+  "level": "easy",
+  "mins": 15,
+  "wait": "40 minutes baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "drumsticks",
+   "chicken",
+   "bbq",
+   "sticky",
+   "oven",
+   "family dinner",
+   "kids",
+   "party"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#a8481e",
+   "shape": "drumsticks",
+   "side": "#f5e6b8",
+   "side2": "#7ab648",
+   "sauce": "",
+   "deco": "sesame"
+  },
+  "ing": [
+   "8 chicken drumsticks",
+   "1/3 cup BBQ sauce",
+   "2 tbsp honey",
+   "1 tbsp soy sauce",
+   "1 tsp smoked paprika",
+   "2 cups mashed potato, to serve",
+   "1 cup peas, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Mix the BBQ sauce, honey, soy sauce and paprika.",
+   "Coat the drumsticks and place them on a lined tray.",
+   "Ask a grown-up to bake for 40 minutes, turning and brushing with sauce halfway, until cooked through and sticky.",
+   "Serve with mash and peas."
+  ]
+ },
+ {
+  "id": "beef-stew",
+  "name": "Slow Beef and Vegetable Stew",
+  "level": "medium",
+  "mins": 30,
+  "wait": "2 hours simmering",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "beef stew",
+   "stew",
+   "casserole",
+   "beef",
+   "vegetables",
+   "potato",
+   "winter",
+   "comfort food",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#7a4a2e",
+   "style": "chunky",
+   "chunks": [
+    "#5a3220",
+    "#e8782a",
+    "#e8d4a0",
+    "#7ab648"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "800 g diced beef",
+   "2 tbsp plain flour",
+   "2 tbsp olive oil",
+   "1 onion, chopped",
+   "3 carrots, chunked",
+   "3 potatoes, chunked",
+   "2 tbsp tomato paste",
+   "3 cups beef stock",
+   "1 tsp dried thyme",
+   "1 cup frozen peas"
+  ],
+  "steps": [
+   "Toss the beef in the flour.",
+   "Ask a grown-up to brown the beef in the oil in a big pot, in batches.",
+   "Add the onion and cook for 3 minutes.",
+   "Stir in the tomato paste, stock and thyme.",
+   "Cover and simmer very gently for 1 hour 30 minutes.",
+   "Add the carrots and potatoes and simmer for another 30 minutes.",
+   "Stir in the peas for the last 5 minutes."
+  ]
+ },
+ {
+  "id": "chicken-pot-pie",
+  "name": "Chicken Pot Pie",
+  "level": "hard",
+  "mins": 40,
+  "wait": "30 minutes baking",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "pot pie",
+   "chicken pie",
+   "pie",
+   "chicken",
+   "pastry",
+   "creamy",
+   "comfort food",
+   "family dinner",
+   "oven"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#e8c070",
+   "lattice": false,
+   "deco": "herbs"
+  },
+  "ing": [
+   "2 sheets frozen puff pastry, thawed",
+   "30 g butter",
+   "1 onion, diced",
+   "1/4 cup plain flour",
+   "1 1/2 cups chicken stock",
+   "1/2 cup milk",
+   "3 cooked chicken breasts, diced",
+   "1 cup frozen peas and corn",
+   "1 carrot, diced",
+   "1 egg, beaten"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Ask a grown-up to melt the butter and cook the onion and carrot until soft.",
+   "Stir in the flour, then slowly add the stock and milk, stirring until thick.",
+   "Mix in the chicken, peas and corn and let cool a little.",
+   "Line a pie dish with one pastry sheet and spoon in the filling.",
+   "Cover with the second sheet, press the edges together and brush with egg.",
+   "Ask a grown-up to bake for 30 minutes until puffed and golden."
+  ]
+ },
+ {
+  "id": "easy-paella",
+  "name": "Chicken and Prawn Paella",
+  "level": "hard",
+  "mins": 35,
+  "wait": "25 minutes simmering",
+  "serves": 6,
+  "cat": "dinner",
+  "tags": [
+   "paella",
+   "spanish",
+   "rice",
+   "prawns",
+   "chicken",
+   "seafood",
+   "saffron",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e8b830",
+   "style": "grains",
+   "chunks": [
+    "#f08a6a",
+    "#d9a35a",
+    "#7ab648",
+    "#d8402a"
+   ],
+   "deco": "lemon"
+  },
+  "ing": [
+   "2 tbsp olive oil",
+   "300 g chicken thigh, diced",
+   "1 onion, chopped",
+   "1 red capsicum, sliced",
+   "2 cloves garlic, crushed",
+   "1 1/2 cups paella or arborio rice",
+   "1 tsp smoked paprika",
+   "a pinch of saffron or turmeric",
+   "3 cups hot chicken stock",
+   "250 g peeled prawns",
+   "1/2 cup peas"
+  ],
+  "steps": [
+   "Ask a grown-up to brown the chicken in the oil in a wide pan, then set aside.",
+   "Cook the onion, capsicum and garlic until soft.",
+   "Stir in the rice, paprika and saffron.",
+   "Pour in the hot stock, add the chicken and simmer without stirring for 15 minutes.",
+   "Scatter the prawns and peas on top and cook for 8 more minutes.",
+   "Rest for 5 minutes and serve with lemon."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Paella",
+    "add": [
+     "1 zucchini, sliced",
+     "1 cup green beans, chopped"
+    ],
+    "remove": [
+     "300 g chicken thigh, diced",
+     "250 g peeled prawns"
+    ],
+    "tags": [
+     "vegetarian",
+     "vegetables"
+    ],
+    "step": "Cook the zucchini and beans with the capsicum.",
+    "pic": {
+     "chunks": [
+      "#4f8a3c",
+      "#d8402a",
+      "#7ab648"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicken-satay-skewers",
+  "name": "Chicken Satay Skewers",
+  "level": "medium",
+  "mins": 30,
+  "wait": "30 minutes marinating",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "satay",
+   "skewers",
+   "kebabs",
+   "chicken",
+   "peanut",
+   "thai",
+   "indonesian",
+   "bbq",
+   "party"
+  ],
+  "pic": {
+   "kind": "skewers",
+   "chunks": [
+    "#c8883a",
+    "#c8883a",
+    "#d9a35a"
+   ]
+  },
+  "ing": [
+   "600 g chicken thigh, cut in cubes",
+   "2 tbsp soy sauce",
+   "1 tbsp honey",
+   "1 tsp ground turmeric",
+   "1/2 cup peanut butter",
+   "1/2 cup coconut milk",
+   "1 tbsp sweet chilli sauce",
+   "2 cups cooked rice, to serve",
+   "8 wooden skewers, soaked in water"
+  ],
+  "steps": [
+   "Mix the soy sauce, honey and turmeric and stir through the chicken. Leave for 30 minutes.",
+   "Thread the chicken onto the skewers.",
+   "Ask a grown-up to grill or barbecue the skewers for 10 minutes, turning, until cooked through.",
+   "Warm the peanut butter, coconut milk and sweet chilli sauce in a small pot to make the satay sauce, with a grown-up's help.",
+   "Serve the skewers with satay sauce and rice."
+  ],
+  "variants": [
+   {
+    "name": "Beef Satay Skewers",
+    "add": [
+     "600 g beef rump, cut in cubes"
+    ],
+    "remove": [
+     "600 g chicken thigh, cut in cubes"
+    ],
+    "tags": [
+     "beef"
+    ],
+    "pic": {
+     "chunks": [
+      "#7a4a2e",
+      "#7a4a2e",
+      "#a8683a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "falafel-bowls",
+  "name": "Falafel Bowls",
+  "level": "medium",
+  "mins": 30,
+  "wait": "15 minutes baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "falafel",
+   "bowl",
+   "vegetarian",
+   "vegan",
+   "chickpeas",
+   "middle eastern",
+   "healthy",
+   "hummus",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f5efdc",
+   "style": "leafy",
+   "chunks": [
+    "#7a5a2e",
+    "#d8402a",
+    "#7ab648",
+    "#e8c070"
+   ],
+   "deco": "seeds"
+  },
+  "ing": [
+   "2 x 400 g tins chickpeas, drained",
+   "1/2 cup chopped parsley",
+   "2 cloves garlic",
+   "1 tsp ground cumin",
+   "1/4 cup plain flour",
+   "2 tbsp olive oil",
+   "1 cucumber, diced",
+   "2 tomatoes, diced",
+   "2 cups lettuce",
+   "1/2 cup hummus"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Blend the chickpeas, parsley, garlic, cumin and flour in a food processor, with a grown-up's help.",
+   "Roll into small balls and flatten slightly on a lined tray. Brush with oil.",
+   "Ask a grown-up to bake for 15 minutes, turning halfway, until golden.",
+   "Fill four bowls with lettuce, cucumber and tomato.",
+   "Top with the falafel and a spoon of hummus."
+  ]
+ },
+ {
+  "id": "buddha-bowls",
+  "name": "Rainbow Buddha Bowls",
+  "level": "easy",
+  "mins": 25,
+  "wait": "25 minutes roasting",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "buddha bowl",
+   "bowl",
+   "vegetarian",
+   "vegan",
+   "healthy",
+   "sweet potato",
+   "chickpeas",
+   "quinoa",
+   "rainbow"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f0e6c8",
+   "style": "grains",
+   "chunks": [
+    "#e8782a",
+    "#d8402a",
+    "#7ab648",
+    "#c8a24a"
+   ],
+   "deco": "seeds"
+  },
+  "ing": [
+   "2 sweet potatoes, cubed",
+   "400 g tin chickpeas, drained",
+   "2 tbsp olive oil",
+   "2 cups cooked brown rice",
+   "1 avocado, sliced",
+   "1 cup shredded red cabbage",
+   "1 carrot, grated",
+   "2 tbsp tahini",
+   "1 tbsp lemon juice"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Toss the sweet potato and chickpeas in oil on a tray.",
+   "Ask a grown-up to roast for 25 minutes until golden.",
+   "Whisk the tahini, lemon juice and a splash of water into a dressing.",
+   "Fill the bowls with rice, roasted veggies, avocado, cabbage and carrot.",
+   "Drizzle with the dressing."
+  ]
+ },
+ {
+  "id": "stuffed-capsicums",
+  "name": "Rice and Mince Stuffed Capsicums",
+  "level": "medium",
+  "mins": 30,
+  "wait": "35 minutes baking",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "stuffed capsicums",
+   "capsicum",
+   "peppers",
+   "rice",
+   "beef",
+   "mince",
+   "baked",
+   "family dinner",
+   "cheese"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#d8402a",
+   "shape": "mound",
+   "side": "#e8d4a0",
+   "side2": "",
+   "sauce": "#c8402a",
+   "deco": "cheese"
+  },
+  "ing": [
+   "4 large capsicums",
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "300 g beef mince",
+   "1 cup cooked rice",
+   "1 cup tomato passata",
+   "1 tsp dried oregano",
+   "1 cup grated cheese"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 190°C.",
+   "Ask a grown-up to cut the tops off the capsicums and scoop out the seeds.",
+   "Ask a grown-up to cook the onion and mince in the oil until brown.",
+   "Stir in the rice, half the passata and the oregano.",
+   "Spoon the mix into the capsicums and stand them in a baking dish.",
+   "Pour the rest of the passata around them and top with cheese.",
+   "Ask a grown-up to bake for 35 minutes until soft."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Stuffed Capsicums",
+    "add": [
+     "400 g tin black beans, drained",
+     "1 cup corn kernels"
+    ],
+    "remove": [
+     "300 g beef mince"
+    ],
+    "tags": [
+     "vegetarian",
+     "beans"
+    ],
+    "pic": {
+     "deco": "corn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "spinach-ricotta-cannelloni",
+  "name": "Spinach and Ricotta Cannelloni",
+  "level": "hard",
+  "mins": 40,
+  "wait": "30 minutes baking",
+  "serves": 5,
+  "cat": "dinner",
+  "tags": [
+   "cannelloni",
+   "pasta",
+   "spinach",
+   "ricotta",
+   "vegetarian",
+   "italian",
+   "baked",
+   "family dinner",
+   "cheese"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#c8402a",
+   "top": "#f0d890",
+   "deco": "herbs"
+  },
+  "ing": [
+   "500 g ricotta",
+   "300 g frozen spinach, thawed and squeezed dry",
+   "1/2 cup grated parmesan",
+   "1 egg",
+   "1/4 tsp ground nutmeg",
+   "250 g cannelloni tubes",
+   "700 g tomato passata",
+   "1 cup grated mozzarella"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C.",
+   "Mix the ricotta, spinach, parmesan, egg and nutmeg.",
+   "Spoon the filling into the cannelloni tubes using a small spoon or a piping bag.",
+   "Spread half the passata in a baking dish and lay the tubes on top.",
+   "Cover with the rest of the passata and sprinkle with mozzarella.",
+   "Cover with foil and ask a grown-up to bake for 30 minutes, then uncover and bake 10 minutes more."
+  ]
+ },
+ {
+  "id": "chicken-noodle-stir-fry",
+  "name": "Chicken Noodle Stir Fry",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "noodles",
+   "stir fry",
+   "chicken",
+   "chinese",
+   "vegetables",
+   "quick",
+   "soy",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#c98a3a",
+   "style": "noodles",
+   "chunks": [
+    "#d9a35a",
+    "#4f8a3c",
+    "#e8782a"
+   ],
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "300 g egg noodles",
+   "2 tbsp vegetable oil",
+   "400 g chicken breast, sliced",
+   "1 carrot, sliced thin",
+   "1 cup broccoli florets",
+   "2 cups shredded cabbage",
+   "3 tbsp soy sauce",
+   "1 tbsp oyster sauce",
+   "2 spring onions, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the noodles as the packet says, then drain.",
+   "Ask a grown-up to stir-fry the chicken in the oil in a wok until golden.",
+   "Add the carrot and broccoli and cook for 3 minutes.",
+   "Add the cabbage, noodles, soy sauce and oyster sauce and toss for 2 minutes.",
+   "Top with spring onions."
+  ]
+ },
+ {
+  "id": "mongolian-beef",
+  "name": "Mongolian Beef",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "mongolian beef",
+   "beef",
+   "chinese",
+   "stir fry",
+   "sticky",
+   "rice",
+   "quick",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f5efdc",
+   "style": "grains",
+   "chunks": [
+    "#5a3220",
+    "#5a3220",
+    "#4f8a3c"
+   ],
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "500 g beef strips",
+   "1/4 cup cornflour",
+   "3 tbsp vegetable oil",
+   "3 cloves garlic, crushed",
+   "1/2 cup soy sauce",
+   "1/2 cup water",
+   "1/2 cup brown sugar",
+   "2 spring onions, sliced",
+   "2 cups cooked rice, to serve"
+  ],
+  "steps": [
+   "Toss the beef in the cornflour.",
+   "Ask a grown-up to fry the beef in hot oil until brown and crisp, then set aside.",
+   "Ask a grown-up to simmer the garlic, soy sauce, water and sugar in the pan until syrupy.",
+   "Return the beef and toss until coated.",
+   "Top with spring onions and serve on rice."
+  ]
+ },
+ {
+  "id": "chicken-laksa",
+  "name": "Chicken Laksa",
+  "level": "hard",
+  "mins": 40,
+  "wait": "15 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "laksa",
+   "noodle soup",
+   "soup",
+   "malaysian",
+   "chicken",
+   "coconut",
+   "spicy",
+   "noodles"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e8782a",
+   "style": "noodles",
+   "chunks": [
+    "#f5efdc",
+    "#d9a35a",
+    "#7ab648"
+   ],
+   "deco": "chilli"
+  },
+  "ing": [
+   "2 tbsp laksa paste",
+   "1 tbsp vegetable oil",
+   "3 cups chicken stock",
+   "400 ml coconut milk",
+   "2 chicken breasts, sliced",
+   "200 g rice vermicelli noodles",
+   "1 cup bean sprouts",
+   "1 cup fried tofu puffs",
+   "1 lime",
+   "a handful of coriander"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the laksa paste in the oil for 1 minute.",
+   "Add the stock and coconut milk and bring to a simmer.",
+   "Add the chicken and simmer for 10 minutes until cooked through.",
+   "Soak the noodles in hot water, with a grown-up's help, then drain and divide into bowls.",
+   "Ladle the hot soup over the noodles.",
+   "Top with bean sprouts, tofu puffs, coriander and a squeeze of lime."
+  ],
+  "variants": [
+   {
+    "name": "Prawn Laksa",
+    "add": [
+     "300 g peeled prawns"
+    ],
+    "remove": [
+     "2 chicken breasts, sliced"
+    ],
+    "tags": [
+     "prawns",
+     "seafood"
+    ],
+    "pic": {
+     "chunks": [
+      "#f0a090",
+      "#f5efdc",
+      "#7ab648"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "beef-pho",
+  "name": "Beef Pho",
+  "level": "hard",
+  "mins": 40,
+  "wait": "30 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "pho",
+   "vietnamese",
+   "noodle soup",
+   "beef",
+   "noodles",
+   "soup",
+   "broth",
+   "herbs"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#b8803a",
+   "style": "noodles",
+   "chunks": [
+    "#e8a090",
+    "#f5efdc",
+    "#7ab648"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1.5 L beef stock",
+   "1 onion, halved",
+   "1 piece ginger, sliced",
+   "2 star anise",
+   "1 tbsp fish sauce",
+   "200 g rice noodles",
+   "300 g thin sliced beef",
+   "1 cup bean sprouts",
+   "1 lime, cut in wedges",
+   "a handful of basil and coriander"
+  ],
+  "steps": [
+   "Ask a grown-up to simmer the stock with the onion, ginger, star anise and fish sauce for 30 minutes, then strain.",
+   "Ask a grown-up to cook the noodles and divide them into bowls.",
+   "Lay the raw thin beef on top of the noodles.",
+   "Ask a grown-up to pour the boiling broth over so it cooks the beef.",
+   "Top with bean sprouts, herbs and a squeeze of lime."
+  ]
+ },
+ {
+  "id": "bibimbap",
+  "name": "Korean Bibimbap",
+  "level": "hard",
+  "mins": 45,
+  "wait": "",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "bibimbap",
+   "korean",
+   "rice bowl",
+   "egg",
+   "beef",
+   "vegetables",
+   "bowl",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f5efdc",
+   "style": "grains",
+   "chunks": [
+    "#7a4a2e",
+    "#e8782a",
+    "#4f8a3c",
+    "#f0c030"
+   ],
+   "deco": "sesame"
+  },
+  "ing": [
+   "2 cups cooked rice",
+   "300 g beef mince",
+   "2 tbsp soy sauce",
+   "1 tbsp sesame oil",
+   "1 carrot, cut in matchsticks",
+   "1 zucchini, cut in matchsticks",
+   "2 cups baby spinach",
+   "4 eggs",
+   "1 tbsp vegetable oil",
+   "1 tbsp gochujang or sweet chilli sauce"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the mince with the soy sauce until brown.",
+   "Ask a grown-up to stir-fry the carrot and zucchini in the sesame oil for 3 minutes.",
+   "Wilt the spinach in a pan or with hot water, with a grown-up's help.",
+   "Ask a grown-up to fry the eggs in the oil.",
+   "Put rice in each bowl and arrange the beef and veggies in neat piles on top.",
+   "Top with a fried egg and a little chilli sauce, then mix it all up before eating."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Bibimbap",
+    "add": [
+     "200 g firm tofu, cubed",
+     "1 cup mushrooms, sliced"
+    ],
+    "remove": [
+     "300 g beef mince",
+     "2 tbsp soy sauce"
+    ],
+    "tags": [
+     "vegetarian",
+     "tofu"
+    ],
+    "pic": {
+     "chunks": [
+      "#e8d4a0",
+      "#c9a77c",
+      "#e8782a",
+      "#4f8a3c"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "moroccan-chicken-tagine",
+  "name": "Moroccan Chicken Tagine",
+  "level": "medium",
+  "mins": 25,
+  "wait": "40 minutes simmering",
+  "serves": 5,
+  "cat": "dinner",
+  "tags": [
+   "tagine",
+   "moroccan",
+   "chicken",
+   "apricots",
+   "couscous",
+   "stew",
+   "spiced",
+   "mild",
+   "family dinner"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#c8782a",
+   "style": "chunky",
+   "chunks": [
+    "#d9a35a",
+    "#e8a030",
+    "#8a5a2e"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, sliced",
+   "600 g chicken thigh, diced",
+   "2 tsp ground cumin",
+   "2 tsp ground cinnamon",
+   "1 tsp ground ginger",
+   "400 g tin chickpeas, drained",
+   "400 g tin crushed tomatoes",
+   "1/2 cup dried apricots, halved",
+   "1 cup chicken stock",
+   "2 cups cooked couscous, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the onion in the oil until soft.",
+   "Add the chicken and spices and cook until the chicken is lightly browned.",
+   "Add the chickpeas, tomatoes, apricots and stock.",
+   "Cover and simmer gently for 40 minutes.",
+   "Serve on fluffy couscous."
+  ]
+ },
+ {
+  "id": "butter-bean-stew",
+  "name": "Butter Bean and Veggie Stew",
+  "level": "easy",
+  "mins": 20,
+  "wait": "25 minutes simmering",
+  "serves": 4,
+  "cat": "dinner",
+  "tags": [
+   "butter bean",
+   "beans",
+   "stew",
+   "vegetarian",
+   "vegan",
+   "healthy",
+   "tomato",
+   "winter",
+   "cheap"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#c8582e",
+   "style": "chunky",
+   "chunks": [
+    "#f0e6c8",
+    "#e8782a",
+    "#4f8a3c"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "2 cloves garlic, crushed",
+   "2 carrots, diced",
+   "2 x 400 g tins butter beans, drained",
+   "400 g tin crushed tomatoes",
+   "1 cup vegetable stock",
+   "1 tsp dried thyme",
+   "2 cups baby spinach"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the onion, garlic and carrots in the oil until soft.",
+   "Add the butter beans, tomatoes, stock and thyme.",
+   "Simmer for 25 minutes until thick.",
+   "Stir in the spinach until it wilts.",
+   "Serve with crusty bread."
+  ]
+ }
+]

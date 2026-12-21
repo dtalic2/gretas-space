@@ -1,0 +1,2259 @@
+[
+ {
+  "id": "fluffy-pancakes",
+  "name": "Fluffy Pancakes",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "breakfast",
+  "tags": [
+   "pancakes",
+   "hotcakes",
+   "breakfast",
+   "brunch",
+   "syrup",
+   "vegetarian",
+   "kids",
+   "sweet"
+  ],
+  "pic": {
+   "kind": "pancakes",
+   "body": "#d9a35a",
+   "syrup": "#a8571c",
+   "deco": "none"
+  },
+  "ing": [
+   "1 cup self-raising flour",
+   "2 tbsp caster sugar",
+   "1 egg",
+   "1 cup milk",
+   "30 g butter, melted",
+   "1 tsp vanilla extract",
+   "butter, for cooking",
+   "maple syrup, to serve"
+  ],
+  "steps": [
+   "Whisk the flour and sugar together in a big bowl.",
+   "In a jug, whisk the egg, milk, melted butter and vanilla.",
+   "Pour the wet mix into the flour and stir gently until just mixed. A few lumps are fine!",
+   "Ask a grown-up to heat a frying pan on medium heat and rub it with a little butter.",
+   "Pour in a small ladle of batter for each pancake.",
+   "Cook until bubbles pop on top, then ask a grown-up to flip them. Cook 1 more minute.",
+   "Stack the pancakes up and pour over the maple syrup."
+  ],
+  "variants": [
+   {
+    "name": "Blueberry Pancakes",
+    "add": [
+     "1 cup blueberries"
+    ],
+    "tags": [
+     "blueberry",
+     "berries",
+     "blueberry pancakes"
+    ],
+    "step": "Press a few blueberries into each pancake as soon as you pour the batter.",
+    "pic": {
+     "deco": "blueberries"
+    }
+   },
+   {
+    "name": "Choc Chip Pancakes",
+    "add": [
+     "1/2 cup chocolate chips"
+    ],
+    "tags": [
+     "chocolate",
+     "choc chip",
+     "chocolate chip pancakes"
+    ],
+    "step": "Sprinkle a few chocolate chips on each pancake before flipping.",
+    "pic": {
+     "deco": "chips",
+     "syrup": "#4a2a1a"
+    }
+   },
+   {
+    "name": "Banana Pancakes",
+    "add": [
+     "2 ripe bananas"
+    ],
+    "tags": [
+     "banana",
+     "banana pancakes"
+    ],
+    "step": "Slice the bananas and pile them on top of the stack.",
+    "pic": {
+     "deco": "banana"
+    }
+   },
+   {
+    "name": "Strawberry Pancakes",
+    "add": [
+     "250 g strawberries",
+     "whipped cream, to serve"
+    ],
+    "tags": [
+     "strawberry",
+     "strawberries",
+     "cream"
+    ],
+    "step": "Slice the strawberries and top the stack with them and a dollop of cream.",
+    "pic": {
+     "deco": "strawberries",
+     "syrup": "#e2394a"
+    }
+   },
+   {
+    "name": "Chocolate Spread Pancakes",
+    "add": [
+     "chocolate hazelnut spread, to serve"
+    ],
+    "tags": [
+     "nutella",
+     "chocolate",
+     "hazelnut"
+    ],
+    "step": "Spread chocolate hazelnut spread between the pancakes.",
+    "pic": {
+     "syrup": "#4a2a1a",
+     "deco": "nuts"
+    }
+   },
+   {
+    "name": "Lemon and Sugar Pancakes",
+    "add": [
+     "1 lemon",
+     "caster sugar, to serve"
+    ],
+    "remove": [
+     "maple syrup, to serve"
+    ],
+    "tags": [
+     "lemon",
+     "lemon and sugar",
+     "shrove tuesday"
+    ],
+    "step": "Squeeze lemon juice over each pancake and sprinkle with sugar.",
+    "pic": {
+     "syrup": "",
+     "deco": "lemon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pikelets",
+  "name": "Pikelets with Jam and Cream",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "breakfast",
+  "tags": [
+   "pikelets",
+   "pancakes",
+   "drop scones",
+   "jam",
+   "cream",
+   "morning tea",
+   "vegetarian",
+   "kids"
+  ],
+  "pic": {
+   "kind": "pancakes",
+   "body": "#d4a05c",
+   "syrup": "#c8283a",
+   "deco": "cream"
+  },
+  "ing": [
+   "1 cup self-raising flour",
+   "2 tbsp caster sugar",
+   "1 egg",
+   "3/4 cup milk",
+   "butter, for cooking",
+   "strawberry jam, to serve",
+   "whipped cream, to serve"
+  ],
+  "steps": [
+   "Mix the flour and sugar in a bowl.",
+   "Whisk the egg and milk together, then stir into the flour until smooth.",
+   "Ask a grown-up to heat a buttered frying pan on medium heat.",
+   "Drop spoonfuls of batter into the pan to make small rounds.",
+   "When bubbles appear, ask a grown-up to flip them and cook 1 more minute.",
+   "Top each pikelet with jam and a dollop of cream."
+  ],
+  "variants": [
+   {
+    "name": "Banana Pikelets",
+    "add": [
+     "1 ripe banana, mashed"
+    ],
+    "tags": [
+     "banana"
+    ],
+    "step": "Stir the mashed banana into the batter before cooking.",
+    "pic": {
+     "deco": "banana",
+     "syrup": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "dutch-baby",
+  "name": "Dutch Baby Pancake",
+  "level": "medium",
+  "mins": 10,
+  "wait": "20 minutes baking",
+  "serves": 3,
+  "cat": "breakfast",
+  "tags": [
+   "dutch baby",
+   "german pancake",
+   "puffed pancake",
+   "oven pancake",
+   "pancakes",
+   "brunch",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pancakes",
+   "body": "#d8a24e",
+   "syrup": "",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "3 eggs",
+   "1/2 cup plain flour",
+   "1/2 cup milk",
+   "1 tbsp caster sugar",
+   "a pinch of salt",
+   "40 g butter",
+   "lemon wedges, to serve",
+   "icing sugar, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 220°C and put a 25 cm oven-safe frying pan in to heat.",
+   "Blend or whisk the eggs, flour, milk, sugar and salt until smooth.",
+   "Ask a grown-up to carefully take out the hot pan and melt the butter in it.",
+   "Pour in the batter right away and put it back in the oven.",
+   "Bake for 18 to 20 minutes until puffed up and golden. Do not open the oven early!",
+   "Ask a grown-up to take it out. Squeeze over lemon and dust with icing sugar."
+  ],
+  "variants": [
+   {
+    "name": "Berry Dutch Baby",
+    "add": [
+     "1 cup mixed berries"
+    ],
+    "tags": [
+     "berries",
+     "berry"
+    ],
+    "step": "Pile the berries into the middle of the puffed pancake.",
+    "pic": {
+     "deco": "berries"
+    }
+   },
+   {
+    "name": "Cinnamon Apple Dutch Baby",
+    "add": [
+     "1 apple",
+     "1 tsp cinnamon"
+    ],
+    "tags": [
+     "apple",
+     "cinnamon"
+    ],
+    "step": "Slice the apple, cook it in the butter with cinnamon first, then pour the batter over.",
+    "pic": {
+     "deco": "apple"
+    }
+   }
+  ]
+ },
+ {
+  "id": "crepes",
+  "name": "Easy Crepes",
+  "level": "medium",
+  "mins": 20,
+  "wait": "30 minutes resting",
+  "serves": 4,
+  "cat": "breakfast",
+  "tags": [
+   "crepes",
+   "french pancakes",
+   "thin pancakes",
+   "pancake day",
+   "shrove tuesday",
+   "vegetarian",
+   "sweet"
+  ],
+  "pic": {
+   "kind": "crepes",
+   "body": "#e3b972",
+   "filling": "#f4e8c8",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "1 cup plain flour",
+   "2 eggs",
+   "1 1/4 cups milk",
+   "1 tbsp caster sugar",
+   "a pinch of salt",
+   "30 g butter, melted",
+   "butter, for cooking"
+  ],
+  "steps": [
+   "Whisk the flour, sugar and salt in a bowl, then whisk in the eggs.",
+   "Slowly pour in the milk, whisking all the time, until the batter is smooth.",
+   "Stir in the melted butter and let it rest for 30 minutes.",
+   "Ask a grown-up to heat a non-stick frying pan and rub it with butter.",
+   "Pour in a thin layer of batter and swirl the pan to cover the bottom.",
+   "Cook for 1 minute, ask a grown-up to flip it, and cook 30 seconds more.",
+   "Fill with your favourite filling and fold into triangles."
+  ],
+  "variants": [
+   {
+    "name": "Lemon and Sugar Crepes",
+    "add": [
+     "2 lemons",
+     "caster sugar, to serve"
+    ],
+    "tags": [
+     "lemon",
+     "lemon and sugar",
+     "classic"
+    ],
+    "step": "Squeeze lemon juice over the crepes and sprinkle with sugar before folding.",
+    "pic": {
+     "filling": "#f6e27a",
+     "deco": "lemon"
+    }
+   },
+   {
+    "name": "Strawberry and Chocolate Crepes",
+    "add": [
+     "250 g strawberries",
+     "chocolate hazelnut spread, to serve"
+    ],
+    "tags": [
+     "strawberry",
+     "nutella",
+     "chocolate",
+     "strawberries"
+    ],
+    "step": "Spread the crepes with chocolate spread, add sliced strawberries and fold.",
+    "pic": {
+     "filling": "#4a2a1a",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Banana and Caramel Crepes",
+    "add": [
+     "2 bananas",
+     "caramel sauce, to serve"
+    ],
+    "tags": [
+     "banana",
+     "caramel",
+     "dulce de leche"
+    ],
+    "step": "Fill each crepe with sliced banana and a drizzle of caramel sauce.",
+    "pic": {
+     "filling": "#f2d675",
+     "deco": "caramel"
+    }
+   },
+   {
+    "name": "Berry Cream Crepes",
+    "add": [
+     "1 cup mixed berries",
+     "whipped cream, to serve"
+    ],
+    "tags": [
+     "berries",
+     "cream",
+     "berry"
+    ],
+    "step": "Fill the crepes with cream and berries.",
+    "pic": {
+     "filling": "#f7eed8",
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "waffles",
+  "name": "Crispy Golden Waffles",
+  "level": "medium",
+  "mins": 15,
+  "wait": "10 minutes cooking",
+  "serves": 4,
+  "cat": "breakfast",
+  "tags": [
+   "waffles",
+   "waffle iron",
+   "brunch",
+   "syrup",
+   "vegetarian",
+   "sweet",
+   "belgian waffles"
+  ],
+  "pic": {
+   "kind": "waffles",
+   "body": "#d9a050",
+   "syrup": "#a8571c",
+   "deco": "none"
+  },
+  "ing": [
+   "1 1/2 cups plain flour",
+   "1 tbsp baking powder",
+   "2 tbsp caster sugar",
+   "2 eggs",
+   "1 1/4 cups milk",
+   "60 g butter, melted",
+   "1 tsp vanilla extract",
+   "maple syrup, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the waffle iron and grease it lightly.",
+   "Mix the flour, baking powder and sugar in a big bowl.",
+   "Whisk the eggs, milk, melted butter and vanilla in a jug.",
+   "Pour the wet mix into the dry and stir until just combined.",
+   "Ladle batter into the waffle iron and cook until golden and crisp. Ask a grown-up to lift them out.",
+   "Serve warm with maple syrup."
+  ],
+  "variants": [
+   {
+    "name": "Berry Waffles",
+    "add": [
+     "1 cup mixed berries",
+     "whipped cream, to serve"
+    ],
+    "tags": [
+     "berries",
+     "berry",
+     "cream"
+    ],
+    "step": "Top with berries and cream.",
+    "pic": {
+     "deco": "berries"
+    }
+   },
+   {
+    "name": "Choc Chip Waffles",
+    "add": [
+     "1/2 cup chocolate chips"
+    ],
+    "tags": [
+     "chocolate",
+     "choc chip"
+    ],
+    "step": "Stir the chocolate chips into the batter before cooking.",
+    "pic": {
+     "deco": "chips",
+     "syrup": "#4a2a1a"
+    }
+   },
+   {
+    "name": "Banana Caramel Waffles",
+    "add": [
+     "2 bananas",
+     "caramel sauce, to serve"
+    ],
+    "tags": [
+     "banana",
+     "caramel"
+    ],
+    "step": "Top with sliced banana and caramel sauce.",
+    "pic": {
+     "deco": "banana",
+     "syrup": "#c98a2e"
+    }
+   }
+  ]
+ },
+ {
+  "id": "french-toast",
+  "name": "Easy French Toast",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "french toast",
+   "eggy bread",
+   "bread",
+   "toast",
+   "vegetarian",
+   "brunch",
+   "cinnamon",
+   "sweet"
+  ],
+  "pic": {
+   "kind": "toast",
+   "bread": "#d9a050",
+   "topping": "#a8571c",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "4 thick slices of bread",
+   "2 eggs",
+   "1/2 cup milk",
+   "1 tsp vanilla extract",
+   "1 tsp cinnamon",
+   "butter, for cooking",
+   "maple syrup, to serve"
+  ],
+  "steps": [
+   "Whisk the eggs, milk, vanilla and cinnamon in a shallow dish.",
+   "Dip each slice of bread in the egg mix for a few seconds on each side.",
+   "Ask a grown-up to melt some butter in a frying pan on medium heat.",
+   "Cook the bread for 2 to 3 minutes each side until golden.",
+   "Serve with maple syrup."
+  ],
+  "variants": [
+   {
+    "name": "Cinnamon Sugar French Toast",
+    "add": [
+     "2 tbsp caster sugar"
+    ],
+    "tags": [
+     "cinnamon sugar",
+     "churro"
+    ],
+    "step": "Mix the sugar with extra cinnamon and sprinkle over the hot toast.",
+    "pic": {
+     "deco": "sauce"
+    }
+   },
+   {
+    "name": "Berry French Toast",
+    "add": [
+     "1 cup mixed berries",
+     "icing sugar, to serve"
+    ],
+    "tags": [
+     "berries",
+     "berry"
+    ],
+    "step": "Pile berries on top and dust with icing sugar.",
+    "pic": {
+     "deco": "berries"
+    }
+   },
+   {
+    "name": "Banana French Toast",
+    "add": [
+     "2 bananas"
+    ],
+    "tags": [
+     "banana"
+    ],
+    "step": "Top with sliced banana.",
+    "pic": {
+     "deco": "banana"
+    }
+   }
+  ]
+ },
+ {
+  "id": "scrambled-eggs",
+  "name": "Creamy Scrambled Eggs",
+  "level": "easy",
+  "mins": 8,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "scrambled eggs",
+   "eggs",
+   "egg",
+   "breakfast",
+   "toast",
+   "vegetarian",
+   "quick",
+   "gluten free",
+   "protein"
+  ],
+  "pic": {
+   "kind": "eggs",
+   "style": "scrambled",
+   "deco": "herbs"
+  },
+  "ing": [
+   "4 eggs",
+   "1/4 cup milk",
+   "20 g butter",
+   "a pinch of salt",
+   "2 slices of toast, to serve"
+  ],
+  "steps": [
+   "Crack the eggs into a bowl and add the milk and salt.",
+   "Whisk well with a fork.",
+   "Ask a grown-up to melt the butter in a frying pan on low heat.",
+   "Pour in the eggs and let them sit for 20 seconds.",
+   "Gently push the eggs from the edges to the middle with a spatula until they are just set.",
+   "Serve on hot toast."
+  ],
+  "variants": [
+   {
+    "name": "Cheesy Scrambled Eggs",
+    "add": [
+     "1/3 cup grated cheese"
+    ],
+    "tags": [
+     "cheese",
+     "cheesy"
+    ],
+    "step": "Stir the cheese through the eggs just before they finish cooking.",
+    "pic": {
+     "deco": "cheese"
+    }
+   },
+   {
+    "name": "Spinach Scrambled Eggs",
+    "add": [
+     "1 handful baby spinach",
+     "1 tomato"
+    ],
+    "tags": [
+     "spinach",
+     "tomato",
+     "healthy",
+     "greens"
+    ],
+    "step": "Stir in chopped spinach and diced tomato at the end.",
+    "pic": {
+     "deco": "tomato"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fried-eggs",
+  "name": "Sunny-Side Up Fried Eggs",
+  "level": "easy",
+  "mins": 8,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "fried eggs",
+   "eggs",
+   "egg",
+   "sunny side up",
+   "toast",
+   "breakfast",
+   "vegetarian",
+   "gluten free",
+   "quick"
+  ],
+  "pic": {
+   "kind": "eggs",
+   "style": "fried",
+   "deco": "none"
+  },
+  "ing": [
+   "2 eggs",
+   "1 tbsp olive oil",
+   "a pinch of salt",
+   "2 slices of toast, to serve"
+  ],
+  "steps": [
+   "Crack each egg into a small cup so you can slide it in gently.",
+   "Ask a grown-up to heat the oil in a frying pan on medium heat.",
+   "Slide the eggs into the pan and let them cook until the whites are set.",
+   "Sprinkle with salt. Ask a grown-up to flip them for over-easy eggs, or leave them sunny side up.",
+   "Serve on hot toast."
+  ]
+ },
+ {
+  "id": "boiled-eggs-soldiers",
+  "name": "Boiled Eggs and Toast Soldiers",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "boiled eggs",
+   "soft boiled egg",
+   "dippy eggs",
+   "soldiers",
+   "eggs",
+   "toast",
+   "breakfast",
+   "vegetarian",
+   "kids"
+  ],
+  "pic": {
+   "kind": "eggs",
+   "style": "boiled",
+   "deco": "none"
+  },
+  "ing": [
+   "4 eggs",
+   "4 slices of bread",
+   "butter, for spreading",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to bring a small saucepan of water to the boil.",
+   "Gently lower the eggs in with a spoon.",
+   "Set a timer: 5 minutes for runny yolks, 7 for jammy and 9 for firm.",
+   "Meanwhile, toast the bread, butter it and cut it into long strips called soldiers.",
+   "Ask a grown-up to lift the eggs out and run them under cold water.",
+   "Pop each egg in an egg cup, tap the top off and dip in your soldiers."
+  ]
+ },
+ {
+  "id": "omelette",
+  "name": "Fluffy Omelette",
+  "level": "medium",
+  "mins": 10,
+  "wait": "",
+  "serves": 1,
+  "cat": "breakfast",
+  "tags": [
+   "omelette",
+   "omelet",
+   "eggs",
+   "egg",
+   "breakfast",
+   "vegetarian",
+   "gluten free",
+   "quick",
+   "protein"
+  ],
+  "pic": {
+   "kind": "eggs",
+   "style": "omelette",
+   "deco": "herbs"
+  },
+  "ing": [
+   "3 eggs",
+   "2 tbsp milk",
+   "a pinch of salt",
+   "10 g butter",
+   "1/4 cup grated cheese"
+  ],
+  "steps": [
+   "Whisk the eggs, milk and salt together in a bowl.",
+   "Ask a grown-up to melt the butter in a small frying pan on medium heat.",
+   "Pour in the eggs and tilt the pan so they spread out.",
+   "As the edges set, pull them gently to the middle so the runny egg flows underneath.",
+   "When it is almost set, sprinkle the cheese over one half.",
+   "Ask a grown-up to fold the omelette in half and slide it onto a plate."
+  ],
+  "variants": [
+   {
+    "name": "Ham and Cheese Omelette",
+    "add": [
+     "2 slices of ham"
+    ],
+    "tags": [
+     "ham",
+     "cheese",
+     "ham and cheese"
+    ],
+    "step": "Scatter chopped ham over the cheese before folding.",
+    "pic": {
+     "deco": "cheese"
+    }
+   },
+   {
+    "name": "Mushroom Omelette",
+    "add": [
+     "4 button mushrooms"
+    ],
+    "tags": [
+     "mushroom",
+     "mushrooms"
+    ],
+    "step": "Ask a grown-up to fry sliced mushrooms first and add them with the cheese.",
+    "pic": {
+     "deco": "mushroom"
+    }
+   },
+   {
+    "name": "Spinach and Feta Omelette",
+    "add": [
+     "1 handful baby spinach",
+     "50 g feta"
+    ],
+    "remove": [
+     "1/4 cup grated cheese"
+    ],
+    "tags": [
+     "spinach",
+     "feta",
+     "greens"
+    ],
+    "step": "Fill with spinach and crumbled feta instead of cheddar.",
+    "pic": {
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Capsicum and Tomato Omelette",
+    "add": [
+     "1/2 red capsicum",
+     "1 tomato"
+    ],
+    "tags": [
+     "capsicum",
+     "tomato",
+     "veggie",
+     "vegetables"
+    ],
+    "step": "Add diced capsicum and tomato with the cheese.",
+    "pic": {
+     "deco": "tomato"
+    }
+   }
+  ]
+ },
+ {
+  "id": "egg-muffins",
+  "name": "Egg Muffin Cups",
+  "level": "easy",
+  "mins": 15,
+  "wait": "20 minutes baking",
+  "serves": 6,
+  "cat": "breakfast",
+  "tags": [
+   "egg muffins",
+   "egg cups",
+   "egg bites",
+   "breakfast",
+   "meal prep",
+   "vegetarian",
+   "gluten free",
+   "lunchbox",
+   "protein"
+  ],
+  "pic": {
+   "kind": "muffins",
+   "body": "#f0cf5c",
+   "case": "#e9e1cf",
+   "deco": "herbs"
+  },
+  "ing": [
+   "8 eggs",
+   "1/4 cup milk",
+   "1/2 cup grated cheese",
+   "1 red capsicum",
+   "2 spring onions",
+   "a pinch of salt",
+   "oil spray, for greasing"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C and grease a 12-hole muffin tin.",
+   "Dice the capsicum and chop the spring onions (ask a grown-up to help with the knife).",
+   "Whisk the eggs, milk and salt in a jug.",
+   "Divide the vegetables and cheese between the muffin holes.",
+   "Pour the egg mix over, filling each hole about 3/4 full.",
+   "Ask a grown-up to bake for 18 to 20 minutes until set. Cool a few minutes before lifting out."
+  ],
+  "variants": [
+   {
+    "name": "Bacon and Cheese Egg Muffins",
+    "add": [
+     "3 rashers of bacon"
+    ],
+    "tags": [
+     "bacon",
+     "cheese"
+    ],
+    "step": "Ask a grown-up to fry chopped bacon and sprinkle it in before pouring the egg.",
+    "pic": {
+     "deco": "cheese"
+    }
+   },
+   {
+    "name": "Spinach Egg Muffins",
+    "add": [
+     "1 handful baby spinach"
+    ],
+    "tags": [
+     "spinach",
+     "healthy",
+     "greens"
+    ],
+    "step": "Chop the spinach and put some in every cup.",
+    "pic": {
+     "deco": "peas"
+    }
+   }
+  ]
+ },
+ {
+  "id": "shakshuka",
+  "name": "Easy Shakshuka",
+  "level": "medium",
+  "mins": 15,
+  "wait": "15 minutes cooking",
+  "serves": 3,
+  "cat": "breakfast",
+  "tags": [
+   "shakshuka",
+   "eggs in tomato sauce",
+   "baked eggs",
+   "eggs",
+   "tomato",
+   "vegetarian",
+   "gluten free",
+   "brunch"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#c8402a",
+   "style": "chunky",
+   "chunks": [
+    "#f4ecd8",
+    "#e2a02a"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion",
+   "1 red capsicum",
+   "2 cloves of garlic",
+   "1 tsp ground cumin",
+   "1 tsp paprika",
+   "1 can (400 g) crushed tomatoes",
+   "4 eggs",
+   "crusty bread, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to chop the onion, capsicum and garlic.",
+   "Ask a grown-up to heat the oil in a deep frying pan and cook the onion and capsicum for 5 minutes.",
+   "Stir in the garlic, cumin and paprika for 1 minute.",
+   "Pour in the tomatoes and simmer for 8 minutes until thick.",
+   "Make four dips in the sauce with a spoon and crack an egg into each.",
+   "Cover with a lid and cook for 5 to 6 minutes until the whites are set.",
+   "Scoop into bowls and serve with bread for dipping."
+  ]
+ },
+ {
+  "id": "eggs-in-a-basket",
+  "name": "Eggs in a Basket",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "eggs in a basket",
+   "egg in a hole",
+   "toad in the hole",
+   "eggs",
+   "toast",
+   "bread",
+   "vegetarian",
+   "kids",
+   "quick"
+  ],
+  "pic": {
+   "kind": "toast",
+   "bread": "#d9a050",
+   "topping": "#f0b830",
+   "deco": "none"
+  },
+  "ing": [
+   "2 slices of bread",
+   "2 eggs",
+   "20 g butter",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Use a cup or cookie cutter to cut a round hole in the middle of each slice of bread.",
+   "Ask a grown-up to melt the butter in a frying pan on medium heat.",
+   "Put the bread in the pan and crack an egg into each hole.",
+   "Cook for 2 minutes until the egg white sets. Cook the cut-out circles too.",
+   "Ask a grown-up to flip it and cook 1 more minute. Sprinkle with salt."
+  ]
+ },
+ {
+  "id": "poached-eggs",
+  "name": "Poached Eggs on Toast",
+  "level": "hard",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "poached eggs",
+   "eggs",
+   "toast",
+   "breakfast",
+   "brunch",
+   "vegetarian",
+   "eggs on toast"
+  ],
+  "pic": {
+   "kind": "toast",
+   "bread": "#d9a050",
+   "topping": "#f7f2e4",
+   "deco": "egg"
+  },
+  "ing": [
+   "4 eggs",
+   "1 tbsp white vinegar",
+   "4 slices of bread",
+   "butter, for spreading",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to half-fill a saucepan with water, add the vinegar and bring it to a gentle simmer.",
+   "Crack each egg into a small cup.",
+   "Ask a grown-up to swirl the water with a spoon to make a gentle whirlpool.",
+   "Slide the eggs in one at a time and cook for 3 minutes.",
+   "Meanwhile, toast and butter the bread.",
+   "Lift the eggs out with a slotted spoon, drain on paper towel, and place on the toast. Sprinkle with salt."
+  ],
+  "variants": [
+   {
+    "name": "Smashed Avo and Poached Eggs",
+    "add": [
+     "1 ripe avocado",
+     "1/2 lemon"
+    ],
+    "tags": [
+     "avocado",
+     "smashed avo",
+     "avo",
+     "healthy"
+    ],
+    "step": "Mash the avocado with lemon juice and spread it on the toast before the eggs.",
+    "pic": {
+     "topping": "#9bbf5a",
+     "deco": "avocado"
+    }
+   }
+  ]
+ },
+ {
+  "id": "porridge",
+  "name": "Creamy Porridge",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "porridge",
+   "oats",
+   "oatmeal",
+   "hot cereal",
+   "breakfast",
+   "vegetarian",
+   "healthy",
+   "winter",
+   "warm"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e6d2ad",
+   "style": "smooth",
+   "chunks": [],
+   "deco": "none"
+  },
+  "ing": [
+   "1 cup rolled oats",
+   "2 cups milk",
+   "a pinch of salt",
+   "1 tbsp honey",
+   "brown sugar, to serve"
+  ],
+  "steps": [
+   "Put the oats, milk and salt in a saucepan.",
+   "Ask a grown-up to cook it on medium heat, stirring often.",
+   "After 5 minutes, when it is thick and creamy, take it off the heat.",
+   "Stir in the honey and spoon into bowls.",
+   "Sprinkle with a little brown sugar."
+  ],
+  "variants": [
+   {
+    "name": "Banana Porridge",
+    "add": [
+     "2 bananas",
+     "1/2 tsp cinnamon"
+    ],
+    "tags": [
+     "banana",
+     "cinnamon"
+    ],
+    "step": "Slice the bananas on top and sprinkle with cinnamon.",
+    "pic": {
+     "deco": "banana"
+    }
+   },
+   {
+    "name": "Apple Cinnamon Porridge",
+    "add": [
+     "1 apple",
+     "1 tsp cinnamon"
+    ],
+    "tags": [
+     "apple",
+     "cinnamon",
+     "apple pie"
+    ],
+    "step": "Grate the apple into the pot with the oats and top with cinnamon.",
+    "pic": {
+     "deco": "apple",
+     "fill": "#dcc39a"
+    }
+   },
+   {
+    "name": "Berry Porridge",
+    "add": [
+     "1 cup mixed berries"
+    ],
+    "tags": [
+     "berries",
+     "berry",
+     "blueberry",
+     "raspberry"
+    ],
+    "step": "Top with berries.",
+    "pic": {
+     "deco": "berries"
+    }
+   },
+   {
+    "name": "Honey and Nut Porridge",
+    "add": [
+     "1/4 cup chopped nuts"
+    ],
+    "tags": [
+     "nuts",
+     "honey",
+     "almond",
+     "walnut"
+    ],
+    "step": "Top with chopped nuts and an extra drizzle of honey.",
+    "pic": {
+     "deco": "nuts"
+    }
+   },
+   {
+    "name": "Chocolate Porridge",
+    "add": [
+     "2 tbsp cocoa powder",
+     "1 banana"
+    ],
+    "tags": [
+     "chocolate",
+     "cocoa",
+     "choc"
+    ],
+    "step": "Stir the cocoa through the oats when cooking and top with sliced banana.",
+    "pic": {
+     "deco": "banana",
+     "fill": "#6a4430"
+    }
+   }
+  ]
+ },
+ {
+  "id": "overnight-oats",
+  "name": "Overnight Oats",
+  "level": "easy",
+  "mins": 5,
+  "wait": "overnight in the fridge",
+  "serves": 1,
+  "cat": "breakfast",
+  "tags": [
+   "overnight oats",
+   "oats",
+   "oatmeal",
+   "healthy",
+   "make ahead",
+   "vegetarian",
+   "no cook",
+   "jar",
+   "breakfast"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#e6d2ad",
+    "#f7eed8"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1/2 cup rolled oats",
+   "1/2 cup milk",
+   "1/4 cup yoghurt",
+   "1 tsp honey",
+   "1 tbsp chia seeds"
+  ],
+  "steps": [
+   "Put the oats, milk, yoghurt, honey and chia seeds in a jar.",
+   "Stir well, put the lid on and pop it in the fridge overnight.",
+   "In the morning, stir again and add a splash more milk if it is too thick.",
+   "Add your toppings and eat it cold."
+  ],
+  "variants": [
+   {
+    "name": "Berry Overnight Oats",
+    "add": [
+     "1/2 cup mixed berries"
+    ],
+    "tags": [
+     "berries",
+     "berry",
+     "strawberry",
+     "blueberry"
+    ],
+    "step": "Layer berries on top in the morning.",
+    "pic": {
+     "layers": [
+      "#e6d2ad",
+      "#d96a8a",
+      "#f7eed8",
+      "#d9344a"
+     ],
+     "deco": "berries"
+    }
+   },
+   {
+    "name": "Apple Pie Overnight Oats",
+    "add": [
+     "1 apple",
+     "1 tsp cinnamon"
+    ],
+    "tags": [
+     "apple",
+     "cinnamon",
+     "apple pie"
+    ],
+    "step": "Grate the apple into the jar with the cinnamon.",
+    "pic": {
+     "layers": [
+      "#e6d2ad",
+      "#e8c98a",
+      "#f7eed8"
+     ],
+     "deco": "apple"
+    }
+   },
+   {
+    "name": "Choc Peanut Butter Overnight Oats",
+    "add": [
+     "2 tbsp peanut butter",
+     "1 tbsp cocoa powder"
+    ],
+    "tags": [
+     "chocolate",
+     "peanut butter",
+     "cocoa"
+    ],
+    "step": "Mix the cocoa and peanut butter into the oats before chilling.",
+    "pic": {
+     "layers": [
+      "#6a4430",
+      "#e6d2ad",
+      "#c08a4a"
+     ],
+     "deco": "chips"
+    }
+   },
+   {
+    "name": "Tropical Mango Overnight Oats",
+    "add": [
+     "1 mango",
+     "2 tbsp shredded coconut"
+    ],
+    "tags": [
+     "mango",
+     "coconut",
+     "tropical"
+    ],
+    "step": "Top with diced mango and coconut in the morning.",
+    "pic": {
+     "layers": [
+      "#e6d2ad",
+      "#f5b83a",
+      "#f7eed8"
+     ],
+     "deco": "mango"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bircher-muesli",
+  "name": "Bircher Muesli",
+  "level": "easy",
+  "mins": 10,
+  "wait": "overnight in the fridge",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "bircher muesli",
+   "muesli",
+   "swiss muesli",
+   "oats",
+   "apple",
+   "healthy",
+   "make ahead",
+   "vegetarian",
+   "jar"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#e0cda5",
+    "#f2e8cf",
+    "#e0cda5"
+   ],
+   "deco": "apple"
+  },
+  "ing": [
+   "1 cup rolled oats",
+   "1 cup apple juice",
+   "1/2 cup yoghurt",
+   "1 apple",
+   "2 tbsp sultanas",
+   "1 tbsp honey",
+   "2 tbsp chopped almonds"
+  ],
+  "steps": [
+   "Mix the oats and apple juice in a bowl.",
+   "Grate the apple (skin on) and stir it in with the yoghurt, sultanas and honey.",
+   "Cover and chill in the fridge overnight.",
+   "Spoon into jars and top with chopped almonds."
+  ],
+  "variants": [
+   {
+    "name": "Berry Bircher Muesli",
+    "add": [
+     "1/2 cup berries"
+    ],
+    "tags": [
+     "berries",
+     "berry"
+    ],
+    "step": "Top with berries.",
+    "pic": {
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "granola",
+  "name": "Homemade Granola",
+  "level": "medium",
+  "mins": 15,
+  "wait": "30 minutes baking",
+  "serves": 8,
+  "cat": "breakfast",
+  "tags": [
+   "granola",
+   "muesli",
+   "cereal",
+   "crunchy",
+   "oats",
+   "nuts",
+   "honey",
+   "vegetarian",
+   "healthy"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e9d8b5",
+   "style": "grains",
+   "chunks": [
+    "#c8883a",
+    "#b9722c",
+    "#e2b56a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "3 cups rolled oats",
+   "1/2 cup chopped nuts",
+   "1/4 cup sunflower seeds",
+   "1/3 cup honey",
+   "1/4 cup olive oil",
+   "1 tsp cinnamon",
+   "1/2 cup dried fruit",
+   "yoghurt, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 150°C and line a baking tray with baking paper.",
+   "Mix the oats, nuts, seeds and cinnamon in a big bowl.",
+   "Stir the honey and oil together and pour over the oats. Mix until everything is coated.",
+   "Spread out on the tray and ask a grown-up to bake for 25 to 30 minutes, stirring halfway.",
+   "Let it cool completely so it goes crunchy, then stir in the dried fruit.",
+   "Serve with yoghurt and store in a jar."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Granola",
+    "add": [
+     "1/2 cup chocolate chips",
+     "2 tbsp cocoa powder"
+    ],
+    "tags": [
+     "chocolate",
+     "choc",
+     "cocoa"
+    ],
+    "step": "Once cool, stir in the chocolate chips.",
+    "pic": {
+     "deco": "chips",
+     "fill": "#8a5a3a"
+    }
+   },
+   {
+    "name": "Coconut Tropical Granola",
+    "add": [
+     "1/2 cup shredded coconut"
+    ],
+    "tags": [
+     "coconut",
+     "tropical"
+    ],
+    "step": "Add the coconut for the last 10 minutes of baking.",
+    "pic": {
+     "deco": "coconut"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yoghurt-parfait",
+  "name": "Yoghurt Parfait",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "yoghurt parfait",
+   "parfait",
+   "yogurt",
+   "granola",
+   "berries",
+   "jar",
+   "healthy",
+   "vegetarian",
+   "no cook"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#e2394a",
+    "#f7eed8",
+    "#c8883a",
+    "#f7eed8"
+   ],
+   "deco": "berries"
+  },
+  "ing": [
+   "2 cups vanilla yoghurt",
+   "1 cup granola",
+   "1 cup mixed berries",
+   "1 tbsp honey"
+  ],
+  "steps": [
+   "Spoon some yoghurt into the bottom of two tall glasses.",
+   "Add a layer of berries, then a layer of granola.",
+   "Repeat the layers until the glasses are full.",
+   "Finish with berries and a drizzle of honey."
+  ],
+  "variants": [
+   {
+    "name": "Mango Parfait",
+    "add": [
+     "1 mango"
+    ],
+    "remove": [
+     "1 cup mixed berries"
+    ],
+    "tags": [
+     "mango",
+     "tropical"
+    ],
+    "step": "Use diced mango instead of berries.",
+    "pic": {
+     "layers": [
+      "#f5b83a",
+      "#f7eed8",
+      "#c8883a",
+      "#f7eed8"
+     ],
+     "deco": "mango"
+    }
+   },
+   {
+    "name": "Kiwi and Banana Parfait",
+    "add": [
+     "2 kiwi fruit",
+     "1 banana"
+    ],
+    "remove": [
+     "1 cup mixed berries"
+    ],
+    "tags": [
+     "kiwi",
+     "banana",
+     "kiwi fruit"
+    ],
+    "step": "Layer sliced kiwi fruit and banana in place of the berries.",
+    "pic": {
+     "layers": [
+      "#8cc04a",
+      "#f7eed8",
+      "#c8883a",
+      "#f2d675"
+     ],
+     "deco": "kiwi"
+    }
+   }
+  ]
+ },
+ {
+  "id": "acai-bowl",
+  "name": "Acai Smoothie Bowl",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 1,
+  "cat": "breakfast",
+  "tags": [
+   "acai bowl",
+   "smoothie bowl",
+   "acai",
+   "berries",
+   "healthy",
+   "vegan",
+   "frozen",
+   "bowl",
+   "breakfast"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#6a2a5a",
+   "style": "smooth",
+   "chunks": [
+    "#f2d675",
+    "#4a5fa8",
+    "#e8d6a8"
+   ],
+   "deco": "banana"
+  },
+  "ing": [
+   "1 pack frozen acai (100 g)",
+   "1 frozen banana",
+   "1/2 cup frozen blueberries",
+   "1/2 cup apple juice",
+   "1/4 cup granola",
+   "1 tbsp shredded coconut"
+  ],
+  "steps": [
+   "Run the acai pack under warm water for a moment so you can break it up.",
+   "Put the acai, frozen banana, blueberries and apple juice in a blender.",
+   "Ask a grown-up to blend it until thick and smooth like soft serve.",
+   "Scoop into a bowl.",
+   "Top with sliced banana, granola and coconut."
+  ],
+  "variants": [
+   {
+    "name": "Berry Smoothie Bowl",
+    "add": [
+     "1 cup frozen strawberries"
+    ],
+    "remove": [
+     "1 pack frozen acai (100 g)"
+    ],
+    "tags": [
+     "berry",
+     "strawberry",
+     "pink",
+     "smoothie bowl"
+    ],
+    "step": "Use strawberries for a pink bowl.",
+    "pic": {
+     "fill": "#d9567a",
+     "chunks": [
+      "#e2394a",
+      "#4a5fa8",
+      "#e8d6a8"
+     ],
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Mango Smoothie Bowl",
+    "add": [
+     "1 cup frozen mango"
+    ],
+    "remove": [
+     "1 pack frozen acai (100 g)",
+     "1/2 cup frozen blueberries"
+    ],
+    "tags": [
+     "mango",
+     "yellow",
+     "tropical",
+     "smoothie bowl"
+    ],
+    "step": "Top with fresh mango and passionfruit.",
+    "pic": {
+     "fill": "#f5b83a",
+     "chunks": [
+      "#f2d675",
+      "#e8d6a8",
+      "#8cc04a"
+     ],
+     "deco": "mango"
+    }
+   }
+  ]
+ },
+ {
+  "id": "avocado-toast",
+  "name": "Smashed Avocado Toast",
+  "level": "easy",
+  "mins": 8,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "avocado toast",
+   "avo toast",
+   "smashed avo",
+   "avocado",
+   "toast",
+   "healthy",
+   "vegan",
+   "brunch",
+   "quick"
+  ],
+  "pic": {
+   "kind": "toast",
+   "bread": "#d9a050",
+   "topping": "#9bbf5a",
+   "deco": "seeds"
+  },
+  "ing": [
+   "2 slices of sourdough bread",
+   "1 ripe avocado",
+   "1/2 lemon",
+   "a pinch of salt",
+   "a pinch of pepper"
+  ],
+  "steps": [
+   "Toast the bread until golden.",
+   "Scoop the avocado into a bowl and squeeze in the lemon juice.",
+   "Mash with a fork and stir in the salt and pepper.",
+   "Pile the avocado onto the toast."
+  ],
+  "variants": [
+   {
+    "name": "Avocado Feta and Tomato Toast",
+    "add": [
+     "50 g feta",
+     "1 tomato"
+    ],
+    "tags": [
+     "feta",
+     "tomato",
+     "cheese"
+    ],
+    "step": "Top with crumbled feta and sliced tomato.",
+    "pic": {
+     "deco": "tomato"
+    }
+   },
+   {
+    "name": "Avocado and Egg Toast",
+    "add": [
+     "2 eggs"
+    ],
+    "tags": [
+     "egg",
+     "eggs",
+     "protein"
+    ],
+    "step": "Ask a grown-up to fry two eggs and put one on each slice.",
+    "pic": {
+     "deco": "egg"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cinnamon-toast",
+  "name": "Cinnamon Sugar Toast",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "cinnamon toast",
+   "toast",
+   "cinnamon",
+   "sugar",
+   "sweet",
+   "vegetarian",
+   "quick",
+   "kids",
+   "bread"
+  ],
+  "pic": {
+   "kind": "toast",
+   "bread": "#d9a050",
+   "topping": "#b8743a",
+   "deco": "none"
+  },
+  "ing": [
+   "4 slices of bread",
+   "40 g butter, softened",
+   "2 tbsp caster sugar",
+   "1 tsp cinnamon"
+  ],
+  "steps": [
+   "Mix the sugar and cinnamon in a small bowl.",
+   "Toast the bread until golden.",
+   "Spread each slice with butter while it is still hot.",
+   "Sprinkle with the cinnamon sugar and cut into triangles."
+  ]
+ },
+ {
+  "id": "pb-banana-toast",
+  "name": "Peanut Butter and Banana Toast",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "peanut butter",
+   "banana toast",
+   "toast",
+   "banana",
+   "healthy",
+   "vegetarian",
+   "vegan",
+   "quick",
+   "kids"
+  ],
+  "pic": {
+   "kind": "toast",
+   "bread": "#d9a050",
+   "topping": "#c8924a",
+   "deco": "banana"
+  },
+  "ing": [
+   "2 slices of wholemeal bread",
+   "2 tbsp peanut butter",
+   "1 banana",
+   "1 tsp honey"
+  ],
+  "steps": [
+   "Toast the bread.",
+   "Spread each slice with peanut butter.",
+   "Slice the banana and arrange the slices on top.",
+   "Drizzle with honey."
+  ]
+ },
+ {
+  "id": "beans-on-toast",
+  "name": "Beans on Toast",
+  "level": "easy",
+  "mins": 8,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "beans on toast",
+   "baked beans",
+   "toast",
+   "vegetarian",
+   "vegan",
+   "quick",
+   "kids",
+   "breakfast",
+   "bread"
+  ],
+  "pic": {
+   "kind": "toast",
+   "bread": "#d9a050",
+   "topping": "#c4572a",
+   "deco": "none"
+  },
+  "ing": [
+   "1 can (400 g) baked beans",
+   "4 slices of bread",
+   "butter, for spreading",
+   "a pinch of pepper"
+  ],
+  "steps": [
+   "Ask a grown-up to tip the beans into a small saucepan and heat gently, stirring now and then.",
+   "Toast the bread and spread with butter.",
+   "Spoon the hot beans over the toast.",
+   "Sprinkle with pepper."
+  ],
+  "variants": [
+   {
+    "name": "Cheesy Beans on Toast",
+    "add": [
+     "1/2 cup grated cheese"
+    ],
+    "tags": [
+     "cheese",
+     "cheesy"
+    ],
+    "step": "Sprinkle with cheese and ask a grown-up to grill until melted.",
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "breakfast-burrito",
+  "name": "Breakfast Burritos",
+  "level": "medium",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "breakfast",
+  "tags": [
+   "breakfast burrito",
+   "burrito",
+   "wrap",
+   "eggs",
+   "mexican",
+   "brunch",
+   "tortilla",
+   "protein"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#e8cd9a",
+   "fillings": [
+    "#f0cf5c",
+    "#c8402a",
+    "#e8a02a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "4 large flour tortillas",
+   "6 eggs",
+   "4 sausages or 4 rashers of bacon",
+   "1/2 cup grated cheese",
+   "1 tomato",
+   "2 tbsp salsa",
+   "1 tbsp olive oil"
+  ],
+  "steps": [
+   "Ask a grown-up to cook the sausages or bacon in a frying pan until golden, then slice them.",
+   "Whisk the eggs in a bowl with a pinch of salt.",
+   "Ask a grown-up to scramble the eggs in the oiled pan until just set.",
+   "Warm the tortillas in the microwave for 20 seconds so they bend easily.",
+   "Fill each tortilla with egg, meat, cheese, diced tomato and salsa.",
+   "Fold in the sides, roll up tightly and cut in half."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Breakfast Burritos",
+    "add": [
+     "1 can black beans",
+     "1 avocado"
+    ],
+    "remove": [
+     "4 sausages or 4 rashers of bacon"
+    ],
+    "tags": [
+     "veggie",
+     "vegetarian",
+     "black beans",
+     "avocado"
+    ],
+    "step": "Fill with warmed black beans and sliced avocado.",
+    "pic": {
+     "fillings": [
+      "#f0cf5c",
+      "#3a2a24",
+      "#9bbf5a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "hash-browns",
+  "name": "Crispy Hash Browns",
+  "level": "medium",
+  "mins": 20,
+  "wait": "15 minutes cooking",
+  "serves": 4,
+  "cat": "breakfast",
+  "tags": [
+   "hash browns",
+   "potato",
+   "rosti",
+   "potato cakes",
+   "breakfast",
+   "vegetarian",
+   "vegan",
+   "crispy",
+   "sides"
+  ],
+  "pic": {
+   "kind": "pieces",
+   "body": "#d8a24a",
+   "shape": "rounds",
+   "dip": "#c8283a",
+   "deco": "none"
+  },
+  "ing": [
+   "4 medium potatoes",
+   "1/2 onion",
+   "1 egg",
+   "2 tbsp plain flour",
+   "1 tsp salt",
+   "vegetable oil, for frying",
+   "tomato sauce, to serve"
+  ],
+  "steps": [
+   "Peel the potatoes and grate them with the onion (ask a grown-up to help with the grater).",
+   "Squeeze out as much water as you can in a clean tea towel.",
+   "Mix the potato with the egg, flour and salt.",
+   "Shape the mix into flat patties.",
+   "Ask a grown-up to heat the oil in a frying pan and cook the patties for 5 to 6 minutes each side until crisp and golden.",
+   "Drain on paper towel and serve with tomato sauce."
+  ],
+  "variants": [
+   {
+    "name": "Cheesy Hash Browns",
+    "add": [
+     "1/2 cup grated cheese"
+    ],
+    "tags": [
+     "cheese",
+     "cheesy"
+    ],
+    "step": "Mix the cheese into the potato before shaping.",
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bacon-egg-roll",
+  "name": "Bacon and Egg Roll",
+  "level": "easy",
+  "mins": 12,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "bacon and egg roll",
+   "bacon",
+   "egg",
+   "roll",
+   "sandwich",
+   "brekkie roll",
+   "breakfast",
+   "tomato sauce",
+   "protein"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#e2bd82",
+   "fillings": [
+    "#c04a3a",
+    "#f0cf5c",
+    "#f2d6a8"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 bread rolls",
+   "4 rashers of bacon",
+   "2 eggs",
+   "butter, for spreading",
+   "tomato sauce or BBQ sauce"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the bacon in a frying pan until crisp, then set it aside.",
+   "In the same pan, ask a grown-up to fry the eggs.",
+   "Split the rolls and spread with butter.",
+   "Fill with bacon and egg and squirt over the sauce.",
+   "Press the top on and eat while warm."
+  ],
+  "variants": [
+   {
+    "name": "Bacon Egg and Cheese Roll",
+    "add": [
+     "2 slices of cheese"
+    ],
+    "tags": [
+     "cheese",
+     "toasted"
+    ],
+    "step": "Add a slice of cheese on the hot egg so it melts.",
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "breakfast-quesadilla",
+  "name": "Breakfast Quesadilla",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "quesadilla",
+   "breakfast quesadilla",
+   "tortilla",
+   "eggs",
+   "cheese",
+   "mexican",
+   "brunch",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#e0b878",
+   "fillings": [
+    "#f0cf5c",
+    "#f2c84a",
+    "#c8402a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "4 small flour tortillas",
+   "4 eggs",
+   "1 cup grated cheese",
+   "1 tomato",
+   "1 tbsp olive oil",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Whisk the eggs with the salt and dice the tomato.",
+   "Ask a grown-up to scramble the eggs in a frying pan until just set, then tip them out.",
+   "Put a tortilla in the pan and sprinkle with cheese, egg and tomato.",
+   "Top with a second tortilla and ask a grown-up to cook for 2 minutes each side until golden and the cheese melts.",
+   "Cut into wedges and serve."
+  ]
+ },
+ {
+  "id": "baked-oats",
+  "name": "Baked Oats",
+  "level": "easy",
+  "mins": 10,
+  "wait": "25 minutes baking",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "baked oats",
+   "oats",
+   "oatmeal",
+   "cake for breakfast",
+   "banana",
+   "healthy",
+   "vegetarian",
+   "warm"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#d9b27a",
+   "top": "#c9954e",
+   "deco": "none"
+  },
+  "ing": [
+   "1 cup rolled oats",
+   "1 ripe banana",
+   "1 egg",
+   "3/4 cup milk",
+   "1 tsp baking powder",
+   "1 tsp cinnamon",
+   "1 tbsp honey"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C and grease a small baking dish.",
+   "Mash the banana in a bowl.",
+   "Stir in the egg, milk and honey.",
+   "Add the oats, baking powder and cinnamon and mix well.",
+   "Pour into the dish and ask a grown-up to bake for 25 minutes until golden and set.",
+   "Serve warm with yoghurt or milk."
+  ],
+  "variants": [
+   {
+    "name": "Blueberry Baked Oats",
+    "add": [
+     "1 cup blueberries"
+    ],
+    "tags": [
+     "blueberry",
+     "berries"
+    ],
+    "step": "Fold the blueberries into the mix before baking.",
+    "pic": {
+     "deco": "blueberries"
+    }
+   },
+   {
+    "name": "Chocolate Baked Oats",
+    "add": [
+     "2 tbsp cocoa powder",
+     "1/4 cup chocolate chips"
+    ],
+    "tags": [
+     "chocolate",
+     "choc",
+     "cocoa"
+    ],
+    "step": "Add the cocoa to the mix and scatter chocolate chips on top.",
+    "pic": {
+     "fill": "#6a4430",
+     "top": "#4a2a1a",
+     "deco": "chips"
+    }
+   },
+   {
+    "name": "Apple Crumble Baked Oats",
+    "add": [
+     "1 apple"
+    ],
+    "tags": [
+     "apple",
+     "crumble"
+    ],
+    "step": "Grate the apple into the mix.",
+    "pic": {
+     "deco": "apple"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chia-pudding",
+  "name": "Chia Pudding",
+  "level": "easy",
+  "mins": 5,
+  "wait": "4 hours in the fridge",
+  "serves": 2,
+  "cat": "breakfast",
+  "tags": [
+   "chia pudding",
+   "chia seeds",
+   "healthy",
+   "vegan",
+   "make ahead",
+   "jar",
+   "no cook",
+   "dairy free",
+   "breakfast"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#f1e7cf",
+    "#d8cdb4",
+    "#f1e7cf"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1/2 cup chia seeds",
+   "2 cups coconut milk",
+   "2 tbsp maple syrup",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Whisk the chia seeds, coconut milk, maple syrup and vanilla in a bowl.",
+   "Wait 5 minutes, then whisk again to stop clumps.",
+   "Pour into jars and chill for at least 4 hours or overnight.",
+   "Stir and add your toppings."
+  ],
+  "variants": [
+   {
+    "name": "Mango Chia Pudding",
+    "add": [
+     "1 mango"
+    ],
+    "tags": [
+     "mango",
+     "tropical"
+    ],
+    "step": "Blend half the mango and layer with the pudding, then top with diced mango.",
+    "pic": {
+     "layers": [
+      "#f5b83a",
+      "#f1e7cf",
+      "#f5b83a"
+     ],
+     "deco": "mango"
+    }
+   },
+   {
+    "name": "Chocolate Chia Pudding",
+    "add": [
+     "2 tbsp cocoa powder"
+    ],
+    "tags": [
+     "chocolate",
+     "cocoa",
+     "choc"
+    ],
+    "step": "Whisk the cocoa in with the milk.",
+    "pic": {
+     "layers": [
+      "#6a4430",
+      "#4a2a1a",
+      "#6a4430"
+     ],
+     "deco": "chips"
+    }
+   },
+   {
+    "name": "Berry Chia Pudding",
+    "add": [
+     "1 cup mixed berries"
+    ],
+    "tags": [
+     "berries",
+     "berry",
+     "strawberry"
+    ],
+    "step": "Layer the pudding with crushed berries.",
+    "pic": {
+     "layers": [
+      "#d9344a",
+      "#f1e7cf",
+      "#d9344a"
+     ],
+     "deco": "berries"
+    }
+   }
+  ]
+ }
+]

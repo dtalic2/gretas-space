@@ -1,0 +1,13 @@
+{
+  "name": "Milbil.recipes",
+  "short_name": "Milbil.recipes",
+  "description": "Search hundreds of recipes, tick off the ingredients as you cook, and earn stars and gems for Milbils round your screen.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#fff1e3",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

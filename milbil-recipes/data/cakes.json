@@ -1,0 +1,3639 @@
+[
+ {
+  "id": "no-bake-cheesecake",
+  "name": "Easy No-Bake Cheesecake",
+  "level": "easy",
+  "mins": 25,
+  "wait": "4 hours in the fridge",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "cake",
+   "dessert",
+   "cream cheese",
+   "party",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#b8854a",
+   "body": "#f7eed8",
+   "top": "#f7eed8",
+   "deco": "none"
+  },
+  "ing": [
+   "200 g plain sweet biscuits",
+   "80 g butter, melted",
+   "500 g cream cheese, softened",
+   "100 g icing sugar",
+   "300 ml thickened cream",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Put the biscuits in a zip-lock bag and crush them into fine crumbs with a rolling pin.",
+   "Mix the crumbs with the melted butter and press them firmly into the base of a 20 cm springform tin.",
+   "Beat the cream cheese, icing sugar and vanilla until smooth.",
+   "Whip the cream until thick, then gently fold it into the cream cheese mix.",
+   "Spread the filling over the base and smooth the top.",
+   "Chill for at least 4 hours, until firm, then lift out of the tin."
+  ],
+  "variants": [
+   {
+    "name": "No-Bake Strawberry Cheesecake",
+    "add": [
+     "250 g strawberries"
+    ],
+    "tags": [
+     "strawberry",
+     "berries"
+    ],
+    "step": "Slice the strawberries and arrange them on top just before serving.",
+    "pic": {
+     "top": "#e2394a",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "No-Bake Blueberry Cheesecake",
+    "add": [
+     "200 g blueberries",
+     "2 tbsp blueberry jam"
+    ],
+    "tags": [
+     "blueberry",
+     "berries"
+    ],
+    "step": "Warm the jam for 15 seconds in the microwave (ask a grown-up), spoon it over the top and scatter with the blueberries.",
+    "pic": {
+     "top": "#5b4b8a",
+     "deco": "blueberries"
+    }
+   },
+   {
+    "name": "No-Bake Raspberry Cheesecake",
+    "add": [
+     "200 g raspberries",
+     "2 tbsp raspberry jam"
+    ],
+    "tags": [
+     "raspberry",
+     "berries"
+    ],
+    "step": "Spread the jam over the top and press the raspberries onto it.",
+    "pic": {
+     "top": "#c2185b",
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "No-Bake Salted Caramel Cheesecake",
+    "add": [
+     "1/2 cup caramel sauce",
+     "a pinch of salt"
+    ],
+    "tags": [
+     "caramel",
+     "salted caramel"
+    ],
+    "step": "Pour the caramel sauce over the top, sprinkle with the pinch of salt and chill again for 30 minutes.",
+    "pic": {
+     "top": "#c47a2c",
+     "deco": "caramel"
+    }
+   },
+   {
+    "name": "No-Bake White Chocolate Cheesecake",
+    "add": [
+     "150 g white chocolate"
+    ],
+    "tags": [
+     "white chocolate"
+    ],
+    "step": "Ask a grown-up to melt the white chocolate, let it cool for 5 minutes and drizzle it over the set cheesecake.",
+    "pic": {
+     "top": "#f3ead2",
+     "deco": "chocolate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "no-bake-oreo-cheesecake",
+  "name": "No-Bake Oreo Cheesecake",
+  "level": "easy",
+  "mins": 30,
+  "wait": "5 hours in the fridge",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "oreo",
+   "cookies and cream",
+   "chocolate",
+   "cream cheese",
+   "biscuits",
+   "party"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#3a2a22",
+   "body": "#e9e1d2",
+   "top": "#e9e1d2",
+   "deco": "oreo"
+  },
+  "ing": [
+   "300 g chocolate sandwich cookies",
+   "80 g butter, melted",
+   "500 g cream cheese, softened",
+   "100 g icing sugar",
+   "300 ml thickened cream",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Crush 20 of the cookies into fine crumbs in a zip-lock bag with a rolling pin.",
+   "Mix the crumbs with the melted butter and press them into the base of a 20 cm springform tin.",
+   "Beat the cream cheese, icing sugar and vanilla until smooth.",
+   "Whip the cream until thick and fold it into the cream cheese.",
+   "Roughly break the remaining cookies and fold most of them in.",
+   "Spread over the base, top with the last cookie pieces and chill for 5 hours."
+  ],
+  "variants": [
+   {
+    "name": "No-Bake Mint Oreo Cheesecake",
+    "add": [
+     "a handful of fresh mint leaves"
+    ],
+    "tags": [
+     "mint",
+     "peppermint",
+     "green"
+    ],
+    "step": "Decorate the top with fresh mint leaves just before serving.",
+    "pic": {
+     "deco": "mint"
+    }
+   },
+   {
+    "name": "No-Bake Cookies and Cream Cherry Cheesecake",
+    "add": [
+     "200 g cherries, pitted"
+    ],
+    "tags": [
+     "cherry",
+     "cherries"
+    ],
+    "step": "Ask a grown-up to pit the cherries, then pile them on top before serving.",
+    "pic": {
+     "deco": "cherries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "no-bake-lemon-cheesecake",
+  "name": "No-Bake Lemon Cheesecake",
+  "level": "easy",
+  "mins": 25,
+  "wait": "4 hours in the fridge",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "lemon",
+   "citrus",
+   "cream cheese",
+   "summer",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#b8854a",
+   "body": "#f8efb4",
+   "top": "#f8efb4",
+   "deco": "lemon"
+  },
+  "ing": [
+   "200 g plain sweet biscuits",
+   "80 g butter, melted",
+   "500 g cream cheese, softened",
+   "100 g icing sugar",
+   "2 lemons, zest and juice",
+   "300 ml thickened cream"
+  ],
+  "steps": [
+   "Crush the biscuits into crumbs and mix with the melted butter.",
+   "Press the crumbs into the base of a 20 cm springform tin and put it in the fridge.",
+   "Beat the cream cheese and icing sugar until smooth, then beat in the lemon zest and juice.",
+   "Whip the cream until thick and fold it in gently.",
+   "Spread over the base and chill for 4 hours.",
+   "Decorate with thin slices of fruit or a little zest before serving."
+  ],
+  "variants": [
+   {
+    "name": "No-Bake Lime Cheesecake",
+    "add": [
+     "3 limes, zest and juice"
+    ],
+    "remove": [
+     "2 lemons, zest and juice"
+    ],
+    "tags": [
+     "lime",
+     "key lime"
+    ],
+    "pic": {
+     "body": "#e3efb8",
+     "top": "#e3efb8",
+     "deco": "lime"
+    }
+   },
+   {
+    "name": "No-Bake Lemon Raspberry Cheesecake",
+    "add": [
+     "150 g raspberries"
+    ],
+    "tags": [
+     "raspberry",
+     "berries"
+    ],
+    "step": "Scatter the raspberries over the top just before serving.",
+    "pic": {
+     "deco": "raspberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "no-bake-chocolate-cheesecake",
+  "name": "No-Bake Chocolate Cheesecake",
+  "level": "easy",
+  "mins": 30,
+  "wait": "5 hours in the fridge",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "chocolate",
+   "cream cheese",
+   "dessert",
+   "party",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#7a4a2b",
+   "body": "#7a4a30",
+   "top": "#5a3220",
+   "deco": "chocolate"
+  },
+  "ing": [
+   "200 g chocolate biscuits",
+   "80 g butter, melted",
+   "200 g dark chocolate",
+   "500 g cream cheese, softened",
+   "80 g icing sugar",
+   "300 ml thickened cream",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Crush the biscuits, mix with the melted butter and press into a 20 cm springform tin.",
+   "Ask a grown-up to melt the chocolate in short bursts in the microwave, stirring in between. Let it cool for 10 minutes.",
+   "Beat the cream cheese, icing sugar and vanilla until smooth, then beat in the cooled chocolate.",
+   "Whip the cream until thick and fold it in until no streaks remain.",
+   "Spread over the base and chill for 5 hours.",
+   "Grate a little extra chocolate over the top to finish."
+  ],
+  "variants": [
+   {
+    "name": "No-Bake Peanut Butter Chocolate Cheesecake",
+    "add": [
+     "1/3 cup smooth peanut butter",
+     "2 tbsp crushed peanuts"
+    ],
+    "tags": [
+     "peanut butter",
+     "peanut",
+     "nuts"
+    ],
+    "step": "Warm the peanut butter for 15 seconds in the microwave (ask a grown-up), drizzle it over the top and sprinkle with the peanuts.",
+    "pic": {
+     "top": "#8a5a2a",
+     "deco": "nuts"
+    }
+   },
+   {
+    "name": "No-Bake Chocolate Orange Cheesecake",
+    "add": [
+     "1 orange"
+    ],
+    "tags": [
+     "orange",
+     "chocolate orange"
+    ],
+    "step": "Decorate the top with thin orange slices and a little grated orange zest.",
+    "pic": {
+     "deco": "orange"
+    }
+   }
+  ]
+ },
+ {
+  "id": "no-bake-cheesecake-jars",
+  "name": "Mini No-Bake Cheesecake Jars",
+  "level": "easy",
+  "mins": 25,
+  "wait": "2 hours in the fridge",
+  "serves": 6,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "mini",
+   "jars",
+   "cups",
+   "dessert",
+   "party",
+   "individual"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#b8854a",
+    "#f7eed8",
+    "#e2394a"
+   ],
+   "deco": "strawberries"
+  },
+  "ing": [
+   "150 g plain sweet biscuits",
+   "60 g butter, melted",
+   "300 g cream cheese, softened",
+   "60 g icing sugar",
+   "200 ml thickened cream",
+   "1 tsp vanilla extract",
+   "200 g strawberries"
+  ],
+  "steps": [
+   "Crush the biscuits, mix with the melted butter and spoon a layer into the bottom of 6 small jars or cups.",
+   "Beat the cream cheese, icing sugar and vanilla until smooth.",
+   "Whip the cream until thick and fold it into the cream cheese.",
+   "Spoon or pipe the filling on top of the biscuit layers.",
+   "Chop the strawberries and pile them on top.",
+   "Chill for 2 hours before serving."
+  ],
+  "variants": [
+   {
+    "name": "Mini No-Bake Blueberry Cheesecake Jars",
+    "add": [
+     "200 g blueberries"
+    ],
+    "remove": [
+     "200 g strawberries"
+    ],
+    "tags": [
+     "blueberry",
+     "berries"
+    ],
+    "pic": {
+     "layers": [
+      "#b8854a",
+      "#f7eed8",
+      "#5b4b8a"
+     ],
+     "deco": "blueberries"
+    }
+   },
+   {
+    "name": "Mini No-Bake Passionfruit Cheesecake Cups",
+    "add": [
+     "4 passionfruit"
+    ],
+    "remove": [
+     "200 g strawberries"
+    ],
+    "tags": [
+     "passionfruit",
+     "tropical"
+    ],
+    "pic": {
+     "layers": [
+      "#b8854a",
+      "#f7eed8",
+      "#f0b51f"
+     ],
+     "deco": "passionfruit"
+    }
+   },
+   {
+    "name": "Mini No-Bake Chocolate Cheesecake Cups",
+    "add": [
+     "100 g dark chocolate, grated"
+    ],
+    "remove": [
+     "200 g strawberries"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "pic": {
+     "layers": [
+      "#7a4a2b",
+      "#7a4a30",
+      "#5a3220"
+     ],
+     "deco": "chocolate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "no-bake-cheesecake-bars",
+  "name": "No-Bake Cheesecake Bars",
+  "level": "easy",
+  "mins": 30,
+  "wait": "4 hours in the fridge",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "bars",
+   "slice",
+   "squares",
+   "cream cheese",
+   "lunchbox",
+   "party"
+  ],
+  "pic": {
+   "kind": "bars",
+   "body": "#f7eed8",
+   "top": "#e2394a",
+   "base": "#b8854a",
+   "deco": "strawberries"
+  },
+  "ing": [
+   "250 g plain sweet biscuits",
+   "100 g butter, melted",
+   "400 g cream cheese, softened",
+   "80 g icing sugar",
+   "200 ml thickened cream",
+   "1 tsp vanilla extract",
+   "4 tbsp strawberry jam"
+  ],
+  "steps": [
+   "Line a 20 cm square tin with baking paper.",
+   "Crush the biscuits, mix with the butter and press firmly into the tin.",
+   "Beat the cream cheese, icing sugar and vanilla until smooth.",
+   "Whip the cream until thick and fold it in, then spread over the base.",
+   "Dot the jam on top and swirl it with a knife.",
+   "Chill for 4 hours, then cut into 12 bars with a sharp knife (ask a grown-up)."
+  ],
+  "variants": [
+   {
+    "name": "No-Bake Blueberry Cheesecake Bars",
+    "add": [
+     "4 tbsp blueberry jam"
+    ],
+    "remove": [
+     "4 tbsp strawberry jam"
+    ],
+    "tags": [
+     "blueberry"
+    ],
+    "pic": {
+     "top": "#5b4b8a",
+     "deco": "blueberries"
+    }
+   },
+   {
+    "name": "No-Bake Lime Cheesecake Bars",
+    "add": [
+     "2 limes, zest and juice"
+    ],
+    "remove": [
+     "4 tbsp strawberry jam"
+    ],
+    "tags": [
+     "lime"
+    ],
+    "pic": {
+     "top": "#cfe39a",
+     "deco": "lime"
+    }
+   }
+  ]
+ },
+ {
+  "id": "no-bake-mango-cheesecake",
+  "name": "No-Bake Mango Cheesecake",
+  "level": "medium",
+  "mins": 30,
+  "wait": "5 hours in the fridge",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "mango",
+   "tropical",
+   "summer",
+   "fruit",
+   "cream cheese"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#b8854a",
+   "body": "#f8e6b0",
+   "top": "#f4a82a",
+   "deco": "mango"
+  },
+  "ing": [
+   "200 g plain sweet biscuits",
+   "80 g butter, melted",
+   "400 g cream cheese, softened",
+   "80 g icing sugar",
+   "200 ml thickened cream",
+   "2 ripe mangoes",
+   "1 tbsp gelatine powder",
+   "3 tbsp hot water"
+  ],
+  "steps": [
+   "Crush the biscuits, mix with the butter and press into a 20 cm springform tin. Chill.",
+   "Peel one mango and blend its flesh until smooth.",
+   "Beat the cream cheese and icing sugar until smooth, then beat in the mango puree.",
+   "Ask a grown-up to help you stir the gelatine into the hot water until it dissolves. Let it cool, then mix it into the filling.",
+   "Whip the cream and fold it in. Spread over the base.",
+   "Chill for 5 hours, then top with slices of the second mango."
+  ],
+  "variants": [
+   {
+    "name": "No-Bake Passionfruit Cheesecake",
+    "add": [
+     "6 passionfruit"
+    ],
+    "remove": [
+     "2 ripe mangoes"
+    ],
+    "tags": [
+     "passionfruit"
+    ],
+    "step": "Spoon the passionfruit pulp over the top before serving.",
+    "pic": {
+     "body": "#fbf0c0",
+     "top": "#f0b51f",
+     "deco": "passionfruit"
+    }
+   },
+   {
+    "name": "No-Bake Mango Coconut Cheesecake",
+    "add": [
+     "1/2 cup desiccated coconut"
+    ],
+    "tags": [
+     "coconut"
+    ],
+    "step": "Toast the coconut in a dry pan (ask a grown-up) and sprinkle on top.",
+    "pic": {
+     "deco": "coconut"
+    }
+   }
+  ]
+ },
+ {
+  "id": "no-bake-condensed-milk-cheesecake",
+  "name": "Creamy Condensed Milk No-Bake Cheesecake",
+  "level": "easy",
+  "mins": 20,
+  "wait": "4 hours in the fridge",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "no bake",
+   "no-bake cheesecake",
+   "condensed milk",
+   "lemon",
+   "cream cheese",
+   "easy",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#b8854a",
+   "body": "#fbf3d6",
+   "top": "#fbf3d6",
+   "deco": "none"
+  },
+  "ing": [
+   "200 g plain sweet biscuits",
+   "90 g butter, melted",
+   "500 g cream cheese, softened",
+   "395 g can sweetened condensed milk",
+   "1/3 cup lemon juice",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Crush the biscuits and mix with the melted butter.",
+   "Press into the base of a 20 cm springform tin and chill for 10 minutes.",
+   "Beat the cream cheese until smooth, then slowly beat in the condensed milk.",
+   "Mix in the lemon juice and vanilla. The mixture will thicken.",
+   "Pour over the base, smooth the top and chill for 4 hours."
+  ],
+  "variants": [
+   {
+    "name": "No-Bake Condensed Milk Berry Cheesecake",
+    "add": [
+     "200 g mixed berries"
+    ],
+    "tags": [
+     "berries",
+     "mixed berry"
+    ],
+    "step": "Pile the berries on top before serving.",
+    "pic": {
+     "top": "#c2185b",
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "new-york-cheesecake",
+  "name": "Classic New York Baked Cheesecake",
+  "level": "hard",
+  "mins": 35,
+  "wait": "1 hour baking, 6 hours cooling and chilling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "baked cheesecake",
+   "new york",
+   "new york cheesecake",
+   "cream cheese",
+   "dessert",
+   "classic",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#c8975a",
+   "body": "#f6e6b4",
+   "top": "#e6c27a",
+   "deco": "none"
+  },
+  "ing": [
+   "250 g plain sweet biscuits",
+   "100 g butter, melted",
+   "750 g cream cheese, softened",
+   "3/4 cup caster sugar",
+   "3 eggs",
+   "1 cup sour cream",
+   "2 tbsp plain flour",
+   "2 tsp vanilla extract"
+  ],
+  "steps": [
+   "Heat the oven to 160 C (ask a grown-up). Grease a 23 cm springform tin and wrap the outside in foil.",
+   "Crush the biscuits, mix with the butter and press into the base of the tin. Bake for 10 minutes.",
+   "Beat the cream cheese and sugar until smooth. Beat in the eggs one at a time.",
+   "Mix in the sour cream, flour and vanilla until just smooth.",
+   "Pour over the base. Ask a grown-up to set the tin in a roasting dish and pour hot water halfway up the sides.",
+   "Bake for 1 hour, until the edges are set and the middle still wobbles a little.",
+   "Turn the oven off and leave the cheesecake inside with the door ajar for 1 hour, then chill for 5 hours."
+  ],
+  "variants": [
+   {
+    "name": "New York Cheesecake with Strawberry Sauce",
+    "add": [
+     "250 g strawberries",
+     "2 tbsp caster sugar"
+    ],
+    "tags": [
+     "strawberry",
+     "berries"
+    ],
+    "step": "Ask a grown-up to simmer the chopped strawberries with the sugar for 5 minutes, cool, and spoon over each slice.",
+    "pic": {
+     "top": "#e2394a",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "New York Cheesecake with Blueberries",
+    "add": [
+     "200 g blueberries",
+     "2 tbsp caster sugar"
+    ],
+    "tags": [
+     "blueberry",
+     "berries"
+    ],
+    "step": "Cook the blueberries with the sugar for 5 minutes (ask a grown-up), cool and spoon over the top.",
+    "pic": {
+     "top": "#5b4b8a",
+     "deco": "blueberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "basque-burnt-cheesecake",
+  "name": "Basque Burnt Cheesecake",
+  "level": "medium",
+  "mins": 15,
+  "wait": "50 minutes baking, 3 hours cooling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "baked cheesecake",
+   "basque",
+   "burnt cheesecake",
+   "cream cheese",
+   "easy",
+   "gluten free",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "",
+   "body": "#f3dfa0",
+   "top": "#8a4f22",
+   "deco": "none"
+  },
+  "ing": [
+   "800 g cream cheese, softened",
+   "200 g caster sugar",
+   "5 eggs",
+   "300 ml thickened cream",
+   "1 tbsp plain flour",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Heat the oven to 220 C (ask a grown-up). Line a 20 cm springform tin with two sheets of baking paper, letting it stick up above the sides.",
+   "Beat the cream cheese and sugar until smooth.",
+   "Beat in the eggs one at a time, then the cream, flour and vanilla.",
+   "Pour into the tin and bake for 45 to 50 minutes. The top should be deep brown and the middle wobbly.",
+   "Cool completely in the tin. The middle will sink a little, that is perfect.",
+   "Chill, then slice and serve."
+  ],
+  "variants": [
+   {
+    "name": "Basque Burnt Cheesecake with Berries",
+    "add": [
+     "200 g mixed berries"
+    ],
+    "tags": [
+     "berries"
+    ],
+    "step": "Pile fresh berries on top of each slice.",
+    "pic": {
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ricotta-cheesecake",
+  "name": "Italian Ricotta Cheesecake",
+  "level": "medium",
+  "mins": 20,
+  "wait": "1 hour baking, 4 hours cooling",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "cheesecake",
+   "baked cheesecake",
+   "ricotta",
+   "italian",
+   "lemon",
+   "dessert",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#c8975a",
+   "body": "#f7efd8",
+   "top": "#e8cf93",
+   "deco": "lemon"
+  },
+  "ing": [
+   "200 g plain sweet biscuits",
+   "90 g butter, melted",
+   "750 g ricotta",
+   "3/4 cup caster sugar",
+   "4 eggs",
+   "1 lemon, zest and juice",
+   "1 tsp vanilla extract",
+   "3 tbsp plain flour"
+  ],
+  "steps": [
+   "Heat the oven to 160 C (ask a grown-up). Grease a 23 cm springform tin.",
+   "Crush the biscuits, mix with the butter and press into the tin. Chill.",
+   "Beat the ricotta, sugar, lemon zest and juice and vanilla until smooth.",
+   "Beat in the eggs one at a time, then stir in the flour.",
+   "Pour over the base and bake for 1 hour until set with a slight wobble.",
+   "Turn off the oven, leave the door ajar and cool inside. Chill for 4 hours."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Chip Ricotta Cheesecake",
+    "add": [
+     "100 g chocolate chips"
+    ],
+    "tags": [
+     "chocolate chip",
+     "chocolate"
+    ],
+    "step": "Scatter the chocolate chips over the cooled cheesecake before serving.",
+    "pic": {
+     "deco": "chips"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chocolate-cake",
+  "name": "Easy Chocolate Cake",
+  "level": "medium",
+  "mins": 30,
+  "wait": "35 minutes baking, 1 hour cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "chocolate cake",
+   "chocolate",
+   "cake",
+   "birthday",
+   "party",
+   "layer cake",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#5a3220",
+   "icing": "#3b2016",
+   "layers": 2,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "2 cups self-raising flour",
+   "1/2 cup cocoa powder",
+   "1 1/2 cups caster sugar",
+   "3 eggs",
+   "3/4 cup vegetable oil",
+   "1 1/2 cups milk",
+   "1 tsp vanilla extract",
+   "200 g dark chocolate",
+   "1/2 cup thickened cream"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 20 cm round tins.",
+   "Sift the flour, cocoa and sugar into a big bowl.",
+   "Whisk the eggs, oil, milk and vanilla together and stir into the dry mix until smooth.",
+   "Divide between the tins and bake for 30 to 35 minutes. Ask a grown-up to take them out.",
+   "Cool for 10 minutes in the tins, then turn out onto a wire rack.",
+   "Ask a grown-up to heat the cream until steaming and pour it over the chopped chocolate. Stir until glossy and let it thicken.",
+   "Sandwich the cakes with some of the icing and spread the rest over the top and sides."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Strawberry Cake",
+    "add": [
+     "250 g strawberries"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "step": "Decorate the top with halved strawberries.",
+    "pic": {
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Chocolate Sprinkle Birthday Cake",
+    "add": [
+     "2 tbsp rainbow sprinkles"
+    ],
+    "tags": [
+     "sprinkles",
+     "birthday cake"
+    ],
+    "step": "Shake the sprinkles all over the top.",
+    "pic": {
+     "deco": "sprinkles"
+    }
+   },
+   {
+    "name": "Chocolate Orange Cake",
+    "add": [
+     "2 oranges, zest only"
+    ],
+    "tags": [
+     "orange"
+    ],
+    "step": "Stir the orange zest into the icing and decorate with orange slices.",
+    "pic": {
+     "deco": "orange"
+    }
+   }
+  ]
+ },
+ {
+  "id": "vanilla-birthday-cake",
+  "name": "Vanilla Birthday Cake",
+  "level": "medium",
+  "mins": 40,
+  "wait": "30 minutes baking, 1 hour cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "vanilla cake",
+   "birthday cake",
+   "birthday",
+   "cake",
+   "party",
+   "layer cake",
+   "sprinkles",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f3dfa0",
+   "icing": "#f8e8ee",
+   "layers": 2,
+   "deco": "sprinkles"
+  },
+  "ing": [
+   "250 g butter, softened",
+   "1 1/4 cups caster sugar",
+   "4 eggs",
+   "2 tsp vanilla extract",
+   "2 1/2 cups self-raising flour",
+   "1 cup milk",
+   "200 g butter for icing, softened",
+   "3 cups icing sugar",
+   "2 tbsp milk"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 20 cm round tins.",
+   "Beat the butter and sugar until pale and fluffy, then beat in the eggs one at a time with the vanilla.",
+   "Fold in the flour and milk until just smooth.",
+   "Divide between the tins and bake for 30 minutes. Ask a grown-up to take them out.",
+   "Cool in the tins for 10 minutes, then turn out onto a rack until completely cold.",
+   "Beat the icing butter with the icing sugar and milk until fluffy.",
+   "Sandwich the cakes with icing, cover the top and sides and add sprinkles."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Birthday Cake",
+    "add": [
+     "250 g strawberries",
+     "1 tbsp strawberry jam"
+    ],
+    "tags": [
+     "strawberry",
+     "pink"
+    ],
+    "step": "Spread the jam between the layers and top with sliced strawberries.",
+    "pic": {
+     "icing": "#f6c6d0",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Lemon Birthday Cake",
+    "add": [
+     "2 lemons, zest and juice"
+    ],
+    "tags": [
+     "lemon"
+    ],
+    "step": "Add the lemon zest to the batter and a little juice to the icing, and top with lemon slices.",
+    "pic": {
+     "body": "#f6e49a",
+     "icing": "#fbf1b8",
+     "deco": "lemon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "victoria-sponge",
+  "name": "Victoria Sponge",
+  "level": "medium",
+  "mins": 30,
+  "wait": "25 minutes baking, 1 hour cooling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "victoria sponge",
+   "sponge cake",
+   "sponge",
+   "cake",
+   "jam",
+   "cream",
+   "british",
+   "afternoon tea",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f3dfa0",
+   "icing": "#fdf8ee",
+   "layers": 2,
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "200 g butter, softened",
+   "200 g caster sugar",
+   "4 eggs",
+   "200 g self-raising flour",
+   "1 tsp vanilla extract",
+   "1/2 cup strawberry jam",
+   "1 cup thickened cream",
+   "1 tbsp icing sugar"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Grease and line two 18 cm round tins.",
+   "Beat the butter and sugar until pale and fluffy.",
+   "Beat in the eggs one at a time with a spoonful of flour each, then the vanilla.",
+   "Fold in the rest of the flour gently, divide between the tins and bake for 22 to 25 minutes.",
+   "Cool on a wire rack until completely cold.",
+   "Whip the cream until thick. Spread the jam on one cake, then the cream, and put the other cake on top.",
+   "Dust with icing sugar."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Cream Sponge",
+    "add": [
+     "200 g strawberries"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "step": "Slice the strawberries and tuck them in with the cream, with a few on top.",
+    "pic": {
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "carrot-cake",
+  "name": "Carrot Cake with Cream Cheese Icing",
+  "level": "medium",
+  "mins": 30,
+  "wait": "45 minutes baking, 1 hour cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "carrot cake",
+   "carrot",
+   "cake",
+   "cream cheese icing",
+   "walnuts",
+   "spice",
+   "cinnamon",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#c8782f",
+   "icing": "#f8f0dc",
+   "layers": 2,
+   "deco": "nuts"
+  },
+  "ing": [
+   "3 carrots, grated",
+   "1 1/2 cups plain flour",
+   "1 tsp baking powder",
+   "1 tsp bicarbonate of soda",
+   "2 tsp cinnamon",
+   "3/4 cup brown sugar",
+   "3 eggs",
+   "3/4 cup vegetable oil",
+   "100 g cream cheese",
+   "60 g butter, softened",
+   "1 1/2 cups icing sugar",
+   "1/2 cup walnuts"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 20 cm round tins.",
+   "Mix the flour, baking powder, bicarb, cinnamon and brown sugar in a big bowl.",
+   "Whisk the eggs and oil, stir into the dry mix, then fold in the carrots.",
+   "Divide between the tins and bake for 40 to 45 minutes until a skewer comes out clean.",
+   "Cool on a rack. Beat the cream cheese, butter and icing sugar until smooth.",
+   "Sandwich and cover the cake with icing and sprinkle with chopped walnuts."
+  ],
+  "variants": [
+   {
+    "name": "Carrot and Pineapple Cake",
+    "add": [
+     "1/2 cup crushed pineapple, drained"
+    ],
+    "tags": [
+     "pineapple"
+    ],
+    "step": "Decorate with a few small pieces of pineapple.",
+    "pic": {
+     "deco": "pineapple"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lemon-drizzle-cake",
+  "name": "Lemon Drizzle Cake",
+  "level": "easy",
+  "mins": 20,
+  "wait": "45 minutes baking, 30 minutes cooling",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "lemon drizzle",
+   "lemon cake",
+   "lemon",
+   "loaf cake",
+   "citrus",
+   "tea",
+   "afternoon tea",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f5e08a",
+   "icing": "#fbf3c4",
+   "layers": 1,
+   "deco": "lemon"
+  },
+  "ing": [
+   "175 g butter, softened",
+   "175 g caster sugar",
+   "3 eggs",
+   "175 g self-raising flour",
+   "2 lemons, zest and juice",
+   "4 tbsp milk",
+   "100 g icing sugar"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line a 20 cm round tin.",
+   "Beat the butter and sugar until pale, then beat in the eggs one at a time.",
+   "Fold in the flour, the zest of the fruit and the milk.",
+   "Bake for 40 to 45 minutes until golden and a skewer comes out clean.",
+   "Mix the fruit juice with the icing sugar. Prick the warm cake all over with a skewer and spoon the drizzle over it.",
+   "Leave to cool before slicing."
+  ],
+  "variants": [
+   {
+    "name": "Orange Drizzle Cake",
+    "add": [
+     "2 oranges, zest and juice"
+    ],
+    "remove": [
+     "2 lemons, zest and juice"
+    ],
+    "tags": [
+     "orange"
+    ],
+    "pic": {
+     "body": "#f4c46a",
+     "icing": "#fbe3b0",
+     "deco": "orange"
+    }
+   },
+   {
+    "name": "Lime and Coconut Drizzle Cake",
+    "add": [
+     "3 limes, zest and juice",
+     "1/2 cup desiccated coconut"
+    ],
+    "remove": [
+     "2 lemons, zest and juice"
+    ],
+    "tags": [
+     "lime",
+     "coconut"
+    ],
+    "pic": {
+     "body": "#eee6a0",
+     "icing": "#e6f0c0",
+     "deco": "lime"
+    }
+   }
+  ]
+ },
+ {
+  "id": "red-velvet-cake",
+  "name": "Red Velvet Cake",
+  "level": "hard",
+  "mins": 50,
+  "wait": "35 minutes baking, 1 hour cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "red velvet",
+   "red velvet cake",
+   "cake",
+   "layer cake",
+   "cream cheese icing",
+   "valentines",
+   "birthday",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#a8232f",
+   "icing": "#fdf6e6",
+   "layers": 3,
+   "deco": "none"
+  },
+  "ing": [
+   "2 1/2 cups plain flour",
+   "2 tbsp cocoa powder",
+   "1 1/2 cups caster sugar",
+   "1 cup buttermilk",
+   "3/4 cup vegetable oil",
+   "2 eggs",
+   "2 tbsp red food colouring",
+   "1 tsp bicarbonate of soda",
+   "1 tsp white vinegar",
+   "250 g cream cheese",
+   "125 g butter, softened",
+   "2 cups icing sugar"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line three 18 cm tins.",
+   "Sift the flour, cocoa and sugar together.",
+   "Whisk the buttermilk, oil, eggs and red colouring, then mix into the dry ingredients until smooth.",
+   "Stir the bicarb and vinegar together in a cup (it fizzes!) and fold it in quickly.",
+   "Divide between the tins and bake for 30 to 35 minutes. Cool on a rack until cold.",
+   "Beat the cream cheese, butter and icing sugar until fluffy.",
+   "Stack the layers with icing between, then cover the top and sides. Crumble a little spare sponge on top if you like."
+  ]
+ },
+ {
+  "id": "rainbow-layer-cake",
+  "name": "Rainbow Layer Cake",
+  "level": "hard",
+  "mins": 75,
+  "wait": "25 minutes baking, 2 hours cooling",
+  "serves": 14,
+  "cat": "cakes",
+  "tags": [
+   "rainbow cake",
+   "rainbow",
+   "layer cake",
+   "birthday",
+   "party",
+   "cake",
+   "sprinkles",
+   "colourful",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#e84a8a",
+   "icing": "#fdf6f0",
+   "layers": 3,
+   "deco": "sprinkles"
+  },
+  "ing": [
+   "3 cups self-raising flour",
+   "1 3/4 cups caster sugar",
+   "250 g butter, softened",
+   "6 eggs",
+   "1 cup milk",
+   "2 tsp vanilla extract",
+   "gel food colouring in 6 colours",
+   "300 g butter for icing, softened",
+   "4 cups icing sugar",
+   "3 tbsp milk",
+   "1/2 cup rainbow sprinkles"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line three 18 cm tins (you will bake in two rounds).",
+   "Beat the butter and sugar until pale, then the eggs and vanilla. Fold in the flour and milk.",
+   "Split the batter into 6 bowls and stir a different colour into each.",
+   "Bake three colours at a time for 18 to 20 minutes each. Ask a grown-up to swap the tins.",
+   "Cool the layers completely on racks.",
+   "Beat the icing butter, icing sugar and milk until fluffy.",
+   "Stack the six layers with icing between them, cover the whole cake and finish with sprinkles."
+  ]
+ },
+ {
+  "id": "black-forest-cake",
+  "name": "Black Forest Cake",
+  "level": "hard",
+  "mins": 60,
+  "wait": "35 minutes baking, 2 hours cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "black forest",
+   "black forest cake",
+   "chocolate",
+   "cherry",
+   "cherries",
+   "cake",
+   "cream",
+   "german",
+   "layer cake",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#4a2a1c",
+   "icing": "#f8f1e6",
+   "layers": 3,
+   "deco": "cherries"
+  },
+  "ing": [
+   "1 3/4 cups plain flour",
+   "3/4 cup cocoa powder",
+   "2 tsp baking powder",
+   "1 cup caster sugar",
+   "4 eggs",
+   "1 cup milk",
+   "3/4 cup vegetable oil",
+   "700 g jar pitted morello cherries",
+   "2 cups thickened cream",
+   "2 tbsp icing sugar",
+   "60 g dark chocolate"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 20 cm tins.",
+   "Whisk the flour, cocoa, baking powder and sugar, then mix in the eggs, milk and oil until smooth.",
+   "Bake for 30 to 35 minutes and cool on a rack. Cut each cake in half to make 4 layers (ask a grown-up).",
+   "Drain the cherries and keep the juice. Brush each layer with a little cherry juice.",
+   "Whip the cream with the icing sugar until thick.",
+   "Layer the cake with cream and cherries, then cover the top and sides with cream.",
+   "Grate the chocolate over the top and finish with cherries."
+  ]
+ },
+ {
+  "id": "coffee-walnut-cake",
+  "name": "Coffee and Walnut Cake",
+  "level": "medium",
+  "mins": 30,
+  "wait": "30 minutes baking, 1 hour cooling",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "coffee cake",
+   "coffee",
+   "walnut",
+   "coffee and walnut",
+   "cake",
+   "afternoon tea",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#b88555",
+   "icing": "#e3cba8",
+   "layers": 2,
+   "deco": "nuts"
+  },
+  "ing": [
+   "175 g butter, softened",
+   "175 g brown sugar",
+   "3 eggs",
+   "175 g self-raising flour",
+   "2 tbsp instant coffee",
+   "1 tbsp hot water",
+   "75 g walnuts, chopped",
+   "125 g butter for icing",
+   "2 cups icing sugar"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 18 cm tins.",
+   "Mix half the coffee with the hot water (ask a grown-up) and let it cool.",
+   "Beat the butter and sugar until pale, then the eggs. Fold in the flour, the coffee mix and most of the walnuts.",
+   "Bake for 25 to 30 minutes and cool on a rack.",
+   "Beat the icing butter and icing sugar with the rest of the coffee dissolved in a spoon of hot water.",
+   "Sandwich and top the cake with icing and the last walnuts."
+  ]
+ },
+ {
+  "id": "orange-almond-cake",
+  "name": "Orange and Almond Cake (Gluten Free)",
+  "level": "medium",
+  "mins": 25,
+  "wait": "1 hour boiling and 50 minutes baking",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "orange cake",
+   "orange and almond",
+   "almond",
+   "gluten free",
+   "flourless",
+   "orange",
+   "cake",
+   "dairy free",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#e69a35",
+   "icing": "#f4b64a",
+   "layers": 1,
+   "deco": "orange"
+  },
+  "ing": [
+   "2 oranges",
+   "6 eggs",
+   "1 cup caster sugar",
+   "2 cups almond meal",
+   "1 tsp baking powder",
+   "icing sugar, for dusting"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the whole oranges in a pot of water for 1 hour until very soft. Cool them.",
+   "Heat the oven to 180 C (ask a grown-up) and line a 22 cm round tin.",
+   "Cut the oranges open and remove any pips. Blend them whole (skin and all) into a puree.",
+   "Whisk the eggs and sugar, then stir in the puree, almond meal and baking powder.",
+   "Pour into the tin and bake for 50 minutes. Cover with foil if it browns too fast.",
+   "Cool in the tin and dust with icing sugar."
+  ]
+ },
+ {
+  "id": "marble-cake",
+  "name": "Marble Cake",
+  "level": "medium",
+  "mins": 25,
+  "wait": "45 minutes baking, 30 minutes cooling",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "marble cake",
+   "marble",
+   "chocolate",
+   "vanilla",
+   "cake",
+   "swirl",
+   "afternoon tea",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#a8744a",
+   "icing": "#5a3220",
+   "layers": 1,
+   "deco": "none"
+  },
+  "ing": [
+   "180 g butter, softened",
+   "3/4 cup caster sugar",
+   "3 eggs",
+   "2 cups self-raising flour",
+   "3/4 cup milk",
+   "1 tsp vanilla extract",
+   "2 tbsp cocoa powder",
+   "2 tbsp extra milk"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line a 20 cm round tin.",
+   "Beat the butter and sugar until pale, then beat in the eggs and vanilla.",
+   "Fold in the flour and milk to make a smooth batter.",
+   "Scoop out half the batter and mix in the cocoa and extra milk.",
+   "Add spoonfuls of each batter to the tin, then drag a skewer through once or twice to swirl.",
+   "Bake for 40 to 45 minutes. Cool on a rack."
+  ]
+ },
+ {
+  "id": "pineapple-upside-down-cake",
+  "name": "Pineapple Upside-Down Cake",
+  "level": "medium",
+  "mins": 25,
+  "wait": "40 minutes baking",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "pineapple",
+   "upside down cake",
+   "pineapple upside down",
+   "cake",
+   "cherries",
+   "retro",
+   "tropical",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f0c65a",
+   "icing": "#e8a22a",
+   "layers": 1,
+   "deco": "pineapple"
+  },
+  "ing": [
+   "50 g butter, melted",
+   "1/2 cup brown sugar",
+   "440 g can pineapple rings",
+   "6 glace cherries",
+   "125 g butter, softened",
+   "3/4 cup caster sugar",
+   "2 eggs",
+   "1 1/2 cups self-raising flour",
+   "1/2 cup milk"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Grease and line a 22 cm round tin.",
+   "Pour the melted butter into the tin and sprinkle over the brown sugar.",
+   "Drain the pineapple, arrange the rings on the sugar and put a cherry in the middle of each.",
+   "Beat the softened butter and sugar until pale, then beat in the eggs.",
+   "Fold in the flour and milk and spoon the batter over the pineapple.",
+   "Bake for 40 minutes. Ask a grown-up to turn it upside down onto a plate while warm."
+  ]
+ },
+ {
+  "id": "swiss-roll",
+  "name": "Jam and Cream Swiss Roll",
+  "level": "hard",
+  "mins": 35,
+  "wait": "12 minutes baking, 1 hour cooling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "swiss roll",
+   "sponge roll",
+   "roll cake",
+   "jam",
+   "cream",
+   "cake",
+   "afternoon tea",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#e6cd8a",
+   "body": "#f4e4a8",
+   "top": "#d9a35a",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "4 eggs",
+   "1/2 cup caster sugar",
+   "3/4 cup self-raising flour",
+   "1 tsp vanilla extract",
+   "1/2 cup raspberry jam",
+   "1 cup thickened cream",
+   "icing sugar, for dusting"
+  ],
+  "steps": [
+   "Heat the oven to 200 C (ask a grown-up). Grease and line a 25 x 30 cm Swiss roll tin.",
+   "Beat the eggs and sugar for 8 minutes until thick, pale and tripled in size.",
+   "Fold in the vanilla and sifted flour very gently so you keep the air.",
+   "Pour into the tin and bake for 10 to 12 minutes until golden.",
+   "Turn out onto baking paper dusted with sugar, peel off the lining paper and roll it up with the paper inside. Cool.",
+   "Whip the cream. Unroll the cake, spread with jam and cream and roll it up again.",
+   "Dust with icing sugar and slice."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Swiss Roll",
+    "add": [
+     "1/2 cup self-raising flour",
+     "1/4 cup cocoa powder"
+    ],
+    "remove": [
+     "3/4 cup self-raising flour"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "pic": {
+     "body": "#5a3220",
+     "top": "#4a2a1c",
+     "deco": "chocolate"
+    }
+   },
+   {
+    "name": "Strawberry Swiss Roll",
+    "add": [
+     "1/2 cup strawberry jam",
+     "150 g strawberries"
+    ],
+    "remove": [
+     "1/2 cup raspberry jam"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "step": "Scatter chopped strawberries along the roll with the cream.",
+    "pic": {
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lamingtons",
+  "name": "Lamingtons",
+  "level": "medium",
+  "mins": 45,
+  "wait": "30 minutes baking, 1 hour setting",
+  "serves": 16,
+  "cat": "cakes",
+  "tags": [
+   "lamington",
+   "lamingtons",
+   "australian",
+   "coconut",
+   "chocolate",
+   "sponge",
+   "cake",
+   "australia day",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "bars",
+   "body": "#f3dfa0",
+   "top": "#4a2a1c",
+   "base": "",
+   "deco": "coconut"
+  },
+  "ing": [
+   "125 g butter, softened",
+   "3/4 cup caster sugar",
+   "3 eggs",
+   "2 cups self-raising flour",
+   "1/2 cup milk",
+   "1 tsp vanilla extract",
+   "3 cups icing sugar",
+   "1/3 cup cocoa powder",
+   "1/2 cup hot milk",
+   "2 1/2 cups desiccated coconut"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Grease and line a 20 cm square tin.",
+   "Beat the butter and sugar until pale, then the eggs and vanilla. Fold in the flour and milk.",
+   "Bake for 30 minutes, cool, then leave the cake overnight if you can so it firms up.",
+   "Cut the cake into 16 squares (ask a grown-up).",
+   "Sift the icing sugar and cocoa into a bowl and stir in the hot milk until like thin paint.",
+   "Dip each square in the chocolate icing with two forks, let the extra drip off, then roll in coconut.",
+   "Leave on a rack for 1 hour to set."
+  ],
+  "variants": [
+   {
+    "name": "Jam and Cream Lamingtons",
+    "add": [
+     "1/2 cup raspberry jam",
+     "1/2 cup thickened cream"
+    ],
+    "tags": [
+     "jam",
+     "cream"
+    ],
+    "step": "Split each lamington in half and fill with a spoonful of jam and whipped cream."
+   }
+  ]
+ },
+ {
+  "id": "chocolate-mug-cake",
+  "name": "Chocolate Mug Cake",
+  "level": "easy",
+  "mins": 5,
+  "wait": "1 to 2 minutes in the microwave",
+  "serves": 1,
+  "cat": "cakes",
+  "tags": [
+   "mug cake",
+   "chocolate",
+   "microwave",
+   "quick",
+   "single serve",
+   "cake",
+   "easy",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#5a3220",
+   "icing": "#3b2016",
+   "layers": 1,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "4 tbsp plain flour",
+   "3 tbsp caster sugar",
+   "2 tbsp cocoa powder",
+   "1/4 tsp baking powder",
+   "3 tbsp milk",
+   "2 tbsp vegetable oil",
+   "a few chocolate chips"
+  ],
+  "steps": [
+   "Mix the flour, sugar, cocoa and baking powder in a large microwave-safe mug.",
+   "Stir in the milk and oil until there are no lumps.",
+   "Drop in the chocolate chips.",
+   "Microwave for 1 minute 15 seconds to 1 minute 30 seconds (ask a grown-up). The mug will be hot!",
+   "Let it cool for 2 minutes, then eat it with a spoon."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Peanut Butter Mug Cake",
+    "add": [
+     "1 tbsp smooth peanut butter"
+    ],
+    "tags": [
+     "peanut butter"
+    ],
+    "step": "Swirl a spoonful of peanut butter on top while it is still warm.",
+    "pic": {
+     "icing": "#8a5a2a",
+     "deco": "nuts"
+    }
+   },
+   {
+    "name": "Molten Chocolate Mug Cake",
+    "add": [
+     "2 squares dark chocolate"
+    ],
+    "tags": [
+     "molten",
+     "lava cake",
+     "gooey"
+    ],
+    "step": "Push the chocolate squares into the middle of the batter before microwaving so it melts into a gooey centre.",
+    "pic": {
+     "deco": "chocolate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "vanilla-mug-cake",
+  "name": "Vanilla Mug Cake",
+  "level": "easy",
+  "mins": 5,
+  "wait": "1 to 2 minutes in the microwave",
+  "serves": 1,
+  "cat": "cakes",
+  "tags": [
+   "mug cake",
+   "vanilla",
+   "microwave",
+   "quick",
+   "single serve",
+   "cake",
+   "easy",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f3dfa0",
+   "icing": "#fdf3e0",
+   "layers": 1,
+   "deco": "none"
+  },
+  "ing": [
+   "4 tbsp self-raising flour",
+   "2 tbsp caster sugar",
+   "3 tbsp milk",
+   "2 tbsp vegetable oil",
+   "1/2 tsp vanilla extract"
+  ],
+  "steps": [
+   "Mix the flour and sugar in a large microwave-safe mug.",
+   "Stir in the milk, oil and vanilla until smooth.",
+   "Microwave for 1 minute to 1 minute 20 seconds (ask a grown-up).",
+   "Cool for 2 minutes before eating."
+  ],
+  "variants": [
+   {
+    "name": "Funfetti Mug Cake",
+    "add": [
+     "1 tbsp rainbow sprinkles"
+    ],
+    "tags": [
+     "sprinkles",
+     "funfetti",
+     "birthday"
+    ],
+    "step": "Top the warm cake with a big shower of rainbow sprinkles.",
+    "pic": {
+     "deco": "sprinkles"
+    }
+   },
+   {
+    "name": "Cinnamon Mug Cake",
+    "add": [
+     "1 tsp cinnamon",
+     "1 tsp brown sugar"
+    ],
+    "tags": [
+     "cinnamon",
+     "spice"
+    ],
+    "pic": {
+     "body": "#d9a35a",
+     "icing": "#c47a2c",
+     "deco": "none"
+    }
+   },
+   {
+    "name": "Blueberry Mug Cake",
+    "add": [
+     "a handful of blueberries"
+    ],
+    "tags": [
+     "blueberry",
+     "berries"
+    ],
+    "pic": {
+     "body": "#e8d8a0",
+     "icing": "#b8a8d8",
+     "deco": "blueberries"
+    }
+   },
+   {
+    "name": "Lemon Mug Cake",
+    "add": [
+     "1/2 lemon, zest and juice"
+    ],
+    "tags": [
+     "lemon"
+    ],
+    "pic": {
+     "body": "#f6e49a",
+     "icing": "#fbf1b8",
+     "deco": "lemon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ice-cream-cake",
+  "name": "Easy Ice Cream Cake",
+  "level": "medium",
+  "mins": 30,
+  "wait": "6 hours in the freezer",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "ice cream cake",
+   "ice cream",
+   "frozen",
+   "oreo",
+   "summer",
+   "birthday",
+   "cake",
+   "no bake",
+   "party",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#3a2a22",
+   "body": "#f1e7d8",
+   "top": "#5a3220",
+   "deco": "oreo"
+  },
+  "ing": [
+   "300 g chocolate sandwich cookies",
+   "80 g butter, melted",
+   "1 litre vanilla ice cream",
+   "1 litre chocolate ice cream",
+   "1 cup thickened cream",
+   "2 tbsp chocolate topping"
+  ],
+  "steps": [
+   "Crush the cookies, mix with the butter and press into a 20 cm springform tin. Freeze for 15 minutes.",
+   "Let the vanilla ice cream soften on the bench for 10 minutes, then spread it over the base. Freeze for 1 hour.",
+   "Soften the chocolate ice cream and spread it on top. Freeze for 1 hour.",
+   "Whip the cream and spread it over the top.",
+   "Drizzle with the chocolate topping and freeze for at least 4 more hours.",
+   "Take it out 10 minutes before serving and slice with a hot knife (ask a grown-up)."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Ice Cream Cake",
+    "add": [
+     "1 litre strawberry ice cream",
+     "150 g strawberries"
+    ],
+    "remove": [
+     "1 litre chocolate ice cream"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "body": "#f6c6d0",
+     "top": "#e2394a",
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "christmas-cake",
+  "name": "Rich Fruit Christmas Cake",
+  "level": "hard",
+  "mins": 40,
+  "wait": "3 hours baking, overnight soaking",
+  "serves": 20,
+  "cat": "cakes",
+  "tags": [
+   "christmas cake",
+   "christmas",
+   "fruit cake",
+   "fruitcake",
+   "holiday",
+   "brandy",
+   "festive",
+   "traditional",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#4a2a1c",
+   "icing": "#fdf8f0",
+   "layers": 1,
+   "deco": "cherries"
+  },
+  "ing": [
+   "1 kg mixed dried fruit",
+   "1/2 cup orange juice",
+   "250 g butter, softened",
+   "1 cup brown sugar",
+   "5 eggs",
+   "2 cups plain flour",
+   "2 tsp mixed spice",
+   "1 cup almonds",
+   "1/2 cup glace cherries",
+   "2 tbsp brandy or extra orange juice"
+  ],
+  "steps": [
+   "The night before, soak the dried fruit in the orange juice in a big bowl.",
+   "Heat the oven to 150 C (ask a grown-up). Line a 22 cm deep round tin with a double layer of baking paper.",
+   "Beat the butter and sugar until pale, then beat in the eggs one at a time.",
+   "Stir in the flour and spice, then the soaked fruit, almonds and cherries.",
+   "Spoon into the tin, smooth the top and bake for about 3 hours until a skewer comes out clean (ask a grown-up to check).",
+   "Brush with brandy or orange juice, wrap in foil and let it cool in the tin overnight.",
+   "Decorate with almonds and cherries, or cover with icing."
+  ]
+ },
+ {
+  "id": "fairy-cakes",
+  "name": "Fairy Cakes",
+  "level": "easy",
+  "mins": 25,
+  "wait": "15 minutes baking, 30 minutes cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "fairy cakes",
+   "cupcakes",
+   "small cakes",
+   "vanilla",
+   "party",
+   "children",
+   "icing",
+   "sprinkles",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cupcakes",
+   "case": "#f8c8d8",
+   "body": "#f3dfa0",
+   "icing": "#fdf3f6",
+   "deco": "sprinkles"
+  },
+  "ing": [
+   "125 g butter, softened",
+   "125 g caster sugar",
+   "2 eggs",
+   "125 g self-raising flour",
+   "2 tbsp milk",
+   "1 tsp vanilla extract",
+   "1 cup icing sugar",
+   "2 tbsp water",
+   "sprinkles"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Put paper cases in a 12-hole muffin tin.",
+   "Beat the butter and sugar until pale and fluffy, then beat in the eggs and vanilla.",
+   "Fold in the flour and milk.",
+   "Spoon into the cases and bake for 12 to 15 minutes until golden. Cool.",
+   "Mix the icing sugar with the water to a thick paste and spoon over each cake.",
+   "Add sprinkles before the icing sets."
+  ],
+  "variants": [
+   {
+    "name": "Butterfly Cakes",
+    "add": [
+     "1/2 cup thickened cream",
+     "2 tbsp strawberry jam"
+    ],
+    "tags": [
+     "butterfly cakes",
+     "cream",
+     "jam"
+    ],
+    "step": "Cut a small circle from the top of each cake (ask a grown-up), fill with jam and cream, then cut the circles in half and press them in like wings.",
+    "pic": {
+     "icing": "#fdf8ee",
+     "deco": "cream"
+    }
+   }
+  ]
+ },
+ {
+  "id": "angel-food-cake",
+  "name": "Angel Food Cake",
+  "level": "hard",
+  "mins": 40,
+  "wait": "35 minutes baking, 2 hours cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "angel food cake",
+   "angel cake",
+   "egg white",
+   "light",
+   "fat free",
+   "cake",
+   "american",
+   "fluffy",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f9efd2",
+   "icing": "#fdf9ee",
+   "layers": 1,
+   "deco": "strawberries"
+  },
+  "ing": [
+   "12 egg whites",
+   "1 1/4 cups caster sugar",
+   "1 cup plain flour",
+   "1/4 tsp salt",
+   "1 tsp cream of tartar",
+   "2 tsp vanilla extract",
+   "fresh strawberries and cream, to serve"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). You need an ungreased tube tin.",
+   "Sift the flour, half the sugar and the salt together three times.",
+   "Beat the egg whites with the cream of tartar until foamy, then add the rest of the sugar a spoonful at a time until stiff and glossy.",
+   "Fold in the vanilla, then fold in the flour mix in three goes, very gently.",
+   "Spoon into the tin and bake for 35 minutes until golden and springy.",
+   "Ask a grown-up to turn the tin upside down on a bottle to cool for 2 hours, then loosen with a knife.",
+   "Serve with strawberries and cream."
+  ]
+ },
+ {
+  "id": "funfetti-cake",
+  "name": "Funfetti Cake",
+  "level": "medium",
+  "mins": 35,
+  "wait": "30 minutes baking, 1 hour cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "funfetti",
+   "confetti cake",
+   "sprinkles",
+   "birthday cake",
+   "birthday",
+   "party",
+   "cake",
+   "rainbow",
+   "vanilla",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f9e6b0",
+   "icing": "#f6d4e6",
+   "layers": 2,
+   "deco": "sprinkles"
+  },
+  "ing": [
+   "2 1/2 cups self-raising flour",
+   "1 1/4 cups caster sugar",
+   "180 g butter, softened",
+   "4 eggs",
+   "1 cup milk",
+   "2 tsp vanilla extract",
+   "1/2 cup rainbow sprinkles",
+   "200 g butter for icing, softened",
+   "3 cups icing sugar"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 20 cm tins.",
+   "Beat the butter and sugar until pale, then beat in the eggs and vanilla.",
+   "Fold in the flour and milk, then gently stir through the sprinkles.",
+   "Bake for 30 minutes and cool on a wire rack.",
+   "Beat the icing butter and icing sugar until fluffy, with a splash of milk if it is too thick.",
+   "Ice the cake and cover the top with extra sprinkles."
+  ]
+ },
+ {
+  "id": "chocolate-fudge-cake",
+  "name": "Chocolate Fudge Cake",
+  "level": "medium",
+  "mins": 35,
+  "wait": "35 minutes baking, 1 hour cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "chocolate fudge cake",
+   "fudge",
+   "chocolate",
+   "cake",
+   "rich",
+   "birthday",
+   "dessert",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#4a2a1c",
+   "icing": "#2e1810",
+   "layers": 2,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "1 1/2 cups plain flour",
+   "1/2 cup cocoa powder",
+   "1 tsp baking powder",
+   "1 cup brown sugar",
+   "125 g butter, softened",
+   "3 eggs",
+   "1 cup milk",
+   "200 g dark chocolate",
+   "100 g butter for icing",
+   "1/2 cup thickened cream",
+   "1 cup icing sugar"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 20 cm tins.",
+   "Beat the butter and sugar, then the eggs. Fold in the flour, cocoa, baking powder and milk.",
+   "Bake for 30 to 35 minutes and cool on a rack.",
+   "For the fudge icing, ask a grown-up to melt the chocolate, icing butter and cream together on low heat.",
+   "Stir in the icing sugar, cool until thick, and beat until spreadable.",
+   "Sandwich the cakes with icing and cover the top and sides."
+  ]
+ },
+ {
+  "id": "apple-teacake",
+  "name": "Cinnamon Apple Teacake",
+  "level": "easy",
+  "mins": 20,
+  "wait": "35 minutes baking",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "apple teacake",
+   "apple",
+   "cinnamon",
+   "teacake",
+   "cake",
+   "afternoon tea",
+   "morning tea",
+   "vegetarian",
+   "easy"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#d9a35a",
+   "icing": "#c47a2c",
+   "layers": 1,
+   "deco": "apple"
+  },
+  "ing": [
+   "60 g butter, softened",
+   "3/4 cup caster sugar",
+   "1 egg",
+   "1 1/2 cups self-raising flour",
+   "3/4 cup milk",
+   "2 apples",
+   "2 tsp cinnamon",
+   "1 tbsp caster sugar for topping"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Grease and line a 20 cm round tin.",
+   "Beat the butter and sugar, then the egg.",
+   "Fold in the flour and milk and spoon into the tin.",
+   "Peel and thinly slice the apples (ask a grown-up) and arrange on top.",
+   "Mix the cinnamon with the topping sugar and sprinkle over.",
+   "Bake for 35 minutes. Serve warm with a little butter."
+  ]
+ },
+ {
+  "id": "coconut-cake",
+  "name": "Fluffy Coconut Cake",
+  "level": "medium",
+  "mins": 35,
+  "wait": "30 minutes baking, 1 hour cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "coconut cake",
+   "coconut",
+   "cake",
+   "tropical",
+   "birthday",
+   "layer cake",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#f9efd2",
+   "icing": "#fdfbf5",
+   "layers": 2,
+   "deco": "coconut"
+  },
+  "ing": [
+   "2 cups self-raising flour",
+   "1 cup desiccated coconut",
+   "1 cup caster sugar",
+   "180 g butter, softened",
+   "4 eggs",
+   "1 cup coconut milk",
+   "1 tsp vanilla extract",
+   "200 g butter for icing",
+   "3 cups icing sugar",
+   "1 cup shredded coconut"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line two 20 cm tins.",
+   "Beat the butter and sugar until pale, then the eggs and vanilla.",
+   "Fold in the flour, desiccated coconut and coconut milk.",
+   "Bake for 30 minutes and cool on a rack.",
+   "Beat the icing butter and icing sugar until fluffy.",
+   "Ice the cake and cover with shredded coconut."
+  ],
+  "variants": [
+   {
+    "name": "Coconut Lime Cake",
+    "add": [
+     "2 limes, zest and juice"
+    ],
+    "tags": [
+     "lime"
+    ],
+    "step": "Stir lime zest and a squeeze of juice into the icing and decorate with lime slices.",
+    "pic": {
+     "deco": "lime"
+    }
+   }
+  ]
+ },
+ {
+  "id": "zucchini-chocolate-cake",
+  "name": "Zucchini Chocolate Cake",
+  "level": "easy",
+  "mins": 20,
+  "wait": "40 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "zucchini cake",
+   "zucchini",
+   "chocolate cake",
+   "chocolate",
+   "hidden veg",
+   "healthy",
+   "cake",
+   "vegetarian",
+   "easy"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#5a3220",
+   "icing": "#3b2016",
+   "layers": 1,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "2 medium zucchini, grated",
+   "1 1/2 cups plain flour",
+   "1/2 cup cocoa powder",
+   "1 tsp baking powder",
+   "1 tsp bicarbonate of soda",
+   "1 cup brown sugar",
+   "2 eggs",
+   "1/2 cup vegetable oil",
+   "1/2 cup yoghurt",
+   "100 g chocolate chips"
+  ],
+  "steps": [
+   "Heat the oven to 170 C (ask a grown-up). Grease and line a 22 cm round tin.",
+   "Squeeze the grated zucchini in a clean tea towel to remove the water.",
+   "Mix the flour, cocoa, baking powder, bicarb and sugar.",
+   "Whisk the eggs, oil and yoghurt, then stir into the dry mix with the zucchini.",
+   "Pour into the tin, sprinkle with chocolate chips and bake for 40 minutes.",
+   "Cool on a rack. You cannot taste the zucchini!"
+  ]
+ },
+ {
+  "id": "flourless-chocolate-cake",
+  "name": "Flourless Chocolate Cake",
+  "level": "medium",
+  "mins": 25,
+  "wait": "30 minutes baking, 1 hour cooling",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "flourless chocolate cake",
+   "flourless",
+   "gluten free",
+   "chocolate",
+   "rich",
+   "cake",
+   "dessert",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cake",
+   "body": "#3b2016",
+   "icing": "#2e1810",
+   "layers": 1,
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "250 g dark chocolate",
+   "200 g butter",
+   "3/4 cup caster sugar",
+   "5 eggs, separated",
+   "1/2 cup cocoa powder",
+   "icing sugar, for dusting"
+  ],
+  "steps": [
+   "Heat the oven to 160 C (ask a grown-up). Grease and line a 20 cm springform tin.",
+   "Ask a grown-up to melt the chocolate and butter gently, then cool for 10 minutes.",
+   "Whisk the egg yolks with half the sugar until pale, then stir in the chocolate and cocoa.",
+   "Beat the egg whites until stiff, add the rest of the sugar and fold into the chocolate in two goes.",
+   "Pour into the tin and bake for 30 minutes. It will puff up and sink as it cools.",
+   "Chill and dust with icing sugar before serving."
+  ]
+ },
+ {
+  "id": "vanilla-cupcakes",
+  "name": "Vanilla Cupcakes",
+  "level": "medium",
+  "mins": 30,
+  "wait": "20 minutes baking, 30 minutes cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "cupcakes",
+   "vanilla cupcakes",
+   "vanilla",
+   "buttercream",
+   "party",
+   "birthday",
+   "cake",
+   "icing",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cupcakes",
+   "case": "#f8c8d8",
+   "body": "#f3dfa0",
+   "icing": "#fdf3f6",
+   "deco": "sprinkles"
+  },
+  "ing": [
+   "125 g butter, softened",
+   "3/4 cup caster sugar",
+   "2 eggs",
+   "1 1/2 cups self-raising flour",
+   "1/2 cup milk",
+   "1 tsp vanilla extract",
+   "125 g butter for icing",
+   "2 cups icing sugar",
+   "1 tbsp milk"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Line a 12-hole muffin tin with paper cases.",
+   "Beat the butter and sugar until pale, then the eggs and vanilla.",
+   "Fold in the flour and milk, and divide between the cases.",
+   "Bake for 18 to 20 minutes and cool on a rack.",
+   "Beat the icing butter, icing sugar and milk until fluffy.",
+   "Spoon or pipe the icing onto the cold cupcakes and decorate."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Cupcakes",
+    "add": [
+     "100 g strawberries"
+    ],
+    "tags": [
+     "strawberry",
+     "pink"
+    ],
+    "step": "Mash the strawberries, beat into the icing and top with a strawberry.",
+    "pic": {
+     "icing": "#f6a8b8",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Lemon Cupcakes",
+    "add": [
+     "2 lemons, zest and juice"
+    ],
+    "tags": [
+     "lemon"
+    ],
+    "step": "Add lemon zest to the icing with a little juice and top with a curl of zest.",
+    "pic": {
+     "case": "#f8e88a",
+     "body": "#f6e49a",
+     "icing": "#fbf1b8",
+     "deco": "lemon"
+    }
+   },
+   {
+    "name": "Rainbow Sprinkle Cupcakes",
+    "add": [
+     "1/2 cup rainbow sprinkles"
+    ],
+    "tags": [
+     "sprinkles",
+     "rainbow",
+     "funfetti"
+    ],
+    "step": "Shower the iced cupcakes with sprinkles.",
+    "pic": {
+     "case": "#8fd0f0",
+     "icing": "#fff0f6",
+     "deco": "sprinkles"
+    }
+   },
+   {
+    "name": "Blueberry Cupcakes",
+    "add": [
+     "100 g blueberries"
+    ],
+    "tags": [
+     "blueberry"
+    ],
+    "step": "Press a few blueberries onto the icing.",
+    "pic": {
+     "icing": "#cfc4ea",
+     "deco": "blueberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chocolate-cupcakes",
+  "name": "Chocolate Cupcakes",
+  "level": "medium",
+  "mins": 30,
+  "wait": "20 minutes baking, 30 minutes cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "cupcakes",
+   "chocolate cupcakes",
+   "chocolate",
+   "buttercream",
+   "party",
+   "birthday",
+   "cake",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cupcakes",
+   "case": "#e8dcc0",
+   "body": "#5a3220",
+   "icing": "#4a2a1c",
+   "deco": "chocolate"
+  },
+  "ing": [
+   "1 1/4 cups self-raising flour",
+   "1/3 cup cocoa powder",
+   "3/4 cup caster sugar",
+   "2 eggs",
+   "1/2 cup vegetable oil",
+   "3/4 cup milk",
+   "1 tsp vanilla extract",
+   "125 g butter for icing",
+   "1/3 cup cocoa powder for icing",
+   "2 cups icing sugar",
+   "2 tbsp milk"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Line a 12-hole muffin tin.",
+   "Mix the flour, cocoa and sugar. Whisk the eggs, oil, milk and vanilla and stir in until smooth.",
+   "Divide between the cases and bake for 18 to 20 minutes. Cool.",
+   "Beat the icing butter, cocoa, icing sugar and milk until fluffy.",
+   "Ice the cold cupcakes and top with grated chocolate."
+  ],
+  "variants": [
+   {
+    "name": "Cookies and Cream Cupcakes",
+    "add": [
+     "6 chocolate sandwich cookies"
+    ],
+    "tags": [
+     "oreo",
+     "cookies and cream"
+    ],
+    "step": "Crush the cookies and press a handful into the icing. Top each with half a cookie.",
+    "pic": {
+     "icing": "#f4ecdf",
+     "deco": "oreo"
+    }
+   },
+   {
+    "name": "Mint Chocolate Cupcakes",
+    "add": [
+     "1/2 tsp peppermint extract",
+     "a few drops of green food colouring"
+    ],
+    "tags": [
+     "mint",
+     "green"
+    ],
+    "step": "Colour the icing with the green and peppermint (use a little at a time) and top with mint leaves.",
+    "pic": {
+     "icing": "#bfe3c8",
+     "deco": "mint"
+    }
+   },
+   {
+    "name": "Chocolate Sprinkle Cupcakes",
+    "add": [
+     "1/4 cup chocolate sprinkles"
+    ],
+    "tags": [
+     "sprinkles"
+    ],
+    "step": "Cover the icing with sprinkles.",
+    "pic": {
+     "deco": "sprinkles"
+    }
+   }
+  ]
+ },
+ {
+  "id": "banana-cupcakes",
+  "name": "Banana Cupcakes with Honey Icing",
+  "level": "easy",
+  "mins": 25,
+  "wait": "20 minutes baking, 30 minutes cooling",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "banana",
+   "banana cupcakes",
+   "cupcakes",
+   "honey",
+   "cake",
+   "afternoon tea",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "cupcakes",
+   "case": "#f1e0b0",
+   "body": "#e6c46a",
+   "icing": "#fbefc8",
+   "deco": "banana"
+  },
+  "ing": [
+   "3 ripe bananas",
+   "125 g butter, softened",
+   "3/4 cup brown sugar",
+   "2 eggs",
+   "1 1/2 cups self-raising flour",
+   "1/2 tsp cinnamon",
+   "100 g butter for icing",
+   "1 1/2 cups icing sugar",
+   "1 tbsp honey"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Line a 12-hole muffin tin.",
+   "Mash the bananas with a fork.",
+   "Beat the butter and sugar, then the eggs. Stir in the bananas, flour and cinnamon.",
+   "Divide between the cases and bake for 20 minutes. Cool.",
+   "Beat the icing butter, icing sugar and honey until fluffy and spread on top.",
+   "Top with a slice of banana."
+  ]
+ },
+ {
+  "id": "blueberry-muffins",
+  "name": "Blueberry Muffins",
+  "level": "easy",
+  "mins": 15,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "muffins",
+   "blueberry muffins",
+   "blueberry",
+   "berries",
+   "breakfast",
+   "morning tea",
+   "lunchbox",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "muffins",
+   "body": "#e0b86a",
+   "case": "#e8dcc0",
+   "deco": "blueberries"
+  },
+  "ing": [
+   "2 cups self-raising flour",
+   "1/2 cup caster sugar",
+   "1 egg",
+   "1 cup milk",
+   "80 g butter, melted",
+   "1 tsp vanilla extract",
+   "1 cup blueberries"
+  ],
+  "steps": [
+   "Heat the oven to 190 C (ask a grown-up). Line a 12-hole muffin tin with paper cases.",
+   "Mix the flour and sugar in a big bowl.",
+   "Whisk the egg, milk, butter and vanilla and pour into the flour. Stir only until just combined, lumps are fine.",
+   "Gently fold in the blueberries.",
+   "Spoon into the cases and bake for 18 to 20 minutes until golden.",
+   "Cool in the tin for 5 minutes."
+  ],
+  "variants": [
+   {
+    "name": "Lemon Blueberry Muffins",
+    "add": [
+     "1 lemon, zest only"
+    ],
+    "tags": [
+     "lemon"
+    ],
+    "step": "Sprinkle the lemon zest and a little extra sugar over the muffins before baking.",
+    "pic": {
+     "body": "#ecd078"
+    }
+   },
+   {
+    "name": "Raspberry and White Chocolate Muffins",
+    "add": [
+     "1 cup raspberries",
+     "100 g white chocolate chips"
+    ],
+    "remove": [
+     "1 cup blueberries"
+    ],
+    "tags": [
+     "raspberry",
+     "white chocolate"
+    ],
+    "pic": {
+     "body": "#ecc88a",
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "Strawberry Muffins",
+    "add": [
+     "1 cup chopped strawberries"
+    ],
+    "remove": [
+     "1 cup blueberries"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "choc-chip-muffins",
+  "name": "Chocolate Chip Muffins",
+  "level": "easy",
+  "mins": 15,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "muffins",
+   "choc chip muffins",
+   "chocolate chip",
+   "chocolate",
+   "morning tea",
+   "lunchbox",
+   "kids",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "muffins",
+   "body": "#d9a35a",
+   "case": "#e8dcc0",
+   "deco": "chips"
+  },
+  "ing": [
+   "2 cups self-raising flour",
+   "1/2 cup brown sugar",
+   "1 egg",
+   "1 cup milk",
+   "80 g butter, melted",
+   "1 tsp vanilla extract",
+   "150 g chocolate chips"
+  ],
+  "steps": [
+   "Heat the oven to 190 C (ask a grown-up). Line a 12-hole muffin tin.",
+   "Mix the flour and sugar.",
+   "Whisk the egg, milk, butter and vanilla, pour in and stir just until combined.",
+   "Fold in most of the chocolate chips.",
+   "Spoon into the cases, sprinkle with the rest of the chips and bake for 18 to 20 minutes."
+  ],
+  "variants": [
+   {
+    "name": "Double Chocolate Muffins",
+    "add": [
+     "1 3/4 cups self-raising flour",
+     "1/4 cup cocoa powder"
+    ],
+    "remove": [
+     "2 cups self-raising flour"
+    ],
+    "tags": [
+     "double chocolate",
+     "cocoa"
+    ],
+    "pic": {
+     "body": "#5a3220"
+    }
+   },
+   {
+    "name": "Chocolate Chip Banana Muffins",
+    "add": [
+     "2 ripe bananas, mashed"
+    ],
+    "tags": [
+     "banana"
+    ],
+    "pic": {
+     "deco": "banana"
+    }
+   }
+  ]
+ },
+ {
+  "id": "banana-muffins",
+  "name": "Banana Muffins",
+  "level": "easy",
+  "mins": 15,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "muffins",
+   "banana muffins",
+   "banana",
+   "breakfast",
+   "morning tea",
+   "lunchbox",
+   "healthy",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "muffins",
+   "body": "#d9a35a",
+   "case": "#e8dcc0",
+   "deco": "banana"
+  },
+  "ing": [
+   "3 ripe bananas",
+   "2 cups self-raising flour",
+   "1/2 cup brown sugar",
+   "1 egg",
+   "1/2 cup milk",
+   "80 g butter, melted",
+   "1 tsp cinnamon"
+  ],
+  "steps": [
+   "Heat the oven to 190 C (ask a grown-up). Line a 12-hole muffin tin.",
+   "Mash the bananas well with a fork.",
+   "Mix in the egg, milk and melted butter.",
+   "Stir in the flour, sugar and cinnamon just until combined.",
+   "Spoon into the cases and bake for 20 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Banana Walnut Muffins",
+    "add": [
+     "1/2 cup walnuts, chopped"
+    ],
+    "tags": [
+     "walnut",
+     "nuts"
+    ],
+    "pic": {
+     "deco": "nuts"
+    }
+   },
+   {
+    "name": "Banana Oat Muffins",
+    "add": [
+     "1/2 cup rolled oats",
+     "1/4 cup honey"
+    ],
+    "remove": [
+     "1/2 cup brown sugar"
+    ],
+    "tags": [
+     "oats",
+     "honey",
+     "healthy"
+    ],
+    "pic": {
+     "body": "#c8985a",
+     "deco": "seeds"
+    }
+   }
+  ]
+ },
+ {
+  "id": "apple-cinnamon-muffins",
+  "name": "Apple Cinnamon Muffins",
+  "level": "easy",
+  "mins": 20,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "muffins",
+   "apple muffins",
+   "apple",
+   "cinnamon",
+   "morning tea",
+   "lunchbox",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "muffins",
+   "body": "#d9a35a",
+   "case": "#e8dcc0",
+   "deco": "apple"
+  },
+  "ing": [
+   "2 apples",
+   "2 cups self-raising flour",
+   "1/2 cup brown sugar",
+   "2 tsp cinnamon",
+   "1 egg",
+   "3/4 cup milk",
+   "80 g butter, melted"
+  ],
+  "steps": [
+   "Heat the oven to 190 C (ask a grown-up). Line a 12-hole muffin tin.",
+   "Peel and grate the apples (watch your fingers).",
+   "Mix the flour, sugar and half the cinnamon.",
+   "Whisk the egg, milk and butter, pour into the flour with the apple and stir until just combined.",
+   "Spoon into the cases, sprinkle with the rest of the cinnamon and bake for 20 minutes."
+  ]
+ },
+ {
+  "id": "cheese-corn-muffins",
+  "name": "Cheese and Corn Muffins",
+  "level": "easy",
+  "mins": 15,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "savoury muffins",
+   "cheese muffins",
+   "corn muffins",
+   "cheese",
+   "corn",
+   "lunchbox",
+   "snack",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "muffins",
+   "body": "#e8c26a",
+   "case": "#e8dcc0",
+   "deco": "cheese"
+  },
+  "ing": [
+   "2 cups self-raising flour",
+   "1 cup grated cheddar cheese",
+   "1 cup corn kernels",
+   "1 egg",
+   "1 cup milk",
+   "60 g butter, melted",
+   "1 tbsp chopped chives",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Heat the oven to 200 C (ask a grown-up). Line a 12-hole muffin tin.",
+   "Mix the flour, salt, most of the cheese, corn and chives.",
+   "Whisk the egg, milk and butter and stir in until just combined.",
+   "Spoon into the cases and top with the last of the cheese.",
+   "Bake for 20 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Ham, Cheese and Corn Muffins",
+    "add": [
+     "100 g ham, chopped"
+    ],
+    "tags": [
+     "ham"
+    ],
+    "pic": {
+     "body": "#e8b27a"
+    }
+   },
+   {
+    "name": "Cheese, Bacon and Corn Muffins",
+    "add": [
+     "4 rashers bacon, cooked and chopped"
+    ],
+    "tags": [
+     "bacon"
+    ],
+    "step": "Ask a grown-up to cook the bacon until crisp, then chop and fold it in before baking."
+   }
+  ]
+ },
+ {
+  "id": "apple-pie",
+  "name": "Classic Apple Pie",
+  "level": "hard",
+  "mins": 60,
+  "wait": "50 minutes baking",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "apple pie",
+   "apple",
+   "pie",
+   "pastry",
+   "cinnamon",
+   "dessert",
+   "american",
+   "baked",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#e8c26a",
+   "lattice": true,
+   "deco": "none"
+  },
+  "ing": [
+   "3 cups plain flour",
+   "200 g cold butter, cubed",
+   "1/2 cup iced water",
+   "6 apples",
+   "1/2 cup caster sugar",
+   "1 tsp cinnamon",
+   "1 tbsp lemon juice",
+   "1 tbsp cornflour",
+   "1 egg, beaten"
+  ],
+  "steps": [
+   "Rub the flour and butter together with your fingertips until it looks like breadcrumbs.",
+   "Add the iced water a little at a time until the dough comes together. Wrap and chill for 30 minutes.",
+   "Peel, core and slice the apples (ask a grown-up). Toss with the sugar, cinnamon, lemon juice and cornflour.",
+   "Heat the oven to 200 C (ask a grown-up). Roll out two thirds of the pastry and line a 23 cm pie dish.",
+   "Pile in the apples. Roll the rest of the pastry, cut into strips and weave a lattice on top.",
+   "Brush with beaten egg and bake for 45 to 50 minutes until golden. Cool a little before slicing."
+  ]
+ },
+ {
+  "id": "lemon-meringue-pie",
+  "name": "Lemon Meringue Pie",
+  "level": "hard",
+  "mins": 60,
+  "wait": "50 minutes baking and 2 hours cooling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "lemon meringue pie",
+   "lemon meringue",
+   "lemon",
+   "meringue",
+   "pie",
+   "tart",
+   "pastry",
+   "dessert",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#f6d95a",
+   "lattice": false,
+   "deco": "lemon"
+  },
+  "ing": [
+   "1 sheet frozen shortcrust pastry",
+   "1/3 cup cornflour",
+   "1 cup caster sugar",
+   "1 1/2 cups water",
+   "3 lemons, zest and juice",
+   "50 g butter",
+   "4 eggs, separated",
+   "1/2 cup extra caster sugar"
+  ],
+  "steps": [
+   "Heat the oven to 200 C (ask a grown-up). Line a 23 cm pie dish with the pastry, prick with a fork and bake blind for 15 minutes.",
+   "Whisk the cornflour, sugar and water in a pot. Ask a grown-up to cook it over medium heat, stirring until it thickens.",
+   "Take off the heat and stir in the zest, juice, butter and the 4 egg yolks. Pour into the pastry case.",
+   "Whisk the egg whites to stiff peaks, then add the extra sugar a spoonful at a time until glossy.",
+   "Spoon the meringue over the filling right to the edges.",
+   "Bake at 180 C for 15 to 20 minutes until golden. Cool completely before slicing."
+  ]
+ },
+ {
+  "id": "pumpkin-pie",
+  "name": "Pumpkin Pie",
+  "level": "medium",
+  "mins": 30,
+  "wait": "50 minutes baking, 2 hours cooling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "pumpkin pie",
+   "pumpkin",
+   "pie",
+   "thanksgiving",
+   "halloween",
+   "spice",
+   "dessert",
+   "autumn",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#d98a2e",
+   "lattice": false,
+   "deco": "cream"
+  },
+  "ing": [
+   "1 sheet frozen shortcrust pastry",
+   "425 g can pumpkin puree",
+   "3/4 cup brown sugar",
+   "2 eggs",
+   "3/4 cup thickened cream",
+   "1 tsp cinnamon",
+   "1/2 tsp ground ginger",
+   "1/4 tsp nutmeg",
+   "1/2 cup whipped cream, to serve"
+  ],
+  "steps": [
+   "Heat the oven to 200 C (ask a grown-up). Line a 23 cm pie dish with the pastry and prick with a fork.",
+   "Whisk the pumpkin, sugar, eggs, cream and spices until smooth.",
+   "Pour into the pastry case.",
+   "Bake for 15 minutes, then lower the oven to 170 C and bake 35 minutes more until just set.",
+   "Cool completely and serve with whipped cream."
+  ]
+ },
+ {
+  "id": "fruit-tart",
+  "name": "Fresh Fruit Tart",
+  "level": "hard",
+  "mins": 50,
+  "wait": "25 minutes baking, 2 hours chilling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "fruit tart",
+   "tart",
+   "custard tart",
+   "berries",
+   "pastry cream",
+   "pastry",
+   "dessert",
+   "french",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#e6c27a",
+   "filling": "#f6e8b0",
+   "lattice": false,
+   "deco": "berries"
+  },
+  "ing": [
+   "1 1/4 cups plain flour",
+   "100 g cold butter, cubed",
+   "1/4 cup icing sugar",
+   "1 egg yolk",
+   "2 cups milk",
+   "3 egg yolks",
+   "1/3 cup caster sugar",
+   "3 tbsp cornflour",
+   "1 tsp vanilla extract",
+   "300 g mixed berries and kiwi fruit"
+  ],
+  "steps": [
+   "Rub the flour, butter and icing sugar into crumbs. Mix in the egg yolk and 1 tbsp cold water. Chill for 30 minutes.",
+   "Heat the oven to 180 C (ask a grown-up). Roll out the pastry, line a 23 cm tart tin, prick and bake blind for 20 to 25 minutes. Cool.",
+   "Whisk the yolks, sugar and cornflour in a bowl. Ask a grown-up to heat the milk and pour it in, then cook, stirring, until very thick.",
+   "Stir in the vanilla, cover with cling wrap touching the surface and chill.",
+   "Spoon the custard into the cold tart case and top with fruit in a pretty pattern."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Tart",
+    "add": [
+     "400 g strawberries"
+    ],
+    "remove": [
+     "300 g mixed berries and kiwi fruit"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Tropical Fruit Tart",
+    "add": [
+     "1 mango",
+     "2 kiwi fruit",
+     "2 passionfruit"
+    ],
+    "remove": [
+     "300 g mixed berries and kiwi fruit"
+    ],
+    "tags": [
+     "mango",
+     "kiwi",
+     "passionfruit",
+     "tropical"
+    ],
+    "pic": {
+     "deco": "mango"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chocolate-tart",
+  "name": "Silky Chocolate Tart",
+  "level": "medium",
+  "mins": 30,
+  "wait": "15 minutes baking, 3 hours chilling",
+  "serves": 10,
+  "cat": "cakes",
+  "tags": [
+   "chocolate tart",
+   "chocolate",
+   "tart",
+   "ganache",
+   "pastry",
+   "dessert",
+   "rich",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#7a4a2b",
+   "filling": "#3b2016",
+   "lattice": false,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "250 g chocolate biscuits",
+   "100 g butter, melted",
+   "300 g dark chocolate",
+   "1 cup thickened cream",
+   "1 tbsp icing sugar",
+   "a pinch of sea salt"
+  ],
+  "steps": [
+   "Crush the biscuits, mix with the butter and press into a 23 cm tart tin. Chill for 20 minutes.",
+   "Chop the chocolate finely and put it in a heatproof bowl.",
+   "Ask a grown-up to heat the cream until steaming and pour it over the chocolate. Wait 2 minutes, then stir until glossy.",
+   "Pour into the tart case and tap gently to level.",
+   "Chill for 3 hours, then add the pinch of salt and dust with icing sugar."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Raspberry Tart",
+    "add": [
+     "150 g raspberries"
+    ],
+    "tags": [
+     "raspberry"
+    ],
+    "step": "Press fresh raspberries onto the top.",
+    "pic": {
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "Salted Caramel Chocolate Tart",
+    "add": [
+     "1/2 cup caramel sauce"
+    ],
+    "tags": [
+     "caramel",
+     "salted caramel"
+    ],
+    "step": "Drizzle the caramel over the top before serving.",
+    "pic": {
+     "deco": "caramel"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pecan-pie",
+  "name": "Pecan Pie",
+  "level": "medium",
+  "mins": 25,
+  "wait": "50 minutes baking, 2 hours cooling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "pecan pie",
+   "pecan",
+   "nuts",
+   "pie",
+   "american",
+   "thanksgiving",
+   "dessert",
+   "christmas",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#8a4f22",
+   "lattice": false,
+   "deco": "nuts"
+  },
+  "ing": [
+   "1 sheet frozen shortcrust pastry",
+   "3 eggs",
+   "3/4 cup brown sugar",
+   "3/4 cup golden syrup",
+   "60 g butter, melted",
+   "1 tsp vanilla extract",
+   "1 1/2 cups pecans"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (ask a grown-up). Line a 23 cm pie dish with the pastry.",
+   "Whisk the eggs, sugar, golden syrup, butter and vanilla until smooth.",
+   "Scatter the pecans in the pastry case and pour the filling over them.",
+   "Bake for 45 to 50 minutes until set with a slight wobble in the middle.",
+   "Cool completely before slicing."
+  ]
+ },
+ {
+  "id": "cherry-lattice-pie",
+  "name": "Cherry Lattice Pie",
+  "level": "hard",
+  "mins": 60,
+  "wait": "50 minutes baking, 2 hours cooling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "cherry pie",
+   "cherry",
+   "lattice",
+   "pie",
+   "pastry",
+   "fruit pie",
+   "dessert",
+   "baked",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#a8182e",
+   "lattice": true,
+   "deco": "cherries"
+  },
+  "ing": [
+   "2 sheets frozen shortcrust pastry",
+   "700 g jar pitted morello cherries",
+   "3/4 cup caster sugar",
+   "1/4 cup cornflour",
+   "1 tsp vanilla extract",
+   "1 tbsp lemon juice",
+   "1 egg, beaten",
+   "1 tbsp raw sugar"
+  ],
+  "steps": [
+   "Drain the cherries, keeping 1/2 cup of the juice.",
+   "Mix the cherries, juice, sugar, cornflour, vanilla and lemon juice in a bowl.",
+   "Heat the oven to 200 C (ask a grown-up). Line a 23 cm pie dish with one pastry sheet.",
+   "Pour in the filling. Cut the second sheet into strips (ask a grown-up) and weave a lattice on top.",
+   "Brush with beaten egg and sprinkle with raw sugar.",
+   "Bake for 45 to 50 minutes until bubbling and golden. Cool for 2 hours."
+  ]
+ },
+ {
+  "id": "portuguese-custard-tarts",
+  "name": "Portuguese Custard Tarts",
+  "level": "hard",
+  "mins": 45,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "portuguese custard tarts",
+   "custard tarts",
+   "pastel de nata",
+   "custard",
+   "tarts",
+   "puff pastry",
+   "pastry",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#e6c27a",
+   "filling": "#f2cf60",
+   "lattice": false,
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "2 sheets frozen puff pastry",
+   "1 1/2 cups milk",
+   "1/3 cup cornflour",
+   "3/4 cup caster sugar",
+   "6 egg yolks",
+   "1 cup thickened cream",
+   "1 tsp vanilla extract",
+   "1 strip of lemon peel"
+  ],
+  "steps": [
+   "Heat the oven to 240 C (ask a grown-up). Grease a 12-hole muffin tin.",
+   "Stack the pastry sheets, roll up into a log, cut into 12 discs and press each into a hole, thinning the sides with your thumbs.",
+   "Whisk the cornflour with a little of the milk. Ask a grown-up to heat the rest of the milk, cream, sugar and lemon peel until steaming.",
+   "Whisk the cornflour mix in and stir until thick. Cool slightly, remove the peel and whisk in the yolks and vanilla.",
+   "Pour the custard into the pastry cases.",
+   "Bake for 15 to 20 minutes until the tops are dark spotted. Cool in the tin."
+  ]
+ },
+ {
+  "id": "jam-tarts",
+  "name": "Jam Tarts",
+  "level": "easy",
+  "mins": 25,
+  "wait": "15 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "jam tarts",
+   "tarts",
+   "jam",
+   "pastry",
+   "small",
+   "baking",
+   "kids",
+   "afternoon tea",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#e0b068",
+   "filling": "#c4263a",
+   "lattice": false,
+   "deco": "none"
+  },
+  "ing": [
+   "2 sheets frozen shortcrust pastry",
+   "1/2 cup raspberry jam",
+   "1 egg, beaten",
+   "1 tbsp icing sugar"
+  ],
+  "steps": [
+   "Heat the oven to 190 C (ask a grown-up). Grease a 12-hole tart or muffin tin.",
+   "Cut 12 circles of pastry with a round cutter and press them into the holes.",
+   "Prick each base with a fork and put a teaspoon of jam in each. Do not overfill!",
+   "Cut stars from the leftover pastry and place on top if you like. Brush with egg.",
+   "Bake for 15 minutes until golden (ask a grown-up). The jam will be very hot, so cool well.",
+   "Dust with icing sugar."
+  ],
+  "variants": [
+   {
+    "name": "Apricot Jam Tarts",
+    "add": [
+     "1/2 cup apricot jam"
+    ],
+    "remove": [
+     "1/2 cup raspberry jam"
+    ],
+    "tags": [
+     "apricot"
+    ],
+    "pic": {
+     "filling": "#e8943a"
+    }
+   },
+   {
+    "name": "Strawberry Jam Tarts",
+    "add": [
+     "1/2 cup strawberry jam"
+    ],
+    "remove": [
+     "1/2 cup raspberry jam"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "filling": "#d8283a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "banoffee-pie",
+  "name": "Banoffee Pie",
+  "level": "easy",
+  "mins": 30,
+  "wait": "3 hours chilling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "banoffee pie",
+   "banoffee",
+   "banana",
+   "toffee",
+   "caramel",
+   "pie",
+   "no bake",
+   "dessert",
+   "biscuit base",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#b8854a",
+   "body": "#c47a2c",
+   "top": "#fbf3e4",
+   "deco": "banana"
+  },
+  "ing": [
+   "250 g plain sweet biscuits",
+   "125 g butter, melted",
+   "395 g can caramel (dulce de leche)",
+   "3 bananas",
+   "1 1/2 cups thickened cream",
+   "1 tbsp icing sugar",
+   "a little grated chocolate"
+  ],
+  "steps": [
+   "Crush the biscuits, mix with the butter and press into a 22 cm pie dish. Chill for 30 minutes.",
+   "Spread the caramel over the base.",
+   "Slice the bananas and lay them over the caramel.",
+   "Whip the cream with the icing sugar and pile it on top.",
+   "Sprinkle with grated chocolate and chill for 3 hours."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Banoffee Pie",
+    "add": [
+     "100 g dark chocolate"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "step": "Ask a grown-up to melt the chocolate and drizzle it over the cream.",
+    "pic": {
+     "deco": "chocolate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "key-lime-pie",
+  "name": "Key Lime Pie",
+  "level": "medium",
+  "mins": 25,
+  "wait": "15 minutes baking, 4 hours chilling",
+  "serves": 8,
+  "cat": "cakes",
+  "tags": [
+   "key lime pie",
+   "lime",
+   "pie",
+   "citrus",
+   "condensed milk",
+   "summer",
+   "dessert",
+   "florida",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "slice",
+   "crust": "#b8854a",
+   "body": "#cfe39a",
+   "top": "#fbf3e4",
+   "deco": "lime"
+  },
+  "ing": [
+   "250 g plain sweet biscuits",
+   "125 g butter, melted",
+   "395 g can sweetened condensed milk",
+   "4 egg yolks",
+   "1/2 cup lime juice",
+   "2 limes, zest",
+   "1 cup thickened cream"
+  ],
+  "steps": [
+   "Heat the oven to 160 C (ask a grown-up). Crush the biscuits, mix with the butter and press into a 22 cm pie dish.",
+   "Whisk the condensed milk, egg yolks, lime juice and zest until thick.",
+   "Pour into the base and bake for 15 minutes until just set.",
+   "Cool, then chill for 4 hours.",
+   "Top with whipped cream and thin lime slices."
+  ],
+  "variants": [
+   {
+    "name": "Lemon Icebox Pie",
+    "add": [
+     "1/2 cup lemon juice",
+     "2 lemons, zest"
+    ],
+    "remove": [
+     "1/2 cup lime juice",
+     "2 limes, zest"
+    ],
+    "tags": [
+     "lemon"
+    ],
+    "pic": {
+     "body": "#f8efb4",
+     "deco": "lemon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mince-pies",
+  "name": "Christmas Mince Pies",
+  "level": "medium",
+  "mins": 40,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "cakes",
+  "tags": [
+   "mince pies",
+   "christmas",
+   "fruit mince",
+   "pastry",
+   "festive",
+   "holiday",
+   "small pies",
+   "traditional",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#6a3a22",
+   "lattice": false,
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "2 cups plain flour",
+   "125 g cold butter, cubed",
+   "1/4 cup caster sugar",
+   "1 egg yolk",
+   "2 tbsp cold water",
+   "1 cup fruit mince",
+   "1 egg, beaten",
+   "1 tbsp icing sugar"
+  ],
+  "steps": [
+   "Rub the flour and butter into crumbs, stir in the sugar, then mix in the yolk and water to make a dough. Chill for 30 minutes.",
+   "Heat the oven to 190 C (ask a grown-up). Grease a 12-hole tart tin.",
+   "Roll out the pastry and cut 12 circles for the bases and 12 smaller ones or stars for the tops.",
+   "Press the bases into the tin and put a spoonful of fruit mince in each.",
+   "Top with the lids, brush with egg and bake for 18 to 20 minutes until golden.",
+   "Cool and dust with icing sugar."
+  ]
+ }
+]

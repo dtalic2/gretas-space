@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Milbil.recipes</title>
+  <meta name="description" content="Search hundreds of recipes, tick off the ingredients as you cook, and earn stars and gems for Milbils.">
+  <meta name="theme-color" content="#fff1e3">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="border" aria-label="Your Milbils"></div>
+  <div id="app">
+    <header class="bar">
+      <a class="logo" href="#/" aria-label="Milbil.recipes home">Milbil<span>.recipes</span></a>
+      <form class="searchbar" id="search" role="search" autocomplete="off">
+        <input id="q" type="search" placeholder="Search recipes… try “no-bake cheesecake”" aria-label="Search recipes"
+               enterkeyhint="search" spellcheck="false">
+        <button type="submit" aria-label="Search">🔍</button>
+        <ul id="suggest" class="suggest" hidden></ul>
+      </form>
+      <nav class="nav">
+        <a href="#/my" class="pill">📖 <span>My Recipes</span></a>
+        <a href="#/shop" class="pill">🛍️ <span>Shop</span></a>
+        <span class="pill money" title="Stars and gems"><span>⭐ <b id="stars">0</b></span><span>💎 <b id="gems">0</b></span></span>
+      </nav>
+    </header>
+    <main id="view"></main>
+  </div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

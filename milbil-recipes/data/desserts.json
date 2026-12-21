@@ -1,0 +1,2451 @@
+[
+ {
+  "id": "no-churn-vanilla-ice-cream",
+  "name": "Easy No-Churn Vanilla Ice Cream",
+  "level": "easy",
+  "mins": 15,
+  "wait": "6 hours in the freezer",
+  "serves": 8,
+  "cat": "desserts",
+  "tags": [
+   "ice cream",
+   "vanilla",
+   "no churn",
+   "no bake",
+   "dessert",
+   "frozen",
+   "homemade ice cream",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "icecream",
+   "scoops": [
+    "#f5e6c0",
+    "#f5e6c0"
+   ],
+   "cone": true,
+   "deco": "none"
+  },
+  "ing": [
+   "600 ml thickened cream",
+   "395 g sweetened condensed milk",
+   "2 tsp vanilla extract"
+  ],
+  "steps": [
+   "Pour the cream into a big cold bowl.",
+   "Ask a grown-up to help you whip the cream with electric beaters until it is thick and holds its shape.",
+   "Add the condensed milk and vanilla and gently fold them in with a spatula.",
+   "Spoon the mixture into a loaf tin and cover it with baking paper.",
+   "Freeze for at least 6 hours, then scoop and serve."
+  ],
+  "variants": [
+   {
+    "name": "No-Churn Chocolate Ice Cream",
+    "add": [
+     "3 tbsp cocoa powder",
+     "100 g chocolate chips"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "step": "Sift the cocoa into the mix before folding, and stir the chocolate chips through at the end.",
+    "pic": {
+     "scoops": [
+      "#5a3220",
+      "#5a3220"
+     ],
+     "deco": "chocolate"
+    }
+   },
+   {
+    "name": "No-Churn Strawberry Ice Cream",
+    "add": [
+     "250 g strawberries, mashed"
+    ],
+    "tags": [
+     "strawberry",
+     "berries"
+    ],
+    "step": "Fold the mashed strawberries through the mixture before freezing.",
+    "pic": {
+     "scoops": [
+      "#f4a6b8",
+      "#f4a6b8"
+     ],
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "No-Churn Mint Choc Chip Ice Cream",
+    "add": [
+     "1 tsp peppermint extract",
+     "100 g chocolate chips",
+     "a few drops of green food colouring"
+    ],
+    "tags": [
+     "mint",
+     "choc chip"
+    ],
+    "step": "Stir the peppermint, colouring and chocolate chips through before freezing.",
+    "pic": {
+     "scoops": [
+      "#bfe8c8",
+      "#bfe8c8"
+     ],
+     "deco": "chips"
+    }
+   },
+   {
+    "name": "No-Churn Cookies and Cream Ice Cream",
+    "add": [
+     "12 chocolate sandwich biscuits, crushed"
+    ],
+    "tags": [
+     "cookies and cream",
+     "oreo",
+     "biscuits"
+    ],
+    "step": "Fold the crushed biscuits through the mixture before freezing.",
+    "pic": {
+     "scoops": [
+      "#e9e2d6",
+      "#e9e2d6"
+     ],
+     "deco": "oreo"
+    }
+   },
+   {
+    "name": "No-Churn Banana Caramel Ice Cream",
+    "add": [
+     "2 ripe bananas, mashed",
+     "4 tbsp caramel sauce"
+    ],
+    "tags": [
+     "banana",
+     "caramel"
+    ],
+    "step": "Fold in the mashed bananas and ripple the caramel through with a knife.",
+    "pic": {
+     "scoops": [
+      "#f2dca0",
+      "#f2dca0"
+     ],
+     "deco": "caramel"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ice-cream-sundae",
+  "name": "Rainbow Ice Cream Sundae",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "desserts",
+  "tags": [
+   "sundae",
+   "ice cream",
+   "dessert",
+   "sprinkles",
+   "easy",
+   "party",
+   "kids",
+   "vanilla"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f5e6c0",
+   "liquid2": "#f4a6b8",
+   "cream": true,
+   "straw": false,
+   "deco": "sprinkles"
+  },
+  "ing": [
+   "6 scoops vanilla ice cream",
+   "4 tbsp chocolate sauce",
+   "1 banana, sliced",
+   "100 ml thickened cream, whipped",
+   "2 tbsp sprinkles",
+   "2 glace cherries"
+  ],
+  "steps": [
+   "Put a scoop of ice cream in the bottom of each tall glass.",
+   "Drizzle on some chocolate sauce and add banana slices.",
+   "Add two more scoops of ice cream to each glass.",
+   "Top with whipped cream, more sauce and lots of sprinkles.",
+   "Finish with a cherry on top and eat straight away with a long spoon."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Sundae",
+    "add": [
+     "200 g strawberries, sliced",
+     "2 tbsp strawberry sauce"
+    ],
+    "remove": [
+     "1 banana, sliced"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "liquid2": "#e2394a",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Hot Fudge Sundae",
+    "add": [
+     "4 tbsp hot fudge sauce",
+     "2 tbsp chopped nuts"
+    ],
+    "tags": [
+     "fudge",
+     "chocolate",
+     "nuts"
+    ],
+    "step": "Ask a grown-up to warm the fudge sauce in the microwave and pour it over the top.",
+    "pic": {
+     "liquid2": "#5a3220",
+     "deco": "nuts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "banana-split",
+  "name": "Classic Banana Split",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "desserts",
+  "tags": [
+   "banana split",
+   "banana",
+   "ice cream",
+   "dessert",
+   "sundae",
+   "chocolate",
+   "strawberry",
+   "classic"
+  ],
+  "pic": {
+   "kind": "icecream",
+   "scoops": [
+    "#f5e6c0",
+    "#5a3220",
+    "#f4a6b8"
+   ],
+   "cone": false,
+   "deco": "banana"
+  },
+  "ing": [
+   "2 bananas",
+   "2 scoops vanilla ice cream",
+   "2 scoops chocolate ice cream",
+   "2 scoops strawberry ice cream",
+   "4 tbsp chocolate sauce",
+   "100 ml thickened cream, whipped",
+   "2 tbsp sprinkles",
+   "2 glace cherries"
+  ],
+  "steps": [
+   "Peel the bananas and slice each one in half lengthways.",
+   "Lay two halves in each long bowl, with the cut sides facing up.",
+   "Put one scoop of each ice cream in a row between the banana halves.",
+   "Drizzle with chocolate sauce and add a dollop of whipped cream.",
+   "Scatter with sprinkles, add the cherries and serve."
+  ],
+  "variants": [
+   {
+    "name": "Caramel Nut Banana Split",
+    "add": [
+     "3 tbsp caramel sauce",
+     "2 tbsp chopped peanuts"
+    ],
+    "tags": [
+     "caramel",
+     "peanuts"
+    ],
+    "pic": {
+     "scoops": [
+      "#f5e6c0",
+      "#c8873a",
+      "#5a3220"
+     ],
+     "deco": "caramel"
+    }
+   }
+  ]
+ },
+ {
+  "id": "juice-ice-blocks",
+  "name": "Fruity Juice Ice Blocks",
+  "level": "easy",
+  "mins": 10,
+  "wait": "5 hours in the freezer",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "ice blocks",
+   "popsicles",
+   "ice pops",
+   "juice",
+   "frozen",
+   "fruit",
+   "healthy",
+   "vegan",
+   "summer",
+   "dairy free"
+  ],
+  "pic": {
+   "kind": "popsicles",
+   "colors": [
+    "#f5a03a",
+    "#f5a03a",
+    "#e2394a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups orange juice",
+   "1 cup strawberries, chopped",
+   "1/2 cup blueberries"
+  ],
+  "steps": [
+   "Divide the strawberries and blueberries between six ice block moulds.",
+   "Pour in the orange juice until it almost reaches the top.",
+   "Put the lids on and push in the sticks.",
+   "Freeze for at least 5 hours until solid.",
+   "Run the moulds under warm water for a few seconds to slide the ice blocks out."
+  ],
+  "variants": [
+   {
+    "name": "Watermelon Lime Ice Blocks",
+    "add": [
+     "2 cups watermelon, blended",
+     "juice of 1 lime"
+    ],
+    "remove": [
+     "2 cups orange juice",
+     "1 cup strawberries, chopped",
+     "1/2 cup blueberries"
+    ],
+    "tags": [
+     "watermelon",
+     "lime"
+    ],
+    "pic": {
+     "colors": [
+      "#ee5a6a",
+      "#ee5a6a",
+      "#8fd16a"
+     ],
+     "deco": "watermelon"
+    }
+   },
+   {
+    "name": "Pineapple Coconut Ice Blocks",
+    "add": [
+     "1 cup pineapple juice",
+     "1/2 cup coconut milk"
+    ],
+    "remove": [
+     "2 cups orange juice",
+     "1 cup strawberries, chopped",
+     "1/2 cup blueberries"
+    ],
+    "tags": [
+     "pineapple",
+     "coconut",
+     "tropical"
+    ],
+    "pic": {
+     "colors": [
+      "#f6dc6a",
+      "#fff3d0",
+      "#f6dc6a"
+     ],
+     "deco": "coconut"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yoghurt-ice-blocks",
+  "name": "Creamy Yoghurt Ice Blocks",
+  "level": "easy",
+  "mins": 10,
+  "wait": "5 hours in the freezer",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "ice blocks",
+   "popsicles",
+   "yoghurt",
+   "frozen",
+   "fruit",
+   "healthy",
+   "vegetarian",
+   "summer"
+  ],
+  "pic": {
+   "kind": "popsicles",
+   "colors": [
+    "#f6c6d0",
+    "#f6c6d0",
+    "#fff3e8"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups vanilla yoghurt",
+   "1 cup strawberries",
+   "2 tbsp honey"
+  ],
+  "steps": [
+   "Blend the strawberries and honey until smooth.",
+   "Stir the mixture through the yoghurt, leaving some swirls.",
+   "Spoon it into ice block moulds and tap them on the bench.",
+   "Add the sticks and freeze for at least 5 hours.",
+   "Run the moulds under warm water to release the ice blocks."
+  ],
+  "variants": [
+   {
+    "name": "Mango Yoghurt Ice Blocks",
+    "add": [
+     "1 cup mango pieces"
+    ],
+    "remove": [
+     "1 cup strawberries"
+    ],
+    "tags": [
+     "mango"
+    ],
+    "pic": {
+     "colors": [
+      "#f4b942",
+      "#f4b942",
+      "#fff3e8"
+     ],
+     "deco": "mango"
+    }
+   },
+   {
+    "name": "Mixed Berry Yoghurt Ice Blocks",
+    "add": [
+     "1 cup frozen mixed berries"
+    ],
+    "remove": [
+     "1 cup strawberries"
+    ],
+    "tags": [
+     "berries",
+     "blueberry"
+    ],
+    "pic": {
+     "colors": [
+      "#a98bc9",
+      "#a98bc9",
+      "#fff3e8"
+     ],
+     "deco": "blueberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "frozen-yoghurt-bark",
+  "name": "Frozen Yoghurt Bark",
+  "level": "easy",
+  "mins": 15,
+  "wait": "3 hours in the freezer",
+  "serves": 10,
+  "cat": "desserts",
+  "tags": [
+   "frozen yoghurt",
+   "bark",
+   "yoghurt",
+   "frozen",
+   "healthy",
+   "snack",
+   "dessert",
+   "fruit",
+   "gluten free"
+  ],
+  "pic": {
+   "kind": "bars",
+   "body": "#fdf3e6",
+   "top": "#e2394a",
+   "base": "",
+   "deco": "berries"
+  },
+  "ing": [
+   "3 cups Greek yoghurt",
+   "3 tbsp honey",
+   "1 tsp vanilla extract",
+   "1 cup strawberries, chopped",
+   "1/2 cup blueberries",
+   "2 tbsp shredded coconut"
+  ],
+  "steps": [
+   "Line a baking tray with baking paper.",
+   "Stir the yoghurt, honey and vanilla together and spread it about 1 cm thick over the paper.",
+   "Scatter the strawberries, blueberries and coconut on top and press them in lightly.",
+   "Freeze for at least 3 hours until hard.",
+   "Break the bark into jagged pieces and eat straight away or keep them in the freezer."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Drizzle Yoghurt Bark",
+    "add": [
+     "50 g dark chocolate, melted"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "step": "Ask a grown-up to melt the chocolate, then drizzle it over the bark before freezing.",
+    "pic": {
+     "deco": "chocolate"
+    }
+   },
+   {
+    "name": "Peanut Butter Banana Yoghurt Bark",
+    "add": [
+     "3 tbsp peanut butter",
+     "1 banana, sliced"
+    ],
+    "remove": [
+     "1 cup strawberries, chopped",
+     "1/2 cup blueberries"
+    ],
+    "tags": [
+     "peanut butter",
+     "banana"
+    ],
+    "pic": {
+     "top": "#f2dca0",
+     "deco": "banana"
+    }
+   }
+  ]
+ },
+ {
+  "id": "strawberry-jelly",
+  "name": "Wobbly Strawberry Jelly",
+  "level": "easy",
+  "mins": 10,
+  "wait": "4 hours in the fridge",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "jelly",
+   "jello",
+   "wobbly",
+   "strawberry",
+   "dessert",
+   "party",
+   "gelatine free",
+   "kids",
+   "fruit"
+  ],
+  "pic": {
+   "kind": "pudding",
+   "body": "#e8344a",
+   "sauce": "",
+   "deco": "strawberries"
+  },
+  "ing": [
+   "1 packet (85 g) strawberry jelly crystals",
+   "1 cup boiling water",
+   "1 cup cold water",
+   "100 g strawberries, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to pour the boiling water over the jelly crystals in a heatproof jug.",
+   "Stir for 2 minutes until every crystal has dissolved.",
+   "Add the cold water and stir.",
+   "Put the strawberry slices into a jelly mould and pour the jelly over them.",
+   "Chill in the fridge for at least 4 hours until set.",
+   "Dip the mould in warm water for a few seconds and turn the jelly out onto a plate."
+  ],
+  "variants": [
+   {
+    "name": "Wobbly Lime Jelly",
+    "add": [
+     "100 g green grapes, halved"
+    ],
+    "remove": [
+     "1 packet (85 g) strawberry jelly crystals",
+     "100 g strawberries, sliced"
+    ],
+    "tags": [
+     "lime",
+     "green"
+    ],
+    "pic": {
+     "body": "#7ed957",
+     "deco": "grapes"
+    }
+   },
+   {
+    "name": "Wobbly Orange Jelly",
+    "add": [
+     "1 packet (85 g) orange jelly crystals",
+     "2 mandarins, peeled"
+    ],
+    "remove": [
+     "1 packet (85 g) strawberry jelly crystals",
+     "100 g strawberries, sliced"
+    ],
+    "tags": [
+     "orange",
+     "mandarin"
+    ],
+    "pic": {
+     "body": "#f5a03a",
+     "deco": "orange"
+    }
+   },
+   {
+    "name": "Wobbly Raspberry Jelly",
+    "add": [
+     "1 packet (85 g) raspberry jelly crystals",
+     "100 g raspberries"
+    ],
+    "remove": [
+     "1 packet (85 g) strawberry jelly crystals",
+     "100 g strawberries, sliced"
+    ],
+    "tags": [
+     "raspberry"
+    ],
+    "pic": {
+     "body": "#b8244a",
+     "deco": "raspberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fruity-jelly-cups",
+  "name": "Rainbow Fruity Jelly Cups",
+  "level": "medium",
+  "mins": 25,
+  "wait": "6 hours in the fridge",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "jelly cups",
+   "jelly",
+   "rainbow",
+   "layered",
+   "fruit",
+   "party",
+   "dessert",
+   "kids"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#e8344a",
+    "#f5a03a",
+    "#7ed957"
+   ],
+   "deco": "berries"
+  },
+  "ing": [
+   "1 packet (85 g) strawberry jelly crystals",
+   "1 packet (85 g) orange jelly crystals",
+   "1 packet (85 g) lime jelly crystals",
+   "3 cups boiling water",
+   "3 cups cold water",
+   "1 cup mixed berries"
+  ],
+  "steps": [
+   "Make each colour in its own jug: ask a grown-up to pour 1 cup of boiling water over each packet and stir until dissolved, then add 1 cup of cold water.",
+   "Pour a layer of strawberry jelly into six clear cups and chill for 1 hour until just set.",
+   "Drop in a few berries and pour on the orange jelly, then chill for 1 hour.",
+   "Add more berries and the lime jelly, then chill for at least 4 hours.",
+   "Top with the last of the berries and serve."
+  ]
+ },
+ {
+  "id": "vanilla-panna-cotta",
+  "name": "Silky Vanilla Panna Cotta",
+  "level": "medium",
+  "mins": 20,
+  "wait": "5 hours in the fridge",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "panna cotta",
+   "italian",
+   "cream",
+   "vanilla",
+   "dessert",
+   "creamy",
+   "gluten free",
+   "elegant"
+  ],
+  "pic": {
+   "kind": "pudding",
+   "body": "#fff3d6",
+   "sauce": "#e2394a",
+   "deco": "berries"
+  },
+  "ing": [
+   "2 tsp powdered gelatine",
+   "3 tbsp cold water",
+   "400 ml thickened cream",
+   "200 ml milk",
+   "1/3 cup caster sugar",
+   "2 tsp vanilla extract",
+   "1 cup raspberries, to serve"
+  ],
+  "steps": [
+   "Sprinkle the gelatine over the cold water in a small bowl and leave it for 5 minutes.",
+   "Ask a grown-up to heat the cream, milk and sugar in a saucepan until steaming but not boiling.",
+   "Take the pan off the heat and stir in the gelatine and vanilla until it melts.",
+   "Pour into six small cups or moulds and let them cool for 15 minutes.",
+   "Chill for at least 5 hours until set, then top with raspberries."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Panna Cotta",
+    "add": [
+     "1 cup strawberries, blended into a sauce"
+    ],
+    "remove": [
+     "1 cup raspberries, to serve"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "sauce": "#e2394a",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Chocolate Panna Cotta",
+    "add": [
+     "100 g dark chocolate, chopped"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "step": "Stir the chopped chocolate into the hot cream until it has melted, before adding the gelatine.",
+    "pic": {
+     "body": "#6b3e26",
+     "sauce": "",
+     "deco": "chocolate"
+    }
+   },
+   {
+    "name": "Passionfruit Panna Cotta",
+    "add": [
+     "4 passionfruit"
+    ],
+    "remove": [
+     "1 cup raspberries, to serve"
+    ],
+    "tags": [
+     "passionfruit",
+     "tropical"
+    ],
+    "pic": {
+     "sauce": "#f6c333",
+     "deco": "passionfruit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chocolate-mousse",
+  "name": "Easy Chocolate Mousse",
+  "level": "medium",
+  "mins": 25,
+  "wait": "3 hours in the fridge",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "mousse",
+   "chocolate",
+   "dessert",
+   "french",
+   "creamy",
+   "fluffy",
+   "party",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#4a2a1a",
+    "#6b3e26",
+    "#fff3e8"
+   ],
+   "deco": "chocolate"
+  },
+  "ing": [
+   "200 g dark chocolate, chopped",
+   "300 ml thickened cream",
+   "3 eggs, separated",
+   "2 tbsp caster sugar",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Ask a grown-up to melt the chocolate in a bowl over a pot of simmering water, then let it cool a little.",
+   "Stir the egg yolks and vanilla into the chocolate.",
+   "Whip the cream until it forms soft peaks and fold half into the chocolate.",
+   "Beat the egg whites until stiff, add the sugar a little at a time, then gently fold into the mix.",
+   "Fold in the rest of the cream, spoon into cups and chill for at least 3 hours.",
+   "Top with curls of chocolate."
+  ],
+  "variants": [
+   {
+    "name": "Orange Chocolate Mousse",
+    "add": [
+     "zest of 1 orange"
+    ],
+    "tags": [
+     "orange"
+    ],
+    "pic": {
+     "deco": "orange"
+    }
+   },
+   {
+    "name": "Berry Chocolate Mousse",
+    "add": [
+     "1 cup raspberries"
+    ],
+    "tags": [
+     "raspberry",
+     "berries"
+    ],
+    "step": "Layer a few raspberries in the bottom of each cup before spooning in the mousse.",
+    "pic": {
+     "deco": "raspberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sticky-date-pudding",
+  "name": "Sticky Date Pudding with Toffee Sauce",
+  "level": "hard",
+  "mins": 30,
+  "wait": "40 minutes baking",
+  "serves": 8,
+  "cat": "desserts",
+  "tags": [
+   "sticky date pudding",
+   "date",
+   "pudding",
+   "toffee",
+   "caramel",
+   "baked",
+   "dessert",
+   "winter",
+   "christmas"
+  ],
+  "pic": {
+   "kind": "pudding",
+   "body": "#6b3e22",
+   "sauce": "#c8873a",
+   "deco": "cream"
+  },
+  "ing": [
+   "200 g dates, pitted and chopped",
+   "1 cup boiling water",
+   "1 tsp bicarbonate of soda",
+   "60 g butter, softened",
+   "3/4 cup brown sugar",
+   "2 eggs",
+   "1 1/2 cups self-raising flour",
+   "1 tsp vanilla extract",
+   "3/4 cup brown sugar (for sauce)",
+   "1 cup thickened cream (for sauce)",
+   "80 g butter (for sauce)"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180 C and grease a square cake tin.",
+   "Put the dates in a bowl, add the bicarb and ask a grown-up to pour over the boiling water. Leave for 10 minutes.",
+   "Beat the butter and first lot of sugar until creamy, then beat in the eggs and vanilla.",
+   "Stir in the flour, then the date mixture, until just combined.",
+   "Pour into the tin and ask a grown-up to bake it for 40 minutes.",
+   "For the sauce, ask a grown-up to simmer the second lot of sugar, cream and butter for 5 minutes, stirring.",
+   "Cut the pudding into squares and pour hot sauce over each one."
+  ],
+  "variants": [
+   {
+    "name": "Sticky Date Pudding with Ice Cream",
+    "add": [
+     "vanilla ice cream, to serve"
+    ],
+    "tags": [
+     "ice cream"
+    ],
+    "pic": {
+     "deco": "cream"
+    }
+   }
+  ]
+ },
+ {
+  "id": "self-saucing-chocolate-pudding",
+  "name": "Self-Saucing Chocolate Pudding",
+  "level": "medium",
+  "mins": 15,
+  "wait": "35 minutes baking",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "self saucing pudding",
+   "chocolate",
+   "pudding",
+   "baked",
+   "dessert",
+   "hot pudding",
+   "magic pudding",
+   "winter"
+  ],
+  "pic": {
+   "kind": "pudding",
+   "body": "#4a2a1a",
+   "sauce": "#3a1f12",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "1 cup self-raising flour",
+   "1/2 cup caster sugar",
+   "2 tbsp cocoa powder",
+   "1/2 cup milk",
+   "50 g butter, melted",
+   "1 tsp vanilla extract",
+   "3/4 cup brown sugar",
+   "2 tbsp cocoa powder (for topping)",
+   "1 1/2 cups boiling water"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180 C and grease a deep baking dish.",
+   "Mix the flour, caster sugar and first lot of cocoa in a bowl.",
+   "Stir in the milk, melted butter and vanilla until smooth, then pour into the dish.",
+   "Mix the brown sugar and second lot of cocoa and sprinkle evenly over the batter.",
+   "Ask a grown-up to pour the boiling water gently over the back of a spoon on top.",
+   "Ask a grown-up to bake it for 35 minutes. Serve with ice cream or cream."
+  ],
+  "variants": [
+   {
+    "name": "Self-Saucing Orange Chocolate Pudding",
+    "add": [
+     "zest of 1 orange"
+    ],
+    "tags": [
+     "orange"
+    ],
+    "pic": {
+     "deco": "orange"
+    }
+   },
+   {
+    "name": "Self-Saucing Choc Chip Pudding",
+    "add": [
+     "1/2 cup chocolate chips"
+    ],
+    "tags": [
+     "choc chip"
+    ],
+    "step": "Stir the chocolate chips into the batter before pouring it into the dish.",
+    "pic": {
+     "deco": "chips"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bread-and-butter-pudding",
+  "name": "Bread and Butter Pudding",
+  "level": "medium",
+  "mins": 20,
+  "wait": "40 minutes baking",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "bread and butter pudding",
+   "bread",
+   "custard",
+   "sultanas",
+   "baked",
+   "dessert",
+   "comfort food",
+   "winter"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#e8c36a",
+   "top": "#c8873a",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "8 slices white bread",
+   "40 g butter, softened",
+   "1/3 cup sultanas",
+   "3 eggs",
+   "1 1/2 cups milk",
+   "1 cup thickened cream",
+   "1/3 cup caster sugar",
+   "1 tsp vanilla extract",
+   "1 tsp cinnamon"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 160 C and grease a baking dish.",
+   "Butter the bread, cut each slice into triangles and layer them in the dish with the sultanas.",
+   "Whisk the eggs, milk, cream, sugar and vanilla in a jug.",
+   "Pour the custard over the bread and leave it to soak for 10 minutes.",
+   "Sprinkle with cinnamon and ask a grown-up to bake it for 40 minutes until golden and set."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Bread and Butter Pudding",
+    "add": [
+     "1/2 cup chocolate chips"
+    ],
+    "remove": [
+     "1/3 cup sultanas"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "pic": {
+     "fill": "#a9743f",
+     "top": "#5a3220",
+     "deco": "chips"
+    }
+   },
+   {
+    "name": "Apple Cinnamon Bread and Butter Pudding",
+    "add": [
+     "2 apples, peeled and thinly sliced"
+    ],
+    "tags": [
+     "apple",
+     "cinnamon"
+    ],
+    "pic": {
+     "deco": "apple"
+    }
+   }
+  ]
+ },
+ {
+  "id": "creamy-rice-pudding",
+  "name": "Creamy Rice Pudding",
+  "level": "medium",
+  "mins": 10,
+  "wait": "40 minutes cooking",
+  "serves": 4,
+  "cat": "desserts",
+  "tags": [
+   "rice pudding",
+   "rice",
+   "creamy",
+   "milk",
+   "vanilla",
+   "cinnamon",
+   "dessert",
+   "comfort food",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f5ead0",
+   "style": "smooth",
+   "chunks": [
+    "#e8d9b0"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1/2 cup short grain rice",
+   "3 cups milk",
+   "1/4 cup caster sugar",
+   "1 tsp vanilla extract",
+   "a pinch of salt",
+   "1 tsp cinnamon, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to put the rice, milk, sugar and salt in a saucepan.",
+   "Bring it to a gentle simmer, then turn the heat down low.",
+   "Cook for about 40 minutes, stirring often so it does not stick, until thick and creamy.",
+   "Stir in the vanilla and take the pan off the heat.",
+   "Spoon into bowls and sprinkle with cinnamon."
+  ],
+  "variants": [
+   {
+    "name": "Mango Coconut Rice Pudding",
+    "add": [
+     "1 cup mango pieces",
+     "1/2 cup coconut milk"
+    ],
+    "tags": [
+     "mango",
+     "coconut"
+    ],
+    "pic": {
+     "fill": "#f6e8b8",
+     "chunks": [
+      "#f4b942"
+     ],
+     "deco": "mango"
+    }
+   },
+   {
+    "name": "Apple Cinnamon Rice Pudding",
+    "add": [
+     "1 apple, grated"
+    ],
+    "tags": [
+     "apple"
+    ],
+    "pic": {
+     "deco": "apple"
+    }
+   },
+   {
+    "name": "Berry Rice Pudding",
+    "add": [
+     "1 cup mixed berries"
+    ],
+    "tags": [
+     "berries",
+     "strawberry"
+    ],
+    "pic": {
+     "chunks": [
+      "#b8244a"
+     ],
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "creme-caramel",
+  "name": "Creme Caramel",
+  "level": "hard",
+  "mins": 30,
+  "wait": "1 hour baking and 4 hours chilling",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "creme caramel",
+   "caramel",
+   "custard",
+   "french",
+   "baked custard",
+   "dessert",
+   "egg",
+   "flan"
+  ],
+  "pic": {
+   "kind": "pudding",
+   "body": "#f2d58a",
+   "sauce": "#b5651d",
+   "deco": "none"
+  },
+  "ing": [
+   "3/4 cup caster sugar (for caramel)",
+   "1/4 cup water",
+   "4 eggs",
+   "2 egg yolks",
+   "1/3 cup caster sugar (for custard)",
+   "2 cups milk",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 150 C.",
+   "Ask a grown-up to melt the first sugar with the water in a pan until golden brown, then pour it into six small cups.",
+   "Whisk the eggs, yolks and second sugar in a bowl.",
+   "Ask a grown-up to warm the milk until steaming, then whisk it into the eggs with the vanilla.",
+   "Strain the custard into the cups and stand them in a deep tray filled with hot water.",
+   "Ask a grown-up to bake for 45 minutes until just set with a wobble.",
+   "Cool, then chill for at least 4 hours. Run a knife round the edge and turn out onto a plate."
+  ]
+ },
+ {
+  "id": "pavlova",
+  "name": "Fluffy Pavlova with Cream and Fruit",
+  "level": "hard",
+  "mins": 30,
+  "wait": "1 hour 30 minutes baking and cooling",
+  "serves": 8,
+  "cat": "desserts",
+  "tags": [
+   "pavlova",
+   "pav",
+   "meringue",
+   "australian",
+   "christmas",
+   "cream",
+   "fruit",
+   "gluten free",
+   "dessert",
+   "party"
+  ],
+  "pic": {
+   "kind": "meringue",
+   "style": "pavlova",
+   "cream": "#fff8ec",
+   "deco": "berries"
+  },
+  "ing": [
+   "6 egg whites",
+   "1 1/2 cups caster sugar",
+   "2 tsp cornflour",
+   "1 tsp white vinegar",
+   "1 tsp vanilla extract",
+   "300 ml thickened cream, whipped",
+   "2 passionfruit",
+   "250 g strawberries"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 150 C and draw a 20 cm circle on baking paper.",
+   "Beat the egg whites with electric beaters until stiff peaks form.",
+   "Add the sugar one spoonful at a time, beating until thick, glossy and no longer gritty.",
+   "Fold in the cornflour, vinegar and vanilla.",
+   "Pile onto the circle and shape it into a nest with a dip in the middle.",
+   "Ask a grown-up to put it in the oven, turn the heat down to 120 C and bake for 1 hour. Turn off the oven and leave it inside to cool.",
+   "Top with whipped cream, passionfruit and strawberries just before serving."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Kiwi Pavlova",
+    "add": [
+     "2 kiwi fruit, sliced"
+    ],
+    "remove": [
+     "2 passionfruit"
+    ],
+    "tags": [
+     "kiwi fruit",
+     "strawberry"
+    ],
+    "pic": {
+     "deco": "kiwi"
+    }
+   },
+   {
+    "name": "Tropical Pavlova",
+    "add": [
+     "1 mango, sliced",
+     "100 g pineapple pieces"
+    ],
+    "remove": [
+     "250 g strawberries"
+    ],
+    "tags": [
+     "mango",
+     "tropical"
+    ],
+    "pic": {
+     "deco": "mango"
+    }
+   },
+   {
+    "name": "Berry Pavlova",
+    "add": [
+     "150 g raspberries",
+     "100 g blueberries"
+    ],
+    "remove": [
+     "2 passionfruit",
+     "250 g strawberries"
+    ],
+    "tags": [
+     "berries",
+     "raspberry",
+     "blueberry"
+    ],
+    "pic": {
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "Chocolate Pavlova",
+    "add": [
+     "50 g dark chocolate, grated",
+     "2 tbsp cocoa powder"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "step": "Fold the cocoa into the meringue with the cornflour, and scatter the grated chocolate over the cream.",
+    "pic": {
+     "cream": "#fff1dc",
+     "deco": "chocolate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eton-mess",
+  "name": "Strawberry Eton Mess",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "desserts",
+  "tags": [
+   "eton mess",
+   "meringue",
+   "strawberry",
+   "cream",
+   "dessert",
+   "british",
+   "no bake",
+   "quick",
+   "gluten free"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#fff8ec",
+    "#e2394a",
+    "#fff3e0",
+    "#f4a6b8"
+   ],
+   "deco": "strawberries"
+  },
+  "ing": [
+   "300 g strawberries",
+   "2 tbsp icing sugar",
+   "300 ml thickened cream",
+   "6 small meringue nests or kisses",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Chop most of the strawberries and mash a few with the icing sugar to make a sauce.",
+   "Whip the cream and vanilla until soft and fluffy.",
+   "Break the meringues into chunky pieces.",
+   "Gently fold the meringue and chopped strawberries into the cream.",
+   "Spoon into glasses, swirl the strawberry sauce through and serve straight away."
+  ],
+  "variants": [
+   {
+    "name": "Berry Eton Mess",
+    "add": [
+     "150 g raspberries",
+     "100 g blueberries"
+    ],
+    "tags": [
+     "berries",
+     "raspberry"
+    ],
+    "pic": {
+     "layers": [
+      "#fff8ec",
+      "#b8244a",
+      "#fff3e0",
+      "#7a6bb0"
+     ],
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "Mango Passionfruit Eton Mess",
+    "add": [
+     "1 mango, diced",
+     "2 passionfruit"
+    ],
+    "remove": [
+     "300 g strawberries"
+    ],
+    "tags": [
+     "mango",
+     "passionfruit"
+    ],
+    "pic": {
+     "layers": [
+      "#fff8ec",
+      "#f4b942",
+      "#fff3e0",
+      "#f6c333"
+     ],
+     "deco": "mango"
+    }
+   }
+  ]
+ },
+ {
+  "id": "easy-trifle",
+  "name": "Easy Rainbow Trifle",
+  "level": "medium",
+  "mins": 30,
+  "wait": "4 hours in the fridge",
+  "serves": 8,
+  "cat": "desserts",
+  "tags": [
+   "trifle",
+   "custard",
+   "jelly",
+   "sponge",
+   "fruit",
+   "christmas",
+   "party",
+   "layered",
+   "dessert"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#e8344a",
+    "#f5d36a",
+    "#fff3e8",
+    "#e2394a"
+   ],
+   "deco": "berries"
+  },
+  "ing": [
+   "1 packet (85 g) strawberry jelly crystals",
+   "2 cups boiling water",
+   "1 sponge cake, cut into cubes",
+   "2 cups custard",
+   "300 ml thickened cream, whipped",
+   "250 g strawberries, sliced",
+   "1 cup raspberries",
+   "2 tbsp sprinkles"
+  ],
+  "steps": [
+   "Ask a grown-up to pour the boiling water over the jelly crystals and stir until dissolved. Chill until just set.",
+   "Spread the sponge cubes over the base of a big glass bowl.",
+   "Spoon the soft jelly over the sponge and scatter with half the strawberries.",
+   "Pour over the custard and chill for 1 hour.",
+   "Top with whipped cream, the rest of the fruit and sprinkles.",
+   "Chill for at least 3 more hours before serving."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Berry Trifle",
+    "add": [
+     "100 g chocolate, grated",
+     "2 tbsp cocoa powder"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "step": "Stir the cocoa into the custard and sprinkle the grated chocolate on top.",
+    "pic": {
+     "layers": [
+      "#e8344a",
+      "#5a3220",
+      "#fff3e8",
+      "#6b3e26"
+     ],
+     "deco": "chocolate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "kids-tiramisu",
+  "name": "Kids' Tiramisu (No Alcohol)",
+  "level": "medium",
+  "mins": 25,
+  "wait": "6 hours in the fridge",
+  "serves": 8,
+  "cat": "desserts",
+  "tags": [
+   "tiramisu",
+   "italian",
+   "coffee",
+   "mascarpone",
+   "no bake",
+   "dessert",
+   "no alcohol",
+   "party"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#f5ead0",
+   "top": "#6b3e26",
+   "deco": "chocolate"
+  },
+  "ing": [
+   "250 g mascarpone",
+   "300 ml thickened cream",
+   "1/3 cup icing sugar",
+   "1 tsp vanilla extract",
+   "1 cup warm weak coffee or hot chocolate, cooled",
+   "24 sponge finger biscuits",
+   "2 tbsp cocoa powder",
+   "30 g chocolate, grated"
+  ],
+  "steps": [
+   "Whip the mascarpone, cream, icing sugar and vanilla until thick and fluffy.",
+   "Quickly dip half the sponge fingers in the cooled coffee or hot chocolate and line the bottom of a dish.",
+   "Spread half the cream mixture over the top.",
+   "Dip and layer the remaining biscuits, then add the rest of the cream.",
+   "Chill for at least 6 hours.",
+   "Dust with cocoa and sprinkle on the grated chocolate before serving."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Tiramisu",
+    "add": [
+     "250 g strawberries, sliced"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "step": "Layer sliced strawberries between the biscuit and cream layers and put more on top.",
+    "pic": {
+     "top": "#fff3e0",
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "apple-crumble",
+  "name": "Warm Apple Crumble",
+  "level": "medium",
+  "mins": 25,
+  "wait": "40 minutes baking",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "apple crumble",
+   "crumble",
+   "apple",
+   "baked",
+   "dessert",
+   "cinnamon",
+   "winter",
+   "comfort food",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#e8c36a",
+   "top": "#c9944a",
+   "deco": "none"
+  },
+  "ing": [
+   "6 apples, peeled and sliced",
+   "2 tbsp brown sugar",
+   "1 tsp cinnamon",
+   "1 cup plain flour",
+   "1/2 cup rolled oats",
+   "1/2 cup brown sugar (for topping)",
+   "100 g cold butter, cubed"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180 C.",
+   "Toss the apple slices with the 2 tbsp brown sugar and cinnamon and spread them in a baking dish.",
+   "Rub the flour, oats, topping sugar and butter together with your fingertips until it looks like breadcrumbs.",
+   "Sprinkle the crumble evenly over the apples.",
+   "Ask a grown-up to bake it for 40 minutes until golden and bubbling.",
+   "Serve warm with ice cream or custard."
+  ],
+  "variants": [
+   {
+    "name": "Apple and Blackberry Crumble",
+    "add": [
+     "200 g blackberries"
+    ],
+    "tags": [
+     "blackberry",
+     "berries"
+    ],
+    "pic": {
+     "fill": "#7a3a5a",
+     "deco": "berries"
+    }
+   },
+   {
+    "name": "Peach Crumble",
+    "add": [
+     "4 peaches, sliced"
+    ],
+    "remove": [
+     "6 apples, peeled and sliced"
+    ],
+    "tags": [
+     "peach"
+    ],
+    "pic": {
+     "fill": "#f5b06a",
+     "deco": "peach"
+    }
+   },
+   {
+    "name": "Pear and Ginger Crumble",
+    "add": [
+     "4 pears, sliced",
+     "1 tsp ground ginger"
+    ],
+    "remove": [
+     "6 apples, peeled and sliced"
+    ],
+    "tags": [
+     "pear",
+     "ginger"
+    ],
+    "pic": {
+     "fill": "#e8d8a0"
+    }
+   },
+   {
+    "name": "Rhubarb and Strawberry Crumble",
+    "add": [
+     "3 stalks rhubarb, chopped",
+     "250 g strawberries, halved"
+    ],
+    "remove": [
+     "6 apples, peeled and sliced"
+    ],
+    "tags": [
+     "rhubarb",
+     "strawberry"
+    ],
+    "pic": {
+     "fill": "#d8445a",
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fruit-salad",
+  "name": "Rainbow Fruit Salad",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "fruit salad",
+   "fruit",
+   "healthy",
+   "vegan",
+   "gluten free",
+   "summer",
+   "fresh",
+   "no bake",
+   "quick",
+   "dairy free"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f6c36a",
+   "style": "chunky",
+   "chunks": [
+    "#e2394a",
+    "#f4b942",
+    "#8fd16a",
+    "#7a6bb0"
+   ],
+   "deco": "mint"
+  },
+  "ing": [
+   "2 cups strawberries, halved",
+   "2 kiwi fruit, peeled and chopped",
+   "1 mango, diced",
+   "1 cup blueberries",
+   "1 cup green grapes, halved",
+   "2 oranges, juiced",
+   "a few mint leaves"
+  ],
+  "steps": [
+   "Ask a grown-up to help chop the mango and kiwi fruit.",
+   "Put all the fruit into a big bowl.",
+   "Pour the orange juice over the top.",
+   "Tear in the mint leaves and stir gently.",
+   "Chill for 15 minutes and serve."
+  ],
+  "variants": [
+   {
+    "name": "Tropical Fruit Salad",
+    "add": [
+     "1 cup pineapple pieces",
+     "1 banana, sliced",
+     "2 passionfruit"
+    ],
+    "remove": [
+     "2 cups strawberries, halved",
+     "1 cup blueberries"
+    ],
+    "tags": [
+     "tropical",
+     "pineapple",
+     "passionfruit"
+    ],
+    "pic": {
+     "chunks": [
+      "#f6dc6a",
+      "#f4b942",
+      "#8fd16a",
+      "#f6c333"
+     ],
+     "deco": "pineapple"
+    }
+   },
+   {
+    "name": "Berry Fruit Salad",
+    "add": [
+     "1 cup raspberries",
+     "1 cup blackberries"
+    ],
+    "remove": [
+     "2 kiwi fruit, peeled and chopped",
+     "1 mango, diced"
+    ],
+    "tags": [
+     "berries",
+     "raspberry"
+    ],
+    "pic": {
+     "chunks": [
+      "#e2394a",
+      "#b8244a",
+      "#7a6bb0",
+      "#4a3a7a"
+     ],
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chocolate-lava-cakes",
+  "name": "Gooey Chocolate Lava Cakes",
+  "level": "hard",
+  "mins": 25,
+  "wait": "12 minutes baking",
+  "serves": 4,
+  "cat": "desserts",
+  "tags": [
+   "lava cake",
+   "fondant",
+   "chocolate",
+   "molten",
+   "dessert",
+   "baked",
+   "gooey",
+   "date night",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pudding",
+   "body": "#4a2a1a",
+   "sauce": "#2e170d",
+   "deco": "icing-sugar"
+  },
+  "ing": [
+   "150 g dark chocolate, chopped",
+   "150 g butter",
+   "3 eggs",
+   "3 egg yolks",
+   "1/3 cup caster sugar",
+   "1/4 cup plain flour",
+   "1 tbsp cocoa powder, for the dishes",
+   "raspberries, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200 C. Butter four small ramekins and dust them with cocoa.",
+   "Ask a grown-up to melt the chocolate and butter together in a bowl over simmering water, then cool slightly.",
+   "Whisk the eggs, yolks and sugar until pale and thick.",
+   "Fold the chocolate mixture into the eggs, then fold in the flour.",
+   "Divide among the ramekins and ask a grown-up to bake for 12 minutes: the edges should be set and the middle wobbly.",
+   "Leave for 1 minute, run a knife around the edge and turn out onto plates. Serve with raspberries."
+  ],
+  "variants": [
+   {
+    "name": "Raspberry Centre Lava Cakes",
+    "add": [
+     "8 raspberries"
+    ],
+    "tags": [
+     "raspberry"
+    ],
+    "step": "Press two raspberries into the middle of each cake before baking.",
+    "pic": {
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "Peanut Butter Lava Cakes",
+    "add": [
+     "4 tsp peanut butter"
+    ],
+    "tags": [
+     "peanut butter"
+    ],
+    "step": "Drop a teaspoon of peanut butter into the middle of each ramekin before baking.",
+    "pic": {
+     "deco": "nuts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "churros-chocolate-sauce",
+  "name": "Cinnamon Churros with Chocolate Sauce",
+  "level": "hard",
+  "mins": 30,
+  "wait": "",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "churros",
+   "spanish",
+   "fried",
+   "cinnamon",
+   "chocolate sauce",
+   "dessert",
+   "donut sticks",
+   "party"
+  ],
+  "pic": {
+   "kind": "pieces",
+   "body": "#d9a35a",
+   "shape": "sticks",
+   "dip": "#4a2a1a",
+   "deco": "none"
+  },
+  "ing": [
+   "1 cup water",
+   "50 g butter",
+   "1 cup plain flour",
+   "1 egg",
+   "1/4 cup caster sugar",
+   "1 tsp cinnamon",
+   "vegetable oil, for frying",
+   "150 g dark chocolate",
+   "1/2 cup thickened cream"
+  ],
+  "steps": [
+   "Ask a grown-up to bring the water and butter to the boil in a saucepan, then tip in the flour and beat until a smooth ball forms.",
+   "Cool for 5 minutes, then beat in the egg.",
+   "Spoon the dough into a piping bag with a star nozzle.",
+   "Ask a grown-up to heat the oil in a deep pan and pipe 10 cm lengths into it, snipping with scissors. Fry until golden, turning once.",
+   "Mix the sugar and cinnamon on a plate and roll the hot churros in it.",
+   "For the sauce, ask a grown-up to heat the cream and pour it over the chopped chocolate. Stir until smooth and dunk the churros."
+  ],
+  "variants": [
+   {
+    "name": "Caramel Churros",
+    "add": [
+     "1/2 cup caramel sauce"
+    ],
+    "remove": [
+     "150 g dark chocolate",
+     "1/2 cup thickened cream"
+    ],
+    "tags": [
+     "caramel",
+     "dulce de leche"
+    ],
+    "pic": {
+     "dip": "#c8873a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "baked-apples",
+  "name": "Cinnamon Baked Apples",
+  "level": "medium",
+  "mins": 15,
+  "wait": "40 minutes baking",
+  "serves": 4,
+  "cat": "desserts",
+  "tags": [
+   "baked apples",
+   "apple",
+   "cinnamon",
+   "baked",
+   "dessert",
+   "healthy",
+   "winter",
+   "vegetarian",
+   "autumn"
+  ],
+  "pic": {
+   "kind": "dish",
+   "fill": "#c0452a",
+   "top": "#d9a35a",
+   "deco": "cream"
+  },
+  "ing": [
+   "4 apples",
+   "1/4 cup sultanas",
+   "2 tbsp brown sugar",
+   "1 tsp cinnamon",
+   "30 g butter",
+   "1/2 cup apple juice"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180 C.",
+   "Ask a grown-up to cut out the core of each apple, leaving the bottom closed.",
+   "Mix the sultanas, sugar and cinnamon and stuff it into the holes.",
+   "Stand the apples in a baking dish and put a little butter on each.",
+   "Pour the apple juice around the apples.",
+   "Ask a grown-up to bake for 40 minutes until soft. Serve with cream or ice cream."
+  ],
+  "variants": [
+   {
+    "name": "Maple Pecan Baked Apples",
+    "add": [
+     "1/4 cup pecans, chopped",
+     "2 tbsp maple syrup"
+    ],
+    "remove": [
+     "2 tbsp brown sugar"
+    ],
+    "tags": [
+     "maple",
+     "pecans",
+     "nuts"
+    ],
+    "pic": {
+     "deco": "nuts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chocolate-fondue",
+  "name": "Chocolate Fondue with Fruit Skewers",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "chocolate fondue",
+   "fondue",
+   "chocolate",
+   "fruit skewers",
+   "dipping",
+   "dessert",
+   "party",
+   "strawberry",
+   "banana"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#4a2a1a",
+   "style": "smooth",
+   "chunks": [
+    "#e2394a",
+    "#f4d35a",
+    "#8fd16a"
+   ],
+   "deco": "strawberries"
+  },
+  "ing": [
+   "300 g dark chocolate, chopped",
+   "3/4 cup thickened cream",
+   "1 tsp vanilla extract",
+   "300 g strawberries",
+   "2 bananas, sliced",
+   "1 cup pineapple chunks",
+   "1 punnet marshmallows",
+   "8 wooden skewers"
+  ],
+  "steps": [
+   "Thread the strawberries, banana, pineapple and marshmallows onto the skewers.",
+   "Ask a grown-up to heat the cream in a saucepan until steaming, then take it off the heat.",
+   "Add the chocolate and vanilla and stir until completely smooth.",
+   "Pour the sauce into a warm bowl.",
+   "Dunk the skewers into the chocolate and eat straight away."
+  ],
+  "variants": [
+   {
+    "name": "White Chocolate Fondue",
+    "add": [
+     "a few drops of pink food colouring"
+    ],
+    "remove": [
+     "300 g dark chocolate, chopped"
+    ],
+    "tags": [
+     "white chocolate"
+    ],
+    "pic": {
+     "fill": "#fbeed8"
+    }
+   }
+  ]
+ },
+ {
+  "id": "affogato-hot-chocolate",
+  "name": "Ice Cream Affogato with Hot Chocolate",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "desserts",
+  "tags": [
+   "affogato",
+   "ice cream",
+   "hot chocolate",
+   "dessert",
+   "chocolate",
+   "quick",
+   "vanilla",
+   "italian"
+  ],
+  "pic": {
+   "kind": "icecream",
+   "scoops": [
+    "#f5e6c0",
+    "#f5e6c0"
+   ],
+   "cone": false,
+   "deco": "sauce"
+  },
+  "ing": [
+   "4 scoops vanilla ice cream",
+   "1 cup milk",
+   "3 tbsp cocoa powder",
+   "2 tbsp sugar",
+   "2 tbsp chocolate chips",
+   "2 tbsp crushed biscuits"
+  ],
+  "steps": [
+   "Put two scoops of ice cream into each small glass or cup.",
+   "Ask a grown-up to warm the milk, cocoa and sugar in a saucepan, whisking until smooth and steaming.",
+   "Add the chocolate chips and stir until melted.",
+   "Pour the hot chocolate over the ice cream at the table so it melts a little.",
+   "Sprinkle with crushed biscuits and eat with a spoon."
+  ],
+  "variants": [
+   {
+    "name": "Caramel Affogato",
+    "add": [
+     "3 tbsp caramel sauce"
+    ],
+    "tags": [
+     "caramel"
+    ],
+    "pic": {
+     "deco": "caramel"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mango-sorbet",
+  "name": "Two-Ingredient Mango Sorbet",
+  "level": "easy",
+  "mins": 10,
+  "wait": "3 hours in the freezer",
+  "serves": 4,
+  "cat": "desserts",
+  "tags": [
+   "sorbet",
+   "mango",
+   "vegan",
+   "dairy free",
+   "frozen",
+   "healthy",
+   "ice cream",
+   "gluten free",
+   "summer",
+   "quick"
+  ],
+  "pic": {
+   "kind": "icecream",
+   "scoops": [
+    "#f4b942",
+    "#f4b942"
+   ],
+   "cone": false,
+   "deco": "mango"
+  },
+  "ing": [
+   "500 g frozen mango pieces",
+   "3 tbsp honey",
+   "juice of 1 lime"
+  ],
+  "steps": [
+   "Put the frozen mango, honey and lime juice into a food processor.",
+   "Ask a grown-up to blend it, stopping to scrape down the sides, until smooth and creamy.",
+   "Eat straight away as soft serve or freeze for 3 hours for scoops."
+  ],
+  "variants": [
+   {
+    "name": "Raspberry Sorbet",
+    "add": [
+     "500 g frozen raspberries"
+    ],
+    "remove": [
+     "500 g frozen mango pieces"
+    ],
+    "tags": [
+     "raspberry"
+    ],
+    "pic": {
+     "scoops": [
+      "#d8445a",
+      "#d8445a"
+     ],
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "Strawberry Sorbet",
+    "add": [
+     "500 g frozen strawberries"
+    ],
+    "remove": [
+     "500 g frozen mango pieces"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "scoops": [
+      "#f06a82",
+      "#f06a82"
+     ],
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Pineapple Sorbet",
+    "add": [
+     "500 g frozen pineapple pieces"
+    ],
+    "remove": [
+     "500 g frozen mango pieces"
+    ],
+    "tags": [
+     "pineapple",
+     "tropical"
+    ],
+    "pic": {
+     "scoops": [
+      "#f6dc6a",
+      "#f6dc6a"
+     ],
+     "deco": "pineapple"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lemon-posset",
+  "name": "Lemon Posset",
+  "level": "medium",
+  "mins": 15,
+  "wait": "4 hours in the fridge",
+  "serves": 4,
+  "cat": "desserts",
+  "tags": [
+   "lemon posset",
+   "lemon",
+   "cream",
+   "pot",
+   "dessert",
+   "creamy",
+   "british",
+   "citrus",
+   "gluten free"
+  ],
+  "pic": {
+   "kind": "jar",
+   "layers": [
+    "#fbeba2",
+    "#fbeba2",
+    "#fff6c8"
+   ],
+   "deco": "lemon"
+  },
+  "ing": [
+   "2 cups thickened cream",
+   "3/4 cup caster sugar",
+   "1/3 cup lemon juice",
+   "zest of 1 lemon",
+   "fresh berries, to serve"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the cream and sugar in a saucepan, stirring until the sugar melts, then boil gently for 3 minutes.",
+   "Take it off the heat and stir in the lemon juice and zest.",
+   "Let it cool for 10 minutes, then pour into four small glasses.",
+   "Chill for at least 4 hours until set.",
+   "Top with fresh berries."
+  ],
+  "variants": [
+   {
+    "name": "Lime Posset",
+    "add": [
+     "zest of 2 limes"
+    ],
+    "remove": [
+     "1/3 cup lemon juice",
+     "zest of 1 lemon"
+    ],
+    "tags": [
+     "lime"
+    ],
+    "pic": {
+     "layers": [
+      "#e0f0b0",
+      "#e0f0b0",
+      "#f4f8d0"
+     ],
+     "deco": "lime"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fruit-kebabs",
+  "name": "Rainbow Fruit Kebabs",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "fruit kebabs",
+   "fruit skewers",
+   "fruit",
+   "healthy",
+   "vegan",
+   "party",
+   "kids",
+   "rainbow",
+   "gluten free"
+  ],
+  "pic": {
+   "kind": "skewers",
+   "chunks": [
+    "#e2394a",
+    "#f5a03a",
+    "#f4d35a",
+    "#8fd16a"
+   ]
+  },
+  "ing": [
+   "1 cup strawberries",
+   "2 mandarins, peeled",
+   "1 cup pineapple chunks",
+   "1 cup green grapes",
+   "1 cup blueberries",
+   "6 wooden skewers"
+  ],
+  "steps": [
+   "Wash all the fruit and pat it dry.",
+   "Cut the strawberries in half and break the mandarins into segments.",
+   "Thread the fruit onto the skewers in rainbow order.",
+   "Chill until you are ready to eat."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Dipped Fruit Kebabs",
+    "add": [
+     "100 g dark chocolate, melted"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "step": "Ask a grown-up to melt the chocolate and drizzle it over the kebabs.",
+    "pic": {
+     "chunks": [
+      "#e2394a",
+      "#5a3220",
+      "#f4d35a",
+      "#8fd16a"
+     ]
+    }
+   },
+   {
+    "name": "Marshmallow Fruit Kebabs",
+    "add": [
+     "1 cup marshmallows",
+     "1/2 cup yoghurt, to dip"
+    ],
+    "tags": [
+     "marshmallow",
+     "yoghurt"
+    ],
+    "pic": {
+     "chunks": [
+      "#e2394a",
+      "#fff3f6",
+      "#f4d35a",
+      "#fff3f6"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "frozen-chocolate-bananas",
+  "name": "Frozen Chocolate Bananas",
+  "level": "easy",
+  "mins": 15,
+  "wait": "2 hours in the freezer",
+  "serves": 6,
+  "cat": "desserts",
+  "tags": [
+   "frozen banana",
+   "chocolate banana",
+   "banana",
+   "chocolate",
+   "frozen",
+   "dessert",
+   "party",
+   "kids",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "skewers",
+   "chunks": [
+    "#5a3220",
+    "#e8c36a",
+    "#5a3220",
+    "#e8c36a"
+   ]
+  },
+  "ing": [
+   "3 bananas",
+   "200 g dark chocolate",
+   "1 tbsp coconut oil",
+   "1/4 cup sprinkles",
+   "6 icy pole sticks"
+  ],
+  "steps": [
+   "Peel the bananas, cut them in half and push a stick into each half.",
+   "Lay them on a tray lined with baking paper and freeze for 1 hour.",
+   "Ask a grown-up to melt the chocolate and coconut oil together and let it cool a little.",
+   "Dip each frozen banana in the chocolate, then roll in sprinkles.",
+   "Return to the freezer for 1 hour until the chocolate is hard."
+  ],
+  "variants": [
+   {
+    "name": "Peanut Butter Frozen Bananas",
+    "add": [
+     "3 tbsp peanut butter",
+     "1/4 cup crushed peanuts"
+    ],
+    "remove": [
+     "1/4 cup sprinkles"
+    ],
+    "tags": [
+     "peanut butter",
+     "nuts"
+    ],
+    "pic": {
+     "chunks": [
+      "#5a3220",
+      "#d9a35a",
+      "#5a3220",
+      "#d9a35a"
+     ]
+    }
+   },
+   {
+    "name": "White Choc Frozen Bananas",
+    "add": [
+     "200 g white chocolate"
+    ],
+    "remove": [
+     "200 g dark chocolate"
+    ],
+    "tags": [
+     "white chocolate"
+    ],
+    "pic": {
+     "chunks": [
+      "#fbeed8",
+      "#e8c36a",
+      "#fbeed8",
+      "#e8c36a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "choc-dipped-strawberries",
+  "name": "Chocolate-Dipped Strawberries",
+  "level": "easy",
+  "mins": 20,
+  "wait": "30 minutes setting",
+  "serves": 8,
+  "cat": "desserts",
+  "tags": [
+   "chocolate strawberries",
+   "dipped strawberries",
+   "strawberry",
+   "chocolate",
+   "dessert",
+   "valentine",
+   "party",
+   "gluten free",
+   "gift"
+  ],
+  "pic": {
+   "kind": "balls",
+   "body": "#d8283c",
+   "coat": "#4a2a1a",
+   "deco": "none"
+  },
+  "ing": [
+   "20 large strawberries",
+   "200 g dark chocolate",
+   "50 g white chocolate",
+   "1 tbsp sprinkles"
+  ],
+  "steps": [
+   "Wash the strawberries and dry them very well with paper towel.",
+   "Ask a grown-up to melt the dark chocolate in the microwave in short bursts, stirring each time.",
+   "Hold each strawberry by the green top and dip it into the chocolate. Set it on baking paper.",
+   "Ask a grown-up to melt the white chocolate and drizzle it over the top, then add sprinkles.",
+   "Chill for 30 minutes until set."
+  ],
+  "variants": [
+   {
+    "name": "White Chocolate Strawberries",
+    "add": [
+     "200 g white chocolate"
+    ],
+    "remove": [
+     "200 g dark chocolate",
+     "50 g white chocolate"
+    ],
+    "tags": [
+     "white chocolate"
+    ],
+    "pic": {
+     "coat": "#fbeed8"
+    }
+   },
+   {
+    "name": "Rainbow Chocolate Strawberries",
+    "add": [
+     "2 tbsp coloured sprinkles",
+     "a few drops of food colouring"
+    ],
+    "tags": [
+     "rainbow",
+     "sprinkles"
+    ],
+    "pic": {
+     "coat": "#f4a6b8",
+     "deco": "sprinkles"
+    }
+   }
+  ]
+ }
+]

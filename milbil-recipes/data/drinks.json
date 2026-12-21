@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "strawberry-banana-smoothie",
+  "name": "Strawberry Banana Smoothie",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "smoothie",
+   "strawberry",
+   "banana",
+   "fruit",
+   "healthy",
+   "breakfast drink",
+   "quick",
+   "vegetarian",
+   "pink"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f4a6b8",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "strawberries"
+  },
+  "ing": [
+   "1 cup strawberries, fresh or frozen",
+   "1 ripe banana",
+   "1 cup milk",
+   "1/2 cup vanilla yoghurt",
+   "1 tbsp honey",
+   "4 ice cubes"
+  ],
+  "steps": [
+   "Wash the strawberries and peel the banana.",
+   "Put everything into the blender and put the lid on tightly.",
+   "Ask a grown-up to blend it for 1 minute until smooth.",
+   "Pour into glasses and add a straw."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Oat Smoothie",
+    "add": [
+     "1/4 cup rolled oats"
+    ],
+    "tags": [
+     "oats",
+     "filling"
+    ],
+    "pic": {
+     "liquid": "#eab39a"
+    }
+   },
+   {
+    "name": "Strawberry Banana Dairy-Free Smoothie",
+    "add": [
+     "1 cup coconut milk"
+    ],
+    "remove": [
+     "1 cup milk",
+     "1/2 cup vanilla yoghurt"
+    ],
+    "tags": [
+     "vegan",
+     "dairy free",
+     "coconut"
+    ],
+    "pic": {
+     "liquid": "#f6bfc6"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mango-smoothie",
+  "name": "Sunny Mango Smoothie",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "smoothie",
+   "mango",
+   "tropical",
+   "fruit",
+   "healthy",
+   "quick",
+   "summer",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f4b942",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "mango"
+  },
+  "ing": [
+   "1 1/2 cups mango pieces, fresh or frozen",
+   "1 cup milk",
+   "1/2 cup plain yoghurt",
+   "1 tbsp honey",
+   "4 ice cubes"
+  ],
+  "steps": [
+   "Put the mango, milk, yoghurt, honey and ice into the blender.",
+   "Put the lid on tightly.",
+   "Ask a grown-up to blend until smooth and creamy.",
+   "Pour into glasses and serve cold."
+  ],
+  "variants": [
+   {
+    "name": "Mango Pineapple Smoothie",
+    "add": [
+     "1/2 cup pineapple pieces"
+    ],
+    "tags": [
+     "pineapple"
+    ],
+    "pic": {
+     "liquid": "#f6c94a",
+     "deco": "pineapple"
+    }
+   },
+   {
+    "name": "Mango Passionfruit Smoothie",
+    "add": [
+     "2 passionfruit, pulp scooped out"
+    ],
+    "tags": [
+     "passionfruit"
+    ],
+    "pic": {
+     "liquid2": "#f6c333",
+     "deco": "passionfruit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mixed-berry-smoothie",
+  "name": "Mixed Berry Smoothie",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "smoothie",
+   "berries",
+   "blueberry",
+   "raspberry",
+   "strawberry",
+   "healthy",
+   "purple",
+   "quick",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#8a4a8f",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "berries"
+  },
+  "ing": [
+   "1 1/2 cups frozen mixed berries",
+   "1 banana",
+   "1 cup milk",
+   "1/2 cup vanilla yoghurt",
+   "1 tsp honey"
+  ],
+  "steps": [
+   "Put all the ingredients into the blender.",
+   "Put the lid on tightly.",
+   "Ask a grown-up to blend until smooth.",
+   "Pour into glasses and enjoy straight away."
+  ],
+  "variants": [
+   {
+    "name": "Blueberry Smoothie",
+    "add": [
+     "1 cup frozen blueberries"
+    ],
+    "remove": [
+     "1 1/2 cups frozen mixed berries"
+    ],
+    "tags": [
+     "blueberry"
+    ],
+    "pic": {
+     "liquid": "#6a5aa8",
+     "deco": "blueberries"
+    }
+   },
+   {
+    "name": "Raspberry Smoothie",
+    "add": [
+     "1 1/2 cups frozen raspberries"
+    ],
+    "remove": [
+     "1 1/2 cups frozen mixed berries"
+    ],
+    "tags": [
+     "raspberry"
+    ],
+    "pic": {
+     "liquid": "#d8445a",
+     "deco": "raspberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "green-monster-smoothie",
+  "name": "Green Monster Smoothie",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "smoothie",
+   "green",
+   "spinach",
+   "healthy",
+   "banana",
+   "kiwi",
+   "vegan",
+   "quick",
+   "dairy free"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#8fd16a",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "kiwi"
+  },
+  "ing": [
+   "1 handful baby spinach",
+   "1 banana",
+   "1 cup pineapple pieces",
+   "1 kiwi fruit, peeled",
+   "1 cup apple juice",
+   "4 ice cubes"
+  ],
+  "steps": [
+   "Wash the spinach and put it in the blender first.",
+   "Add the banana, pineapple, kiwi fruit, apple juice and ice.",
+   "Put the lid on tightly.",
+   "Ask a grown-up to blend until completely smooth and green.",
+   "Pour into glasses."
+  ],
+  "variants": [
+   {
+    "name": "Green Avocado Smoothie",
+    "add": [
+     "1/2 avocado",
+     "1/2 cup yoghurt"
+    ],
+    "tags": [
+     "avocado",
+     "creamy"
+    ],
+    "pic": {
+     "liquid": "#a8d27a",
+     "deco": "avocado"
+    }
+   }
+  ]
+ },
+ {
+  "id": "tropical-smoothie",
+  "name": "Tropical Island Smoothie",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "smoothie",
+   "tropical",
+   "pineapple",
+   "coconut",
+   "mango",
+   "banana",
+   "holiday",
+   "summer",
+   "dairy free"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f6d36a",
+   "liquid2": "#f4b942",
+   "cream": false,
+   "straw": true,
+   "deco": "pineapple"
+  },
+  "ing": [
+   "1 cup pineapple pieces",
+   "1/2 cup mango pieces",
+   "1 banana",
+   "1 cup coconut milk",
+   "1/2 cup orange juice",
+   "4 ice cubes"
+  ],
+  "steps": [
+   "Put all the ingredients into the blender.",
+   "Put the lid on tightly.",
+   "Ask a grown-up to blend until smooth.",
+   "Pour into glasses and decorate with fruit."
+  ],
+  "variants": [
+   {
+    "name": "Tropical Coconut Smoothie",
+    "add": [
+     "2 tbsp shredded coconut"
+    ],
+    "tags": [
+     "coconut"
+    ],
+    "pic": {
+     "deco": "coconut"
+    }
+   }
+  ]
+ },
+ {
+  "id": "peanut-butter-banana-smoothie",
+  "name": "Peanut Butter Banana Smoothie",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "smoothie",
+   "peanut butter",
+   "banana",
+   "protein",
+   "breakfast drink",
+   "quick",
+   "creamy",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#d9b88a",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "banana"
+  },
+  "ing": [
+   "2 ripe bananas, frozen",
+   "2 tbsp peanut butter",
+   "1 1/2 cups milk",
+   "2 tbsp rolled oats",
+   "1 tsp honey",
+   "a pinch of cinnamon"
+  ],
+  "steps": [
+   "Peel the bananas, slice them and freeze them for at least 2 hours beforehand.",
+   "Put everything into the blender and put the lid on.",
+   "Ask a grown-up to blend until thick and creamy.",
+   "Pour into glasses and sprinkle with a little cinnamon."
+  ],
+  "variants": [
+   {
+    "name": "Choc Peanut Butter Banana Smoothie",
+    "add": [
+     "1 tbsp cocoa powder"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "pic": {
+     "liquid": "#8a5a3a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chocolate-banana-smoothie",
+  "name": "Chocolate Banana Smoothie",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "smoothie",
+   "chocolate",
+   "banana",
+   "cocoa",
+   "healthy",
+   "quick",
+   "breakfast drink",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#7a4a32",
+   "liquid2": "",
+   "cream": true,
+   "straw": true,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "2 bananas",
+   "1 1/2 cups milk",
+   "2 tbsp cocoa powder",
+   "1 tbsp honey",
+   "1/2 cup vanilla yoghurt",
+   "4 ice cubes"
+  ],
+  "steps": [
+   "Put all the ingredients into the blender.",
+   "Put the lid on tightly.",
+   "Ask a grown-up to blend until smooth and frothy.",
+   "Pour into glasses and top with whipped cream if you like."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Strawberry Smoothie",
+    "add": [
+     "1 cup strawberries"
+    ],
+    "remove": [
+     "2 bananas"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "liquid": "#9a4a4a",
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "vanilla-milkshake",
+  "name": "Classic Vanilla Milkshake",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "milkshake",
+   "shake",
+   "vanilla",
+   "ice cream",
+   "classic",
+   "quick",
+   "cafe",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f5e6c0",
+   "liquid2": "",
+   "cream": true,
+   "straw": true,
+   "deco": "none"
+  },
+  "ing": [
+   "4 scoops vanilla ice cream",
+   "1 cup cold milk",
+   "1 tsp vanilla extract"
+  ],
+  "steps": [
+   "Put the ice cream, milk and vanilla into the blender.",
+   "Put the lid on tightly.",
+   "Ask a grown-up to blend for about 30 seconds until smooth.",
+   "Pour into tall glasses, add whipped cream and a straw."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Milkshake",
+    "add": [
+     "3 tbsp chocolate syrup"
+    ],
+    "tags": [
+     "chocolate"
+    ],
+    "pic": {
+     "liquid": "#6b3e26",
+     "deco": "chocolate"
+    }
+   },
+   {
+    "name": "Strawberry Milkshake",
+    "add": [
+     "1 cup strawberries",
+     "1 tbsp strawberry syrup"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "liquid": "#f4a6b8",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Caramel Milkshake",
+    "add": [
+     "3 tbsp caramel sauce"
+    ],
+    "tags": [
+     "caramel"
+    ],
+    "pic": {
+     "liquid": "#d9a860",
+     "deco": "caramel"
+    }
+   },
+   {
+    "name": "Banana Milkshake",
+    "add": [
+     "1 ripe banana"
+    ],
+    "tags": [
+     "banana"
+    ],
+    "pic": {
+     "liquid": "#f2dca0",
+     "deco": "banana"
+    }
+   },
+   {
+    "name": "Cookies and Cream Milkshake",
+    "add": [
+     "6 chocolate sandwich biscuits"
+    ],
+    "tags": [
+     "cookies and cream",
+     "oreo",
+     "biscuits"
+    ],
+    "pic": {
+     "liquid": "#d8d0c4",
+     "deco": "oreo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "thick-chocolate-thickshake",
+  "name": "Extra Thick Chocolate Thickshake",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "thickshake",
+   "thick shake",
+   "milkshake",
+   "chocolate",
+   "ice cream",
+   "cafe",
+   "dessert drink",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#5a3220",
+   "liquid2": "#6b3e26",
+   "cream": true,
+   "straw": true,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "6 scoops chocolate ice cream",
+   "1/2 cup cold milk",
+   "2 tbsp chocolate topping",
+   "1 tbsp malted milk powder",
+   "whipped cream, to serve"
+  ],
+  "steps": [
+   "Squirt a swirl of chocolate topping around the inside of two tall glasses.",
+   "Put the ice cream, milk and malted milk powder into the blender.",
+   "Ask a grown-up to blend until thick but pourable.",
+   "Spoon into the glasses and top with whipped cream."
+  ],
+  "variants": [
+   {
+    "name": "Peanut Butter Thickshake",
+    "add": [
+     "2 tbsp peanut butter"
+    ],
+    "tags": [
+     "peanut butter"
+    ],
+    "pic": {
+     "liquid": "#9a6a40",
+     "deco": "nuts"
+    }
+   },
+   {
+    "name": "Thick Cookie Dough Thickshake",
+    "add": [
+     "1/2 cup cookie dough pieces (egg-free)"
+    ],
+    "tags": [
+     "cookie dough"
+    ],
+    "pic": {
+     "liquid": "#b8885a",
+     "liquid2": "#5a3220",
+     "deco": "cookie"
+    }
+   }
+  ]
+ },
+ {
+  "id": "classic-hot-chocolate",
+  "name": "Classic Hot Chocolate",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "hot chocolate",
+   "cocoa",
+   "hot drink",
+   "winter",
+   "chocolate",
+   "cosy",
+   "classic",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "mug",
+   "liquid": "#6b3e26",
+   "cream": false,
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups milk",
+   "2 tbsp cocoa powder",
+   "2 tbsp caster sugar",
+   "50 g dark chocolate, chopped",
+   "1/2 tsp vanilla extract"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the milk in a saucepan until steaming.",
+   "Whisk in the cocoa and sugar until there are no lumps.",
+   "Add the chocolate and vanilla and whisk until melted.",
+   "Carefully pour into two mugs and let it cool for a minute."
+  ],
+  "variants": [
+   {
+    "name": "Marshmallow Hot Chocolate",
+    "add": [
+     "1/2 cup mini marshmallows",
+     "whipped cream, to serve"
+    ],
+    "tags": [
+     "marshmallow"
+    ],
+    "pic": {
+     "cream": true,
+     "deco": "marshmallows"
+    }
+   },
+   {
+    "name": "White Hot Chocolate",
+    "add": [
+     "100 g white chocolate"
+    ],
+    "remove": [
+     "2 tbsp cocoa powder",
+     "50 g dark chocolate, chopped"
+    ],
+    "tags": [
+     "white chocolate"
+    ],
+    "pic": {
+     "liquid": "#f5e6c8"
+    }
+   },
+   {
+    "name": "Peppermint Hot Chocolate",
+    "add": [
+     "1/4 tsp peppermint extract",
+     "1 candy cane, crushed"
+    ],
+    "tags": [
+     "peppermint",
+     "christmas",
+     "mint"
+    ],
+    "pic": {
+     "cream": true,
+     "deco": "candy"
+    }
+   },
+   {
+    "name": "Mexican Spiced Hot Chocolate",
+    "add": [
+     "1/2 tsp cinnamon",
+     "a pinch of ground nutmeg"
+    ],
+    "tags": [
+     "mexican",
+     "cinnamon",
+     "spiced"
+    ],
+    "pic": {
+     "liquid": "#5a2e1e"
+    }
+   },
+   {
+    "name": "Nutella Hot Chocolate",
+    "add": [
+     "2 tbsp chocolate hazelnut spread"
+    ],
+    "remove": [
+     "50 g dark chocolate, chopped"
+    ],
+    "tags": [
+     "nutella",
+     "hazelnut"
+    ],
+    "pic": {
+     "cream": true,
+     "deco": "nuts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "homemade-lemonade",
+  "name": "Fresh Homemade Lemonade",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 6,
+  "cat": "drinks",
+  "tags": [
+   "lemonade",
+   "lemon",
+   "summer",
+   "fizzy",
+   "refreshing",
+   "cold drink",
+   "party",
+   "vegan",
+   "citrus"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f6e88a",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "lemon"
+  },
+  "ing": [
+   "1 cup lemon juice (about 5 lemons)",
+   "3/4 cup caster sugar",
+   "1 cup hot water",
+   "4 cups cold water or sparkling water",
+   "ice cubes",
+   "lemon slices"
+  ],
+  "steps": [
+   "Squeeze the lemons and pick out any seeds.",
+   "Ask a grown-up to pour the hot water over the sugar and stir until it dissolves.",
+   "Mix the sugar water and lemon juice in a big jug.",
+   "Add the cold or sparkling water and plenty of ice.",
+   "Pour into glasses and add lemon slices."
+  ],
+  "variants": [
+   {
+    "name": "Pink Lemonade",
+    "add": [
+     "1/2 cup raspberries, mashed"
+    ],
+    "tags": [
+     "pink",
+     "raspberry"
+    ],
+    "pic": {
+     "liquid": "#f6a6b4",
+     "deco": "raspberries"
+    }
+   },
+   {
+    "name": "Strawberry Lemonade",
+    "add": [
+     "1 cup strawberries, blended"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "liquid": "#f4b0b8",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Mint Lemonade",
+    "add": [
+     "1 handful mint leaves"
+    ],
+    "tags": [
+     "mint"
+    ],
+    "pic": {
+     "liquid": "#e4eaa0",
+     "deco": "mint"
+    }
+   },
+   {
+    "name": "Limeade",
+    "add": [
+     "1/2 cup lime juice"
+    ],
+    "remove": [
+     "1 cup lemon juice (about 5 lemons)",
+     "lemon slices"
+    ],
+    "tags": [
+     "lime"
+    ],
+    "pic": {
+     "liquid": "#d8eaa0",
+     "deco": "lime"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lemon-iced-tea",
+  "name": "Lemon Iced Tea",
+  "level": "medium",
+  "mins": 10,
+  "wait": "2 hours chilling",
+  "serves": 6,
+  "cat": "drinks",
+  "tags": [
+   "iced tea",
+   "tea",
+   "lemon",
+   "cold drink",
+   "summer",
+   "refreshing",
+   "vegan",
+   "drink"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#c8802a",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "lemon"
+  },
+  "ing": [
+   "4 black tea bags",
+   "4 cups boiling water",
+   "1/3 cup caster sugar",
+   "1/4 cup lemon juice",
+   "ice cubes",
+   "lemon slices"
+  ],
+  "steps": [
+   "Ask a grown-up to pour the boiling water over the tea bags in a heatproof jug.",
+   "Leave for 5 minutes, then take out the tea bags.",
+   "Stir in the sugar until it dissolves.",
+   "Let it cool, then add the lemon juice and chill for 2 hours.",
+   "Pour over ice and add lemon slices."
+  ],
+  "variants": [
+   {
+    "name": "Peach Iced Tea",
+    "add": [
+     "2 peaches, sliced",
+     "1/4 cup peach nectar"
+    ],
+    "tags": [
+     "peach"
+    ],
+    "pic": {
+     "liquid": "#e0902a",
+     "deco": "peach"
+    }
+   },
+   {
+    "name": "Berry Iced Tea",
+    "add": [
+     "1 cup mixed berries"
+    ],
+    "tags": [
+     "berries"
+    ],
+    "pic": {
+     "liquid": "#b04a4a",
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fruit-punch",
+  "name": "Party Fruit Punch",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 10,
+  "cat": "drinks",
+  "tags": [
+   "fruit punch",
+   "punch",
+   "party",
+   "juice",
+   "fizzy",
+   "non alcoholic",
+   "kids",
+   "christmas",
+   "birthday"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#e84a4a",
+   "liquid2": "#f5a03a",
+   "cream": false,
+   "straw": true,
+   "deco": "orange"
+  },
+  "ing": [
+   "2 cups orange juice",
+   "2 cups pineapple juice",
+   "2 cups cranberry juice",
+   "2 cups lemonade or ginger ale",
+   "1 orange, sliced",
+   "1 cup strawberries, sliced",
+   "ice cubes"
+  ],
+  "steps": [
+   "Pour the orange, pineapple and cranberry juice into a big punch bowl or jug.",
+   "Add the sliced orange and strawberries.",
+   "Just before serving add the lemonade and plenty of ice.",
+   "Stir gently and ladle into cups."
+  ],
+  "variants": [
+   {
+    "name": "Sparkling Berry Punch",
+    "add": [
+     "1 cup raspberries",
+     "1 cup blueberries"
+    ],
+    "remove": [
+     "1 cup strawberries, sliced"
+    ],
+    "tags": [
+     "berries",
+     "sparkling"
+    ],
+    "pic": {
+     "liquid": "#a8345a",
+     "deco": "berries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fresh-orange-juice",
+  "name": "Fresh Squeezed Orange Juice",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "orange juice",
+   "juice",
+   "orange",
+   "breakfast",
+   "fresh",
+   "healthy",
+   "vegan",
+   "vitamin c"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f7a626",
+   "liquid2": "",
+   "cream": false,
+   "straw": false,
+   "deco": "orange"
+  },
+  "ing": [
+   "6 oranges",
+   "a few ice cubes",
+   "1 slice of orange, to decorate"
+  ],
+  "steps": [
+   "Roll the oranges on the bench to make them juicier.",
+   "Ask a grown-up to cut each orange in half.",
+   "Squeeze the halves on a juicer and pick out any pips.",
+   "Pour over ice into glasses, add an orange slice and drink straight away."
+  ],
+  "variants": [
+   {
+    "name": "Orange and Mango Juice",
+    "add": [
+     "1 cup mango pieces"
+    ],
+    "tags": [
+     "mango"
+    ],
+    "step": "Blend the mango with the juice until smooth.",
+    "pic": {
+     "liquid": "#f6b030",
+     "deco": "mango"
+    }
+   },
+   {
+    "name": "Apple Pear Juice",
+    "add": [
+     "3 apples",
+     "2 pears"
+    ],
+    "remove": [
+     "6 oranges"
+    ],
+    "tags": [
+     "apple",
+     "pear"
+    ],
+    "step": "Ask a grown-up to push the apples and pears through a juicer instead of squeezing.",
+    "pic": {
+     "liquid": "#e8d890",
+     "deco": "apple"
+    }
+   }
+  ]
+ },
+ {
+  "id": "watermelon-cooler",
+  "name": "Watermelon Cooler",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 4,
+  "cat": "drinks",
+  "tags": [
+   "watermelon",
+   "cooler",
+   "summer",
+   "cold drink",
+   "juice",
+   "refreshing",
+   "vegan",
+   "mint",
+   "lime"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f06a7a",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "watermelon"
+  },
+  "ing": [
+   "4 cups watermelon, cubed and seeds removed",
+   "juice of 2 limes",
+   "1 tbsp honey",
+   "1 cup sparkling water",
+   "a handful of mint leaves",
+   "ice cubes"
+  ],
+  "steps": [
+   "Put the watermelon, lime juice and honey into a blender.",
+   "Ask a grown-up to blend until smooth.",
+   "Pour through a sieve into a jug if you like it smooth.",
+   "Add the sparkling water and mint.",
+   "Pour over ice into glasses."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Watermelon Cooler",
+    "add": [
+     "1 cup strawberries"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "liquid": "#ee5a70",
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "babyccino",
+  "name": "Frothy Babyccino",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 1,
+  "cat": "drinks",
+  "tags": [
+   "babyccino",
+   "milk",
+   "froth",
+   "cafe",
+   "kids",
+   "hot drink",
+   "warm milk",
+   "chocolate",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "mug",
+   "liquid": "#f5ead6",
+   "cream": true,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "1/2 cup milk",
+   "1 tsp cocoa powder",
+   "1 marshmallow"
+  ],
+  "steps": [
+   "Ask a grown-up to warm the milk in a saucepan until it is warm, not hot.",
+   "Whisk the milk quickly or use a frother until it is foamy.",
+   "Pour into a small cup, spooning the foam on top.",
+   "Sprinkle with cocoa and add a marshmallow."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Babyccino",
+    "add": [
+     "1 tsp strawberry syrup"
+    ],
+    "tags": [
+     "strawberry",
+     "pink"
+    ],
+    "pic": {
+     "liquid": "#f6c8d0",
+     "deco": "strawberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "kids-chai-latte",
+  "name": "Kid-Friendly Chai Latte",
+  "level": "medium",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "chai",
+   "latte",
+   "spiced",
+   "hot drink",
+   "cinnamon",
+   "vanilla",
+   "winter",
+   "tea free",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "mug",
+   "liquid": "#d9b88a",
+   "cream": true,
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups milk",
+   "1 cinnamon stick",
+   "3 whole cloves",
+   "1/2 tsp ground ginger",
+   "2 tbsp honey",
+   "1/2 tsp vanilla extract",
+   "a pinch of ground nutmeg"
+  ],
+  "steps": [
+   "Ask a grown-up to put the milk, cinnamon stick, cloves, ginger and honey in a saucepan.",
+   "Heat gently for 5 minutes, stirring, without letting it boil.",
+   "Take out the cinnamon stick and cloves.",
+   "Stir in the vanilla and froth with a whisk.",
+   "Pour into mugs and sprinkle with nutmeg."
+  ],
+  "variants": [
+   {
+    "name": "Iced Chai Latte",
+    "add": [
+     "ice cubes"
+    ],
+    "tags": [
+     "iced",
+     "cold drink"
+    ],
+    "step": "Let the chai cool, then pour it over a glass of ice.",
+    "pic": {
+     "kind": "glass",
+     "cream": false,
+     "straw": true,
+     "liquid2": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "iced-chocolate",
+  "name": "Iced Chocolate with Cream",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "iced chocolate",
+   "chocolate milk",
+   "cold drink",
+   "cafe",
+   "cream",
+   "summer",
+   "ice cream",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#6b3e26",
+   "liquid2": "",
+   "cream": true,
+   "straw": true,
+   "deco": "chocolate"
+  },
+  "ing": [
+   "2 cups cold milk",
+   "3 tbsp chocolate syrup",
+   "2 scoops vanilla ice cream",
+   "ice cubes",
+   "whipped cream",
+   "chocolate sprinkles"
+  ],
+  "steps": [
+   "Stir the chocolate syrup into the cold milk until it is mixed.",
+   "Fill two tall glasses with ice and pour in the chocolate milk.",
+   "Float a scoop of ice cream on top of each.",
+   "Add whipped cream and sprinkles."
+  ],
+  "variants": [
+   {
+    "name": "Iced Caramel Chocolate",
+    "add": [
+     "2 tbsp caramel sauce"
+    ],
+    "tags": [
+     "caramel"
+    ],
+    "pic": {
+     "liquid": "#8a5a32",
+     "deco": "caramel"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ice-cream-spider",
+  "name": "Cola Ice Cream Spider",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "spider",
+   "float",
+   "ice cream float",
+   "soft drink",
+   "cola",
+   "party",
+   "fizzy",
+   "retro",
+   "vanilla"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#4a2a1a",
+   "liquid2": "#f5e6c0",
+   "cream": false,
+   "straw": true,
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups cola",
+   "4 scoops vanilla ice cream",
+   "2 glace cherries"
+  ],
+  "steps": [
+   "Put two scoops of ice cream in each tall glass.",
+   "Slowly pour the cola over the top. It will fizz a lot!",
+   "Wait for the foam to settle, add a cherry, a straw and a long spoon."
+  ],
+  "variants": [
+   {
+    "name": "Creaming Soda Spider",
+    "add": [
+     "2 cups creaming soda"
+    ],
+    "remove": [
+     "2 cups cola"
+    ],
+    "tags": [
+     "creaming soda",
+     "green"
+    ],
+    "pic": {
+     "liquid": "#cfe8b0"
+    }
+   },
+   {
+    "name": "Orange Float",
+    "add": [
+     "2 cups orange soft drink"
+    ],
+    "remove": [
+     "2 cups cola"
+    ],
+    "tags": [
+     "orange",
+     "orange float"
+    ],
+    "pic": {
+     "liquid": "#f5a03a",
+     "deco": "orange"
+    }
+   },
+   {
+    "name": "Raspberry Lemonade Float",
+    "add": [
+     "2 cups lemonade",
+     "1 cup raspberries",
+     "2 scoops raspberry sorbet"
+    ],
+    "remove": [
+     "2 cups cola",
+     "4 scoops vanilla ice cream",
+     "2 glace cherries"
+    ],
+    "tags": [
+     "raspberry",
+     "lemonade"
+    ],
+    "pic": {
+     "liquid": "#f6c0c8",
+     "liquid2": "#e04a6a",
+     "deco": "raspberries"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mango-lassi",
+  "name": "Mango Lassi",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "lassi",
+   "mango",
+   "indian",
+   "yoghurt drink",
+   "smoothie",
+   "cold drink",
+   "summer",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f4b942",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "mango"
+  },
+  "ing": [
+   "1 1/2 cups mango pieces",
+   "1 cup plain yoghurt",
+   "1/2 cup milk",
+   "1 tbsp honey",
+   "a pinch of ground cardamom",
+   "ice cubes"
+  ],
+  "steps": [
+   "Put the mango, yoghurt, milk, honey and cardamom into the blender.",
+   "Add a few ice cubes.",
+   "Ask a grown-up to blend until smooth and frothy.",
+   "Pour into glasses."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Lassi",
+    "add": [
+     "1 1/2 cups strawberries"
+    ],
+    "remove": [
+     "1 1/2 cups mango pieces",
+     "a pinch of ground cardamom"
+    ],
+    "tags": [
+     "strawberry"
+    ],
+    "pic": {
+     "liquid": "#f4a6b8",
+     "deco": "strawberries"
+    }
+   },
+   {
+    "name": "Banana Lassi",
+    "add": [
+     "2 bananas"
+    ],
+    "remove": [
+     "1 1/2 cups mango pieces"
+    ],
+    "tags": [
+     "banana"
+    ],
+    "pic": {
+     "liquid": "#f2dca0",
+     "deco": "banana"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bubble-tea",
+  "name": "Brown Sugar Bubble Tea",
+  "level": "hard",
+  "mins": 40,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "bubble tea",
+   "boba",
+   "tapioca pearls",
+   "milk tea",
+   "taiwanese",
+   "cold drink",
+   "tea",
+   "brown sugar"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#c9a070",
+   "liquid2": "#4a2a1a",
+   "cream": false,
+   "straw": true,
+   "deco": "none"
+  },
+  "ing": [
+   "1/2 cup tapioca pearls (boba)",
+   "1/4 cup brown sugar",
+   "2 black tea bags",
+   "1 cup boiling water",
+   "1 1/2 cups cold milk",
+   "ice cubes"
+  ],
+  "steps": [
+   "Ask a grown-up to boil a big pot of water and cook the tapioca pearls following the packet, until soft and chewy.",
+   "Ask a grown-up to drain the pearls and stir them with the brown sugar and a splash of hot water. Leave for 10 minutes.",
+   "Brew the tea bags in the boiling water for 5 minutes, remove them and let it cool.",
+   "Spoon the sugary pearls into two tall glasses and fill with ice.",
+   "Pour in the cooled tea and the milk, then stir and drink with a wide straw."
+  ],
+  "variants": [
+   {
+    "name": "Strawberry Bubble Tea",
+    "add": [
+     "1/2 cup strawberries, mashed"
+    ],
+    "tags": [
+     "strawberry",
+     "fruit tea"
+    ],
+    "pic": {
+     "liquid": "#f4b0be"
+    }
+   },
+   {
+    "name": "Mango Bubble Tea",
+    "add": [
+     "1/2 cup mango puree"
+    ],
+    "tags": [
+     "mango"
+    ],
+    "pic": {
+     "liquid": "#f4c860",
+     "deco": "mango"
+    }
+   }
+  ]
+ },
+ {
+  "id": "hot-apple-cider",
+  "name": "Warm Apple Cider (No Alcohol)",
+  "level": "easy",
+  "mins": 10,
+  "wait": "20 minutes simmering",
+  "serves": 6,
+  "cat": "drinks",
+  "tags": [
+   "apple cider",
+   "hot apple juice",
+   "apple",
+   "cinnamon",
+   "winter",
+   "autumn",
+   "christmas",
+   "non alcoholic",
+   "vegan",
+   "hot drink"
+  ],
+  "pic": {
+   "kind": "mug",
+   "liquid": "#d98a2a",
+   "cream": false,
+   "deco": "apple"
+  },
+  "ing": [
+   "6 cups apple juice",
+   "2 cinnamon sticks",
+   "4 whole cloves",
+   "1 orange, sliced",
+   "2 tbsp honey"
+  ],
+  "steps": [
+   "Ask a grown-up to pour the apple juice into a saucepan.",
+   "Add the cinnamon sticks, cloves, orange slices and honey.",
+   "Simmer gently on low for 20 minutes.",
+   "Ask a grown-up to strain it and ladle into mugs. Let it cool a little before sipping."
+  ],
+  "variants": [
+   {
+    "name": "Cranberry Apple Cider",
+    "add": [
+     "2 cups cranberry juice"
+    ],
+    "tags": [
+     "cranberry"
+    ],
+    "pic": {
+     "liquid": "#b8383a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "kids-eggnog",
+  "name": "Creamy Eggnog (No Alcohol)",
+  "level": "hard",
+  "mins": 25,
+  "wait": "2 hours chilling",
+  "serves": 6,
+  "cat": "drinks",
+  "tags": [
+   "eggnog",
+   "christmas",
+   "custard",
+   "festive",
+   "holiday",
+   "nutmeg",
+   "non alcoholic",
+   "vegetarian",
+   "cold drink"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f6e2a0",
+   "liquid2": "",
+   "cream": true,
+   "straw": false,
+   "deco": "none"
+  },
+  "ing": [
+   "4 egg yolks",
+   "1/3 cup caster sugar",
+   "2 cups milk",
+   "1 cup thickened cream",
+   "1 tsp vanilla extract",
+   "1/2 tsp ground nutmeg"
+  ],
+  "steps": [
+   "Whisk the egg yolks and sugar in a bowl until pale.",
+   "Ask a grown-up to heat the milk and cream in a saucepan until steaming.",
+   "Slowly pour the hot milk into the yolks, whisking all the time.",
+   "Ask a grown-up to pour it back into the pan and stir over low heat for 5 minutes until it coats a spoon. It must be cooked, never raw.",
+   "Stir in the vanilla and chill for 2 hours.",
+   "Pour into glasses and sprinkle with nutmeg."
+  ]
+ },
+ {
+  "id": "golden-milk",
+  "name": "Warm Golden Milk",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "golden milk",
+   "turmeric",
+   "bedtime",
+   "warm milk",
+   "hot drink",
+   "honey",
+   "cosy",
+   "vegetarian",
+   "healthy"
+  ],
+  "pic": {
+   "kind": "mug",
+   "liquid": "#f0c050",
+   "cream": false,
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups milk",
+   "1 tsp ground turmeric",
+   "1/2 tsp cinnamon",
+   "1/4 tsp ground ginger",
+   "1 tbsp honey",
+   "a pinch of black pepper"
+  ],
+  "steps": [
+   "Ask a grown-up to warm the milk in a saucepan.",
+   "Whisk in the turmeric, cinnamon, ginger and pepper.",
+   "Heat gently for 5 minutes without boiling.",
+   "Stir in the honey and pour into mugs once it has cooled a little."
+  ]
+ },
+ {
+  "id": "sparkling-fruit-spritzer",
+  "name": "Sparkling Fruit Spritzer",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 4,
+  "cat": "drinks",
+  "tags": [
+   "spritzer",
+   "sparkling",
+   "fizzy",
+   "fruit",
+   "mocktail",
+   "non alcoholic",
+   "party",
+   "summer",
+   "berries"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f4b0c0",
+   "liquid2": "#fdf0f0",
+   "cream": false,
+   "straw": true,
+   "deco": "berries"
+  },
+  "ing": [
+   "2 cups sparkling water",
+   "1 cup apple juice",
+   "1 cup mixed berries",
+   "1 orange, sliced",
+   "a handful of mint leaves",
+   "ice cubes"
+  ],
+  "steps": [
+   "Put the berries, orange slices and mint into a jug.",
+   "Add the apple juice and gently squash the berries with a spoon.",
+   "Fill the jug with ice.",
+   "Top up with sparkling water and stir gently."
+  ],
+  "variants": [
+   {
+    "name": "Cucumber Lime Spritzer",
+    "add": [
+     "1/2 cucumber, sliced",
+     "juice of 2 limes"
+    ],
+    "remove": [
+     "1 cup mixed berries",
+     "1 orange, sliced"
+    ],
+    "tags": [
+     "cucumber",
+     "lime"
+    ],
+    "pic": {
+     "liquid": "#d8eec0",
+     "liquid2": "",
+     "deco": "lime"
+    }
+   },
+   {
+    "name": "Pineapple Ginger Spritzer",
+    "add": [
+     "1 cup pineapple juice",
+     "1/2 cup ginger beer"
+    ],
+    "remove": [
+     "1 cup mixed berries",
+     "1 cup apple juice"
+    ],
+    "tags": [
+     "pineapple",
+     "ginger"
+    ],
+    "pic": {
+     "liquid": "#f6dc7a",
+     "deco": "pineapple"
+    }
+   }
+  ]
+ },
+ {
+  "id": "strawberry-milk",
+  "name": "Homemade Strawberry Milk",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "drinks",
+  "tags": [
+   "strawberry milk",
+   "pink milk",
+   "milk",
+   "strawberry",
+   "cold drink",
+   "kids",
+   "quick",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "glass",
+   "liquid": "#f8bfcb",
+   "liquid2": "",
+   "cream": false,
+   "straw": true,
+   "deco": "strawberries"
+  },
+  "ing": [
+   "1 cup strawberries",
+   "2 tbsp icing sugar",
+   "2 cups cold milk"
+  ],
+  "steps": [
+   "Mash the strawberries with the icing sugar until juicy.",
+   "Stir the mixture into the cold milk, or blend it.",
+   "Pour into glasses and add a straw."
+  ],
+  "variants": [
+   {
+    "name": "Homemade Chocolate Milk",
+    "add": [
+     "3 tbsp cocoa powder",
+     "2 tbsp icing sugar"
+    ],
+    "remove": [
+     "1 cup strawberries",
+     "2 tbsp icing sugar"
+    ],
+    "tags": [
+     "chocolate milk",
+     "chocolate"
+    ],
+    "pic": {
+     "liquid": "#7a4a32",
+     "deco": "chocolate"
+    }
+   }
+  ]
+ }
+]

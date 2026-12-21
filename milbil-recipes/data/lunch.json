@@ -1,0 +1,3479 @@
+[
+ {
+  "id": "ham-and-cheese-sandwich",
+  "name": "Ham and Cheese Sandwich",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "ham",
+   "cheese",
+   "lunchbox",
+   "quick",
+   "school lunch"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#f0dcae",
+   "fillings": [
+    "#e8a0a0",
+    "#f2c14e"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "4 slices bread",
+   "2 tsp butter, softened",
+   "4 slices ham",
+   "4 slices cheese"
+  ],
+  "steps": [
+   "Butter one side of each slice of bread.",
+   "Lay the ham and cheese on two slices.",
+   "Top with the other slices, butter side down.",
+   "Ask a grown-up to cut the sandwiches into triangles or fingers."
+  ],
+  "variants": [
+   {
+    "name": "Ham, Cheese and Tomato Sandwich",
+    "add": [
+     "1 tomato, sliced"
+    ],
+    "tags": [
+     "tomato"
+    ],
+    "pic": {
+     "fillings": [
+      "#e8a0a0",
+      "#f2c14e",
+      "#d63a2a"
+     ]
+    }
+   },
+   {
+    "name": "Ham and Cheese Sandwich on Brown Bread",
+    "tags": [
+     "wholemeal",
+     "brown bread"
+    ],
+    "pic": {
+     "bread": "#b98a55"
+    }
+   },
+   {
+    "name": "Ham, Cheese and Pickle Sandwich",
+    "add": [
+     "2 tbsp tomato chutney"
+    ],
+    "tags": [
+     "pickle",
+     "chutney"
+    ],
+    "pic": {
+     "fillings": [
+      "#e8a0a0",
+      "#f2c14e",
+      "#8a3b1e"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "egg-and-lettuce-sandwich",
+  "name": "Egg and Lettuce Sandwich",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "egg",
+   "egg salad",
+   "lettuce",
+   "vegetarian",
+   "lunchbox"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#f0dcae",
+   "fillings": [
+    "#f5e27a",
+    "#7bb661"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "3 eggs",
+   "2 tbsp mayonnaise",
+   "a pinch of salt",
+   "4 slices bread",
+   "2 tsp butter, softened",
+   "4 lettuce leaves"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the eggs for 10 minutes, then cool them in cold water.",
+   "Peel the eggs and mash them in a bowl with the mayonnaise and salt.",
+   "Butter the bread.",
+   "Pile the egg mix and lettuce on two slices and top with the rest.",
+   "Ask a grown-up to cut the sandwiches in half."
+  ],
+  "variants": [
+   {
+    "name": "Egg, Lettuce and Cucumber Sandwich",
+    "add": [
+     "1/2 cucumber, sliced"
+    ],
+    "tags": [
+     "cucumber"
+    ],
+    "pic": {
+     "fillings": [
+      "#f5e27a",
+      "#7bb661",
+      "#a8d08d"
+     ]
+    }
+   },
+   {
+    "name": "Egg and Chive Sandwich",
+    "add": [
+     "1 tbsp chopped chives"
+    ],
+    "remove": [
+     "4 lettuce leaves"
+    ],
+    "tags": [
+     "chives",
+     "herbs"
+    ],
+    "pic": {
+     "fillings": [
+      "#f5e27a",
+      "#6aa84f"
+     ],
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Egg, Lettuce and Bacon Sandwich",
+    "add": [
+     "3 rashers bacon, cooked"
+    ],
+    "tags": [
+     "bacon"
+    ],
+    "step": "Ask a grown-up to fry the bacon until crisp and crumble it into the egg mix.",
+    "pic": {
+     "fillings": [
+      "#f5e27a",
+      "#7bb661",
+      "#a8402a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "club-sandwich",
+  "name": "Club Sandwich",
+  "level": "medium",
+  "mins": 20,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "club",
+   "chicken",
+   "bacon",
+   "toasted",
+   "lunch"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#e0b66c",
+   "fillings": [
+    "#e9cfa0",
+    "#a8402a",
+    "#7bb661"
+   ],
+   "deco": "tomato"
+  },
+  "ing": [
+   "6 slices bread",
+   "4 rashers bacon",
+   "150 g cooked chicken, sliced",
+   "1 tomato, sliced",
+   "4 lettuce leaves",
+   "3 tbsp mayonnaise",
+   "2 slices cheese"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the bacon until crisp.",
+   "Toast the bread and spread each slice with mayonnaise.",
+   "Build the first layer with chicken, lettuce and cheese and top with a slice of toast.",
+   "Add bacon and tomato and top with the last slice of toast.",
+   "Ask a grown-up to push toothpicks in and cut it into triangles."
+  ],
+  "variants": [
+   {
+    "name": "Turkey Club Sandwich",
+    "add": [
+     "150 g cooked turkey, sliced"
+    ],
+    "remove": [
+     "150 g cooked chicken, sliced"
+    ],
+    "tags": [
+     "turkey"
+    ]
+   },
+   {
+    "name": "Veggie Club Sandwich",
+    "add": [
+     "1 avocado, sliced",
+     "4 slices cucumber"
+    ],
+    "remove": [
+     "4 rashers bacon",
+     "150 g cooked chicken, sliced"
+    ],
+    "tags": [
+     "vegetarian",
+     "veggie"
+    ],
+    "step": "Skip the bacon and chicken and layer the avocado in instead.",
+    "pic": {
+     "fillings": [
+      "#9fc85a",
+      "#a8d08d",
+      "#7bb661"
+     ],
+     "deco": "avocado"
+    }
+   }
+  ]
+ },
+ {
+  "id": "blt-sandwich",
+  "name": "BLT Sandwich",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "blt",
+   "bacon",
+   "lettuce",
+   "tomato",
+   "toasted"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#e0b66c",
+   "fillings": [
+    "#a8402a",
+    "#7bb661",
+    "#d63a2a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "6 rashers bacon",
+   "4 slices bread",
+   "2 tbsp mayonnaise",
+   "4 lettuce leaves",
+   "1 large tomato, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the bacon until crisp and drain it on paper towel.",
+   "Toast the bread and spread it with mayonnaise.",
+   "Layer lettuce, tomato and bacon on two slices.",
+   "Top with the other toast and ask a grown-up to cut it in half."
+  ],
+  "variants": [
+   {
+    "name": "BLT with Avocado",
+    "add": [
+     "1 avocado, sliced"
+    ],
+    "tags": [
+     "avocado",
+     "blat"
+    ],
+    "pic": {
+     "fillings": [
+      "#a8402a",
+      "#7bb661",
+      "#9fc85a"
+     ],
+     "deco": "avocado"
+    }
+   },
+   {
+    "name": "BLT with Egg",
+    "add": [
+     "2 eggs"
+    ],
+    "tags": [
+     "egg"
+    ],
+    "step": "Ask a grown-up to fry the eggs and slide one into each sandwich.",
+    "pic": {
+     "fillings": [
+      "#a8402a",
+      "#7bb661",
+      "#f5e27a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicken-salad-sandwich",
+  "name": "Chicken Salad Sandwich",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 3,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "chicken",
+   "chicken salad",
+   "lunchbox",
+   "celery",
+   "picnic"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#f0dcae",
+   "fillings": [
+    "#e9cfa0",
+    "#7bb661"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "300 g cooked chicken, shredded",
+   "3 tbsp mayonnaise",
+   "1 stick celery, finely chopped",
+   "1 tsp lemon juice",
+   "6 slices bread",
+   "4 lettuce leaves"
+  ],
+  "steps": [
+   "Mix the chicken, mayonnaise, celery and lemon juice in a bowl.",
+   "Lay lettuce on three slices of bread.",
+   "Spoon the chicken mix on top and cover with the other slices.",
+   "Ask a grown-up to cut the sandwiches in half."
+  ],
+  "variants": [
+   {
+    "name": "Chicken and Cranberry Sandwich",
+    "add": [
+     "3 tbsp cranberry sauce"
+    ],
+    "tags": [
+     "cranberry",
+     "christmas"
+    ],
+    "pic": {
+     "fillings": [
+      "#e9cfa0",
+      "#a8203a",
+      "#7bb661"
+     ]
+    }
+   },
+   {
+    "name": "Curried Chicken Sandwich",
+    "add": [
+     "1 tsp mild curry powder"
+    ],
+    "tags": [
+     "curry",
+     "curried"
+    ],
+    "pic": {
+     "fillings": [
+      "#e0b85a",
+      "#7bb661"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "peanut-butter-and-jam-sandwich",
+  "name": "Peanut Butter and Jam Sandwich",
+  "level": "easy",
+  "mins": 5,
+  "wait": "",
+  "serves": 1,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "pb&j",
+   "peanut butter",
+   "jam",
+   "lunchbox",
+   "kids",
+   "quick",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#f0dcae",
+   "fillings": [
+    "#b9783a",
+    "#b3262e"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 slices bread",
+   "2 tbsp peanut butter",
+   "1 tbsp strawberry jam"
+  ],
+  "steps": [
+   "Spread peanut butter on one slice of bread.",
+   "Spread jam on the other slice.",
+   "Press the slices together.",
+   "Ask a grown-up to cut it into triangles."
+  ],
+  "variants": [
+   {
+    "name": "Peanut Butter and Banana Sandwich",
+    "add": [
+     "1 banana, sliced"
+    ],
+    "remove": [
+     "1 tbsp strawberry jam"
+    ],
+    "tags": [
+     "banana"
+    ],
+    "pic": {
+     "fillings": [
+      "#b9783a",
+      "#f3e08a"
+     ]
+    }
+   },
+   {
+    "name": "Honey and Banana Sandwich",
+    "add": [
+     "1 banana, sliced",
+     "1 tbsp honey"
+    ],
+    "remove": [
+     "2 tbsp peanut butter",
+     "1 tbsp strawberry jam"
+    ],
+    "tags": [
+     "honey",
+     "banana",
+     "nut free"
+    ],
+    "pic": {
+     "fillings": [
+      "#e0a030",
+      "#f3e08a"
+     ]
+    }
+   },
+   {
+    "name": "Vegemite and Cheese Sandwich",
+    "add": [
+     "2 tsp butter",
+     "1 tsp vegemite",
+     "2 slices cheese"
+    ],
+    "remove": [
+     "2 tbsp peanut butter",
+     "1 tbsp strawberry jam"
+    ],
+    "tags": [
+     "vegemite",
+     "cheese"
+    ],
+    "pic": {
+     "fillings": [
+      "#3a1e10",
+      "#f2c14e"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cucumber-sandwiches",
+  "name": "Cucumber Sandwiches",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "cucumber",
+   "cream cheese",
+   "vegetarian",
+   "afternoon tea",
+   "party",
+   "fingers"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#f0dcae",
+   "fillings": [
+    "#fbf6e6",
+    "#a8d08d"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1 cucumber",
+   "100 g cream cheese, softened",
+   "8 slices white bread",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to slice the cucumber very thinly.",
+   "Spread cream cheese on all the bread.",
+   "Lay cucumber slices on four slices and sprinkle with a little salt.",
+   "Top with the other slices and ask a grown-up to trim the crusts and cut into fingers."
+  ],
+  "variants": [
+   {
+    "name": "Cucumber and Dill Sandwiches",
+    "add": [
+     "1 tbsp chopped dill"
+    ],
+    "tags": [
+     "dill",
+     "herbs"
+    ],
+    "pic": {
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Cucumber and Smoked Salmon Sandwiches",
+    "add": [
+     "100 g smoked salmon"
+    ],
+    "tags": [
+     "salmon",
+     "fish"
+    ],
+    "pic": {
+     "fillings": [
+      "#fbf6e6",
+      "#a8d08d",
+      "#f08a6a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "tuna-sandwich",
+  "name": "Tuna Sandwich",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "sandwich",
+   "sanga",
+   "tuna",
+   "fish",
+   "lunchbox",
+   "quick",
+   "tuna mayo"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#b98a55",
+   "fillings": [
+    "#d9b8a0",
+    "#7bb661"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1 can tuna (185 g), drained",
+   "2 tbsp mayonnaise",
+   "1 tsp lemon juice",
+   "4 slices bread",
+   "4 lettuce leaves"
+  ],
+  "steps": [
+   "Mix the tuna, mayonnaise and lemon juice in a bowl.",
+   "Lay lettuce on two slices of bread.",
+   "Spoon the tuna on top and cover with the other slices.",
+   "Ask a grown-up to cut the sandwiches in half."
+  ],
+  "variants": [
+   {
+    "name": "Tuna and Sweetcorn Sandwich",
+    "add": [
+     "3 tbsp sweetcorn"
+    ],
+    "tags": [
+     "corn",
+     "sweetcorn"
+    ],
+    "pic": {
+     "fillings": [
+      "#d9b8a0",
+      "#f0c93a",
+      "#7bb661"
+     ]
+    }
+   },
+   {
+    "name": "Tuna Melt Toastie",
+    "add": [
+     "4 slices cheese"
+    ],
+    "remove": [
+     "4 lettuce leaves"
+    ],
+    "tags": [
+     "toastie",
+     "toasted",
+     "melt",
+     "cheese"
+    ],
+    "step": "Ask a grown-up to toast the sandwiches in a sandwich press until golden and melty.",
+    "pic": {
+     "fillings": [
+      "#d9b8a0",
+      "#f2c14e"
+     ],
+     "bread": "#d9a35a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cheese-toastie",
+  "name": "Cheese Toastie",
+  "level": "easy",
+  "mins": 8,
+  "wait": "",
+  "serves": 1,
+  "cat": "lunch",
+  "tags": [
+   "toastie",
+   "toasted sandwich",
+   "jaffle",
+   "cheese",
+   "sanga",
+   "vegetarian",
+   "quick",
+   "lunch",
+   "sandwich press"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#d9a35a",
+   "fillings": [
+    "#f2c14e"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 slices bread",
+   "1 tsp butter, softened",
+   "3 slices cheese"
+  ],
+  "steps": [
+   "Butter the outsides of the bread.",
+   "Put the cheese between the slices with the butter on the outside.",
+   "Ask a grown-up to toast it in a sandwich press or frying pan until golden and melted.",
+   "Let it cool for a minute, then ask a grown-up to cut it in half."
+  ],
+  "variants": [
+   {
+    "name": "Ham, Cheese and Tomato Toastie",
+    "add": [
+     "2 slices ham",
+     "1 tomato, sliced"
+    ],
+    "tags": [
+     "ham",
+     "tomato"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#e8a0a0",
+      "#d63a2a"
+     ]
+    }
+   },
+   {
+    "name": "Cheese and Vegemite Toastie",
+    "add": [
+     "1 tsp vegemite"
+    ],
+    "tags": [
+     "vegemite"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#3a1e10"
+     ]
+    }
+   },
+   {
+    "name": "Cheese and Pineapple Toastie",
+    "add": [
+     "2 slices canned pineapple"
+    ],
+    "tags": [
+     "pineapple",
+     "hawaiian"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#f0d24a"
+     ]
+    }
+   },
+   {
+    "name": "Ham and Cheese Toastie",
+    "add": [
+     "2 slices ham"
+    ],
+    "tags": [
+     "ham"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#e8a0a0"
+     ]
+    }
+   },
+   {
+    "name": "Cheese and Baked Bean Toastie",
+    "add": [
+     "3 tbsp baked beans"
+    ],
+    "tags": [
+     "beans",
+     "baked beans"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#c0502a"
+     ]
+    }
+   },
+   {
+    "name": "Cheese and Spinach Toastie",
+    "add": [
+     "a handful of baby spinach"
+    ],
+    "tags": [
+     "spinach",
+     "healthy"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#3d8a3a"
+     ]
+    }
+   },
+   {
+    "name": "Pizza Toastie",
+    "add": [
+     "1 tbsp tomato paste",
+     "2 slices salami"
+    ],
+    "tags": [
+     "pizza",
+     "salami"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#c8402a",
+      "#a8402a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cheesy-egg-toastie",
+  "name": "Cheesy Egg Toastie",
+  "level": "medium",
+  "mins": 12,
+  "wait": "",
+  "serves": 1,
+  "cat": "lunch",
+  "tags": [
+   "toastie",
+   "toasted sandwich",
+   "egg",
+   "cheese",
+   "sanga",
+   "lunch",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#d9a35a",
+   "fillings": [
+    "#f5e27a",
+    "#f2c14e"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1 egg",
+   "2 slices bread",
+   "1 tsp butter",
+   "2 slices cheese",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the egg in a pan until the white is set.",
+   "Butter the outsides of the bread.",
+   "Put the cheese and egg between the slices.",
+   "Ask a grown-up to toast it in a sandwich press or pan until golden."
+  ],
+  "variants": [
+   {
+    "name": "Egg, Bacon and Cheese Toastie",
+    "add": [
+     "2 rashers bacon, cooked"
+    ],
+    "tags": [
+     "bacon"
+    ],
+    "pic": {
+     "fillings": [
+      "#f5e27a",
+      "#f2c14e",
+      "#a8402a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "jaffle-spaghetti",
+  "name": "Spaghetti Jaffle",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 1,
+  "cat": "lunch",
+  "tags": [
+   "jaffle",
+   "toastie",
+   "spaghetti",
+   "toasted sandwich",
+   "cheese",
+   "camping",
+   "kids"
+  ],
+  "pic": {
+   "kind": "sandwich",
+   "bread": "#d9a35a",
+   "fillings": [
+    "#c8402a",
+    "#f2c14e"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 slices bread",
+   "1 tsp butter",
+   "4 tbsp canned spaghetti",
+   "2 slices cheese"
+  ],
+  "steps": [
+   "Butter the outsides of the bread.",
+   "Pile the spaghetti and cheese on one slice and cover with the other.",
+   "Ask a grown-up to cook it in a jaffle iron or sandwich press until golden.",
+   "Wait a few minutes: the middle gets very hot. Ask a grown-up to cut it."
+  ],
+  "variants": [
+   {
+    "name": "Baked Bean Jaffle",
+    "remove": [
+     "4 tbsp canned spaghetti"
+    ],
+    "tags": [
+     "baked beans",
+     "beans"
+    ],
+    "pic": {
+     "fillings": [
+      "#c0502a",
+      "#f2c14e"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicken-caesar-wrap",
+  "name": "Chicken Caesar Wrap",
+  "level": "medium",
+  "mins": 20,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "wrap",
+   "chicken",
+   "caesar",
+   "lunch",
+   "lunchbox",
+   "tortilla"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#ead7a8",
+   "fillings": [
+    "#e9cfa0",
+    "#7bb661",
+    "#f6efd8"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 large tortillas",
+   "200 g cooked chicken, sliced",
+   "2 cups shredded cos lettuce",
+   "3 tbsp Caesar dressing",
+   "2 tbsp grated parmesan",
+   "2 rashers bacon, cooked"
+  ],
+  "steps": [
+   "Toss the lettuce with the Caesar dressing and parmesan.",
+   "Lay the tortillas flat and spread the salad down the middle.",
+   "Add the chicken and crumbled bacon.",
+   "Fold in the sides, roll up tightly and ask a grown-up to cut each wrap in half."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Caesar Wrap without Bacon",
+    "remove": [
+     "2 rashers bacon, cooked"
+    ],
+    "tags": [
+     "no bacon"
+    ]
+   },
+   {
+    "name": "Crispy Chicken Caesar Wrap",
+    "add": [
+     "1 tbsp olive oil"
+    ],
+    "tags": [
+     "crumbed",
+     "crispy"
+    ],
+    "step": "Use hot crumbed chicken strips instead of plain chicken. Ask a grown-up to cook them in the oven."
+   }
+  ]
+ },
+ {
+  "id": "falafel-wrap",
+  "name": "Falafel Wrap",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 3,
+  "cat": "lunch",
+  "tags": [
+   "wrap",
+   "falafel",
+   "vegetarian",
+   "vegan",
+   "chickpea",
+   "lunch",
+   "middle eastern"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#ead7a8",
+   "fillings": [
+    "#a8903a",
+    "#7bb661",
+    "#d63a2a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "6 falafel balls, store-bought",
+   "3 flatbreads or tortillas",
+   "1 cup shredded lettuce",
+   "1 tomato, diced",
+   "1/2 cucumber, diced",
+   "4 tbsp hummus",
+   "2 tbsp lemon juice"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the falafel in the oven following the packet.",
+   "Mix the lettuce, tomato and cucumber with the lemon juice.",
+   "Spread hummus down the middle of each flatbread.",
+   "Add the salad and falafel, roll up tightly and ask a grown-up to cut them in half."
+  ],
+  "variants": [
+   {
+    "name": "Falafel Wrap with Tzatziki",
+    "add": [
+     "3 tbsp tzatziki"
+    ],
+    "remove": [
+     "4 tbsp hummus"
+    ],
+    "tags": [
+     "tzatziki"
+    ],
+    "pic": {
+     "fillings": [
+      "#a8903a",
+      "#7bb661",
+      "#f6efd8"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "tuna-wrap",
+  "name": "Tuna Salad Wrap",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "wrap",
+   "tuna",
+   "fish",
+   "lunchbox",
+   "quick",
+   "tortilla",
+   "salad"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#ead7a8",
+   "fillings": [
+    "#d9b8a0",
+    "#7bb661",
+    "#d63a2a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1 can tuna (185 g), drained",
+   "2 tbsp mayonnaise",
+   "2 tortillas",
+   "1 cup shredded lettuce",
+   "1 tomato, diced",
+   "1/4 cucumber, diced"
+  ],
+  "steps": [
+   "Mix the tuna and mayonnaise in a bowl.",
+   "Lay the tortillas flat and scatter on the lettuce, tomato and cucumber.",
+   "Spoon the tuna on top.",
+   "Fold in the sides, roll up tightly and ask a grown-up to cut in half."
+  ],
+  "variants": [
+   {
+    "name": "Tuna and Avocado Wrap",
+    "add": [
+     "1 avocado, sliced"
+    ],
+    "tags": [
+     "avocado"
+    ],
+    "pic": {
+     "fillings": [
+      "#d9b8a0",
+      "#9fc85a",
+      "#7bb661"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "hummus-veggie-wrap",
+  "name": "Hummus and Veggie Wrap",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "wrap",
+   "hummus",
+   "vegetarian",
+   "vegan",
+   "veggie",
+   "healthy",
+   "lunchbox",
+   "carrot"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#ead7a8",
+   "fillings": [
+    "#d9b88a",
+    "#e67e22",
+    "#7bb661"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 tortillas",
+   "4 tbsp hummus",
+   "1 carrot, grated",
+   "1/2 cucumber, cut into sticks",
+   "1 cup baby spinach",
+   "1/2 capsicum, sliced"
+  ],
+  "steps": [
+   "Spread the hummus all over each tortilla.",
+   "Scatter on the carrot, cucumber, spinach and capsicum.",
+   "Fold in the sides, roll up tightly and ask a grown-up to cut each wrap in half."
+  ],
+  "variants": [
+   {
+    "name": "Hummus, Cheese and Veggie Wrap",
+    "add": [
+     "4 slices cheese"
+    ],
+    "tags": [
+     "cheese"
+    ],
+    "pic": {
+     "fillings": [
+      "#d9b88a",
+      "#f2c14e",
+      "#7bb661"
+     ]
+    }
+   },
+   {
+    "name": "Hummus and Chicken Wrap",
+    "add": [
+     "150 g cooked chicken, sliced"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "fillings": [
+      "#d9b88a",
+      "#e9cfa0",
+      "#7bb661"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ham-salad-wrap",
+  "name": "Ham and Salad Wrap",
+  "level": "easy",
+  "mins": 10,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "wrap",
+   "ham",
+   "salad",
+   "lunchbox",
+   "quick",
+   "tortilla",
+   "cheese"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#ead7a8",
+   "fillings": [
+    "#e8a0a0",
+    "#f2c14e",
+    "#7bb661"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 tortillas",
+   "2 tbsp cream cheese",
+   "4 slices ham",
+   "2 slices cheese",
+   "1 cup shredded lettuce",
+   "1 tomato, sliced"
+  ],
+  "steps": [
+   "Spread cream cheese over each tortilla.",
+   "Lay the ham, cheese, lettuce and tomato down the middle.",
+   "Roll up tightly and ask a grown-up to cut each wrap in half."
+  ],
+  "variants": [
+   {
+    "name": "Ham and Salad Pinwheels",
+    "tags": [
+     "pinwheels",
+     "party"
+    ],
+    "step": "Instead of cutting in halves, ask a grown-up to slice each roll into 2 cm wheels and secure them with toothpicks."
+   }
+  ]
+ },
+ {
+  "id": "quesadilla",
+  "name": "Cheese Quesadilla",
+  "level": "easy",
+  "mins": 12,
+  "wait": "",
+  "serves": 2,
+  "cat": "lunch",
+  "tags": [
+   "quesadilla",
+   "mexican",
+   "cheese",
+   "tortilla",
+   "vegetarian",
+   "quick",
+   "lunch",
+   "toastie"
+  ],
+  "pic": {
+   "kind": "wraps",
+   "wrap": "#e8c27a",
+   "fillings": [
+    "#f2c14e"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "4 tortillas",
+   "2 cups grated cheese",
+   "1 tsp butter",
+   "2 tbsp tomato salsa"
+  ],
+  "steps": [
+   "Sprinkle cheese over two of the tortillas and top with the other two.",
+   "Ask a grown-up to cook each quesadilla in a buttered frying pan for 2 minutes each side, until golden and melted.",
+   "Ask a grown-up to cut them into wedges.",
+   "Serve with salsa for dipping."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Quesadilla",
+    "add": [
+     "200 g cooked chicken, shredded"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#e9cfa0"
+     ]
+    }
+   },
+   {
+    "name": "Black Bean Quesadilla",
+    "add": [
+     "1 can black beans, drained and rinsed",
+     "1/2 cup corn kernels"
+    ],
+    "tags": [
+     "beans",
+     "corn",
+     "black bean"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#3a2a2a",
+      "#f0c93a"
+     ]
+    }
+   },
+   {
+    "name": "Ham and Cheese Quesadilla",
+    "add": [
+     "4 slices ham"
+    ],
+    "tags": [
+     "ham"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#e8a0a0"
+     ]
+    }
+   },
+   {
+    "name": "Capsicum and Corn Quesadilla",
+    "add": [
+     "1 capsicum, diced",
+     "1/2 cup corn kernels"
+    ],
+    "tags": [
+     "capsicum",
+     "corn",
+     "veggie"
+    ],
+    "pic": {
+     "fillings": [
+      "#f2c14e",
+      "#d63a2a",
+      "#f0c93a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "greek-salad",
+  "name": "Greek Salad",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "greek",
+   "feta",
+   "cucumber",
+   "tomato",
+   "vegetarian",
+   "olives",
+   "healthy"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e9efd8",
+   "style": "leafy",
+   "chunks": [
+    "#d63a2a",
+    "#a8d08d",
+    "#f6efd8",
+    "#5a3a4a"
+   ],
+   "deco": "olives"
+  },
+  "ing": [
+   "4 tomatoes, cut in wedges",
+   "1 cucumber, chopped",
+   "1 small red onion, thinly sliced",
+   "100 g feta, cubed",
+   "1/2 cup olives",
+   "3 tbsp olive oil",
+   "1 tbsp red wine vinegar",
+   "1 tsp dried oregano"
+  ],
+  "steps": [
+   "Put the tomato, cucumber, onion and olives into a big bowl.",
+   "Shake the olive oil, vinegar and oregano in a jar.",
+   "Pour the dressing over the salad and toss.",
+   "Scatter the feta on top."
+  ],
+  "variants": [
+   {
+    "name": "Greek Salad with Chicken",
+    "add": [
+     "200 g cooked chicken, sliced"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "chunks": [
+      "#d63a2a",
+      "#a8d08d",
+      "#f6efd8",
+      "#e9cfa0"
+     ]
+    }
+   },
+   {
+    "name": "Greek Pasta Salad",
+    "add": [
+     "2 cups cooked pasta"
+    ],
+    "tags": [
+     "pasta"
+    ],
+    "pic": {
+     "style": "chunky",
+     "fill": "#f0dcae"
+    }
+   }
+  ]
+ },
+ {
+  "id": "caesar-salad",
+  "name": "Caesar Salad",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "caesar",
+   "bacon",
+   "parmesan",
+   "croutons",
+   "lunch",
+   "egg"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#cfe3b0",
+   "style": "leafy",
+   "chunks": [
+    "#e0b66c",
+    "#f6efd8",
+    "#a8402a"
+   ],
+   "deco": "cheese"
+  },
+  "ing": [
+   "1 cos lettuce, torn",
+   "4 rashers bacon",
+   "2 slices bread, cubed",
+   "2 tbsp olive oil",
+   "1/2 cup Caesar dressing",
+   "1/4 cup shaved parmesan",
+   "2 eggs"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C and bake the bread cubes tossed in olive oil for 10 minutes, until crunchy croutons.",
+   "Ask a grown-up to fry the bacon until crisp, then boil the eggs for 7 minutes.",
+   "Toss the lettuce with the dressing in a big bowl.",
+   "Top with croutons, crumbled bacon, quartered eggs and parmesan."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Caesar Salad",
+    "add": [
+     "200 g cooked chicken, sliced"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "chunks": [
+      "#e0b66c",
+      "#e9cfa0",
+      "#a8402a"
+     ]
+    }
+   },
+   {
+    "name": "Vegetarian Caesar Salad",
+    "remove": [
+     "4 rashers bacon"
+    ],
+    "tags": [
+     "vegetarian"
+    ],
+    "pic": {
+     "chunks": [
+      "#e0b66c",
+      "#f6efd8",
+      "#f5e27a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "pasta-salad",
+  "name": "Pasta Salad",
+  "level": "easy",
+  "mins": 20,
+  "wait": "",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "pasta",
+   "pasta salad",
+   "picnic",
+   "party",
+   "bbq",
+   "vegetarian",
+   "lunchbox"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f0dcae",
+   "style": "chunky",
+   "chunks": [
+    "#d63a2a",
+    "#a8d08d",
+    "#e0a030",
+    "#5a3a4a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "300 g pasta spirals",
+   "1 cup cherry tomatoes, halved",
+   "1 cucumber, diced",
+   "1 capsicum, diced",
+   "1/2 cup olives",
+   "1/2 cup grated cheese",
+   "1/3 cup Italian dressing"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the pasta until tender, then drain and rinse in cold water.",
+   "Tip the pasta into a big bowl.",
+   "Add the tomatoes, cucumber, capsicum, olives and cheese.",
+   "Pour over the dressing and toss well."
+  ],
+  "variants": [
+   {
+    "name": "Tuna Pasta Salad",
+    "add": [
+     "1 can tuna (185 g), drained"
+    ],
+    "tags": [
+     "tuna"
+    ],
+    "pic": {
+     "chunks": [
+      "#d63a2a",
+      "#a8d08d",
+      "#d9b8a0"
+     ]
+    }
+   },
+   {
+    "name": "Ham and Corn Pasta Salad",
+    "add": [
+     "150 g ham, diced",
+     "1 cup corn kernels"
+    ],
+    "tags": [
+     "ham",
+     "corn"
+    ],
+    "pic": {
+     "chunks": [
+      "#e8a0a0",
+      "#f0c93a",
+      "#a8d08d"
+     ]
+    }
+   },
+   {
+    "name": "Creamy Pasta Salad",
+    "add": [
+     "1/3 cup mayonnaise"
+    ],
+    "remove": [
+     "1/3 cup Italian dressing"
+    ],
+    "tags": [
+     "creamy",
+     "mayo"
+    ],
+    "pic": {
+     "fill": "#f6ead0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "potato-salad",
+  "name": "Potato Salad",
+  "level": "medium",
+  "mins": 20,
+  "wait": "30 minutes to boil and cool",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "potato",
+   "potato salad",
+   "bbq",
+   "picnic",
+   "christmas",
+   "side",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f4e6b8",
+   "style": "chunky",
+   "chunks": [
+    "#e8d28a",
+    "#f6efd8",
+    "#7bb661"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 kg potatoes, peeled and cubed",
+   "4 eggs",
+   "1/2 cup mayonnaise",
+   "2 tbsp sour cream",
+   "2 shallots or spring onions, sliced",
+   "1 tbsp chopped chives",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to boil the potatoes for 12 minutes, adding the eggs for the last 10 minutes.",
+   "Drain the potatoes and let them cool completely.",
+   "Peel and chop the eggs.",
+   "Mix the mayonnaise, sour cream, onion, chives and salt.",
+   "Gently stir the potato and egg through the dressing."
+  ],
+  "variants": [
+   {
+    "name": "Bacon and Egg Potato Salad",
+    "add": [
+     "4 rashers bacon, cooked"
+    ],
+    "tags": [
+     "bacon"
+    ],
+    "pic": {
+     "chunks": [
+      "#e8d28a",
+      "#f6efd8",
+      "#a8402a"
+     ]
+    }
+   },
+   {
+    "name": "Potato Salad with Peas",
+    "add": [
+     "1 cup frozen peas, thawed"
+    ],
+    "tags": [
+     "peas"
+    ],
+    "pic": {
+     "chunks": [
+      "#e8d28a",
+      "#f6efd8",
+      "#6aa84f"
+     ],
+     "deco": "peas"
+    }
+   }
+  ]
+ },
+ {
+  "id": "rainbow-salad",
+  "name": "Rainbow Salad",
+  "level": "easy",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "rainbow",
+   "vegetables",
+   "healthy",
+   "vegetarian",
+   "vegan",
+   "colourful",
+   "veggie"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#d8ebb8",
+   "style": "leafy",
+   "chunks": [
+    "#d63a2a",
+    "#f0c93a",
+    "#e67e22",
+    "#8a3a8a"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "2 cups baby spinach",
+   "1 cup cherry tomatoes, halved",
+   "1 carrot, grated",
+   "1 yellow capsicum, sliced",
+   "1 cup red cabbage, shredded",
+   "1/2 cucumber, sliced",
+   "2 tbsp olive oil",
+   "1 tbsp lemon juice"
+  ],
+  "steps": [
+   "Put the spinach in a big bowl.",
+   "Arrange the tomatoes, carrot, capsicum, cabbage and cucumber in colourful rows or piles on top.",
+   "Shake the olive oil and lemon juice in a jar.",
+   "Drizzle over the dressing just before eating."
+  ],
+  "variants": [
+   {
+    "name": "Rainbow Salad with Chickpeas",
+    "add": [
+     "1 can chickpeas, drained and rinsed"
+    ],
+    "tags": [
+     "chickpeas",
+     "protein"
+    ]
+   },
+   {
+    "name": "Rainbow Salad with Feta",
+    "add": [
+     "100 g feta, crumbled"
+    ],
+    "tags": [
+     "feta",
+     "cheese"
+    ],
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "coleslaw",
+  "name": "Creamy Coleslaw",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 8,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "coleslaw",
+   "slaw",
+   "cabbage",
+   "carrot",
+   "bbq",
+   "vegetarian",
+   "side",
+   "picnic"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f2ead4",
+   "style": "chunky",
+   "chunks": [
+    "#e8e4c0",
+    "#e67e22",
+    "#b06ab0"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "1/4 green cabbage, finely shredded",
+   "2 carrots, grated",
+   "1/4 red cabbage, finely shredded",
+   "1/2 cup mayonnaise",
+   "2 tbsp sour cream",
+   "1 tbsp apple cider vinegar",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Put the cabbages and carrots in a large bowl.",
+   "Stir the mayonnaise, sour cream, vinegar and salt together.",
+   "Pour the dressing over and toss well.",
+   "Chill for 20 minutes if you can, so the flavours mix."
+  ],
+  "variants": [
+   {
+    "name": "Apple Coleslaw",
+    "add": [
+     "1 green apple, grated"
+    ],
+    "tags": [
+     "apple",
+     "fruit"
+    ],
+    "pic": {
+     "chunks": [
+      "#e8e4c0",
+      "#e67e22",
+      "#a8d08d"
+     ],
+     "deco": "apple"
+    }
+   },
+   {
+    "name": "Asian Coleslaw",
+    "add": [
+     "2 tbsp soy sauce",
+     "1 tbsp sesame seeds"
+    ],
+    "remove": [
+     "1/2 cup mayonnaise",
+     "2 tbsp sour cream"
+    ],
+    "tags": [
+     "asian",
+     "sesame",
+     "vegan"
+    ],
+    "pic": {
+     "deco": "sesame",
+     "fill": "#e8e8c0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "waldorf-salad",
+  "name": "Waldorf Salad",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "waldorf",
+   "apple",
+   "walnut",
+   "celery",
+   "grapes",
+   "vegetarian",
+   "fruit"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f6efd8",
+   "style": "chunky",
+   "chunks": [
+    "#d63a4a",
+    "#a8d08d",
+    "#c8a070",
+    "#7bb661"
+   ],
+   "deco": "grapes"
+  },
+  "ing": [
+   "2 red apples, diced",
+   "2 sticks celery, sliced",
+   "1 cup grapes, halved",
+   "1/2 cup walnuts, chopped",
+   "1/3 cup mayonnaise",
+   "2 tbsp plain yoghurt",
+   "1 tbsp lemon juice",
+   "4 lettuce leaves"
+  ],
+  "steps": [
+   "Toss the apple pieces in the lemon juice so they stay fresh.",
+   "Mix in the celery, grapes and walnuts.",
+   "Stir the mayonnaise and yoghurt together and fold through the salad.",
+   "Serve in lettuce leaf cups."
+  ],
+  "variants": [
+   {
+    "name": "Chicken Waldorf Salad",
+    "add": [
+     "200 g cooked chicken, diced"
+    ],
+    "tags": [
+     "chicken"
+    ],
+    "pic": {
+     "chunks": [
+      "#d63a4a",
+      "#a8d08d",
+      "#e9cfa0",
+      "#c8a070"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "couscous-salad",
+  "name": "Couscous Salad",
+  "level": "easy",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "couscous",
+   "vegetarian",
+   "healthy",
+   "lunchbox",
+   "mint",
+   "tomato",
+   "cucumber"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#ead59a",
+   "style": "grains",
+   "chunks": [
+    "#d63a2a",
+    "#a8d08d",
+    "#6aa84f"
+   ],
+   "deco": "mint"
+  },
+  "ing": [
+   "1 cup couscous",
+   "1 cup boiling water",
+   "1 tbsp olive oil",
+   "1 cup cherry tomatoes, halved",
+   "1/2 cucumber, diced",
+   "1/4 cup mint leaves, chopped",
+   "2 tbsp lemon juice"
+  ],
+  "steps": [
+   "Put the couscous in a heatproof bowl and ask a grown-up to pour on the boiling water. Cover for 5 minutes.",
+   "Fluff the couscous with a fork and stir in the olive oil.",
+   "Let it cool a little.",
+   "Mix in the tomato, cucumber, mint and lemon juice."
+  ],
+  "variants": [
+   {
+    "name": "Couscous Salad with Feta",
+    "add": [
+     "100 g feta, crumbled"
+    ],
+    "tags": [
+     "feta",
+     "cheese"
+    ],
+    "pic": {
+     "deco": "cheese"
+    }
+   },
+   {
+    "name": "Couscous Salad with Chickpeas",
+    "add": [
+     "1 can chickpeas, drained and rinsed"
+    ],
+    "tags": [
+     "chickpeas",
+     "vegan"
+    ],
+    "pic": {
+     "chunks": [
+      "#d63a2a",
+      "#a8d08d",
+      "#c8a060"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "noodle-salad",
+  "name": "Chicken Noodle Salad",
+  "level": "medium",
+  "mins": 25,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "salad",
+   "noodle",
+   "noodle salad",
+   "chicken",
+   "asian",
+   "rice noodles",
+   "crunchy",
+   "lunch"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f0e6c8",
+   "style": "noodles",
+   "chunks": [
+    "#e9cfa0",
+    "#e67e22",
+    "#6aa84f"
+   ],
+   "deco": "sesame"
+  },
+  "ing": [
+   "200 g rice vermicelli noodles",
+   "250 g cooked chicken, shredded",
+   "2 carrots, grated",
+   "1 cup shredded cabbage",
+   "1/4 cup coriander leaves",
+   "3 tbsp soy sauce",
+   "2 tbsp lime juice",
+   "1 tbsp sweet chilli sauce",
+   "1 tsp sesame oil"
+  ],
+  "steps": [
+   "Ask a grown-up to cover the noodles with boiling water. Leave for 5 minutes, then drain and rinse in cold water.",
+   "Mix the soy sauce, lime juice, sweet chilli sauce and sesame oil to make the dressing.",
+   "Toss the noodles, chicken, carrot, cabbage and coriander in a big bowl.",
+   "Pour over the dressing and toss again."
+  ],
+  "variants": [
+   {
+    "name": "Prawn Noodle Salad",
+    "add": [
+     "200 g cooked prawns"
+    ],
+    "remove": [
+     "250 g cooked chicken, shredded"
+    ],
+    "tags": [
+     "prawn",
+     "seafood"
+    ],
+    "pic": {
+     "chunks": [
+      "#f2a07a",
+      "#e67e22",
+      "#6aa84f"
+     ]
+    }
+   },
+   {
+    "name": "Peanut Noodle Salad",
+    "add": [
+     "1/4 cup crushed peanuts"
+    ],
+    "tags": [
+     "peanut",
+     "nuts"
+    ],
+    "pic": {
+     "deco": "nuts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pumpkin-soup",
+  "name": "Pumpkin Soup",
+  "level": "medium",
+  "mins": 30,
+  "wait": "20 minutes simmering",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "pumpkin",
+   "vegetarian",
+   "winter",
+   "warming",
+   "pumpkin soup",
+   "vegetable",
+   "healthy"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#e8923a",
+   "style": "smooth",
+   "chunks": [],
+   "deco": "cream"
+  },
+  "ing": [
+   "1 kg pumpkin, peeled and cubed",
+   "1 onion, chopped",
+   "2 cloves garlic, crushed",
+   "1 potato, peeled and cubed",
+   "1 tbsp olive oil",
+   "1 litre vegetable stock",
+   "1/2 cup cream",
+   "a pinch of salt and pepper"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oil in a big pot and cook the onion and garlic for 5 minutes.",
+   "Add the pumpkin, potato and stock and bring to the boil.",
+   "Ask a grown-up to simmer it for 20 minutes, until the pumpkin is soft.",
+   "Ask a grown-up to blend the soup until smooth with a stick blender.",
+   "Stir in the cream and season with salt and pepper."
+  ],
+  "variants": [
+   {
+    "name": "Spicy Pumpkin Soup",
+    "add": [
+     "1 tsp ground cumin",
+     "1/2 tsp chilli flakes"
+    ],
+    "tags": [
+     "spicy"
+    ],
+    "pic": {
+     "fill": "#d9702a",
+     "deco": "chilli"
+    }
+   },
+   {
+    "name": "Pumpkin and Coconut Soup",
+    "add": [
+     "1 cup coconut milk"
+    ],
+    "remove": [
+     "1/2 cup cream"
+    ],
+    "tags": [
+     "coconut",
+     "dairy free"
+    ],
+    "pic": {
+     "deco": "coconut"
+    }
+   },
+   {
+    "name": "Pumpkin and Bacon Soup",
+    "add": [
+     "3 rashers bacon, chopped"
+    ],
+    "tags": [
+     "bacon"
+    ],
+    "step": "Ask a grown-up to fry the bacon until crisp and sprinkle it on top.",
+    "pic": {
+     "chunks": [
+      "#a8402a"
+     ],
+     "style": "smooth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "tomato-soup",
+  "name": "Creamy Tomato Soup",
+  "level": "easy",
+  "mins": 25,
+  "wait": "15 minutes simmering",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "tomato",
+   "vegetarian",
+   "tomato soup",
+   "winter",
+   "comfort",
+   "toasted cheese"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#d8442a",
+   "style": "smooth",
+   "chunks": [],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp butter",
+   "1 onion, chopped",
+   "2 cloves garlic, crushed",
+   "2 cans (400 g) crushed tomatoes",
+   "2 cups vegetable stock",
+   "1 tsp sugar",
+   "1/2 cup cream"
+  ],
+  "steps": [
+   "Ask a grown-up to melt the butter in a pot and cook the onion and garlic for 5 minutes.",
+   "Add the tomatoes, stock and sugar and bring to the boil.",
+   "Ask a grown-up to simmer for 15 minutes.",
+   "Ask a grown-up to blend until smooth, then stir in the cream."
+  ],
+  "variants": [
+   {
+    "name": "Tomato and Basil Soup",
+    "add": [
+     "1/4 cup basil leaves"
+    ],
+    "tags": [
+     "basil"
+    ],
+    "pic": {
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Roasted Capsicum and Tomato Soup",
+    "add": [
+     "2 roasted capsicums, from a jar"
+    ],
+    "tags": [
+     "capsicum"
+    ],
+    "pic": {
+     "fill": "#d0502a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicken-noodle-soup",
+  "name": "Chicken Noodle Soup",
+  "level": "medium",
+  "mins": 30,
+  "wait": "20 minutes simmering",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "chicken",
+   "noodle",
+   "chicken noodle soup",
+   "winter",
+   "sick day",
+   "comfort",
+   "carrot"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f0d68a",
+   "style": "noodles",
+   "chunks": [
+    "#e9cfa0",
+    "#e67e22",
+    "#6aa84f"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, diced",
+   "2 carrots, sliced",
+   "2 sticks celery, sliced",
+   "1.5 litres chicken stock",
+   "300 g chicken breast",
+   "150 g egg noodles",
+   "a handful of parsley, chopped"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oil in a pot and cook the onion, carrot and celery for 5 minutes.",
+   "Add the stock and the whole chicken breast and bring to the boil.",
+   "Ask a grown-up to simmer for 15 minutes, then lift out the chicken and shred it with two forks.",
+   "Add the noodles and cook for 5 minutes.",
+   "Return the chicken, stir in the parsley and serve."
+  ],
+  "variants": [
+   {
+    "name": "Chicken and Corn Soup",
+    "add": [
+     "1 can creamed corn"
+    ],
+    "remove": [
+     "150 g egg noodles"
+    ],
+    "tags": [
+     "corn",
+     "creamed corn"
+    ],
+    "pic": {
+     "style": "smooth",
+     "fill": "#f3df8a",
+     "chunks": []
+    }
+   },
+   {
+    "name": "Chicken and Vegetable Soup",
+    "add": [
+     "1 zucchini, diced",
+     "1 cup frozen peas"
+    ],
+    "tags": [
+     "vegetables",
+     "peas"
+    ],
+    "pic": {
+     "deco": "peas"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minestrone",
+  "name": "Minestrone Soup",
+  "level": "medium",
+  "mins": 30,
+  "wait": "25 minutes simmering",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "minestrone",
+   "vegetable",
+   "pasta",
+   "vegetarian",
+   "italian",
+   "beans",
+   "winter"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#c8502a",
+   "style": "chunky",
+   "chunks": [
+    "#e67e22",
+    "#6aa84f",
+    "#f6efd8",
+    "#f0dcae"
+   ],
+   "deco": "cheese"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, diced",
+   "2 carrots, diced",
+   "2 sticks celery, diced",
+   "1 can (400 g) diced tomatoes",
+   "1 litre vegetable stock",
+   "1 can cannellini beans, drained",
+   "1/2 cup small pasta",
+   "1 zucchini, diced"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oil in a big pot and cook the onion, carrot and celery for 5 minutes.",
+   "Add the tomatoes and stock and bring to the boil.",
+   "Add the beans, pasta and zucchini.",
+   "Ask a grown-up to simmer for 15 minutes, until the pasta is soft.",
+   "Serve with grated parmesan on top."
+  ],
+  "variants": [
+   {
+    "name": "Minestrone with Bacon",
+    "add": [
+     "3 rashers bacon, chopped"
+    ],
+    "tags": [
+     "bacon"
+    ]
+   },
+   {
+    "name": "Minestrone with Pesto",
+    "add": [
+     "2 tbsp pesto"
+    ],
+    "tags": [
+     "pesto"
+    ],
+    "pic": {
+     "deco": "herbs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pea-and-ham-soup",
+  "name": "Pea and Ham Soup",
+  "level": "medium",
+  "mins": 20,
+  "wait": "1 hour simmering",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "pea and ham",
+   "ham",
+   "split peas",
+   "winter",
+   "hearty",
+   "pea soup"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#b8c060",
+   "style": "smooth",
+   "chunks": [],
+   "deco": "none"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "2 carrots, diced",
+   "1 cup dried split peas, rinsed",
+   "1 ham hock or 200 g ham pieces",
+   "1.5 litres water",
+   "1 bay leaf"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oil in a big pot and cook the onion and carrot for 5 minutes.",
+   "Add the split peas, ham, water and bay leaf and bring to the boil.",
+   "Ask a grown-up to simmer for 1 hour, stirring now and then, until the peas are soft.",
+   "Ask a grown-up to lift out the ham, shred the meat, and take out the bay leaf.",
+   "Stir the ham back in and serve."
+  ],
+  "variants": [
+   {
+    "name": "Pea and Ham Soup with Croutons",
+    "add": [
+     "2 slices bread, cubed"
+    ],
+    "tags": [
+     "croutons"
+    ],
+    "step": "Toast the bread cubes in a pan with a little butter and scatter on top.",
+    "pic": {
+     "chunks": [
+      "#e0b66c"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "corn-chowder",
+  "name": "Corn Chowder",
+  "level": "medium",
+  "mins": 25,
+  "wait": "20 minutes simmering",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "corn",
+   "chowder",
+   "sweetcorn",
+   "bacon",
+   "potato",
+   "winter",
+   "creamy"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f0d36a",
+   "style": "chunky",
+   "chunks": [
+    "#f6efd8",
+    "#f0c93a",
+    "#a8402a"
+   ],
+   "deco": "herbs"
+  },
+  "ing": [
+   "3 rashers bacon, chopped",
+   "1 onion, diced",
+   "2 potatoes, peeled and diced",
+   "2 cups corn kernels",
+   "3 cups chicken stock",
+   "1 cup milk",
+   "1 tbsp plain flour"
+  ],
+  "steps": [
+   "Ask a grown-up to fry the bacon and onion in a pot for 5 minutes.",
+   "Stir in the flour, then add the stock, potatoes and half the corn.",
+   "Ask a grown-up to simmer for 15 minutes, until the potato is soft.",
+   "Ask a grown-up to blend half the soup, then stir it back in.",
+   "Add the milk and remaining corn and heat gently."
+  ],
+  "variants": [
+   {
+    "name": "Vegetarian Corn Chowder",
+    "add": [
+     "1 tbsp butter"
+    ],
+    "remove": [
+     "3 rashers bacon, chopped"
+    ],
+    "tags": [
+     "vegetarian"
+    ],
+    "pic": {
+     "chunks": [
+      "#f6efd8",
+      "#f0c93a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "potato-and-leek-soup",
+  "name": "Potato and Leek Soup",
+  "level": "medium",
+  "mins": 25,
+  "wait": "25 minutes simmering",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "potato",
+   "leek",
+   "vegetarian",
+   "creamy",
+   "winter",
+   "comfort",
+   "potato soup"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#eee5c0",
+   "style": "smooth",
+   "chunks": [],
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "2 tbsp butter",
+   "2 leeks, washed and sliced",
+   "1 onion, chopped",
+   "4 potatoes, peeled and diced",
+   "1 litre vegetable stock",
+   "1/2 cup cream",
+   "a pinch of salt and pepper"
+  ],
+  "steps": [
+   "Ask a grown-up to melt the butter in a pot and cook the leeks and onion for 8 minutes, until soft.",
+   "Add the potatoes and stock and bring to the boil.",
+   "Ask a grown-up to simmer for 20 minutes, until the potato is very soft.",
+   "Ask a grown-up to blend until smooth, then stir in the cream."
+  ],
+  "variants": [
+   {
+    "name": "Potato and Bacon Soup",
+    "add": [
+     "3 rashers bacon, cooked and crumbled"
+    ],
+    "tags": [
+     "bacon"
+    ]
+   },
+   {
+    "name": "Potato and Cheese Soup",
+    "add": [
+     "1 cup grated cheese"
+    ],
+    "tags": [
+     "cheese"
+    ],
+    "pic": {
+     "deco": "cheese"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lentil-soup",
+  "name": "Red Lentil Soup",
+  "level": "easy",
+  "mins": 20,
+  "wait": "25 minutes simmering",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "soup",
+   "lentil",
+   "lentils",
+   "vegetarian",
+   "vegan",
+   "healthy",
+   "winter",
+   "red lentil"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#d98a3a",
+   "style": "smooth",
+   "chunks": [],
+   "deco": "herbs"
+  },
+  "ing": [
+   "1 tbsp olive oil",
+   "1 onion, chopped",
+   "2 carrots, diced",
+   "2 cloves garlic, crushed",
+   "1 tsp ground cumin",
+   "1 cup red lentils, rinsed",
+   "1 litre vegetable stock",
+   "2 tbsp lemon juice"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oil in a pot and cook the onion, carrot and garlic for 5 minutes.",
+   "Stir in the cumin, then add the lentils and stock.",
+   "Ask a grown-up to simmer for 20 minutes, until the lentils are soft.",
+   "Ask a grown-up to blend half the soup, then stir in the lemon juice."
+  ],
+  "variants": [
+   {
+    "name": "Lentil and Spinach Soup",
+    "add": [
+     "2 cups baby spinach"
+    ],
+    "tags": [
+     "spinach"
+    ],
+    "pic": {
+     "chunks": [
+      "#3d8a3a"
+     ],
+     "style": "chunky"
+    }
+   }
+  ]
+ },
+ {
+  "id": "quiche-lorraine",
+  "name": "Quiche Lorraine",
+  "level": "hard",
+  "mins": 40,
+  "wait": "45 minutes baking",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "quiche",
+   "bacon",
+   "egg",
+   "pastry",
+   "tart",
+   "lunch",
+   "quiche lorraine",
+   "french"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#f3d97a",
+   "lattice": false,
+   "deco": "herbs"
+  },
+  "ing": [
+   "2 sheets shortcrust pastry",
+   "4 rashers bacon, chopped",
+   "1 onion, finely diced",
+   "4 eggs",
+   "3/4 cup cream",
+   "1/2 cup milk",
+   "1 cup grated cheese"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C.",
+   "Line a 23 cm tart tin with the pastry, trimming the edges.",
+   "Ask a grown-up to blind bake the pastry for 15 minutes with baking paper and rice on top.",
+   "Ask a grown-up to fry the bacon and onion until golden.",
+   "Whisk the eggs, cream and milk together.",
+   "Scatter bacon, onion and cheese in the pastry case and pour in the egg mix.",
+   "Ask a grown-up to bake for 30 minutes, until just set in the middle."
+  ],
+  "variants": [
+   {
+    "name": "Cheese and Spinach Quiche",
+    "add": [
+     "1 cup baby spinach, wilted"
+    ],
+    "remove": [
+     "4 rashers bacon, chopped"
+    ],
+    "tags": [
+     "vegetarian",
+     "spinach"
+    ],
+    "pic": {
+     "filling": "#c9d98a"
+    }
+   },
+   {
+    "name": "Ham and Corn Quiche",
+    "add": [
+     "100 g ham, diced",
+     "1/2 cup corn kernels"
+    ],
+    "remove": [
+     "4 rashers bacon, chopped"
+    ],
+    "tags": [
+     "ham",
+     "corn"
+    ],
+    "pic": {
+     "filling": "#f1d870"
+    }
+   },
+   {
+    "name": "Salmon and Dill Quiche",
+    "add": [
+     "1 can salmon, drained",
+     "1 tbsp chopped dill"
+    ],
+    "remove": [
+     "4 rashers bacon, chopped"
+    ],
+    "tags": [
+     "salmon",
+     "fish",
+     "dill"
+    ],
+    "pic": {
+     "filling": "#f0c8a0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mini-quiches",
+  "name": "Mini Quiches",
+  "level": "medium",
+  "mins": 30,
+  "wait": "20 minutes baking",
+  "serves": 12,
+  "cat": "lunch",
+  "tags": [
+   "quiche",
+   "mini quiche",
+   "party",
+   "lunchbox",
+   "bacon",
+   "cheese",
+   "muffin tin",
+   "finger food"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#d9a35a",
+   "filling": "#f3d97a",
+   "lattice": false,
+   "deco": "none"
+  },
+  "ing": [
+   "4 sheets shortcrust pastry",
+   "3 eggs",
+   "1/2 cup cream",
+   "1 cup grated cheese",
+   "3 rashers bacon, chopped",
+   "2 spring onions, sliced",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C and grease a 12-hole muffin tin.",
+   "Cut 12 circles from the pastry and press them into the holes.",
+   "Whisk the eggs, cream and salt together.",
+   "Divide the bacon, spring onion and cheese between the cases.",
+   "Pour in the egg mix and ask a grown-up to bake for 20 minutes, until golden and set."
+  ],
+  "variants": [
+   {
+    "name": "Mini Ham and Cheese Quiches",
+    "add": [
+     "100 g ham, diced"
+    ],
+    "remove": [
+     "3 rashers bacon, chopped"
+    ],
+    "tags": [
+     "ham"
+    ]
+   },
+   {
+    "name": "Mini Vegetable Quiches",
+    "add": [
+     "1/2 cup grated zucchini",
+     "1/2 cup corn kernels"
+    ],
+    "remove": [
+     "3 rashers bacon, chopped"
+    ],
+    "tags": [
+     "vegetarian",
+     "zucchini",
+     "corn"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sausage-sizzle",
+  "name": "Sausage Sizzle in Bread",
+  "level": "easy",
+  "mins": 15,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "sausage sizzle",
+   "sausage",
+   "bbq",
+   "snag",
+   "bread",
+   "sausage in bread",
+   "hot dog",
+   "australian",
+   "onions"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#9a4a2a",
+   "shape": "roll",
+   "side": "#f0dcae",
+   "side2": "#d9a35a",
+   "sauce": "#c8402a",
+   "deco": "none"
+  },
+  "ing": [
+   "4 sausages",
+   "4 slices white bread",
+   "1 onion, sliced",
+   "1 tbsp oil",
+   "tomato sauce",
+   "mustard"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the barbecue or a frying pan with the oil.",
+   "Ask a grown-up to cook the sausages for 10 minutes, turning, until browned all through.",
+   "Ask a grown-up to cook the onion until soft and golden.",
+   "Lay each sausage on a slice of bread, add onion and fold the bread over.",
+   "Squirt on tomato sauce and mustard."
+  ],
+  "variants": [
+   {
+    "name": "Cheesy Sausage Sizzle",
+    "add": [
+     "4 slices cheese"
+    ],
+    "tags": [
+     "cheese"
+    ],
+    "pic": {
+     "side": "#f2c14e"
+    }
+   },
+   {
+    "name": "Hot Dogs with the Lot",
+    "add": [
+     "4 hot dog buns",
+     "1 cup shredded lettuce",
+     "1 tomato, sliced"
+    ],
+    "remove": [
+     "4 slices white bread"
+    ],
+    "tags": [
+     "hot dog",
+     "hotdog",
+     "lettuce",
+     "tomato"
+    ],
+    "pic": {
+     "main": "#b04a2a",
+     "shape": "roll",
+     "side": "#7bb661",
+     "side2": "#d63a2a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "rice-paper-rolls",
+  "name": "Rice Paper Rolls",
+  "level": "medium",
+  "mins": 35,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "rice paper rolls",
+   "rolls",
+   "vietnamese",
+   "fresh rolls",
+   "healthy",
+   "prawn",
+   "summer rolls",
+   "vegetables"
+  ],
+  "pic": {
+   "kind": "pieces",
+   "body": "#f0e6d0",
+   "shape": "rolls",
+   "dip": "#8a3a1e",
+   "deco": "herbs"
+  },
+  "ing": [
+   "8 rice paper sheets",
+   "100 g rice vermicelli noodles",
+   "1 carrot, cut in thin sticks",
+   "1/2 cucumber, cut in thin sticks",
+   "1 cup shredded lettuce",
+   "1/4 cup mint leaves",
+   "200 g cooked prawns or chicken",
+   "1/3 cup hoisin sauce"
+  ],
+  "steps": [
+   "Ask a grown-up to soak the noodles in boiling water for 5 minutes, then drain.",
+   "Dip one rice paper sheet in warm water for 10 seconds, then lay it on a damp board.",
+   "Put a little noodle, carrot, cucumber, lettuce, mint and prawns near the bottom of the sheet.",
+   "Fold in the sides, roll up tightly, and repeat.",
+   "Serve with hoisin sauce for dipping."
+  ],
+  "variants": [
+   {
+    "name": "Veggie Rice Paper Rolls",
+    "add": [
+     "100 g tofu, cut in strips"
+    ],
+    "remove": [
+     "200 g cooked prawns or chicken"
+    ],
+    "tags": [
+     "vegetarian",
+     "vegan",
+     "tofu"
+    ],
+    "pic": {
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Peanut Dipping Rice Paper Rolls",
+    "add": [
+     "3 tbsp peanut butter"
+    ],
+    "remove": [
+     "1/3 cup hoisin sauce"
+    ],
+    "tags": [
+     "peanut"
+    ],
+    "step": "Stir the peanut butter with a little warm water to make a dipping sauce.",
+    "pic": {
+     "dip": "#b9783a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pita-pizzas",
+  "name": "Pita Pizzas",
+  "level": "easy",
+  "mins": 15,
+  "wait": "10 minutes baking",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "pizza",
+   "pita pizza",
+   "pita",
+   "mini pizza",
+   "quick",
+   "lunch",
+   "kids",
+   "cheese",
+   "vegetarian"
+  ],
+  "pic": {
+   "kind": "pizza",
+   "sauce": "#c8402a",
+   "cheese": "#f2c14e",
+   "toppings": [
+    "#a8402a",
+    "#6aa84f"
+   ],
+   "deco": "none"
+  },
+  "ing": [
+   "4 pita breads",
+   "1/2 cup tomato pasta sauce",
+   "1.5 cups grated cheese",
+   "8 slices salami",
+   "1/2 capsicum, diced",
+   "a pinch of dried oregano"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Lay the pita breads on a baking tray.",
+   "Spread each with pasta sauce.",
+   "Top with cheese, salami, capsicum and oregano.",
+   "Ask a grown-up to bake for 10 minutes, until melted and bubbly."
+  ],
+  "variants": [
+   {
+    "name": "Ham and Pineapple Pita Pizzas",
+    "add": [
+     "100 g ham",
+     "1 cup pineapple pieces"
+    ],
+    "remove": [
+     "8 slices salami"
+    ],
+    "tags": [
+     "hawaiian",
+     "ham",
+     "pineapple"
+    ],
+    "pic": {
+     "toppings": [
+      "#e8a0a0",
+      "#f0d24a"
+     ]
+    }
+   },
+   {
+    "name": "Margherita Pita Pizzas",
+    "add": [
+     "1/4 cup basil leaves"
+    ],
+    "remove": [
+     "8 slices salami",
+     "1/2 capsicum, diced"
+    ],
+    "tags": [
+     "margherita",
+     "basil"
+    ],
+    "pic": {
+     "toppings": [
+      "#d63a2a",
+      "#4a8a3a"
+     ],
+     "deco": "herbs"
+    }
+   },
+   {
+    "name": "Veggie Pita Pizzas",
+    "add": [
+     "1/2 cup sliced mushrooms",
+     "1/2 cup corn kernels"
+    ],
+    "remove": [
+     "8 slices salami"
+    ],
+    "tags": [
+     "mushroom",
+     "corn",
+     "veggie"
+    ],
+    "pic": {
+     "toppings": [
+      "#c8a880",
+      "#f0c93a",
+      "#d63a2a"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bento-lunchbox",
+  "name": "Bento Lunch Box",
+  "level": "easy",
+  "mins": 20,
+  "wait": "",
+  "serves": 1,
+  "cat": "lunch",
+  "tags": [
+   "bento",
+   "lunch box",
+   "lunchbox",
+   "school lunch",
+   "healthy",
+   "packed lunch",
+   "cheese",
+   "fruit"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#f2c14e",
+   "shape": "pieces",
+   "side": "#d63a4a",
+   "side2": "#7bb661",
+   "sauce": "",
+   "deco": "none"
+  },
+  "ing": [
+   "4 wholegrain crackers",
+   "4 slices cheese",
+   "6 slices cucumber",
+   "6 cherry tomatoes",
+   "1 handful grapes",
+   "4 slices ham",
+   "1 small carrot, cut in sticks"
+  ],
+  "steps": [
+   "Ask a grown-up to cut the cheese into little squares or use cookie cutters.",
+   "Roll up the ham slices.",
+   "Put the crackers, cheese and ham rolls into one section of the lunchbox.",
+   "Fill the other sections with cucumber, tomatoes, carrot and grapes."
+  ],
+  "variants": [
+   {
+    "name": "Sandwich Bento Box",
+    "add": [
+     "1 ham sandwich, cut in fingers"
+    ],
+    "remove": [
+     "4 wholegrain crackers",
+     "4 slices ham"
+    ],
+    "tags": [
+     "sandwich"
+    ],
+    "pic": {
+     "main": "#e8d4a0"
+    }
+   },
+   {
+    "name": "Veggie Bento Box",
+    "add": [
+     "3 tbsp hummus"
+    ],
+    "remove": [
+     "4 slices ham"
+    ],
+    "tags": [
+     "vegetarian",
+     "hummus",
+     "dip"
+    ],
+    "pic": {
+     "side2": "#e67e22"
+    }
+   },
+   {
+    "name": "Pasta Bento Box",
+    "add": [
+     "1 cup cooked pasta spirals"
+    ],
+    "remove": [
+     "4 wholegrain crackers",
+     "4 slices ham"
+    ],
+    "tags": [
+     "pasta"
+    ],
+    "pic": {
+     "main": "#f0dcae"
+    }
+   }
+  ]
+ },
+ {
+  "id": "zucchini-slice",
+  "name": "Zucchini Slice",
+  "level": "medium",
+  "mins": 20,
+  "wait": "35 minutes baking",
+  "serves": 8,
+  "cat": "lunch",
+  "tags": [
+   "zucchini slice",
+   "zucchini",
+   "slice",
+   "bacon",
+   "egg",
+   "savoury",
+   "lunchbox",
+   "picnic",
+   "baked"
+  ],
+  "pic": {
+   "kind": "bars",
+   "body": "#d9c862",
+   "top": "#e8b54a",
+   "base": "",
+   "deco": "none"
+  },
+  "ing": [
+   "3 zucchini, grated",
+   "1 onion, diced",
+   "4 rashers bacon, chopped",
+   "1 cup grated cheese",
+   "1 cup self-raising flour",
+   "5 eggs",
+   "1/2 cup oil"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C and line a 20 x 30 cm tin with baking paper.",
+   "Squeeze extra water out of the grated zucchini.",
+   "Ask a grown-up to fry the bacon and onion until golden.",
+   "Mix the zucchini, bacon mix, cheese and flour in a bowl.",
+   "Whisk the eggs and oil, then stir them in.",
+   "Pour into the tin and ask a grown-up to bake for 35 minutes, until golden. Cool and cut into squares."
+  ],
+  "variants": [
+   {
+    "name": "Vegetarian Zucchini Slice",
+    "add": [
+     "1/2 cup corn kernels"
+    ],
+    "remove": [
+     "4 rashers bacon, chopped"
+    ],
+    "tags": [
+     "vegetarian",
+     "corn"
+    ],
+    "pic": {
+     "body": "#cfd870"
+    }
+   },
+   {
+    "name": "Zucchini and Feta Slice",
+    "add": [
+     "100 g feta, crumbled"
+    ],
+    "tags": [
+     "feta"
+    ],
+    "pic": {
+     "body": "#d0d070"
+    }
+   }
+  ]
+ },
+ {
+  "id": "frittata",
+  "name": "Vegetable Frittata",
+  "level": "medium",
+  "mins": 20,
+  "wait": "20 minutes baking",
+  "serves": 6,
+  "cat": "lunch",
+  "tags": [
+   "frittata",
+   "egg",
+   "eggs",
+   "vegetarian",
+   "omelette",
+   "baked",
+   "lunch",
+   "vegetable",
+   "gluten free"
+  ],
+  "pic": {
+   "kind": "pie",
+   "crust": "#e8c860",
+   "filling": "#f3d65a",
+   "lattice": false,
+   "deco": "herbs"
+  },
+  "ing": [
+   "8 eggs",
+   "1/2 cup milk",
+   "1 tbsp olive oil",
+   "1 onion, diced",
+   "1 zucchini, diced",
+   "1 cup cherry tomatoes, halved",
+   "1 cup baby spinach",
+   "1 cup grated cheese"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 180°C.",
+   "Ask a grown-up to cook the onion and zucchini in an ovenproof pan with the oil for 5 minutes.",
+   "Whisk the eggs and milk with the cheese.",
+   "Add the spinach and tomatoes to the pan, then pour over the egg mix.",
+   "Ask a grown-up to bake for 20 minutes, until golden and set. Cut into wedges."
+  ],
+  "variants": [
+   {
+    "name": "Ham and Cheese Frittata",
+    "add": [
+     "150 g ham, diced"
+    ],
+    "remove": [
+     "1 zucchini, diced"
+    ],
+    "tags": [
+     "ham"
+    ]
+   },
+   {
+    "name": "Potato and Bacon Frittata",
+    "add": [
+     "2 potatoes, boiled and diced",
+     "3 rashers bacon, chopped"
+    ],
+    "remove": [
+     "1 cup baby spinach",
+     "1 zucchini, diced"
+    ],
+    "tags": [
+     "potato",
+     "bacon"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "egg-fried-rice-lunch",
+  "name": "Fried Rice",
+  "level": "medium",
+  "mins": 20,
+  "wait": "",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "fried rice",
+   "rice",
+   "egg",
+   "lunch",
+   "leftovers",
+   "peas",
+   "chinese",
+   "quick"
+  ],
+  "pic": {
+   "kind": "bowl",
+   "fill": "#f0dc9a",
+   "style": "grains",
+   "chunks": [
+    "#e9d06a",
+    "#6aa84f",
+    "#e67e22",
+    "#e8a0a0"
+   ],
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "3 cups cooked cold rice",
+   "2 tbsp oil",
+   "3 eggs, beaten",
+   "1 cup frozen peas and corn",
+   "1 carrot, finely diced",
+   "100 g ham, diced",
+   "3 tbsp soy sauce",
+   "2 spring onions, sliced"
+  ],
+  "steps": [
+   "Ask a grown-up to heat 1 tbsp oil in a large pan or wok and scramble the eggs. Tip them onto a plate.",
+   "Cook the carrot, peas, corn and ham in the rest of the oil for 4 minutes.",
+   "Add the rice and soy sauce and stir-fry for 4 minutes.",
+   "Stir the egg and spring onions back in."
+  ],
+  "variants": [
+   {
+    "name": "Prawn Fried Rice",
+    "add": [
+     "150 g cooked prawns"
+    ],
+    "remove": [
+     "100 g ham, diced"
+    ],
+    "tags": [
+     "prawn"
+    ]
+   },
+   {
+    "name": "Veggie Fried Rice",
+    "add": [
+     "1 cup baby spinach"
+    ],
+    "remove": [
+     "100 g ham, diced"
+    ],
+    "tags": [
+     "vegetarian"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "baked-potato",
+  "name": "Loaded Baked Potatoes",
+  "level": "medium",
+  "mins": 15,
+  "wait": "1 hour baking",
+  "serves": 4,
+  "cat": "lunch",
+  "tags": [
+   "baked potato",
+   "jacket potato",
+   "potato",
+   "cheese",
+   "sour cream",
+   "vegetarian",
+   "lunch",
+   "bacon"
+  ],
+  "pic": {
+   "kind": "plate",
+   "main": "#c89a4a",
+   "shape": "pieces",
+   "side": "#f2c14e",
+   "side2": "#f6efd8",
+   "sauce": "",
+   "deco": "spring-onion"
+  },
+  "ing": [
+   "4 large potatoes",
+   "1 tbsp olive oil",
+   "1 cup grated cheese",
+   "1/2 cup sour cream",
+   "3 rashers bacon, cooked and crumbled",
+   "2 spring onions, sliced",
+   "a pinch of salt"
+  ],
+  "steps": [
+   "Ask a grown-up to heat the oven to 200°C.",
+   "Scrub the potatoes, prick them with a fork and rub with oil and salt.",
+   "Ask a grown-up to bake them for 1 hour, until soft inside.",
+   "Ask a grown-up to cut a cross in the top and squeeze them open.",
+   "Fill with cheese, sour cream, bacon and spring onion."
+  ],
+  "variants": [
+   {
+    "name": "Baked Potatoes with Beans and Cheese",
+    "add": [
+     "1 can baked beans"
+    ],
+    "remove": [
+     "3 rashers bacon, cooked and crumbled",
+     "1/2 cup sour cream"
+    ],
+    "tags": [
+     "beans",
+     "baked beans",
+     "vegetarian"
+    ],
+    "pic": {
+     "side2": "#c0502a"
+    }
+   },
+   {
+    "name": "Tuna and Corn Baked Potatoes",
+    "add": [
+     "1 can tuna, drained",
+     "1/2 cup corn kernels"
+    ],
+    "remove": [
+     "3 rashers bacon, cooked and crumbled"
+    ],
+    "tags": [
+     "tuna",
+     "corn"
+    ],
+    "pic": {
+     "side2": "#d9b8a0"
+    }
+   }
+  ]
+ }
+]
