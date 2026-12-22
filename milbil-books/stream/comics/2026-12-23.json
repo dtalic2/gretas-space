@@ -1,0 +1,127 @@
+{
+  "title": "Sunny's Kite Day",
+  "color": "#38b6ff",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["sunny", "doodle"],
+    "line": { "who": "sunny", "says": "Today is kite day!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "One bright Wednesday, Sunny took a new kite up the hill.",
+          "cast": ["sunny"],
+          "lines": [{ "who": "sunny", "says": "Today is kite day!" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "Doodle drew a big smiley face on it.",
+          "cast": ["doodle", { "who": "sunny", "flip": true }],
+          "lines": [
+            { "who": "doodle", "says": "Now it's smiling!" },
+            { "who": "sunny", "says": "It's perfect!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "But there was no wind at all.",
+          "cast": ["sunny"],
+          "lines": [{ "who": "sunny", "thinks": "Come on, wind!" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "Sporty ran with the kite.",
+          "cast": ["sporty"],
+          "lines": [{ "who": "sporty", "shouts": "Up, up, up!" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "The kite just flopped down.",
+          "cast": [{ "who": "sporty", "size": 0.85 }],
+          "lines": [{ "who": "sporty", "says": "Puff... puff... Oh dear." }]
+        },
+        {
+          "bg": "grass",
+          "caption": "Sunny didn't mind one bit.",
+          "cast": [{ "who": "sunny", "size": 0.85 }],
+          "lines": [{ "who": "sunny", "says": "Let's have a picnic!" }]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Everybody sat down for sandwiches.",
+          "cast": ["chomp", "sunny", { "who": "doodle", "flip": true }],
+          "lines": [
+            { "who": "chomp", "shouts": "Did somebody say picnic?" },
+            { "who": "doodle", "says": "Save one for me!" }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Then Freckles saw something.",
+          "cast": [{ "who": "freckles", "size": 0.8 }],
+          "lines": [{ "who": "freckles", "says": "Look! The leaves!" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "Sunny jumped up.",
+          "cast": [{ "who": "sunny", "size": 0.9 }],
+          "lines": [{ "who": "sunny", "shouts": "Wind!" }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "Up went the kite, high into the sky!",
+          "cast": [
+            { "who": "sporty", "size": 0.8 },
+            { "who": "sunny", "size": 0.8 },
+            { "who": "doodle", "size": 0.8, "flip": true }
+          ],
+          "lines": [{ "who": "sunny", "shouts": "WHOOSH!", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "The smiley kite danced in the wind.",
+          "cast": ["doodle", "chomp", { "who": "freckles", "flip": true }],
+          "lines": [
+            { "who": "doodle", "says": "It's waving at us!" },
+            { "who": "chomp", "says": "Does it want a sandwich?" }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "They took turns flying it all afternoon.",
+            { "text": "It was the best kite day ever.", "at": "bottom" }
+          ],
+          "cast": ["sunny", { "who": "sporty", "flip": true }],
+          "lines": [
+            { "who": "sunny", "says": "Even the picnic was fun!" },
+            { "who": "sporty", "says": "Again tomorrow?" }
+          ]
+        }
+      ]
+    }
+  ]
+}
