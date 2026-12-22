@@ -15,7 +15,9 @@ sys.path.insert(0, HERE)
 
 import adlib  # noqa: E402
 
-for path in sorted(glob.glob(os.path.join(HERE, 'scenes_*.py'))):
+# scenes_*.py first, then story_*.py: a 30 s story ad in a story file replaces
+# the 15 s ad of the same game
+for path in sorted(glob.glob(os.path.join(HERE, 'scenes_*.py'))) + sorted(glob.glob(os.path.join(HERE, 'story_*.py'))):
     importlib.import_module(os.path.splitext(os.path.basename(path))[0])
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []

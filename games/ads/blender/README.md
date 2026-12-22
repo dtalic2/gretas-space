@@ -1,13 +1,17 @@
 # 📺 The ads
 
 Video ads for every game in Greta's Space, made in Blender 5.2 from Python
-scripts. Most are 15 seconds; Milbil Clash and Yo Garden have 30-second ones
-that tell a little story. They play on the
+scripts. They play on the
 games page: <https://dtalic2.github.io/gretas-space/games/#ads>
 
-Each ad is a little 3D scene from its game (with a few things the games don't
-have yet), three big captions, a narrator, a made-up tune, and an end card
-with the game's icon and title. The videos and their poster pictures are in
+Every ad is 30 seconds and tells a little story in its game's world, the way
+ads hook you: a shock in the first two seconds, a fail, a comeback, a finger
+showing how to play, numbers that climb, a cliffhanger and a challenge, then
+an end card with a PLAY NOW button. They show only what the games really
+have, with no made-up player counts, ratings or prices.
+
+The first ads were 15 seconds: a little 3D scene, three big captions, a
+narrator, a made-up tune, and an end card with the game's icon and title. The videos and their poster pictures are in
 `games/ads/` as `<game>.mp4` and `<game>.jpg`.
 
 ## Making them again
@@ -59,3 +63,11 @@ thud, gulp, scratch, riser, sad trombone...), and `end_card`, an end card with
 a challenge line (`end_hook`) and a PLAY NOW button a finger taps. Use it with
 `@ad(..., end_card=H.end_card)`. The Milbil Clash ad in `scenes_snakes.py` is
 built with it.
+
+The 30 s story ads are in `story_*.py` (snakes and explore, maths, eggs,
+milbils A and B, more). `make_ad.py` loads every `scenes_*.py` first and then
+every `story_*.py`, and an `@ad` with the same game id replaces the earlier
+one, so each story ad replaces its game's 15 s ad. The 15 s ads stay in
+`scenes_*.py` because the story ads borrow their worlds and helpers from them
+(for example `import scenes_maths as M`): rename a helper there and check the
+story files still build.

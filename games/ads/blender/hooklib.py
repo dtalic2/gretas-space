@@ -530,6 +530,11 @@ def end_card(spec, t0):
     cam.data.clip_start = 0.05
     L.link(cam)
     d = 16 * L.LENS / 36.0
+    # Flat (orthographic), sized so the words are as big as through the lens.
+    # Through a lens, a long title's far end sits well off to one side, and
+    # its dark outline (just behind the letters) slid out from under them.
+    cam.data.type = 'ORTHO'
+    cam.data.ortho_scale = 36.0 / L.LENS * (d - 0.4)
     cam.location = L.END_AT + Vector((0, -d, 0))
     cam.rotation_euler = (math.pi / 2, 0, 0)
     mk = bpy.context.scene.timeline_markers.new('end', frame=L.F(t0))
@@ -562,7 +567,8 @@ def end_card(spec, t0):
         L.pop(p, t0 + 0.12, 0.4, 1.0)
         L.spin(p, 0.02, axis=2)
     tt = L.text(spec['title'], 1.5, (cx, -0.4, 1.8), L.toon('#ffffff', 0.62), spec.get('font', 'chewy'),
-              extrude=0.16, parent=root, outline=L.INK, outline_w=0.075, max_w=9.4 if has_prop else 14.5)
+              extrude=0.16, parent=root, outline=L.INK, outline_w=0.075, max_w=8.4 if has_prop else 14.5)
+    # (8.4: a long title like Ningy-Ningy Canteen ran off the right edge at 9.4)
     L.pop(tt, t0 + 0.3, 0.4, tt.scale.x)
 
     # PLAY NOW: a big green button that breathes
