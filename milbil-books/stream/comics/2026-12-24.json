@@ -1,0 +1,276 @@
+{
+  "title": "Brainy's Wrapping Machine",
+  "color": "#e5484d",
+  "titleFont": "marker",
+  "cover": {
+    "cast": [
+      "brainy",
+      "giggle"
+    ],
+    "line": {
+      "who": "brainy",
+      "says": "Wrap, wrap, wrap!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One busy Thursday, Brainy had lots of presents to wrap.",
+          "cast": [
+            "brainy"
+          ],
+          "lines": [
+            {
+              "who": "brainy",
+              "says": "So much wrapping!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "So Brainy made a wrapping machine.",
+          "cast": [
+            "giggle",
+            {
+              "who": "brainy",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "What does it do?"
+            },
+            {
+              "who": "brainy",
+              "says": "Watch this!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "In went a teddy.",
+          "cast": [
+            {
+              "who": "brainy",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "brainy",
+              "says": "In you go, Teddy!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Out came a shiny present!",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Hee hee! So shiny!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then it wrapped Chomp's banana.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.65
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Hey! That's my snack!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then it wrapped Snooze's pillow.",
+          "cast": [
+            {
+              "who": "snooze",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "snooze",
+              "thinks": "Zzz... crinkly..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "The machine went faster and faster!",
+          "cast": [
+            "brainy",
+            "giggle",
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.7
+            }
+          ],
+          "lines": [
+            {
+              "who": "brainy",
+              "shouts": "It won't stop!"
+            },
+            {
+              "who": "chomp",
+              "says": "It's wrapping the chairs!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Brainy pressed the OFF button.",
+          "cast": [
+            {
+              "who": "brainy",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "brainy",
+              "says": "Stop, please!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "But it had one more thing to wrap...",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "thinks": "Uh oh..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "It wrapped itself up, with a big bow on top!",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.7
+            },
+            {
+              "who": "brainy",
+              "size": 0.8
+            },
+            {
+              "who": "giggle",
+              "size": 0.8,
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "shouts": "BOING!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Now there were presents everywhere.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.7
+            },
+            "brainy",
+            {
+              "who": "giggle",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Can we open them?"
+            },
+            {
+              "who": "brainy",
+              "says": "Yes! Let's all unwrap!"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "They unwrapped and laughed all afternoon.",
+            {
+              "text": "Then Snooze went back to sleep.",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.7
+            },
+            {
+              "who": "snooze",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "My banana! Hooray!"
+            },
+            {
+              "who": "snooze",
+              "says": "Mmm... my pillow."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
