@@ -1,0 +1,277 @@
+{
+  "title": "Petal's Wiggly Present",
+  "color": "#ff9ecf",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "petal",
+      "floaty"
+    ],
+    "line": {
+      "who": "petal",
+      "says": "My present is wiggling!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Friday morning, Petal found a big present with her name on it.",
+          "cast": [
+            "petal"
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "Is this for me?"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then the present went wiggle, wiggle, wiggle!",
+          "cast": [
+            {
+              "who": "petal",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "thinks": "Did that box just wiggle?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Chomp came to look.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.65
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Is it a wiggly cake?"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then Scoop came too.",
+          "cast": [
+            {
+              "who": "scoop",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "says": "I bet it's ice cream!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "And Hattie.",
+          "cast": [
+            {
+              "who": "hattie",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "hattie",
+              "says": "Maybe it's a dancing hat!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Freckles looked very closely.",
+          "cast": [
+            {
+              "who": "freckles",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "freckles",
+              "says": "It's floating up a bit!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Everybody held their breath. Petal pulled the ribbon.",
+          "cast": [
+            "scoop",
+            {
+              "who": "petal",
+              "size": 0.75
+            },
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.7
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "says": "Go on, Petal!"
+            },
+            {
+              "who": "petal",
+              "says": "Here goes!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Pop went the lid...",
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "shouts": "Oh!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "...and up came a flower balloon!",
+          "cast": [
+            {
+              "who": "floaty",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "floaty",
+              "says": "Surprise, Petal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "Petal held the balloon tight. Up, up she went, right onto her tiptoes!",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.7
+            },
+            {
+              "who": "petal",
+              "size": 0.75
+            },
+            {
+              "who": "floaty",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "shouts": "WHEE!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "Floaty and Chomp held her hands, so she didn't float away.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.65
+            },
+            {
+              "who": "petal",
+              "size": 0.72
+            },
+            {
+              "who": "floaty",
+              "flip": true,
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Got you, Petal!"
+            },
+            {
+              "who": "petal",
+              "says": "That was so fun!"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "Petal tied her balloon to her flower pot.",
+            {
+              "text": "Now her flowers could float too!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "petal",
+              "size": 0.8
+            },
+            {
+              "who": "floaty",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "petal",
+              "says": "Thank you, Floaty!"
+            },
+            {
+              "who": "floaty",
+              "says": "You're welcome!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

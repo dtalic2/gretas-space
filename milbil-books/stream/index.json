@@ -16,5 +16,6 @@
 {"date":"2026-12-21","title":"Chomp's Treasure Hunt","color":"#e5484d","titleFont":"marker","cover":{"cast":["zig","chomp"],"line":{"who":"chomp","says":"Is the treasure yummy?"}},"pages":5},
 {"date":"2026-12-22","title":"Cosy's Great Big Blanket Fort","color":"#7b5cff","titleFont":"bubbly","cover":{"cast":["cosy","gus","snooze"],"line":{"who":"cosy","says":"Welcome to my fort!"}},"pages":5},
 {"date":"2026-12-23","title":"Sunny's Kite Day","color":"#38b6ff","titleFont":"bubbly","cover":{"cast":["sunny","doodle"],"line":{"who":"sunny","says":"Today is kite day!"}},"pages":5},
-{"date":"2026-12-24","title":"Brainy's Wrapping Machine","color":"#e5484d","titleFont":"marker","cover":{"cast":["brainy","giggle"],"line":{"who":"brainy","says":"Wrap, wrap, wrap!"}},"pages":5}
+{"date":"2026-12-24","title":"Brainy's Wrapping Machine","color":"#e5484d","titleFont":"marker","cover":{"cast":["brainy","giggle"],"line":{"who":"brainy","says":"Wrap, wrap, wrap!"}},"pages":5},
+{"date":"2026-12-25","title":"Petal's Wiggly Present","color":"#ff9ecf","titleFont":"bubbly","cover":{"cast":["petal","floaty"],"line":{"who":"petal","says":"My present is wiggling!"}},"pages":5}
 ]}
