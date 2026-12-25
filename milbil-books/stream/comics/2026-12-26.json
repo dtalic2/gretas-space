@@ -1,0 +1,291 @@
+{
+  "title": "Snooze's Sleepy Hiding Spot",
+  "color": "#4cbb4a",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "giggle",
+      "snooze"
+    ],
+    "line": {
+      "who": "giggle",
+      "says": "Ready or not!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "One sunny Saturday, the milbils played hide-and-seek.",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.9
+            },
+            {
+              "who": "sporty",
+              "size": 0.65
+            },
+            {
+              "who": "snooze",
+              "flip": true,
+              "size": 0.95
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "I'll count to ten!"
+            },
+            {
+              "who": "snooze",
+              "says": "I'll hide... yawn!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Giggle shut her eyes and counted.",
+          "cast": [
+            "giggle"
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "One, two, three... TEN!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "She found Sporty behind a tree.",
+          "cast": [
+            {
+              "who": "sporty",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Oh no, you're fast!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "She found Tumble in a bush.",
+          "cast": [
+            {
+              "who": "tumble",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "says": "I tripped right in!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "She found Zig under a bucket.",
+          "cast": [
+            {
+              "who": "zig",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "zig",
+              "says": "Hee hee, you got me!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "But where was Snooze?",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "thinks": "Where can Snooze be?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Everybody looked everywhere.",
+          "cast": [
+            {
+              "who": "sporty",
+              "size": 0.6
+            },
+            {
+              "who": "giggle",
+              "size": 0.85
+            },
+            {
+              "who": "tumble",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Not up the tree!"
+            },
+            {
+              "who": "tumble",
+              "says": "Not in the pond!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Then Giggle heard a funny sound.",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Shh! Listen!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "It came from the washing basket!",
+          "cast": [
+            {
+              "who": "snooze",
+              "size": 0.65
+            }
+          ],
+          "lines": [
+            {
+              "who": "snooze",
+              "thinks": "Zzz... zzz... zzz..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "There was Snooze, fast asleep in the warm, soft washing!",
+          "cast": [
+            {
+              "who": "sporty",
+              "size": 0.65
+            },
+            {
+              "who": "giggle",
+              "size": 0.95
+            },
+            {
+              "who": "snooze",
+              "flip": true,
+              "size": 1.05
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "shouts": "FOUND!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "Snooze woke up and had a big stretch.",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.8
+            },
+            {
+              "who": "snooze",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Hee hee! You hid the best!"
+            },
+            {
+              "who": "snooze",
+              "says": "Is it my turn to count?"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "Snooze was the hide-and-seek champion!",
+            {
+              "text": "Then everybody had a little nap in the sunshine!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "sporty",
+              "size": 0.6
+            },
+            {
+              "who": "snooze",
+              "size": 0.95
+            },
+            {
+              "who": "giggle",
+              "flip": true,
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Hooray for Snooze!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
