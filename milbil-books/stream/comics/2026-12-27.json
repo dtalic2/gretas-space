@@ -1,0 +1,292 @@
+{
+  "title": "Scoop's Sandy Ice Cream",
+  "color": "#38b6ff",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "scoop",
+      "chomp"
+    ],
+    "line": {
+      "who": "scoop",
+      "says": "The biggest ice cream ever!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "One hot Sunday, Scoop and Gus went to the beach.",
+          "cast": [
+            {
+              "who": "scoop",
+              "size": 0.9
+            },
+            {
+              "who": "gus",
+              "flip": true,
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "says": "Let's build something big!"
+            },
+            {
+              "who": "gus",
+              "says": "I'm good at digging!"
+            }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "Scoop had a wonderful idea.",
+          "cast": [
+            "scoop"
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "thinks": "A giant ice cream!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Gus dug a big pile of sand.",
+          "cast": [
+            {
+              "who": "gus",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "gus",
+              "says": "Dig, dig, dig!"
+            }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "Scoop patted it into a cone.",
+          "cast": [
+            {
+              "who": "scoop",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "says": "Pat, pat, pat!"
+            }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "Freckles found shells.",
+          "cast": [
+            {
+              "who": "freckles",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "freckles",
+              "says": "Shells for sprinkles!"
+            }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "One last scoop on top...",
+          "cast": [
+            {
+              "who": "scoop",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "says": "Nearly done!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "It was the biggest ice cream on the whole beach!",
+          "cast": [
+            {
+              "who": "gus",
+              "size": 0.85
+            },
+            {
+              "who": "scoop",
+              "size": 1.05
+            },
+            {
+              "who": "freckles",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "shouts": "TA-DA!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Just then, Chomp came running across the sand.",
+          "cast": [
+            {
+              "who": "scoop",
+              "size": 0.8
+            },
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.95
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "ICE CREAM! YUM!"
+            },
+            {
+              "who": "scoop",
+              "says": "Wait, Chomp!"
+            }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "Chomp took a great big lick.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Crunchy?"
+            }
+          ]
+        },
+        {
+          "bg": "beach",
+          "caption": "Then another one.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Blah! It tastes sandy!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "beach",
+          "caption": "Everybody laughed and laughed.",
+          "cast": [
+            {
+              "who": "freckles",
+              "size": 0.75
+            },
+            {
+              "who": "scoop",
+              "size": 0.85
+            },
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoop",
+              "says": "It's made of sand, silly!"
+            },
+            {
+              "who": "chomp",
+              "says": "Oops! Now I want a real one."
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "Along came Scoopy with ice creams for everybody!",
+            {
+              "text": "And the sandy one stayed the biggest of all.",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "scoopy",
+              "size": 0.7
+            },
+            {
+              "who": "scoop",
+              "flip": true,
+              "size": 0.7
+            },
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.7
+            }
+          ],
+          "lines": [
+            {
+              "who": "scoopy",
+              "says": "Who wants a cold one?"
+            },
+            {
+              "who": "chomp",
+              "says": "Me, please!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
