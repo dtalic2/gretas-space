@@ -19,5 +19,6 @@
 {"date":"2026-12-24","title":"Brainy's Wrapping Machine","color":"#e5484d","titleFont":"marker","cover":{"cast":["brainy","giggle"],"line":{"who":"brainy","says":"Wrap, wrap, wrap!"}},"pages":5},
 {"date":"2026-12-25","title":"Petal's Wiggly Present","color":"#ff9ecf","titleFont":"bubbly","cover":{"cast":["petal","floaty"],"line":{"who":"petal","says":"My present is wiggling!"}},"pages":5},
 {"date":"2026-12-26","title":"Snooze's Sleepy Hiding Spot","color":"#4cbb4a","titleFont":"bubbly","cover":{"cast":["giggle","snooze"],"line":{"who":"giggle","says":"Ready or not!"}},"pages":5},
-{"date":"2026-12-27","title":"Scoop's Sandy Ice Cream","color":"#38b6ff","titleFont":"bubbly","cover":{"cast":["scoop","chomp"],"line":{"who":"scoop","says":"The biggest ice cream ever!"}},"pages":5}
+{"date":"2026-12-27","title":"Scoop's Sandy Ice Cream","color":"#38b6ff","titleFont":"bubbly","cover":{"cast":["scoop","chomp"],"line":{"who":"scoop","says":"The biggest ice cream ever!"}},"pages":5},
+{"date":"2026-12-28","title":"Marzi's Sprinkle Surprise","color":"#ff5fa2","titleFont":"swirly","cover":{"cast":["marzi","chef"],"line":{"who":"marzi","says":"Sprinkles make everything better!"}},"pages":5}
 ]}

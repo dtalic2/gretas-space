@@ -1,0 +1,309 @@
+{
+  "title": "Marzi's Sprinkle Surprise",
+  "color": "#ff5fa2",
+  "titleFont": "swirly",
+  "cover": {
+    "cast": [
+      "marzi",
+      "chef"
+    ],
+    "line": {
+      "who": "marzi",
+      "says": "Sprinkles make everything better!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Monday morning, Marzi wanted to bake.",
+          "cast": [
+            {
+              "who": "marzi",
+              "size": 0.9
+            },
+            {
+              "who": "chef",
+              "flip": true,
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "marzi",
+              "says": "Can we make cupcakes?"
+            },
+            {
+              "who": "chef",
+              "says": "What a yummy idea!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "They mixed and stirred and baked.",
+          "cast": [
+            {
+              "who": "chef",
+              "size": 0.9
+            },
+            {
+              "who": "marzi",
+              "flip": true,
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "chef",
+              "says": "Into the oven they go!"
+            },
+            {
+              "who": "marzi",
+              "thinks": "I can't wait!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Soon the cupcakes were ready.",
+          "cast": [
+            {
+              "who": "chef",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chef",
+              "says": "Ding! All done!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Marzi put pink icing on top.",
+          "cast": [
+            {
+              "who": "marzi",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "marzi",
+              "says": "Swirl, swirl, swirl!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Now for the best bit...",
+          "cast": [
+            {
+              "who": "marzi",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "marzi",
+              "thinks": "Sprinkles!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Chomp came in, sniffing.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Something smells yummy!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Marzi shook the sprinkles hard.",
+          "cast": [
+            {
+              "who": "marzi",
+              "size": 0.8
+            },
+            {
+              "who": "chomp",
+              "size": 0.8
+            },
+            {
+              "who": "chef",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "marzi",
+              "says": "Shake, shake, shake!"
+            },
+            {
+              "who": "chomp",
+              "says": "Can I shake too?"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Then the lid popped off!",
+          "cast": [
+            {
+              "who": "marzi",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "marzi",
+              "shouts": "Uh oh!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Chef Bil saw it fly.",
+          "cast": [
+            {
+              "who": "chef",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chef",
+              "shouts": "Look out!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "pink",
+          "caption": [
+            "Sprinkles went everywhere!",
+            {
+              "text": "On the cupcakes, on the floor, and on everybody!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            },
+            {
+              "who": "marzi",
+              "size": 0.85
+            },
+            {
+              "who": "chef",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "marzi",
+              "shouts": "WHOOSH!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Just then, Rainbow came to visit.",
+          "cast": [
+            {
+              "who": "rainbow",
+              "size": 0.85
+            },
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "rainbow",
+              "says": "Wow! You all look like me!"
+            },
+            {
+              "who": "chomp",
+              "says": "We're sprinkly!"
+            }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "Everybody laughed and laughed.",
+            {
+              "text": "They were the sprinkliest cupcakes ever!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "chef",
+              "size": 0.75
+            },
+            {
+              "who": "marzi",
+              "size": 0.85
+            },
+            {
+              "who": "rainbow",
+              "flip": true,
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "marzi",
+              "says": "Cupcakes for everybody!"
+            },
+            {
+              "who": "rainbow",
+              "says": "Yum, yum!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
