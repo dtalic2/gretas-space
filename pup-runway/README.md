@@ -33,6 +33,15 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
      (3 hearts)
    - 👗 **Copycat Catwalk**: memorize a model dog's outfit, then pick each
      piece back out of three choices (3 hearts, more pieces as you level)
+   - 🐑 **Sheep Roundup**: sheep run from your pup; push them up into the
+     pen. Hedges fill the corners beside it, so sheep can't get stuck there
+   - 🖼️ **Pup Puzzle**: a sliding-tile puzzle of your own dog in its outfit,
+     3×3 that gets more mixed up as you level, then 4×4 from level 8
+   - 🍪 **Cookie Stack**: drop sliding cookies onto a tower. Any overhang
+     gets trimmed off (3 hearts)
+   - 🔍 **Spot the Odd Pup**: find the one dog that's different. A
+     different breed at first, then a different piece of clothing in
+     grids of up to 5×5. Wrong taps cost 3 seconds
 3. **Dress Up** (👗): six slots (hat, glasses, necklace, outfit, shoes,
    capes & wings), 57 items across four rarities.
 4. **Fashion Show** (✨): round *N* needs a level *N+1* dog. Each round has

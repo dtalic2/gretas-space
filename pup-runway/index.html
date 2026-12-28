@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Pup Runway</title>
-<meta name="claude:search" content="A cute dress-up and dog-raising game. Pick a puppy, level it up in twelve mini-game challenges, win outfits and new dog breeds or buy them in the shop, then strut a fashion show runway and spin a prize wheel for cash. Bright pink and purple cartoon style, like a pet salon and fashion show game.">
+<meta name="claude:search" content="A cute dress-up and dog-raising game. Pick a puppy, level it up in sixteen mini-game challenges, win outfits and new dog breeds or buy them in the shop, then strut a fashion show runway and spin a prize wheel for cash. Bright pink and purple cartoon style, like a pet salon and fashion show game.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#ff5fa2;--pink2:#ffd1e6;--purple:#7b3fe4;--ink:#2b1640;--card:#fff;--gold:#ffc83d;--bg1:#ffe3f1;--bg2:#e7dcff}
@@ -138,6 +138,18 @@ canvas.game{display:block;width:100%;border-radius:18px;background:#bfe9ff;touch
 .choices button{background:#fff;border-radius:18px;padding:18px 6px;font-size:1.6rem;font-weight:900;box-shadow:0 4px 0 #0000001a;border:3px solid #eadcff}
 .choices button.right{background:#c9f5c9;border-color:#7ed957}
 .choices button.wrong{background:#ffd1da;border-color:#ff8fa3}
+
+/* pup puzzle */
+.slide{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto;background:#efe4ff;border-radius:16px;overflow:hidden;touch-action:manipulation}
+.slide .st{position:absolute;width:calc(100% / var(--n));height:calc(100% / var(--n));background-repeat:no-repeat;background-color:#ffe3f1;
+  border:2px solid #fff;border-radius:10px;transition:left .14s,top .14s;font-size:.7rem;font-weight:800;color:#7b3fe4aa;text-align:left;padding:2px 5px}
+.peek{width:64px;height:64px;border-radius:12px;background:#ffe3f1;flex:0 0 auto}
+/* spot the odd pup */
+.oddgrid{display:grid;gap:6px}
+.oddc{background:#fff;border-radius:12px;padding:2px;border:3px solid transparent;box-shadow:0 2px 0 #0000001a}
+.oddc svg{display:block;width:100%;height:auto}
+.oddc.right{border-color:#7ed957;background:#e3f9e3}
+.oddc.wrong{border-color:#ff8fa3;animation:shake .3s}
 
 /* modal */
 #modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#2b164088;padding:18px}
@@ -752,6 +764,10 @@ const CHALLENGES = [
   { id:'math',   name:'Treat Math',   icon:'➕', desc:'Count the treats and solve the sums. Three wrong answers and you\'re out!' },
   { id:'balloon',name:'Balloon Pup',  icon:'🎈', desc:'Tap to float up and drift through the gaps in the storm clouds.' },
   { id:'copycat',name:'Copycat Catwalk', icon:'👗', desc:'Memorize a model\'s outfit, then rebuild it piece by piece.' },
+  { id:'herd',   name:'Sheep Roundup', icon:'🐑', desc:'Chase the sheep into the pen. They run away from your pup!' },
+  { id:'slide',  name:'Pup Puzzle',   icon:'🖼️', desc:'Slide the tiles to put your pup\'s picture back together.' },
+  { id:'stack',  name:'Cookie Stack', icon:'🍪', desc:'Drop each cookie onto the tower. Only the part that lands stays!' },
+  { id:'odd',    name:'Spot the Odd Pup', icon:'🔍', desc:'One pup is dressed differently from the rest. Find it fast!' },
 ];
 SCREENS.challenges = () => {
   const d = activeDog();
@@ -1379,6 +1395,224 @@ GAMES.copycat = (dog, area, done) => {
   };
   nextRound();
   return { stop(){ alive = false; } };
+};
+
+GAMES.herd = (dog, area, done) => {
+  const L = dog.level, W = 360, H = 480, N = Math.min(8, 3 + Math.floor(L/2)), dur = 30 + N*6, flee = 95 + L*3;
+  const P = { x1: 85, x2: 275, y1: 8, y2: 120 };    // the pen; its open side is the bottom
+  area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas>`;
+  $('#hint').textContent = 'Drag (or use arrow keys) to move your pup. Get behind the sheep and push them up into the pen!';
+  const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
+  let dx = W/2, dy = H - 50, tx = dx, ty = dy, t = dur, over = false, down = false, keys = {};
+  const sheep = Array.from({length: N}, () => ({ x: rnd(40, W-40), y: rnd(200, H-110), vx: 0, vy: 0, pen: false }));
+  const inPen = (x, y) => x > P.x1 && x < P.x2 && y > P.y1 && y < P.y2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const aim = e => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * W; ty = (e.clientY - r.top) / r.height * H; };
+  cv.onpointerdown = e => { down = true; aim(e); try { cv.setPointerCapture(e.pointerId); } catch(_){} };
+  cv.onpointermove = e => { if (down || e.pointerType === 'mouse') aim(e); };
+  cv.onpointerup = cv.onpointercancel = () => { down = false; };
+  const kd = e => { if (e.key.startsWith('Arrow')){ e.preventDefault(); keys[e.key] = true; } }, ku = e => { keys[e.key] = false; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  const stop = loop(dt => {
+    if (over) return;
+    t -= dt;
+    const kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0);
+    if (kx || ky){ tx = dx + kx*60; ty = dy + ky*60; }
+    const mx = tx - dx, my = ty - dy, md = Math.hypot(mx, my);
+    if (md > 1){ const step = Math.min(md, 270*dt); dx += mx/md*step; dy += my/md*step; }
+    dx = clamp(dx, 12, W-12); dy = clamp(dy, 20, H-12);
+    for (const s of sheep){
+      if (s.pen){
+        s.vx = (s.vx + rnd(-25, 25)*dt) * .95; s.vy = (s.vy + rnd(-25, 25)*dt) * .95;
+        s.x = clamp(s.x + s.vx, P.x1 + 16, P.x2 - 16); s.y = clamp(s.y + s.vy, P.y1 + 16, P.y2 - 16);
+        continue;
+      }
+      const ex = s.x - dx, ey = s.y - dy, d = Math.hypot(ex, ey) || 1;
+      if (d < 110){ s.vx += ex/d * flee*4*dt; s.vy += ey/d * flee*4*dt; }
+      s.vx += rnd(-15, 15)*dt; s.vy += rnd(-15, 15)*dt;
+      // close to the open side, sheep smell the grass and drift in by themselves
+      if (s.x > P.x1 + 12 && s.x < P.x2 - 12 && s.y < P.y2 + 70) s.vy -= 160*dt;
+      const sp = Math.hypot(s.vx, s.vy); if (sp > flee){ s.vx *= flee/sp; s.vy *= flee/sp; }
+      const fr = Math.pow(.2, dt); s.vx *= fr; s.vy *= fr;
+      const ox = s.x, oy = s.y;
+      s.x += s.vx*dt; s.y += s.vy*dt;
+      // sheep keep clear of the field's edges, so the pup can always get round behind them
+      if (s.x < 50) s.vx += 70*dt; if (s.x > W-50) s.vx -= 70*dt; if (s.y > H-50) s.vy -= 70*dt;
+      if (s.x < 34){ s.x = 34; s.vx = Math.abs(s.vx); } if (s.x > W-34){ s.x = W-34; s.vx = -Math.abs(s.vx); }
+      if (s.y < 16){ s.y = 16; s.vy = Math.abs(s.vy); } if (s.y > H-34){ s.y = H-34; s.vy = -Math.abs(s.vy); }
+      // hedges fill the corners beside the pen, so a sheep can't get stuck there
+      if ((s.x < P.x1 || s.x > P.x2) && s.y < P.y2 + 14){ s.y = P.y2 + 14; s.vy = Math.abs(s.vy); }
+      if (inPen(s.x, s.y) && !inPen(ox, oy)){
+        if (oy >= P.y2){ s.pen = true; s.vx = s.vy = 0; beep(880 + sheep.filter(q => q.pen).length*60, .1, 'triangle'); }
+        else { s.x = ox; s.y = oy; s.vx *= -.6; }   // hit the side fence
+      }
+    }
+    ctx.fillStyle = '#9be38f'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#8fd883'; for (let y = 0; y < H; y += 40) ctx.fillRect(0, y, W, 20);
+    ctx.fillStyle = '#d4f5c4'; ctx.fillRect(P.x1, P.y1, P.x2 - P.x1, P.y2 - P.y1);
+    ctx.fillStyle = '#4f9a4a'; ctx.fillRect(0, 0, P.x1 - 4, P.y2 + 2); ctx.fillRect(P.x2 + 4, 0, W - P.x2 - 4, P.y2 + 2);
+    ctx.fillStyle = '#5fb35a';
+    for (const [x0, x1] of [[0, P.x1 - 4], [P.x2 + 4, W]]) for (let x = x0 + 10; x < x1; x += 22) for (let y = 12; y < P.y2; y += 26){ ctx.beginPath(); ctx.arc(x, y + (x % 3)*3, 12, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = '#8b5a2b'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(P.x1, P.y2); ctx.lineTo(P.x1, P.y1); ctx.lineTo(P.x2, P.y1); ctx.lineTo(P.x2, P.y2); ctx.stroke();
+    ctx.fillStyle = '#8b5a2b'; for (const [x, y] of [[P.x1, P.y1], [P.x2, P.y1], [P.x1, P.y2], [P.x2, P.y2], [P.x1, (P.y1+P.y2)/2], [P.x2, (P.y1+P.y2)/2]]) ctx.fillRect(x - 5, y - 6, 10, 12);
+    ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#5c3b1f'; ctx.fillText('▲ PEN ▲', (P.x1+P.x2)/2, P.y2 + 18);
+    ctx.font = '30px serif'; ctx.textBaseline = 'middle';
+    for (const s of sheep){ ctx.save(); ctx.translate(s.x, s.y); if (s.vx > 4) ctx.scale(-1, 1); ctx.fillText('🐑', 0, 0); ctx.restore(); }
+    if (img.complete) ctx.drawImage(img, dx - 27, dy - 32, 54, 61);
+    const penned = sheep.filter(q => q.pen).length;
+    hud(t, `🎯 ${N} sheep`, `🐑 ${penned} in the pen`);
+    if (penned === N){ over = true; done(true, `All ${N} sheep are safe in the pen. Good herding, ${dog.name}!`); }
+    else if (t <= 0){ over = true; done(false, `Time's up with ${penned} of ${N} sheep in the pen.`); }
+  });
+  return { stop(){ over = true; stop(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); } };
+};
+
+GAMES.slide = (dog, area, done) => {
+  const L = dog.level, n = L >= 8 ? 4 : 3, shuffles = n === 3 ? Math.min(40, 8 + L*3) : Math.min(60, 20 + L*2), dur = n === 3 ? 90 : 150;
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(dogSVG(dog, dog.outfit).replace('viewBox="0 -14 200 224"', 'viewBox="-12 -14 224 224"'));
+  const cells = [...Array(n*n).keys()];   // cells[cell] = tile in it; tile n*n-1 is the gap
+  const nbrs = c => [c - n, c + n, c % n ? c - 1 : -1, c % n < n-1 ? c + 1 : -1].filter(x => x >= 0 && x < n*n);
+  const solved = () => cells.every((tile, c) => tile === c);
+  let gap = n*n - 1, prev = -1;
+  for (let k = 0; k < shuffles || solved(); k++){
+    const opts = nbrs(gap).filter(c => c !== prev), c = pick(opts);
+    [cells[gap], cells[c]] = [cells[c], cells[gap]]; prev = gap; gap = c;
+  }
+  area.innerHTML = `<div class="row" style="margin-bottom:8px"><img class="peek" src="${url}" alt="The finished picture"><span class="muted">Slide the tiles into the gap to rebuild this picture of ${esc(dog.name)}.</span></div>
+    <div class="slide" style="--n:${n}">${Array.from({length: n*n - 1}, (_, t) => `<button class="st" data-t="${t}" aria-label="Tile ${t+1}" style="background-image:url('${url}');background-size:${n*100}% ${n*100}%;background-position:${(t % n)/(n-1)*100}% ${Math.floor(t / n)/(n-1)*100}%">${t+1}</button>`).join('')}</div>`;
+  $('#hint').textContent = 'Tap a tile next to the gap to slide it';
+  const board = area.querySelector('.slide');
+  const place = () => cells.forEach((tile, c) => { const el = board.querySelector(`[data-t="${tile}"]`); if (el){ el.style.left = (c % n)*100/n + '%'; el.style.top = Math.floor(c / n)*100/n + '%'; } });
+  place();
+  let moves = 0, t = dur, over = false;
+  board.onclick = e => {
+    const el = e.target.closest('[data-t]'); if (!el || over) return;
+    const c = cells.indexOf(+el.dataset.t);
+    if (!nbrs(c).includes(gap)){ beep(160, .05, 'square', .03); return; }
+    [cells[gap], cells[c]] = [cells[c], cells[gap]]; gap = c; moves++;
+    place(); beep(500 + moves % 8 * 40, .04, 'triangle', .05);
+    if (solved()){
+      over = true; board.style.background = `url('${url}') center/100% 100%, #ffe3f1`;
+      board.querySelectorAll('.st').forEach(x => x.style.opacity = 0);
+      tune([659, 784, 1047]);
+      setTimeout(() => done(true, `Picture complete in ${moves} moves!`), 900);
+    }
+  };
+  const stop = loop(dt => {
+    if (over) return;
+    t -= dt; hud(t, `🧩 ${n}×${n} puzzle`, `👆 ${moves} moves`);
+    if (t <= 0){ over = true; done(false, `Time's up! The picture was still mixed up.`); }
+  });
+  return { stop(){ over = true; stop(); } };
+};
+
+GAMES.stack = (dog, area, done) => {
+  const L = dog.level, W = 360, H = 480, BH = 26, GROUND = H - 30, goal = Math.min(20, 8 + L), BASE = 200;
+  const COLS = ['#d98b4a', '#ff8fc7', '#8d5a3b', '#ffd36e', '#b5e48c', '#9bd0ff'];
+  area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas><button class="btn big purple" id="dropbtn" style="margin-top:10px">DROP! 🍪</button>`;
+  $('#hint').textContent = 'Tap DROP (or the tower, or press Space) when the cookie lines up with the one below';
+  const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
+  const tower = [{ x: (W - BASE)/2, w: BASE }], falling = [];
+  let cur, lives = 3, over = false, cam = 0, msg = '', msgT = 0;
+  const yOf = i => GROUND - (i + 1)*BH;     // world y of layer i's top edge
+  const speed = () => 130 + L*10 + tower.length*5;
+  const spawn = () => { const top = tower[tower.length-1], left = Math.random() < .5; cur = { x: left ? 0 : W - top.w, w: top.w, dir: left ? 1 : -1 }; };
+  spawn();
+  const drop = () => {
+    if (over || !cur) return;
+    const top = tower[tower.length-1], i = tower.length;
+    const l = Math.max(cur.x, top.x), r = Math.min(cur.x + cur.w, top.x + top.w), ov = r - l;
+    if (ov <= 0){
+      falling.push({ x: cur.x, w: cur.w, y: yOf(i), vy: 0, c: COLS[i % COLS.length] });
+      lives--; msg = 'Missed!'; msgT = .7; beep(150, .25, 'sawtooth');
+      if (lives <= 0){ over = true; cur = null; setTimeout(() => done(false, `The cookies toppled! You stacked ${tower.length - 1} of ${goal}.`), 700); return; }
+      spawn(); return;
+    }
+    if (Math.abs(cur.x - top.x) < 5){ tower.push({ x: top.x, w: top.w }); msg = 'PERFECT!'; msgT = .6; beep(1175, .1, 'triangle'); }
+    else {
+      tower.push({ x: l, w: ov });
+      falling.push({ x: cur.x < top.x ? cur.x : r, w: cur.w - ov, y: yOf(i), vy: 0, c: COLS[i % COLS.length] });
+      beep(620 + i*20, .07, 'triangle');
+    }
+    if (tower.length - 1 >= goal){ over = true; cur = null; tune([784, 988, 1175, 1568]); setTimeout(() => done(true, `${dog.name} built a ${goal}-cookie tower!`), 800); return; }
+    spawn();
+  };
+  cv.onpointerdown = e => { e.preventDefault(); drop(); };
+  $('#dropbtn').onclick = drop;
+  const kd = e => { if (e.code === 'Space'){ e.preventDefault(); drop(); } };
+  addEventListener('keydown', kd);
+  const cookie = (x, y, w, c, i) => {
+    ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x, y, w, BH - 2, 9); ctx.fill();
+    ctx.fillStyle = '#ffffff99'; ctx.fillRect(x + 6, y + 4, Math.max(0, w - 12), 3);
+    const dots = ['#fff', '#ff5fa2', '#7b3fe4', '#39c0ff'];
+    for (let k = 0, sx = x + 8 + (i*7 % 11); sx + 5 < x + w - 6; k++, sx += 22){ ctx.fillStyle = dots[(k + i) % 4]; ctx.fillRect(sx, y + 12 + (k % 2)*5, 5, 3); }
+  };
+  const stop = loop(dt => {
+    if (cur){
+      cur.x += cur.dir*speed()*dt;
+      if (cur.x < 0 && cur.dir < 0) cur.dir = 1;
+      if (cur.x + cur.w > W && cur.dir > 0) cur.dir = -1;
+    }
+    cam += (Math.max(0, tower.length*BH - 250) - cam) * Math.min(1, dt*4);
+    for (const f of falling){ f.vy += 900*dt; f.y += f.vy*dt; }
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffe3f1'); g.addColorStop(1, '#efe4ff');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(0, cam);
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(W/2, GROUND + 4, 130, 12, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#c9b8e8'; ctx.fillRect(0, GROUND + 14, W, 40);
+    tower.forEach((b, i) => cookie(b.x, yOf(i), b.w, COLS[i % COLS.length], i));
+    if (cur) cookie(cur.x, yOf(tower.length), cur.w, COLS[tower.length % COLS.length], tower.length);
+    for (const f of falling) cookie(f.x, f.y, f.w, f.c, 3);
+    if (img.complete) ctx.drawImage(img, 8, GROUND - 70, 60, 67);
+    ctx.restore();
+    if (msgT > 0){ msgT -= dt; ctx.font = '900 28px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = msg === 'Missed!' ? '#e63946' : '#7b3fe4'; ctx.fillText(msg, W/2, 70); }
+    hud(null, `❤️ ${'♥'.repeat(Math.max(0, lives))}${'·'.repeat(Math.max(0, 3 - lives))}`, `🍪 ${tower.length - 1} / ${goal}`);
+    $('#timer').textContent = '🎯';
+  });
+  return { stop(){ over = true; cur = null; stop(); removeEventListener('keydown', kd); } };
+};
+
+GAMES.odd = (dog, area, done) => {
+  const L = dog.level, size = L < 3 ? 3 : L < 6 ? 4 : 5, goal = 5, dur = 45;
+  const diffSlots = L < 6 ? ['hat', 'top', 'back'] : ['hat', 'glasses', 'neck', 'top', 'back'];
+  const ofSlot = s => Object.values(ITEMS).filter(it => it.slot === s);
+  let found = 0, t = dur, over = false, oddIdx = 0, busy = false;
+  const round = () => {
+    const breed = pick(Object.keys(BREEDS)), base = {};
+    SLOTS.forEach(s => base[s] = Math.random() < .6 ? pick(ofSlot(s)).id : null);
+    let oddDog = { breed }, odd = { ...base };
+    if (L < 3){
+      // youngest dogs spot a different breed, picked to look clearly different
+      const far = Object.keys(BREEDS).filter(b => b !== breed && BREEDS[b].fur !== BREEDS[breed].fur && BREEDS[b].ears !== BREEDS[breed].ears);
+      oddDog = { breed: pick(far.length ? far : Object.keys(BREEDS).filter(b => b !== breed)) };
+    } else {
+      const s = pick(diffSlots), cur = base[s] && ITEMS[base[s]];
+      odd[s] = pick(ofSlot(s).filter(it => !cur || it.shape !== cur.shape)).id;
+    }
+    oddIdx = ri(0, size*size - 1);
+    area.innerHTML = `<div class="oddgrid" style="grid-template-columns:repeat(${size},minmax(0,1fr))">${Array.from({length: size*size}, (_, i) =>
+      `<button class="oddc" data-i="${i}" aria-label="Pup ${i+1}">${i === oddIdx ? dogSVG(oddDog, odd) : dogSVG({ breed }, base)}</button>`).join('')}</div>`;
+    area.querySelector('.oddgrid').onclick = async e => {
+      const c = e.target.closest('[data-i]'); if (!c || over || busy) return;
+      if (+c.dataset.i === oddIdx){
+        busy = true; found++; c.classList.add('right'); beep(880 + found*60, .1, 'triangle');
+        await sleep(550); busy = false;
+        if (over) return;
+        if (found >= goal){ over = true; done(true, `Found all ${goal} odd pups with ${Math.ceil(t)}s left!`); } else round();
+      } else {
+        t -= 3; c.classList.remove('wrong'); void c.offsetWidth; c.classList.add('wrong'); beep(160, .2, 'sawtooth');
+      }
+    };
+  };
+  $('#hint').textContent = L < 3 ? 'One pup is a different breed. Tap it!' : 'One pup is wearing something different. Tap it! Wrong taps cost 3 seconds.';
+  round();
+  const stop = loop(dt => {
+    if (over) return;
+    t -= dt; hud(t, `🎯 ${goal} odd pups`, `🔍 ${found}`);
+    if (t <= 0){ over = true; done(false, `Time's up! You spotted ${found} of ${goal}.`); }
+  });
+  return { stop(){ over = true; stop(); } };
 };
 
 /* ---------- wardrobe ---------- */
