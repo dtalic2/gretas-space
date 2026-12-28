@@ -25,6 +25,14 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
      game with 6 misses allowed
    - 🛁 **Bubble Bath**: drag to scrub mud off your pup. From level 3 new
      splats keep landing
+   - 🧩 **Paw Maze**: steer your pup through a maze to the bone. The maze
+     grows from 5×7 to 10×12
+   - ➕ **Treat Math**: three-choice sums. Counting bones at first, then
+     adding and taking away, then times tables. Three wrong answers ends it
+   - 🎈 **Balloon Pup**: tap to float through gaps in storm clouds
+     (3 hearts)
+   - 👗 **Copycat Catwalk**: memorize a model dog's outfit, then pick each
+     piece back out of three choices (3 hearts, more pieces as you level)
 3. **Dress Up** (👗): six slots (hat, glasses, necklace, outfit, shoes,
    capes & wings), 57 items across four rarities.
 4. **Fashion Show** (✨): round *N* needs a level *N+1* dog. Each round has

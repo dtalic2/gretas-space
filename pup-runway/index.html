@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Pup Runway</title>
-<meta name="claude:search" content="A cute dress-up and dog-raising game. Pick a puppy, level it up in eight mini-game challenges, win outfits and new dog breeds, then strut a fashion show runway and spin a prize wheel for cash. Bright pink and purple cartoon style, like a pet salon and fashion show game.">
+<meta name="claude:search" content="A cute dress-up and dog-raising game. Pick a puppy, level it up in twelve mini-game challenges, win outfits and new dog breeds, then strut a fashion show runway and spin a prize wheel for cash. Bright pink and purple cartoon style, like a pet salon and fashion show game.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#ff5fa2;--pink2:#ffd1e6;--purple:#7b3fe4;--ink:#2b1640;--card:#fff;--gold:#ffc83d;--bg1:#ffe3f1;--bg2:#e7dcff}
@@ -127,6 +127,17 @@ canvas.game{display:block;width:100%;border-radius:18px;background:#bfe9ff;touch
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .lanes button{height:64px;border-radius:16px;font-size:2rem;font-weight:900;color:#fff;box-shadow:0 4px 0 #0000004d;touch-action:manipulation}
 .lanes button:active{transform:translateY(3px);box-shadow:0 1px 0 #0000004d}
+
+/* paw maze */
+.dpad{grid-template-columns:repeat(4,1fr)}
+.dpad button{background:var(--purple)}
+/* treat math */
+.mathq{font-size:2rem;font-weight:900;text-align:center;padding:22px 10px;background:#fff7e6;border-radius:18px;line-height:1.35;overflow-wrap:anywhere;min-height:120px;display:grid;place-items:center}
+.mathq small{display:block;font-size:.95rem;font-weight:700;color:#8a7a99;margin-bottom:6px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.choices button{background:#fff;border-radius:18px;padding:18px 6px;font-size:1.6rem;font-weight:900;box-shadow:0 4px 0 #0000001a;border:3px solid #eadcff}
+.choices button.right{background:#c9f5c9;border-color:#7ed957}
+.choices button.wrong{background:#ffd1da;border-color:#ff8fa3}
 
 /* modal */
 #modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#2b164088;padding:18px}
@@ -731,6 +742,10 @@ const CHALLENGES = [
   { id:'pairs',  name:'Pup Pairs',    icon:'🃏', desc:'Flip the cards and match every pair before time runs out.' },
   { id:'dance',  name:'Dance Party',  icon:'🎵', desc:'Tap the arrows right as they hit the line. Bust a move!' },
   { id:'bath',   name:'Bubble Bath',  icon:'🛁', desc:'Your pup rolled in mud! Scrub every spot clean before the timer ends.' },
+  { id:'maze',   name:'Paw Maze',     icon:'🧩', desc:'Guide your pup through the maze to the bone before time runs out.' },
+  { id:'math',   name:'Treat Math',   icon:'➕', desc:'Count the treats and solve the sums. Three wrong answers and you\'re out!' },
+  { id:'balloon',name:'Balloon Pup',  icon:'🎈', desc:'Tap to float up and drift through the gaps in the storm clouds.' },
+  { id:'copycat',name:'Copycat Catwalk', icon:'👗', desc:'Memorize a model\'s outfit, then rebuild it piece by piece.' },
 ];
 SCREENS.challenges = () => {
   const d = activeDog();
@@ -1143,6 +1158,221 @@ GAMES.bath = (dog, area, done) => {
     else if (t <= 0){ over = true; done(false, `Time's up with ${left} muddy spots still to go.`); }
   });
   return { stop(){ over = true; stop(); } };
+};
+
+GAMES.maze = (dog, area, done) => {
+  const L = dog.level, C = Math.min(10, 5 + Math.floor((L-1)/1.5)), R = C + 2;
+  const cell = Math.floor(340 / C), PAD = 10, W = C*cell + PAD*2, H = R*cell + PAD*2, dur = Math.round(12 + C*R*.35);
+  // walls per cell as bits: N=1 E=2 S=4 W=8, carved with a depth-first walk
+  const wall = new Array(C*R).fill(15), seen = new Uint8Array(C*R), stack = [0];
+  const DIRS = { u:[0,-1,1,4], r:[1,0,2,8], d:[0,1,4,1], l:[-1,0,8,2] };
+  seen[0] = 1;
+  while (stack.length){
+    const c = stack[stack.length-1], x = c % C, y = Math.floor(c / C);
+    const opts = Object.values(DIRS).filter(([dx, dy]) => { const nx = x+dx, ny = y+dy; return nx >= 0 && ny >= 0 && nx < C && ny < R && !seen[ny*C+nx]; });
+    if (!opts.length){ stack.pop(); continue; }
+    const [dx, dy, bit, opp] = pick(opts), n = (y+dy)*C + x+dx;
+    wall[c] &= ~bit; wall[n] &= ~opp; seen[n] = 1; stack.push(n);
+  }
+  area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas>
+    <div class="lanes dpad">${[['l','←'],['u','↑'],['d','↓'],['r','→']].map(([d, a]) => `<button data-d="${d}" aria-label="Move ${d}">${a}</button>`).join('')}</div>`;
+  $('#hint').textContent = 'Use the arrows, arrow keys, or tap/swipe toward where your pup should go';
+  const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
+  let gx = 0, gy = 0, dx = 0, dy = 0, t = dur, over = false, bump = 0;
+  const trail = new Set(['0,0']);
+  const move = d => {
+    if (over) return;
+    const [mx, my, bit] = DIRS[d];
+    if (wall[gy*C + gx] & bit){ bump = .15; beep(130, .06, 'square', .03); return; }
+    gx += mx; gy += my; trail.add(gx + ',' + gy); beep(520 + (gx+gy)*8, .03, 'triangle', .04);
+    if (gx === C-1 && gy === R-1){ over = true; beep(1047, .15, 'triangle'); setTimeout(() => done(true, `${dog.name} found the bone with ${Math.ceil(t)}s to spare!`), 350); }
+  };
+  area.querySelector('.dpad').onpointerdown = e => { const b = e.target.closest('[data-d]'); if (b){ e.preventDefault(); move(b.dataset.d); } };
+  const KEYS = { ArrowLeft:'l', ArrowUp:'u', ArrowDown:'d', ArrowRight:'r', a:'l', w:'u', s:'d', d:'r' };
+  const kd = e => { if (KEYS[e.key]){ e.preventDefault(); move(KEYS[e.key]); } };
+  addEventListener('keydown', kd);
+  let sx = 0, sy = 0;
+  const toCanvas = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+  cv.onpointerdown = e => { [sx, sy] = toCanvas(e); };
+  cv.onpointerup = e => {
+    const [ex, ey] = toCanvas(e);
+    let vx = ex - sx, vy = ey - sy;
+    if (Math.hypot(vx, vy) < 20){ vx = ex - (PAD + (dx + .5)*cell); vy = ey - (PAD + (dy + .5)*cell); }
+    if (Math.max(Math.abs(vx), Math.abs(vy)) < cell*.3) return;
+    move(Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'r' : 'l') : (vy > 0 ? 'd' : 'u'));
+  };
+  const stop = loop(dt => {
+    t -= over ? 0 : dt;
+    dx += (gx - dx) * Math.min(1, dt*18); dy += (gy - dy) * Math.min(1, dt*18); bump -= dt;
+    ctx.fillStyle = '#fff7fb'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffd1e6';
+    for (const k of trail){ const [x, y] = k.split(',').map(Number); ctx.beginPath(); ctx.arc(PAD + (x+.5)*cell, PAD + (y+.5)*cell, cell*.12, 0, 7); ctx.fill(); }
+    ctx.font = `${Math.round(cell*.7)}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🦴', PAD + (C-.5)*cell, PAD + (R-.5)*cell);
+    ctx.strokeStyle = '#5a2d82'; ctx.lineWidth = Math.max(3, cell*.09); ctx.lineCap = 'round'; ctx.beginPath();
+    for (let y = 0; y < R; y++) for (let x = 0; x < C; x++){
+      const w = wall[y*C + x], x0 = PAD + x*cell, y0 = PAD + y*cell;
+      if (w & 1){ ctx.moveTo(x0, y0); ctx.lineTo(x0 + cell, y0); }
+      if (w & 8){ ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 + cell); }
+      if (y === R-1 && (w & 4)){ ctx.moveTo(x0, y0 + cell); ctx.lineTo(x0 + cell, y0 + cell); }
+      if (x === C-1 && (w & 2)){ ctx.moveTo(x0 + cell, y0); ctx.lineTo(x0 + cell, y0 + cell); }
+    }
+    ctx.stroke();
+    const sz = cell*.92, shake = bump > 0 ? Math.sin(bump*80)*3 : 0;
+    if (img.complete) ctx.drawImage(img, PAD + (dx+.5)*cell - sz*.45 + shake, PAD + (dy+.5)*cell - sz*.52, sz*.9, sz);
+    const steps = trail.size - 1;
+    hud(t, `🎯 Find the 🦴`, `🐾 ${steps} step${steps === 1 ? '' : 's'}`);
+    if (!over && t <= 0){ over = true; done(false, `Time's up! The bone was still hidden in the maze.`); }
+  });
+  return { stop(){ over = true; stop(); removeEventListener('keydown', kd); } };
+};
+
+GAMES.math = (dog, area, done) => {
+  const L = dog.level, goal = Math.min(12, 8 + Math.floor(L/3)), dur = 50;
+  const question = () => {
+    let a, b, op; const r = Math.random();
+    const addSub = (amax, bmax, amin = 2) => { op = r < .55 ? '+' : '−'; a = ri(amin, amax); b = ri(1, bmax); if (op === '−' && b > a) [a, b] = [b, a]; };
+    if (L <= 2){ op = '+'; a = ri(1, 5); b = ri(1, 5); }
+    else if (L <= 4) addSub(12, 8);
+    else if (L <= 7){ if (r < .4){ op = '×'; a = pick([2, 5, 10]); b = ri(1, 10); } else addSub(40, 20, 10); }
+    else { if (r < .6){ op = '×'; a = ri(2, 10); b = ri(2, 10); } else addSub(90, 40, 20); }
+    const ans = op === '+' ? a + b : op === '−' ? a - b : a * b;
+    const opts = new Set([ans]);
+    while (opts.size < 3){ const d = ans + pick([-1, 1, -2, 2, -3, 3, op === '×' ? a : 10, op === '×' ? -a : -10]); if (d >= 0) opts.add(d); }
+    const choices = [...opts].sort(() => Math.random() - .5);
+    const text = L <= 2 ? `<small>${esc(dog.name)} has some bones and digs up more. How many now?</small>${'🦴'.repeat(a)} + ${'🦴'.repeat(b)}` : `${a} ${op} ${b} = ?`;
+    return { text, ans, choices };
+  };
+  let right = 0, strikes = 0, t = dur, over = false, busy = false, q;
+  const ask = () => {
+    q = question();
+    area.innerHTML = `<div class="mathq"><div>${q.text}</div></div><div class="choices">${q.choices.map(c => `<button data-a="${c}">${c}</button>`).join('')}</div>`;
+    area.querySelector('.choices').onclick = async e => {
+      const b = e.target.closest('[data-a]'); if (!b || busy || over) return;
+      busy = true;
+      const ok = +b.dataset.a === q.ans;
+      area.querySelector(`[data-a="${q.ans}"]`).classList.add('right');
+      if (ok){ right++; beep(880 + right*20, .08, 'triangle'); } else { strikes++; b.classList.add('wrong'); beep(150, .25, 'sawtooth'); }
+      await sleep(ok ? 350 : 900);
+      busy = false;
+      if (over) return;
+      if (right >= goal){ over = true; done(true, `${right} sums right! ${dog.name} is a math whiz.`); }
+      else if (strikes >= 3){ over = true; done(false, `Three wrong answers. You got ${right} of ${goal}.`); }
+      else ask();
+    };
+  };
+  $('#hint').textContent = 'Tap the right answer. Three wrong answers ends the game.';
+  ask();
+  const stop = loop(dt => {
+    if (over) return;
+    t -= dt; hud(t, `🎯 ${goal} right`, `✅ ${right} · ${'❌'.repeat(strikes) || 'no misses'}`);
+    if (t <= 0){ over = true; done(false, `Out of time with ${right} of ${goal} answered.`); }
+  });
+  return { stop(){ over = true; stop(); } };
+};
+
+GAMES.balloon = (dog, area, done) => {
+  const L = dog.level, W = 360, H = 480, X = 100, GROUND = H - 30, PW = 62;
+  const goal = Math.min(20, 6 + L), gapH = Math.max(180, 245 - L*5), speed = 120 + L*6, every = Math.max(1.25, 1.9 - L*.04);
+  area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas>`;
+  $('#hint').textContent = 'Tap the sky (or press Space) to float up. Drift through the gaps!';
+  const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
+  let y = H/2, vy = 0, started = false, lives = 3, inv = 0, passed = 0, pipes = [], next = .4, over = false, t = 0;
+  const flap = () => { if (over) return; started = true; vy = -235; beep(700, .05, 'triangle', .04); };
+  const hurt = () => { if (inv > 0) return; lives--; inv = 1.2; beep(160, .2, 'sawtooth'); };
+  cv.onpointerdown = e => { e.preventDefault(); flap(); };
+  const kd = e => { if (e.code === 'Space' || e.key === 'ArrowUp'){ e.preventDefault(); flap(); } };
+  addEventListener('keydown', kd);
+  const TOP = 100, BOT = 34;   // dog + balloon extents around y
+  const stop = loop(dt => {
+    if (over) return;
+    t += dt; inv -= dt;
+    if (started){
+      vy += 620*dt; y += vy*dt; next -= dt;
+      if (next <= 0){ next = every; pipes.push({ x: W + 10, gy: rnd(TOP + 40, GROUND - 110) }); }
+      for (const p of pipes){
+        p.x -= speed*dt;
+        if (!p.hit && inv <= 0 && X + 24 > p.x && X - 24 < p.x + PW && (y - TOP + 10 < p.gy - gapH/2 || y + BOT > p.gy + gapH/2)){ p.hit = true; hurt(); }
+        if (!p.passed && p.x + PW < X - 24){ p.passed = true; if (!p.hit){ passed++; beep(880, .06, 'triangle'); } }
+      }
+      pipes = pipes.filter(p => p.x > -PW - 10);
+    } else y = H/2 + Math.sin(t*3)*8;
+    if (y - TOP < 0){ y = TOP; vy = Math.max(0, vy); }
+    if (y + BOT > GROUND){ y = GROUND - BOT; vy = -330; hurt(); }
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#8fd3ff'); g.addColorStop(1, '#e8f7ff');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffe14d'; ctx.beginPath(); ctx.arc(W - 50, 50, 26, 0, 7); ctx.fill();
+    ctx.fillStyle = '#7fd67f'; ctx.fillRect(0, GROUND, W, H - GROUND);
+    for (const p of pipes){
+      const top = p.gy - gapH/2, bot = p.gy + gapH/2;
+      ctx.fillStyle = '#8e92b8';
+      ctx.fillRect(p.x, 0, PW, top - 12); ctx.fillRect(p.x, bot + 12, PW, GROUND - bot - 12);
+      ctx.fillStyle = '#a7abcf';
+      for (const cy of [top - 12, bot + 12]) for (let k = 0; k < 3; k++){ ctx.beginPath(); ctx.arc(p.x + 10 + k*21, cy, 16, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#ffe14d';
+      ctx.beginPath(); ctx.moveTo(p.x + 34, top - 6); ctx.lineTo(p.x + 26, top + 8); ctx.lineTo(p.x + 32, top + 8); ctx.lineTo(p.x + 26, top + 20); ctx.lineTo(p.x + 40, top + 4); ctx.lineTo(p.x + 34, top + 4); ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = inv > 0 && Math.floor(inv*14) % 2 ? .35 : 1;
+    ctx.strokeStyle = '#555'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X + 6, y - 30); ctx.quadraticCurveTo(X + 14, y - 50, X + 8, y - 62); ctx.stroke();
+    ctx.fillStyle = '#ff5fa2'; ctx.beginPath(); ctx.ellipse(X + 8, y - 80, 18, 21, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffffffaa'; ctx.beginPath(); ctx.ellipse(X + 2, y - 87, 5, 7, -.4, 0, 7); ctx.fill();
+    if (img.complete) ctx.drawImage(img, X - 32, y - 38, 64, 72);
+    ctx.globalAlpha = 1;
+    if (!started){ ctx.fillStyle = '#2b1640'; ctx.font = '900 26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Tap to start!', W/2, 140); }
+    hud(null, `❤️ ${'♥'.repeat(Math.max(0, lives))}${'·'.repeat(Math.max(0, 3 - lives))}`, `☁️ ${passed} / ${goal}`);
+    $('#timer').textContent = '🎈';
+    if (passed >= goal){ over = true; done(true, `${dog.name} floated through ${goal} storm clouds!`); }
+    else if (lives <= 0){ over = true; done(false, `Popped! You got through ${passed} of ${goal} clouds.`); }
+  });
+  return { stop(){ stop(); removeEventListener('keydown', kd); } };
+};
+
+GAMES.copycat = (dog, area, done) => {
+  const L = dog.level, k = Math.min(6, 2 + Math.floor(L/2)), look = Math.max(2.5, 5 - L*.15), rounds = 3;
+  const model = { breed: pick(Object.keys(BREEDS)) };
+  let hearts = 3, round = 0, alive = true;
+  area.innerHTML = `<div class="dogstage"><div class="floor"></div><div id="cmodel" style="max-width:190px;margin:0 auto"></div></div><div id="cq" style="margin-top:10px"></div>`;
+  const show = o => { const m = $('#cmodel'); if (m) m.innerHTML = dogSVG(model, o); };
+  const lives = () => hud(null, null, '❤️'.repeat(Math.max(0, hearts)) || '💔');
+  const nextRound = async () => {
+    round++;
+    const slots = [...SLOTS].sort(() => Math.random() - .5).slice(0, k).sort((a, b) => SLOTS.indexOf(a) - SLOTS.indexOf(b));
+    const target = {}; SLOTS.forEach(s => target[s] = null);
+    for (const s of slots) target[s] = pick(Object.values(ITEMS).filter(it => it.slot === s)).id;
+    show(target);
+    $('#cq').innerHTML = `<p class="center"><b>Remember this look!</b></p><div class="xpbar" style="margin-top:6px"><i id="lookbar" style="width:100%;transition:width ${look}s linear"></i></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const b = $('#lookbar'); if (b) b.style.width = '0%'; }));
+    hud(null, `👗 Look ${round} of ${rounds}`, null); lives();
+    $('#timer').textContent = '👀'; $('#hint').textContent = `Study the model's outfit. Then rebuild it from memory!`;
+    await sleep(look*1000); if (!alive) return;
+    const mine = {}; SLOTS.forEach(s => mine[s] = null);
+    let missed = 0;
+    for (const s of slots){
+      show(mine);
+      const pool = Object.values(ITEMS).filter(it => it.slot === s && it.id !== target[s]), opts = new Set([target[s]]);
+      while (opts.size < 3) opts.add(pick(pool).id);
+      const order = [...opts].sort(() => Math.random() - .5), plural = s === 'glasses' || s === 'shoes';
+      $('#cq').innerHTML = `<p class="center" style="margin-bottom:8px"><b>Which ${SLOTONE[s].toLowerCase()} ${plural ? 'were they' : 'was it'}?</b></p>
+        <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${order.map(id => `<button class="tile r-${ITEMS[id].rarity}" data-o="${id}">${itemIcon(id)}<span class="nm">${esc(ITEMS[id].name)}</span></button>`).join('')}</div>`;
+      $('#timer').textContent = '🤔';
+      const choice = await new Promise(res => { $('#cq').onclick = e => { const b = e.target.closest('[data-o]'); if (b) res(b.dataset.o); }; });
+      if (!alive) return;
+      mine[s] = target[s];
+      if (choice === target[s]) beep(880, .08, 'triangle');
+      else {
+        hearts--; missed++; lives(); beep(150, .25, 'sawtooth'); show(mine);
+        $('#cq').innerHTML = `<p class="center">Oops! It was the <b>${esc(ITEMS[target[s]].name)}</b>.</p>`;
+        await sleep(1100); if (!alive) return;
+        if (hearts <= 0){ show(target); done(false, `Out of hearts on look ${round}. Those outfits were tricky!`); return; }
+      }
+    }
+    show(target);
+    $('#cq').innerHTML = `<p class="center"><b>${missed ? 'Look complete!' : 'Perfect copy! ✨'}</b></p>`;
+    await sleep(900); if (!alive) return;
+    if (round >= rounds) done(true, `${dog.name} copied ${rounds} runway looks from memory!`); else nextRound();
+  };
+  nextRound();
+  return { stop(){ alive = false; } };
 };
 
 /* ---------- wardrobe ---------- */
