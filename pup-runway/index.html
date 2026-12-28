@@ -108,6 +108,25 @@ canvas.game{display:block;width:100%;border-radius:18px;background:#bfe9ff;touch
 .trick-roll{animation:troll .6s}
 @keyframes troll{50%{transform:scaleX(-1) translateY(-8%)}}
 
+/* find the bone */
+.shell{position:relative;height:250px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#fff3c4 0,#fff3c4 62%,#e9b872 62%,#d9a35c 100%)}
+.shell .cup{position:absolute;bottom:56px;width:76px;height:96px;margin-left:-38px;cursor:pointer;z-index:2;
+  background:linear-gradient(90deg,#d63a74,#ff7ab6 45%,#d63a74);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);
+  display:grid;place-items:center;font-size:1.5rem;padding-top:18px}
+.shell .cup::after{content:'🐾'}
+.shell .cup.up{transform:translateY(-72px)}
+.shell .bone{position:absolute;bottom:60px;font-size:2.2rem;transform:translateX(-50%);z-index:1;opacity:0;transition:opacity .2s}
+/* pup pairs */
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pcard{aspect-ratio:3/4;border-radius:14px;background:linear-gradient(160deg,#9a6bff,#7b3fe4);display:grid;place-items:center;font-size:2rem;
+  box-shadow:0 3px 0 #5324a8;transition:transform .15s,background .15s}
+.pcard.open{background:#fff;box-shadow:0 3px 0 #0000001a;transform:scale(1.04)}
+.pcard.done{background:#e3f9e3;box-shadow:0 3px 0 #9bd99b;transform:none}
+/* dance party */
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.lanes button{height:64px;border-radius:16px;font-size:2rem;font-weight:900;color:#fff;box-shadow:0 4px 0 #0000004d;touch-action:manipulation}
+.lanes button:active{transform:translateY(3px);box-shadow:0 1px 0 #0000004d}
+
 /* modal */
 #modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#2b164088;padding:18px}
 #modal.show{display:flex}
@@ -707,6 +726,10 @@ const CHALLENGES = [
   { id:'hurdle', name:'Hurdle Hop',   icon:'🏃', desc:'Tap to jump over hurdles on the agility course.' },
   { id:'tricks', name:'Trick Time',   icon:'🌀', desc:'Watch the tricks, then repeat them in the same order.' },
   { id:'fetch',  name:'Ball Blast',   icon:'🎾', desc:'Tap the tennis balls before they vanish. Don\'t tap the cats!' },
+  { id:'shell',  name:'Find the Bone', icon:'🥤', desc:'Watch the bone go under a cup, follow the shuffle, then pick the right cup.' },
+  { id:'pairs',  name:'Pup Pairs',    icon:'🃏', desc:'Flip the cards and match every pair before time runs out.' },
+  { id:'dance',  name:'Dance Party',  icon:'🎵', desc:'Tap the arrows right as they hit the line. Bust a move!' },
+  { id:'bath',   name:'Bubble Bath',  icon:'🛁', desc:'Your pup rolled in mud! Scrub every spot clean before the timer ends.' },
 ];
 SCREENS.challenges = () => {
   const d = activeDog();
@@ -918,6 +941,205 @@ GAMES.fetch = (dog, area, done) => {
     hud(t, `🎯 ${goal}`, `🎾 ${score}`);
     if (score >= goal){ over = true; done(true, `Fetched ${score} balls!`); }
     else if (t <= 0){ over = true; done(false, `Fetched ${score} of ${goal} balls.`); }
+  });
+  return { stop(){ over = true; stop(); } };
+};
+
+GAMES.shell = (dog, area, done) => {
+  const L = dog.level, n = L >= 6 ? 4 : 3, goal = Math.min(5, 3 + Math.floor(L/4));
+  const swaps = Math.min(14, 4 + L), swapMs = Math.max(170, 460 - L*22);
+  area.innerHTML = `<div class="shell"><div class="bone">🦴</div>${Array.from({length:n}, (_, i) => `<div class="cup" data-i="${i}"></div>`).join('')}</div>`;
+  const cups = [...area.querySelectorAll('.cup')], bone = area.querySelector('.bone');
+  const slotOf = cups.map((_, i) => i), slotX = k => ((k + .5) / n * 100) + '%';
+  const place = () => cups.forEach((c, i) => c.style.left = slotX(slotOf[i]));
+  cups.forEach(c => c.style.transition = `left ${swapMs}ms ease-in-out, transform .3s`);
+  place();
+  let alive = true, listening = false, wins = 0, boneCup = 0;
+  const round = async () => {
+    listening = false;
+    hud(null, `🎯 ${goal} rounds`, `🦴 ${wins}`);
+    $('#timer').textContent = '👀'; $('#hint').textContent = 'Watch which cup the bone goes under!';
+    boneCup = ri(0, n-1); bone.style.left = slotX(slotOf[boneCup]); bone.style.opacity = 1;
+    cups[boneCup].classList.add('up'); await sleep(1000); if (!alive) return;
+    cups[boneCup].classList.remove('up'); await sleep(400); if (!alive) return;
+    bone.style.opacity = 0;
+    for (let k = 0; k < swaps; k++){
+      const a = ri(0, n-1); let b; do { b = ri(0, n-1); } while (b === a);
+      [slotOf[a], slotOf[b]] = [slotOf[b], slotOf[a]];
+      cups[a].style.zIndex = 3; cups[b].style.zIndex = 2;
+      place(); beep(320 + k*25, .04, 'triangle', .04);
+      await sleep(swapMs + 40); if (!alive) return;
+    }
+    $('#timer').textContent = '👉'; $('#hint').textContent = 'Which cup is the bone under? Tap it!';
+    listening = true;
+  };
+  area.querySelector('.shell').onclick = async e => {
+    const c = e.target.closest('.cup'); if (!c || !listening) return;
+    listening = false;
+    const picked = +c.dataset.i;
+    bone.style.left = slotX(slotOf[boneCup]); bone.style.opacity = 1;
+    cups[picked].classList.add('up');
+    if (picked !== boneCup){
+      beep(150, .3, 'sawtooth'); await sleep(500); cups[boneCup].classList.add('up'); await sleep(1000);
+      if (alive) done(false, `The bone was under a different cup! You found it ${wins} of ${goal} times.`);
+      return;
+    }
+    wins++; beep(880, .1, 'triangle'); hud(null, null, `🦴 ${wins}`);
+    await sleep(900); cups[picked].classList.remove('up'); await sleep(350);
+    if (!alive) return;
+    if (wins >= goal) done(true, `${dog.name} sniffed out the bone ${goal} times in a row!`); else round();
+  };
+  round();
+  return { stop(){ alive = false; } };
+};
+
+GAMES.pairs = (dog, area, done) => {
+  const L = dog.level, pairs = L < 3 ? 4 : L < 6 ? 6 : 8;
+  const dur = L < 3 ? 30 : L < 6 ? 40 : Math.max(32, 60 - (L-6)*2);
+  const faces = ['🐶','🦴','🎾','👑','🎀','🕶️','💎','🌸'].slice(0, pairs), deck = [...faces, ...faces];
+  for (let i = deck.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  area.innerHTML = `<div class="pairs">${deck.map((_, i) => `<button class="pcard" data-i="${i}">🐾</button>`).join('')}</div>`;
+  $('#hint').textContent = 'Flip two cards at a time to find the matching pairs';
+  let open = [], found = 0, moves = 0, t = dur, over = false, busy = false, alive = true;
+  area.querySelector('.pairs').onclick = async e => {
+    const c = e.target.closest('.pcard');
+    if (!c || busy || over || c.classList.contains('open')) return;
+    c.classList.add('open'); c.textContent = deck[+c.dataset.i]; beep(600, .04);
+    open.push(c);
+    if (open.length < 2) return;
+    moves++;
+    const [a, b] = open; open = [];
+    if (a.textContent === b.textContent){
+      a.classList.add('done'); b.classList.add('done'); found++; beep(990, .1, 'triangle');
+      if (found === pairs){ over = true; await sleep(400); if (alive) done(true, `Matched all ${pairs} pairs in ${moves} tries!`); }
+    } else {
+      busy = true; await sleep(700);
+      a.classList.remove('open'); b.classList.remove('open'); a.textContent = b.textContent = '🐾'; busy = false;
+    }
+  };
+  const stop = loop(dt => {
+    if (over) return;
+    t -= dt; hud(t, `🎯 ${pairs} pairs`, `✅ ${found}`);
+    if (t <= 0){ over = true; done(false, `Found ${found} of ${pairs} pairs before time ran out.`); }
+  });
+  return { stop(){ alive = false; over = true; stop(); } };
+};
+
+GAMES.dance = (dog, area, done) => {
+  const L = dog.level, W = 360, H = 440, HIT = 380, R = 24;
+  const goal = 14 + L*2, slack = 6, total = goal + slack, speed = 200 + L*10, gap = Math.max(.34, .8 - L*.03);
+  const LANES = [['←','#ff5fa2'],['↓','#39c0ff'],['↑','#7ed957'],['→','#ffb800']];
+  const KEYS = { ArrowLeft:0, ArrowDown:1, ArrowUp:2, ArrowRight:3 };
+  const TONES = [523, 587, 659, 784];
+  area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas>
+    <div class="lanes">${LANES.map(([a, c], i) => `<button data-l="${i}" style="background:${c}" aria-label="Lane ${i+1}">${a}</button>`).join('')}</div>`;
+  $('#hint').textContent = 'Tap the arrow buttons (or arrow keys) when each arrow reaches its ring';
+  const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
+  const laneX = l => (l + .5) * W / 4;
+  let notes = [], spawned = 0, next = 1, hits = 0, misses = 0, beat = 0, over = false, flash = [0,0,0,0], msg = '', msgT = 0;
+  const hit = l => {
+    if (over) return;
+    flash[l] = .15;
+    let best = null;
+    for (const n of notes) if (n.l === l && !n.done && Math.abs(n.y - HIT) < 42 && (!best || Math.abs(n.y - HIT) < Math.abs(best.y - HIT))) best = n;
+    if (!best) return;
+    best.done = true; hits++;
+    msg = Math.abs(best.y - HIT) < 14 ? 'PERFECT!' : 'Good!'; msgT = .5;
+    beep(TONES[l], .09, 'triangle');
+  };
+  area.querySelector('.lanes').onpointerdown = e => { const b = e.target.closest('[data-l]'); if (b){ e.preventDefault(); hit(+b.dataset.l); } };
+  cv.onpointerdown = e => { const r = cv.getBoundingClientRect(); hit(Math.max(0, Math.min(3, Math.floor((e.clientX - r.left) / r.width * 4)))); };
+  const kd = e => { if (e.key in KEYS){ e.preventDefault(); hit(KEYS[e.key]); } };
+  addEventListener('keydown', kd);
+  const stop = loop(dt => {
+    if (over) return;
+    beat += dt; next -= dt;
+    if (next <= 0 && spawned < total){ spawned++; notes.push({ l: ri(0, 3), y: -R }); next = gap * (Math.random() < .2 ? 2 : 1); }
+    for (const n of notes){
+      n.y += speed*dt;
+      if (!n.done && n.y > HIT + 42){ n.done = n.missed = true; misses++; msg = 'Miss'; msgT = .4; }
+    }
+    notes = notes.filter(n => n.y < H + R && !(n.done && !n.missed));
+    ctx.fillStyle = '#2a0f46'; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 4; i++){
+      ctx.fillStyle = flash[i] > 0 ? LANES[i][1] + '55' : (i % 2 ? '#ffffff08' : '#ffffff12');
+      ctx.fillRect(i*W/4, 0, W/4, H); flash[i] -= dt;
+    }
+    if (img.complete){
+      const sc = 1 + .05*Math.sin(beat*8);
+      ctx.save(); ctx.globalAlpha = .9; ctx.translate(W/2, 150); ctx.rotate(.12*Math.sin(beat*4));
+      ctx.drawImage(img, -60*sc, -68*sc, 120*sc, 134*sc); ctx.restore();
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4;
+    for (let i = 0; i < 4; i++){ ctx.strokeStyle = LANES[i][1]; ctx.beginPath(); ctx.arc(laneX(i), HIT, R + 3, 0, 7); ctx.stroke(); }
+    ctx.font = 'bold 26px sans-serif';
+    for (const n of notes){
+      ctx.globalAlpha = n.missed ? .3 : 1;
+      ctx.fillStyle = LANES[n.l][1]; ctx.beginPath(); ctx.arc(laneX(n.l), n.y, R, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(LANES[n.l][0], laneX(n.l), n.y + 1);
+    }
+    ctx.globalAlpha = 1;
+    if (msgT > 0){ msgT -= dt; ctx.font = '900 30px sans-serif'; ctx.fillStyle = msg === 'Miss' ? '#ff8fa3' : '#ffe14d'; ctx.fillText(msg, W/2, 300); }
+    hud(null, `🎯 ${goal}`, `🎵 ${hits}`);
+    $('#timer').textContent = `❌ ${misses}/${slack}`;
+    if (hits >= goal){ over = true; done(true, `${dog.name} danced through ${hits} beats!`); }
+    else if (misses > slack){ over = true; done(false, `Too many missed beats. You hit ${hits} of ${goal}.`); }
+  });
+  return { stop(){ stop(); removeEventListener('keydown', kd); } };
+};
+
+GAMES.bath = (dog, area, done) => {
+  const L = dog.level, W = 360, H = 420;
+  const count = Math.min(20, 8 + L), dur = Math.max(14, 26 - L*.6), reMud = L >= 3 ? Math.max(1.6, 5 - L*.25) : 0;
+  const DX = 50, DY = 64, DW = 260, DH = 291;
+  area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas>`;
+  $('#hint').textContent = 'Drag your finger (or mouse) over the mud to scrub it off';
+  const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
+  const spot = () => ({ x: rnd(DX+50, DX+DW-50), y: rnd(DY+40, DY+DH-30), r: rnd(15, 25), hp: 1, a: Math.random()*6 });
+  let mud = Array.from({length: count}, spot), bubbles = [], t = dur, remT = reMud, cleaned = 0, over = false, down = false, px = 0, py = 0;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+  cv.onpointerdown = e => { down = true; [px, py] = pos(e); try { cv.setPointerCapture(e.pointerId); } catch(_){} };
+  cv.onpointerup = cv.onpointercancel = () => { down = false; };
+  cv.onpointermove = e => {
+    if (!down || over) return;
+    const [x, y] = pos(e), moved = Math.hypot(x - px, y - py);
+    px = x; py = y;
+    if (Math.random() < .35) bubbles.push({ x: x + rnd(-14, 14), y: y + rnd(-14, 14), r: rnd(4, 10), v: rnd(30, 70), life: 1 });
+    for (const m of mud){
+      if (m.hp <= 0 || Math.hypot(x - m.x, y - m.y) > m.r + 24) continue;
+      m.hp -= moved / 90;
+      if (m.hp <= 0){ cleaned++; beep(900 + cleaned*15, .06, 'triangle'); for (let i = 0; i < 6; i++) bubbles.push({ x: m.x + rnd(-20, 20), y: m.y + rnd(-20, 20), r: rnd(5, 12), v: rnd(40, 90), life: 1 }); }
+    }
+  };
+  const stop = loop(dt => {
+    if (over) return;
+    t -= dt;
+    if (reMud && (remT -= dt) <= 0){ remT = reMud; mud.push(spot()); beep(140, .12, 'sawtooth', .05); }
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d8f3ff'); g.addColorStop(1, '#9fdcff');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff55';
+    for (let x = 0; x < W; x += 40) for (let y = 0; y < H; y += 40) ctx.fillRect(x + 1, y + 1, 38, 38);
+    ctx.fillStyle = '#ffffffcc'; ctx.beginPath(); ctx.ellipse(W/2, DY + DH - 6, 150, 26, 0, 0, 7); ctx.fill();
+    if (img.complete) ctx.drawImage(img, DX, DY, DW, DH);
+    for (const m of mud){
+      if (m.hp <= 0) continue;
+      ctx.globalAlpha = Math.max(.15, m.hp);
+      ctx.fillStyle = '#7a5230';
+      for (let k = 0; k < 4; k++){ const a = m.a + k*1.7; ctx.beginPath(); ctx.arc(m.x + Math.cos(a)*m.r*.45, m.y + Math.sin(a)*m.r*.45, m.r*.65, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#5c3b1f'; ctx.beginPath(); ctx.arc(m.x, m.y, m.r*.45, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 2;
+    for (const b of bubbles){
+      b.y -= b.v*dt; b.life -= dt*.8;
+      ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, b.life)})`; ctx.fillStyle = `rgba(255,255,255,${Math.max(0, b.life)*.3})`;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); ctx.stroke();
+    }
+    bubbles = bubbles.filter(b => b.life > 0);
+    const left = mud.filter(m => m.hp > 0).length;
+    hud(t, `🧼 ${left} spots left`, `✨ ${cleaned}`);
+    if (!left){ over = true; done(true, `${dog.name} is squeaky clean! ${cleaned} mud spots scrubbed.`); }
+    else if (t <= 0){ over = true; done(false, `Time's up with ${left} muddy spots still to go.`); }
   });
   return { stop(){ over = true; stop(); } };
 };

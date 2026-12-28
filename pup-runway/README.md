@@ -18,6 +18,13 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
    - 🏃 **Hurdle Hop**: tap or press Space to jump hurdles (3 hearts)
    - 🌀 **Trick Time**: repeat a growing sequence of tricks
    - 🎾 **Ball Blast**: tap tennis balls, but not the cats
+   - 🥤 **Find the Bone**: follow the cup with the bone through the
+     shuffle (a 4th cup from level 6)
+   - 🃏 **Pup Pairs**: match every pair of cards before the timer ends
+   - 🎵 **Dance Party**: tap each arrow as it reaches its ring, a rhythm
+     game with 6 misses allowed
+   - 🛁 **Bubble Bath**: drag to scrub mud off your pup. From level 3 new
+     splats keep landing
 3. **Dress Up** (👗): six slots (hat, glasses, necklace, outfit, shoes,
    capes & wings), 57 items across four rarities.
 4. **Fashion Show** (✨): round *N* needs a level *N+1* dog. Each round has
