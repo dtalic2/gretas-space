@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Pup Runway</title>
-<meta name="claude:search" content="A cute dress-up and dog-raising game. Pick a puppy, level it up in twelve mini-game challenges, win outfits and new dog breeds, then strut a fashion show runway and spin a prize wheel for cash. Bright pink and purple cartoon style, like a pet salon and fashion show game.">
+<meta name="claude:search" content="A cute dress-up and dog-raising game. Pick a puppy, level it up in twelve mini-game challenges, win outfits and new dog breeds or buy them in the shop, then strut a fashion show runway and spin a prize wheel for cash. Bright pink and purple cartoon style, like a pet salon and fashion show game.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#ff5fa2;--pink2:#ffd1e6;--purple:#7b3fe4;--ink:#2b1640;--card:#fff;--gold:#ffc83d;--bg1:#ffe3f1;--bg2:#e7dcff}
@@ -229,6 +229,7 @@ const RARITY = {
   legendary: { name:'Legendary', pts:30, price:4500, w:3  },
 };
 const RORDER = ['common','rare','epic','legendary'];
+const DOG_PRICE = { common:1500, rare:4000, epic:10000, legendary:25000 };
 
 // ears: floppy | pointy | round | fluffy     pattern: none | spots | patch | stars | sparkle
 const BREEDS = {
@@ -627,6 +628,21 @@ function rollPrize(level){
   if (!free.length) return { kind:'cash', amount: 500 };
   return { kind:'item', id: weighted(free, id => rw(ITEMS[id].rarity)) };
 }
+// Adds a new dog to the kennel (prize or purchase) and lets the player name it.
+// New dogs start at half the current dog's level, so they aren't stuck at level 1.
+async function adoptDog(breed, headline){
+  const b = BREEDS[breed];
+  const nd = makeDog(breed, pick(RIVAL_NAMES), Math.max(1, Math.floor(activeDog().level/2)));
+  state.dogs.push(nd); save(); confetti(120);
+  const r = await modal(`<div class="reveal" style="max-width:210px;margin:0 auto">${dogSVG(nd, nd.outfit, {face:'wow'})}</div>
+    <div class="rt rt-${b.rarity}">${RARITY[b.rarity].name} dog</div>
+    <h2>${headline}: ${esc(b.name)}!</h2><p class="muted">Charm ${b.charm} · starts at level ${nd.level}</p>
+    <input class="name" id="newname" value="${esc(nd.name)}" maxlength="14" style="margin-top:10px" aria-label="Name your new dog">
+    <div class="row" style="margin-top:14px"><button class="btn ghost grow" data-close="keep">To the kennel</button><button class="btn grow" data-close="use">Play as this dog</button></div>`);
+  const nm = ($('#newname') || {}).value; if (nm && nm.trim()) nd.name = nm.trim().slice(0,14);
+  if (r === 'use') state.active = state.dogs.length - 1;
+  save();
+}
 async function prizeModal(prize){
   await modal(`<div class="gift">🎁</div><h2>You won a prize!</h2><div style="margin-top:14px"><button class="btn big gold" data-close>Open it!</button></div>`);
   tune([660,880,1320], 110);
@@ -641,17 +657,7 @@ async function prizeModal(prize){
       <div class="row" style="margin-top:14px"><button class="btn ghost grow" data-close="keep">Keep</button><button class="btn grow" data-close="wear">Wear it!</button></div>`);
     if (r === 'wear'){ dog.outfit[it.slot] = it.id; save(); }
   } else if (prize.kind === 'dog'){
-    const b = BREEDS[prize.breed];
-    const nd = makeDog(prize.breed, pick(RIVAL_NAMES), Math.max(1, Math.floor(dog.level/2)));
-    state.dogs.push(nd); save(); confetti(120);
-    const r = await modal(`<div class="reveal" style="max-width:210px;margin:0 auto">${dogSVG(nd, nd.outfit, {face:'wow'})}</div>
-      <div class="rt rt-${b.rarity}">${RARITY[b.rarity].name} dog</div>
-      <h2>A new pup: ${esc(b.name)}!</h2><p class="muted">Charm ${b.charm} · starts at level ${nd.level}</p>
-      <input class="name" id="newname" value="${esc(nd.name)}" maxlength="14" style="margin-top:10px">
-      <div class="row" style="margin-top:14px"><button class="btn ghost grow" data-close="keep">To the kennel</button><button class="btn grow" data-close="use">Play as this dog</button></div>`);
-    const nm = ($('#newname') || {}).value; if (nm && nm.trim()) nd.name = nm.trim().slice(0,14);
-    if (r === 'use') state.active = state.dogs.length - 1;
-    save();
+    await adoptDog(prize.breed, 'A new pup');
   } else {
     state.money += prize.amount; save();
     await modal(`<div style="font-size:4rem">💰</div><h2>${fmt$(prize.amount)}!</h2><p>You already own every piece of clothing, so here's cash.</p><div style="margin-top:14px"><button class="btn big" data-close>Nice</button></div>`);
@@ -1415,6 +1421,7 @@ SCREENS.dogs = () => {
       </div>`).join('')}
     </div>
     <div class="card" style="margin-top:12px"><h3>Still to find (${all.length - owned.size})</h3>
+      <p class="muted" style="margin-bottom:6px">Win them as challenge prizes, or adopt them in the 🛍️ Shop.</p>
       <div class="row wrap">${all.filter(b => !owned.has(b)).map(b => `<span class="tag" style="font-size:.8rem">❓ <span class="rt rt-${BREEDS[b].rarity}">${RARITY[BREEDS[b].rarity].name}</span></span>`).join('') || 'You found every dog! 🏅'}</div>
       <div style="margin-top:10px"><button class="btn ghost" id="rename">✏️ Rename ${esc(activeDog().name)}</button></div>
     </div>`;
@@ -1438,12 +1445,16 @@ function restockShop(){
   }
   state.shop = stock; state.shopRound = state.round;
 }
+let shopTab = 'clothes';
 SCREENS.shop = () => {
   if (state.shopRound !== state.round || !state.shop.length) { restockShop(); save(); }
-  const th = themeFor(state.round);
-  const stock = state.shop;
-  screen().innerHTML = `
+  const th = themeFor(state.round), stock = state.shop;
+  const owned = new Set(state.dogs.map(d => d.breed));
+  const forSale = Object.keys(BREEDS).filter(b => !owned.has(b)).sort((a, b) => DOG_PRICE[BREEDS[a].rarity] - DOG_PRICE[BREEDS[b].rarity]);
+  const tabs = `<div class="tabs"><button data-tab="clothes" class="${shopTab==='clothes'?'on':''}">👗 Clothes</button><button data-tab="dogs" class="${shopTab==='dogs'?'on':''}">🐶 Dogs (${forSale.length})</button></div>`;
+  const clothes = `
     <div class="card"><h2>🛍️ Boutique</h2><p class="muted">Spend your prize money on the latest looks. New stock arrives after every fashion show you win.</p></div>
+    ${tabs}
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
       ${stock.map(id => { const it = ITEMS[id], p = RARITY[it.rarity].price, have = state.items.includes(id);
         return `<div class="tile r-${it.rarity}">${it.tags.includes(th.id)?`<span class="badge">${th.icon}</span>`:''}${itemIcon(id)}
@@ -1452,6 +1463,26 @@ SCREENS.shop = () => {
           <button class="btn ${have?'ghost':'gold'}" style="width:100%;padding:8px" data-buy="${id}" ${have || state.money < p ? 'disabled' : ''}>${have ? 'Owned ✓' : fmt$(p)}</button></div>`; }).join('')}
     </div>
     ${stock.length ? '' : '<p class="card center">You own everything in the boutique! 👑</p>'}`;
+  const dogs = `
+    <div class="card"><h2>🐶 Pup Shop</h2><p class="muted">Adopt a new dog with your prize money. Rarer dogs have more charm on the runway. New dogs start at half your current dog's level.</p></div>
+    ${tabs}
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+      ${forSale.map(k => { const b = BREEDS[k], p = DOG_PRICE[b.rarity];
+        return `<div class="tile r-${b.rarity}" style="padding:10px">${dogSVG({ breed:k }, null).replace('class="dog ', 'style="height:120px" class="dog ')}
+          <span class="nm">${esc(b.name)}</span><div class="rt rt-${b.rarity}">${RARITY[b.rarity].name} dog</div>
+          <div class="muted" style="font-size:.75rem;margin:2px 0 6px">💖 Charm ${b.charm}</div>
+          <button class="btn gold" style="width:100%;padding:8px" data-adopt="${k}" ${state.money < p ? 'disabled' : ''}>${fmt$(p)}</button></div>`; }).join('')}
+    </div>
+    ${forSale.length ? '' : '<p class="card center">You\'ve adopted every dog there is! 🏅</p>'}`;
+  screen().innerHTML = shopTab === 'dogs' ? dogs : clothes;
+  screen().querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { shopTab = b.dataset.tab; beep(520,.05); SCREENS.shop(); });
+  screen().querySelectorAll('[data-adopt]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.adopt, p = DOG_PRICE[BREEDS[k].rarity];
+    if (state.money < p || state.dogs.some(d => d.breed === k)) return;
+    state.money -= p; save(); tune([784,988,1175,1568]);
+    await adoptDog(k, 'You adopted');
+    go('shop');
+  });
   screen().querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => {
     const it = ITEMS[b.dataset.buy], p = RARITY[it.rarity].price;
     if (state.money < p || state.items.includes(it.id)) return;

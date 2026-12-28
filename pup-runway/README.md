@@ -53,4 +53,8 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
    leaving mid-spin never loses the money.
 6. **Dogs** (🐶): 14 breeds to collect, from Pug up to Galaxy, Unicorn and
    Golden Gem pups. Each dog levels up on its own.
-7. **Shop** (🛍️): spend prize money on six rotating items.
+7. **Shop** (🛍️): two tabs.
+   - **Clothes**: six rotating items, restocked after every show you win.
+   - **Dogs**: adopt any breed you don't have yet. Common $1,500,
+     rare $4,000, epic $10,000, legendary $25,000. A new dog starts at half
+     your current dog's level, the same as a dog won as a prize.
