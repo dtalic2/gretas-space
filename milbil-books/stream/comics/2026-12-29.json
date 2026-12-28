@@ -1,0 +1,141 @@
+{
+  "title": "Hattie's Taller and Taller Hat",
+  "color": "#7b5cff",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["hattie", "wizzle"],
+    "line": { "who": "hattie", "says": "My hat is growing!" }
+  },
+  "pages": [
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "One sunny Tuesday, it was the Hat Parade!",
+          "cast": [{ "who": "party", "size": 0.9 }, { "who": "hattie", "flip": true, "size": 0.9 }],
+          "lines": [
+            { "who": "party", "says": "Everybody, wear your best hat!" },
+            { "who": "hattie", "says": "I want the tallest hat!" }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "But Hattie's hat was quite small.",
+          "cast": [{ "who": "hattie", "size": 0.9 }, { "who": "wizzle", "flip": true, "size": 0.9 }],
+          "lines": [
+            { "who": "hattie", "thinks": "I wish it was taller." },
+            { "who": "wizzle", "says": "I can help! I know a spell!" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "lilac",
+          "caption": "Wizzle waved the magic wand.",
+          "cast": [{ "who": "wizzle", "size": 0.85 }],
+          "lines": [{ "who": "wizzle", "shouts": "Grow, hat!" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "The hat grew taller.",
+          "cast": [{ "who": "hattie", "size": 0.85 }],
+          "lines": [{ "who": "hattie", "says": "Ooh! Thank you!" }]
+        },
+        {
+          "bg": "grass",
+          "caption": "And taller...",
+          "cast": [{ "who": "hattie", "size": 0.85 }],
+          "lines": [{ "who": "hattie", "says": "Um... that's tall enough!" }]
+        },
+        {
+          "bg": "lilac",
+          "caption": "And TALLER!",
+          "cast": [{ "who": "wizzle", "size": 0.85 }],
+          "lines": [{ "who": "wizzle", "says": "Oops! My spell wobbled!" }]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "sky",
+          "caption": "Soon the hat was up past the trees!",
+          "cast": [
+            { "who": "giggle", "size": 0.8 },
+            { "who": "hattie", "size": 0.8 },
+            { "who": "chomp", "flip": true, "size": 0.8 }
+          ],
+          "lines": [
+            { "who": "giggle", "says": "Hee hee! It touches the clouds!" },
+            { "who": "chomp", "says": "Is it made of cake?" }
+          ]
+        },
+        {
+          "bg": "sky",
+          "caption": "A little bird landed on top.",
+          "cast": [{ "who": "hattie", "size": 0.85 }],
+          "lines": [{ "who": "hattie", "says": "Hello up there, birdie!" }]
+        },
+        {
+          "bg": "sky",
+          "caption": "Then Hattie's nose tickled...",
+          "cast": [{ "who": "hattie", "size": 0.85 }],
+          "lines": [{ "who": "hattie", "says": "Ah... ah... ah..." }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": [
+            "Hattie did a giant sneeze.",
+            { "text": "BOING! The hat sprang back to small, with the bird on top!", "at": "bottom" }
+          ],
+          "cast": [
+            { "who": "wizzle", "size": 0.85 },
+            { "who": "hattie", "size": 0.85 },
+            { "who": "giggle", "flip": true, "size": 0.85 }
+          ],
+          "lines": [{ "who": "hattie", "shouts": "ACHOO!", "size": "max" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "The little bird liked it there.",
+          "cast": [{ "who": "party", "size": 0.9 }, { "who": "hattie", "flip": true, "size": 0.9 }],
+          "lines": [
+            { "who": "party", "says": "A hat with a birdie on it!" },
+            { "who": "hattie", "says": "My hat has a new friend!" }
+          ]
+        },
+        {
+          "bg": "sun",
+          "caption": [
+            "Then everybody marched in the Hat Parade.",
+            { "text": "And the little bird sang all the way!", "at": "bottom" }
+          ],
+          "cast": [
+            { "who": "wizzle", "size": 0.75 },
+            { "who": "hattie", "size": 0.85 },
+            { "who": "chomp", "flip": true, "size": 0.75 }
+          ],
+          "lines": [
+            { "who": "wizzle", "says": "Next time, a smaller spell!" },
+            { "who": "hattie", "shouts": "Tweet, tweet, hooray!" }
+          ]
+        }
+      ]
+    }
+  ]
+}
