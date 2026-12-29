@@ -1,0 +1,301 @@
+{
+  "title": "Who Nibbled Sprouty's Lettuce?",
+  "color": "#2fc4a0",
+  "titleFont": "marker",
+  "cover": {
+    "cast": [
+      "sprouty",
+      "freckles"
+    ],
+    "line": {
+      "who": "freckles",
+      "says": "A mystery!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "One Wednesday morning, Sprouty went to the veggie patch.",
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "sprouty",
+              "says": "Good morning, lettuces!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "But somebody had nibbled them!",
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "sprouty",
+              "shouts": "Who did this?"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Freckles came to help.",
+          "cast": [
+            {
+              "who": "freckles",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "freckles",
+              "says": "I notice everything!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Clue one: crumbs of lettuce.",
+          "cast": [
+            {
+              "who": "freckles",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "freckles",
+              "says": "They go this way!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Clue two: wiggly footprints.",
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "sprouty",
+              "says": "They go round and round!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "They asked Chomp.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Not me! I had pancakes!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Hmm...",
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "sprouty",
+              "thinks": "Then who could it be?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": "That night, Sprouty and Freckles hid and watched.",
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.8
+            },
+            {
+              "who": "freckles",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "freckles",
+              "says": "Shh! Be very quiet."
+            },
+            {
+              "who": "sprouty",
+              "says": "Okay!",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": "Then somebody came, very slowly...",
+          "cast": [
+            {
+              "who": "freckles",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "freckles",
+              "thinks": "Footsteps!"
+            }
+          ]
+        },
+        {
+          "bg": "night",
+          "caption": "And their eyes were shut!",
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.7
+            }
+          ],
+          "lines": [
+            {
+              "who": "sprouty",
+              "thinks": "Is it Snooze?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": [
+            "It was Snooze, fast asleep, munching a lettuce!",
+            {
+              "text": "Snooze was sleep-snacking!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "sprouty",
+              "size": 0.8
+            },
+            {
+              "who": "snooze",
+              "size": 1
+            },
+            {
+              "who": "freckles",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "snooze",
+              "says": "CRUNCH!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": "In the morning, Snooze woke up.",
+          "cast": [
+            {
+              "who": "snooze",
+              "size": 0.9
+            },
+            {
+              "who": "sprouty",
+              "flip": true,
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "snooze",
+              "says": "Oops! I dreamed about salad."
+            },
+            {
+              "who": "sprouty",
+              "says": "Let's grow lots more!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": [
+            "So they planted a new row, just for Snooze.",
+            {
+              "text": "Then everybody had a salad picnic. Crunch, crunch!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "freckles",
+              "size": 0.8
+            },
+            {
+              "who": "snooze",
+              "size": 0.8
+            },
+            {
+              "who": "sprouty",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "freckles",
+              "shouts": "Mystery solved!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
