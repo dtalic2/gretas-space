@@ -20,9 +20,10 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
    - 🎾 **Ball Blast**: tap tennis balls, but not the cats
    - 🥤 **Find the Bone**: follow the cup with the bone through the
      shuffle (a 4th cup from level 6)
-   - 🃏 **Pup Pairs**: match every pair of cards before the timer ends
+   - 🃏 **Pup Pairs**: match every pair of cards before the timer ends.
+     Every card is shown for a few seconds first
    - 🎵 **Dance Party**: tap each arrow as it reaches its ring, a rhythm
-     game with 6 misses allowed
+     game with 10 misses allowed
    - 🛁 **Bubble Bath**: drag to scrub mud off your pup. From level 3 new
      splats keep landing
    - 🧩 **Paw Maze**: steer your pup through a maze to the bone. The maze
@@ -30,7 +31,7 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
    - ➕ **Treat Math**: three-choice sums. Counting bones at first, then
      adding and taking away, then times tables. Three wrong answers ends it
    - 🎈 **Balloon Pup**: tap to float through gaps in storm clouds
-     (3 hearts)
+     (4 hearts; bumping the ground is free)
    - 👗 **Copycat Catwalk**: memorize a model dog's outfit, then pick each
      piece back out of three choices (3 hearts, more pieces as you level)
    - 🐑 **Sheep Roundup**: sheep run from your pup; push them up into the
@@ -38,7 +39,7 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
    - 🖼️ **Pup Puzzle**: a sliding-tile puzzle of your own dog in its outfit,
      3×3 that gets more mixed up as you level, then 4×4 from level 8
    - 🍪 **Cookie Stack**: drop sliding cookies onto a tower. Any overhang
-     gets trimmed off (3 hearts)
+     gets trimmed off (4 hearts)
    - 🔍 **Spot the Odd Pup**: find the one dog that's different. A
      different breed at first, then a different piece of clothing in
      grids of up to 5×5. Wrong taps cost 3 seconds

@@ -1033,12 +1033,21 @@ GAMES.shell = (dog, area, done) => {
 
 GAMES.pairs = (dog, area, done) => {
   const L = dog.level, pairs = L < 3 ? 4 : L < 6 ? 6 : 8;
-  const dur = L < 3 ? 30 : L < 6 ? 40 : Math.max(32, 60 - (L-6)*2);
+  const dur = L < 3 ? 60 : L < 6 ? 75 : Math.max(70, 95 - (L-6)*2), peek = L < 3 ? 3000 : 2000;
   const faces = ['🐶','🦴','🎾','👑','🎀','🕶️','💎','🌸'].slice(0, pairs), deck = [...faces, ...faces];
   for (let i = deck.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
   area.innerHTML = `<div class="pairs">${deck.map((_, i) => `<button class="pcard" data-i="${i}">🐾</button>`).join('')}</div>`;
   $('#hint').textContent = 'Flip two cards at a time to find the matching pairs';
-  let open = [], found = 0, moves = 0, t = dur, over = false, busy = false, alive = true;
+  let open = [], found = 0, moves = 0, t = dur, over = false, busy = true, peeking = true, alive = true;
+  // show every card for a moment at the start; the clock waits until they flip back
+  const cards = [...area.querySelectorAll('.pcard')];
+  cards.forEach(c => { c.classList.add('open'); c.textContent = deck[+c.dataset.i]; });
+  $('#hint').textContent = 'Remember where the pictures are!';
+  setTimeout(() => {
+    if (!alive) return;
+    cards.forEach(c => { c.classList.remove('open'); c.textContent = '🐾'; });
+    $('#hint').textContent = 'Flip two cards at a time to find the matching pairs'; busy = peeking = false;
+  }, peek);
   area.querySelector('.pairs').onclick = async e => {
     const c = e.target.closest('.pcard');
     if (!c || busy || over || c.classList.contains('open')) return;
@@ -1051,13 +1060,14 @@ GAMES.pairs = (dog, area, done) => {
       a.classList.add('done'); b.classList.add('done'); found++; beep(990, .1, 'triangle');
       if (found === pairs){ over = true; await sleep(400); if (alive) done(true, `Matched all ${pairs} pairs in ${moves} tries!`); }
     } else {
-      busy = true; await sleep(700);
+      busy = true; await sleep(1000);
       a.classList.remove('open'); b.classList.remove('open'); a.textContent = b.textContent = '🐾'; busy = false;
     }
   };
   const stop = loop(dt => {
     if (over) return;
-    t -= dt; hud(t, `🎯 ${pairs} pairs`, `✅ ${found}`);
+    if (!peeking) t -= dt;
+    hud(t, `🎯 ${pairs} pairs`, `✅ ${found}`);
     if (t <= 0){ over = true; done(false, `Found ${found} of ${pairs} pairs before time ran out.`); }
   });
   return { stop(){ alive = false; over = true; stop(); } };
@@ -1065,7 +1075,7 @@ GAMES.pairs = (dog, area, done) => {
 
 GAMES.dance = (dog, area, done) => {
   const L = dog.level, W = 360, H = 440, HIT = 380, R = 24;
-  const goal = 14 + L*2, slack = 6, total = goal + slack, speed = 200 + L*10, gap = Math.max(.34, .8 - L*.03);
+  const goal = Math.min(26, 10 + L), slack = 10, total = goal + slack, speed = 150 + L*6, gap = Math.max(.5, 1 - L*.03), WIN = 58;
   const LANES = [['←','#ff5fa2'],['↓','#39c0ff'],['↑','#7ed957'],['→','#ffb800']];
   const KEYS = { ArrowLeft:0, ArrowDown:1, ArrowUp:2, ArrowRight:3 };
   const TONES = [523, 587, 659, 784];
@@ -1079,10 +1089,10 @@ GAMES.dance = (dog, area, done) => {
     if (over) return;
     flash[l] = .15;
     let best = null;
-    for (const n of notes) if (n.l === l && !n.done && Math.abs(n.y - HIT) < 42 && (!best || Math.abs(n.y - HIT) < Math.abs(best.y - HIT))) best = n;
+    for (const n of notes) if (n.l === l && !n.done && Math.abs(n.y - HIT) < WIN && (!best || Math.abs(n.y - HIT) < Math.abs(best.y - HIT))) best = n;
     if (!best) return;
     best.done = true; hits++;
-    msg = Math.abs(best.y - HIT) < 14 ? 'PERFECT!' : 'Good!'; msgT = .5;
+    msg = Math.abs(best.y - HIT) < 18 ? 'PERFECT!' : 'Good!'; msgT = .5;
     beep(TONES[l], .09, 'triangle');
   };
   area.querySelector('.lanes').onpointerdown = e => { const b = e.target.closest('[data-l]'); if (b){ e.preventDefault(); hit(+b.dataset.l); } };
@@ -1095,7 +1105,7 @@ GAMES.dance = (dog, area, done) => {
     if (next <= 0 && spawned < total){ spawned++; notes.push({ l: ri(0, 3), y: -R }); next = gap * (Math.random() < .2 ? 2 : 1); }
     for (const n of notes){
       n.y += speed*dt;
-      if (!n.done && n.y > HIT + 42){ n.done = n.missed = true; misses++; msg = 'Miss'; msgT = .4; }
+      if (!n.done && n.y > HIT + WIN){ n.done = n.missed = true; misses++; msg = 'Miss'; msgT = .4; }
     }
     notes = notes.filter(n => n.y < H + R && !(n.done && !n.missed));
     ctx.fillStyle = '#2a0f46'; ctx.fillRect(0, 0, W, H);
@@ -1295,12 +1305,12 @@ GAMES.math = (dog, area, done) => {
 
 GAMES.balloon = (dog, area, done) => {
   const L = dog.level, W = 360, H = 480, X = 100, GROUND = H - 30, PW = 62;
-  const goal = Math.min(20, 6 + L), gapH = Math.max(180, 245 - L*5), speed = 120 + L*6, every = Math.max(1.25, 1.9 - L*.04);
+  const goal = Math.min(15, 5 + L), gapH = Math.max(215, 275 - L*4), speed = 95 + L*4, every = Math.max(1.6, 2.3 - L*.04), MAXL = 4;
   area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas>`;
   $('#hint').textContent = 'Tap the sky (or press Space) to float up. Drift through the gaps!';
   const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
-  let y = H/2, vy = 0, started = false, lives = 3, inv = 0, passed = 0, pipes = [], next = .4, over = false, t = 0;
-  const flap = () => { if (over) return; started = true; vy = -235; beep(700, .05, 'triangle', .04); };
+  let y = H/2, vy = 0, started = false, lives = MAXL, inv = 0, passed = 0, pipes = [], next = .4, over = false, t = 0;
+  const flap = () => { if (over) return; started = true; vy = -215; beep(700, .05, 'triangle', .04); };
   const hurt = () => { if (inv > 0) return; lives--; inv = 1.2; beep(160, .2, 'sawtooth'); };
   cv.onpointerdown = e => { e.preventDefault(); flap(); };
   const kd = e => { if (e.code === 'Space' || e.key === 'ArrowUp'){ e.preventDefault(); flap(); } };
@@ -1310,17 +1320,17 @@ GAMES.balloon = (dog, area, done) => {
     if (over) return;
     t += dt; inv -= dt;
     if (started){
-      vy += 620*dt; y += vy*dt; next -= dt;
+      vy += 500*dt; y += vy*dt; next -= dt;
       if (next <= 0){ next = every; pipes.push({ x: W + 10, gy: rnd(TOP + 40, GROUND - 110) }); }
       for (const p of pipes){
         p.x -= speed*dt;
-        if (!p.hit && inv <= 0 && X + 24 > p.x && X - 24 < p.x + PW && (y - TOP + 10 < p.gy - gapH/2 || y + BOT > p.gy + gapH/2)){ p.hit = true; hurt(); }
+        if (!p.hit && inv <= 0 && X + 24 > p.x && X - 24 < p.x + PW && (y - TOP + 18 < p.gy - gapH/2 || y + BOT - 8 > p.gy + gapH/2)){ p.hit = true; hurt(); }
         if (!p.passed && p.x + PW < X - 24){ p.passed = true; if (!p.hit){ passed++; beep(880, .06, 'triangle'); } }
       }
       pipes = pipes.filter(p => p.x > -PW - 10);
     } else y = H/2 + Math.sin(t*3)*8;
     if (y - TOP < 0){ y = TOP; vy = Math.max(0, vy); }
-    if (y + BOT > GROUND){ y = GROUND - BOT; vy = -330; hurt(); }
+    if (y + BOT > GROUND){ y = GROUND - BOT; vy = -280; }   // a soft bounce off the grass, no heart lost
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#8fd3ff'); g.addColorStop(1, '#e8f7ff');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#ffe14d'; ctx.beginPath(); ctx.arc(W - 50, 50, 26, 0, 7); ctx.fill();
@@ -1341,7 +1351,7 @@ GAMES.balloon = (dog, area, done) => {
     if (img.complete) ctx.drawImage(img, X - 32, y - 38, 64, 72);
     ctx.globalAlpha = 1;
     if (!started){ ctx.fillStyle = '#2b1640'; ctx.font = '900 26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Tap to start!', W/2, 140); }
-    hud(null, `❤️ ${'♥'.repeat(Math.max(0, lives))}${'·'.repeat(Math.max(0, 3 - lives))}`, `☁️ ${passed} / ${goal}`);
+    hud(null, `❤️ ${'♥'.repeat(Math.max(0, lives))}${'·'.repeat(Math.max(0, MAXL - lives))}`, `☁️ ${passed} / ${goal}`);
     $('#timer').textContent = '🎈';
     if (passed >= goal){ over = true; done(true, `${dog.name} floated through ${goal} storm clouds!`); }
     else if (lives <= 0){ over = true; done(false, `Popped! You got through ${passed} of ${goal} clouds.`); }
@@ -1508,15 +1518,15 @@ GAMES.slide = (dog, area, done) => {
 };
 
 GAMES.stack = (dog, area, done) => {
-  const L = dog.level, W = 360, H = 480, BH = 26, GROUND = H - 30, goal = Math.min(20, 8 + L), BASE = 200;
+  const L = dog.level, W = 360, H = 480, BH = 26, GROUND = H - 30, goal = Math.min(15, 6 + L), BASE = 200, MAXL = 4;
   const COLS = ['#d98b4a', '#ff8fc7', '#8d5a3b', '#ffd36e', '#b5e48c', '#9bd0ff'];
   area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas><button class="btn big purple" id="dropbtn" style="margin-top:10px">DROP! 🍪</button>`;
   $('#hint').textContent = 'Tap DROP (or the tower, or press Space) when the cookie lines up with the one below';
   const cv = area.querySelector('canvas'), ctx = cv.getContext('2d'), img = dogImage(dog);
   const tower = [{ x: (W - BASE)/2, w: BASE }], falling = [];
-  let cur, lives = 3, over = false, cam = 0, msg = '', msgT = 0;
+  let cur, lives = MAXL, over = false, cam = 0, msg = '', msgT = 0;
   const yOf = i => GROUND - (i + 1)*BH;     // world y of layer i's top edge
-  const speed = () => 130 + L*10 + tower.length*5;
+  const speed = () => 85 + L*6 + tower.length*3;
   const spawn = () => { const top = tower[tower.length-1], left = Math.random() < .5; cur = { x: left ? 0 : W - top.w, w: top.w, dir: left ? 1 : -1 }; };
   spawn();
   const drop = () => {
@@ -1529,7 +1539,7 @@ GAMES.stack = (dog, area, done) => {
       if (lives <= 0){ over = true; cur = null; setTimeout(() => done(false, `The cookies toppled! You stacked ${tower.length - 1} of ${goal}.`), 700); return; }
       spawn(); return;
     }
-    if (Math.abs(cur.x - top.x) < 5){ tower.push({ x: top.x, w: top.w }); msg = 'PERFECT!'; msgT = .6; beep(1175, .1, 'triangle'); }
+    if (Math.abs(cur.x - top.x) < 10){ tower.push({ x: top.x, w: top.w }); msg = 'PERFECT!'; msgT = .6; beep(1175, .1, 'triangle'); }
     else {
       tower.push({ x: l, w: ov });
       falling.push({ x: cur.x < top.x ? cur.x : r, w: cur.w - ov, y: yOf(i), vy: 0, c: COLS[i % COLS.length] });
@@ -1567,7 +1577,7 @@ GAMES.stack = (dog, area, done) => {
     if (img.complete) ctx.drawImage(img, 8, GROUND - 70, 60, 67);
     ctx.restore();
     if (msgT > 0){ msgT -= dt; ctx.font = '900 28px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = msg === 'Missed!' ? '#e63946' : '#7b3fe4'; ctx.fillText(msg, W/2, 70); }
-    hud(null, `❤️ ${'♥'.repeat(Math.max(0, lives))}${'·'.repeat(Math.max(0, 3 - lives))}`, `🍪 ${tower.length - 1} / ${goal}`);
+    hud(null, `❤️ ${'♥'.repeat(Math.max(0, lives))}${'·'.repeat(Math.max(0, MAXL - lives))}`, `🍪 ${tower.length - 1} / ${goal}`);
     $('#timer').textContent = '🎯';
   });
   return { stop(){ over = true; cur = null; stop(); removeEventListener('keydown', kd); } };
