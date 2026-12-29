@@ -39,7 +39,8 @@ serve the folder over HTTP. Progress saves in the browser (`localStorage`).
    - 🖼️ **Pup Puzzle**: a sliding-tile puzzle of your own dog in its outfit,
      3×3 that gets more mixed up as you level, then 4×4 from level 8
    - 🍪 **Cookie Stack**: drop sliding cookies onto a tower. Any overhang
-     gets trimmed off (4 hearts)
+     gets trimmed off. Slow cookies, 5 to 10 to stack depending on level
+     (4 hearts)
    - 🔍 **Spot the Odd Pup**: find the one dog that's different. A
      different breed at first, then a different piece of clothing in
      grids of up to 5×5. Wrong taps cost 3 seconds

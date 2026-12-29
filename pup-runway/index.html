@@ -1518,7 +1518,7 @@ GAMES.slide = (dog, area, done) => {
 };
 
 GAMES.stack = (dog, area, done) => {
-  const L = dog.level, W = 360, H = 480, BH = 26, GROUND = H - 30, goal = Math.min(15, 6 + L), BASE = 200, MAXL = 4;
+  const L = dog.level, W = 360, H = 480, BH = 26, GROUND = H - 30, goal = Math.min(10, 4 + Math.ceil(L/2)), BASE = 200, MAXL = 4;
   const COLS = ['#d98b4a', '#ff8fc7', '#8d5a3b', '#ffd36e', '#b5e48c', '#9bd0ff'];
   area.innerHTML = `<canvas class="game" width="${W}" height="${H}"></canvas><button class="btn big purple" id="dropbtn" style="margin-top:10px">DROP! 🍪</button>`;
   $('#hint').textContent = 'Tap DROP (or the tower, or press Space) when the cookie lines up with the one below';
@@ -1526,7 +1526,7 @@ GAMES.stack = (dog, area, done) => {
   const tower = [{ x: (W - BASE)/2, w: BASE }], falling = [];
   let cur, lives = MAXL, over = false, cam = 0, msg = '', msgT = 0;
   const yOf = i => GROUND - (i + 1)*BH;     // world y of layer i's top edge
-  const speed = () => 85 + L*6 + tower.length*3;
+  const speed = () => 60 + L*4 + tower.length*2;
   const spawn = () => { const top = tower[tower.length-1], left = Math.random() < .5; cur = { x: left ? 0 : W - top.w, w: top.w, dir: left ? 1 : -1 }; };
   spawn();
   const drop = () => {
