@@ -1655,11 +1655,12 @@ SCREENS.dogs = () => {
       </div>`).join('')}
     </div>
     <div class="card" style="margin-top:12px"><h3>Still to find (${all.length - owned.size})</h3>
-      <p class="muted" style="margin-bottom:6px">Win them as challenge prizes, or adopt them in the 🛍️ Shop.</p>
+      <p class="muted" style="margin-bottom:6px">Win them as challenge prizes, or buy them in the 🛍️ Shop.</p>
       <div class="row wrap">${all.filter(b => !owned.has(b)).map(b => `<span class="tag" style="font-size:.8rem">❓ <span class="rt rt-${BREEDS[b].rarity}">${RARITY[BREEDS[b].rarity].name}</span></span>`).join('') || 'You found every dog! 🏅'}</div>
-      <div style="margin-top:10px"><button class="btn ghost" id="rename">✏️ Rename ${esc(activeDog().name)}</button></div>
+      <div class="row wrap" style="margin-top:10px">${all.length > owned.size ? `<button class="btn gold" id="tobuy">🛍️ Buy a dog</button>` : ''}<button class="btn ghost" id="rename">✏️ Rename ${esc(activeDog().name)}</button></div>
     </div>`;
   screen().querySelectorAll('[data-d]').forEach(t => t.onclick = () => { state.active = +t.dataset.d; save(); beep(760,.06); SCREENS.dogs(); });
+  if ($('#tobuy')) $('#tobuy').onclick = () => { shopTab = 'dogs'; go('shop'); };
   $('#rename').onclick = async () => {
     const d = activeDog();
     const r = await modal(`<h2>Rename your pup</h2><input class="name" id="rn" value="${esc(d.name)}" maxlength="14" style="margin:12px 0"><div class="row"><button class="btn ghost grow" data-close="no">Cancel</button><button class="btn grow" data-close="ok">Save</button></div>`);
@@ -1680,6 +1681,7 @@ function restockShop(){
   state.shop = stock; state.shopRound = state.round;
 }
 let shopTab = 'clothes';
+const priceLabel = p => state.money >= p ? fmt$(p) : `${fmt$(p)} · need ${fmt$(p - state.money)} more`;
 SCREENS.shop = () => {
   if (state.shopRound !== state.round || !state.shop.length) { restockShop(); save(); }
   const th = themeFor(state.round), stock = state.shop;
@@ -1694,18 +1696,19 @@ SCREENS.shop = () => {
         return `<div class="tile r-${it.rarity}">${it.tags.includes(th.id)?`<span class="badge">${th.icon}</span>`:''}${itemIcon(id)}
           <span class="nm">${esc(it.name)}</span><div class="rt rt-${it.rarity}">${RARITY[it.rarity].name} ${SLOTONE[it.slot]}</div>
           <div style="margin:4px 0">${it.tags.map(t => THEME[t].icon).join(' ')}</div>
-          <button class="btn ${have?'ghost':'gold'}" style="width:100%;padding:8px" data-buy="${id}" ${have || state.money < p ? 'disabled' : ''}>${have ? 'Owned ✓' : fmt$(p)}</button></div>`; }).join('')}
+          <button class="btn ${have?'ghost':'gold'}" style="width:100%;padding:8px" data-buy="${id}" ${have || state.money < p ? 'disabled' : ''}>${have ? 'Owned ✓' : priceLabel(p)}</button></div>`; }).join('')}
     </div>
     ${stock.length ? '' : '<p class="card center">You own everything in the boutique! 👑</p>'}`;
   const dogs = `
-    <div class="card"><h2>🐶 Pup Shop</h2><p class="muted">Adopt a new dog with your prize money. Rarer dogs have more charm on the runway. New dogs start at half your current dog's level.</p></div>
+    <div class="card"><h2>🐶 Pup Shop</h2><p class="muted">Buy a new dog with your prize money. Rarer dogs have more charm on the runway. New dogs start at half your current dog's level.</p>
+      <p style="margin-top:8px">You have <b style="color:#118a3e">${fmt$(state.money)}</b>.${forSale.length && state.money < DOG_PRICE.common ? ` Earn cash by winning challenges and fashion shows. The cheapest pups cost ${fmt$(DOG_PRICE.common)}.` : ''}</p></div>
     ${tabs}
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
       ${forSale.map(k => { const b = BREEDS[k], p = DOG_PRICE[b.rarity];
         return `<div class="tile r-${b.rarity}" style="padding:10px">${dogSVG({ breed:k }, null).replace('class="dog ', 'style="height:120px" class="dog ')}
           <span class="nm">${esc(b.name)}</span><div class="rt rt-${b.rarity}">${RARITY[b.rarity].name} dog</div>
           <div class="muted" style="font-size:.75rem;margin:2px 0 6px">💖 Charm ${b.charm}</div>
-          <button class="btn gold" style="width:100%;padding:8px" data-adopt="${k}" ${state.money < p ? 'disabled' : ''}>${fmt$(p)}</button></div>`; }).join('')}
+          <button class="btn gold" style="width:100%;padding:8px" data-adopt="${k}" ${state.money < p ? 'disabled' : ''}>${priceLabel(p)}</button></div>`; }).join('')}
     </div>
     ${forSale.length ? '' : '<p class="card center">You\'ve adopted every dog there is! 🏅</p>'}`;
   screen().innerHTML = shopTab === 'dogs' ? dogs : clothes;
