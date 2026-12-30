@@ -22,5 +22,6 @@
 {"date":"2026-12-27","title":"Scoop's Sandy Ice Cream","color":"#38b6ff","titleFont":"bubbly","cover":{"cast":["scoop","chomp"],"line":{"who":"scoop","says":"The biggest ice cream ever!"}},"pages":5},
 {"date":"2026-12-28","title":"Marzi's Sprinkle Surprise","color":"#ff5fa2","titleFont":"swirly","cover":{"cast":["marzi","chef"],"line":{"who":"marzi","says":"Sprinkles make everything better!"}},"pages":5},
 {"date":"2026-12-29","title":"Hattie's Taller and Taller Hat","color":"#7b5cff","titleFont":"bubbly","cover":{"cast":["hattie","wizzle"],"line":{"who":"hattie","says":"My hat is growing!"}},"pages":5},
-{"date":"2026-12-30","title":"Who Nibbled Sprouty's Lettuce?","color":"#2fc4a0","titleFont":"marker","cover":{"cast":["sprouty","freckles"],"line":{"who":"freckles","says":"A mystery!"}},"pages":5}
+{"date":"2026-12-30","title":"Who Nibbled Sprouty's Lettuce?","color":"#2fc4a0","titleFont":"marker","cover":{"cast":["sprouty","freckles"],"line":{"who":"freckles","says":"A mystery!"}},"pages":5},
+{"date":"2026-12-31","title":"Sunny's Countdown Party","color":"#2b2a5e","titleFont":"bubbly","cover":{"cast":["sunny","party","chomp"],"line":{"who":"sunny","shouts":"Five, four, three..."}},"pages":5}
 ]}

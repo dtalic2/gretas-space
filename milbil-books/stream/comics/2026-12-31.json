@@ -1,0 +1,306 @@
+{
+  "title": "Sunny's Countdown Party",
+  "color": "#2b2a5e",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "sunny",
+      "party",
+      "chomp"
+    ],
+    "line": {
+      "who": "sunny",
+      "shouts": "Five, four, three..."
+    }
+  },
+  "pages": [
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "It was the last night of the year.",
+          "cast": [
+            {
+              "who": "party",
+              "size": 1.0
+            },
+            {
+              "who": "sunny",
+              "flip": true,
+              "size": 1.0
+            }
+          ],
+          "lines": [
+            {
+              "who": "party",
+              "says": "Tonight we have a countdown party!"
+            },
+            {
+              "who": "sunny",
+              "says": "Hooray! What's a countdown?"
+            }
+          ]
+        },
+        {
+          "bg": "night",
+          "cast": [
+            {
+              "who": "party",
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "party",
+              "says": "We count down to the new year!"
+            }
+          ]
+        },
+        {
+          "bg": "night",
+          "cast": [
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Then we eat the cake?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "But the new year was still a long way off.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 1.0
+            },
+            {
+              "who": "sunny",
+              "flip": true,
+              "size": 1.0
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "I can't wait that long!"
+            },
+            {
+              "who": "sunny",
+              "says": "Let's do practice countdowns!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Practice number one.",
+          "cast": [
+            {
+              "who": "sunny",
+              "size": 1.0
+            },
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 1.0
+            }
+          ],
+          "lines": [
+            {
+              "who": "sunny",
+              "says": "Five, four..."
+            },
+            {
+              "who": "chomp",
+              "shouts": "ZERO! CAKE!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Oops! Too fast, Chomp.",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Sorry! My tummy counts fast."
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Practice number two.",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Five, four, hee hee hee!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Practice three. Tumble tripped into the balloons!",
+          "cast": [
+            {
+              "who": "tumble",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "shouts": "Whoops!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": "Sunny just smiled.",
+          "cast": [
+            {
+              "who": "sunny",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "sunny",
+              "says": "Practising is the best part!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": [
+            "At last, the real one! Five, four, three, two, one...",
+            {
+              "text": "The new year was here!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.8
+            },
+            {
+              "who": "sunny",
+              "size": 0.9
+            },
+            {
+              "who": "party",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "sunny",
+              "shouts": "HAPPY NEW YEAR!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "night",
+          "caption": "Everybody cheered and hugged.",
+          "cast": [
+            {
+              "who": "party",
+              "size": 0.95
+            },
+            {
+              "who": "tumble",
+              "size": 0.95
+            },
+            {
+              "who": "giggle",
+              "flip": true,
+              "size": 0.95
+            }
+          ],
+          "lines": [
+            {
+              "who": "party",
+              "says": "Best countdown ever!"
+            },
+            {
+              "who": "giggle",
+              "says": "Hee hee! Again!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": [
+            "And then, at last, it was cake time.",
+            {
+              "text": "Chomp counted every slice. Slowly!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.95
+            },
+            {
+              "who": "sunny",
+              "flip": true,
+              "size": 0.95
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "Mmm! Cake is worth the wait!"
+            },
+            {
+              "who": "sunny",
+              "says": "Happy new year, Chomp!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
