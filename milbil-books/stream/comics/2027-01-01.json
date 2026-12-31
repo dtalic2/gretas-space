@@ -1,0 +1,275 @@
+{
+  "title": "Sporty's Roly-Poly Race",
+  "color": "#4cbb4a",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "sporty",
+      "tumble"
+    ],
+    "line": {
+      "who": "sporty",
+      "shouts": "Ready, set, go!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "On the first day of the new year, Sporty had a plan.",
+          "cast": [
+            "sporty",
+            {
+              "who": "fizz",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Let's start the year with a race!"
+            },
+            {
+              "who": "fizz",
+              "shouts": "Yes, yes, yes!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "tumble",
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "says": "Can I race too?"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "cast": [
+            {
+              "who": "sporty",
+              "flip": true,
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Of course! Everybody can race!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "They lined up at the top of the big hill.",
+          "cast": [
+            "fizz",
+            "tumble",
+            {
+              "who": "sporty",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "shouts": "Ready, set, GO!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Off they ran! But Tumble tripped on a daisy.",
+          "cast": [
+            {
+              "who": "tumble",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "shouts": "Whoa-oh!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": [
+            "Tumble rolled down the hill like a ball.",
+            {
+              "text": "Past Fizz! Past Sporty! All the way down!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "fizz",
+              "size": 0.8
+            },
+            {
+              "who": "tumble",
+              "size": 0.9
+            },
+            {
+              "who": "sporty",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "shouts": "WHEEE!",
+              "size": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Bump! Tumble rolled over the finish line.",
+          "cast": [
+            {
+              "who": "tumble",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "says": "Did I win?"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Sporty ran up, puffing.",
+          "cast": [
+            {
+              "who": "sporty",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "You won! That was so fast!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Then Fizz had an idea.",
+          "cast": [
+            {
+              "who": "fizz",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "fizz",
+              "shouts": "Can we ALL roll?"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": "Back up the hill they went!",
+          "cast": [
+            {
+              "who": "sporty",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "sporty",
+              "says": "Ready, set, ROLL!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "So everybody rolled down the hill together.",
+          "cast": [
+            "fizz",
+            "tumble",
+            {
+              "who": "sporty",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "fizz",
+              "shouts": "Wheee!"
+            },
+            {
+              "who": "sporty",
+              "says": "Best race ever!"
+            }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": [
+            "At the bottom, they lay in the grass and giggled.",
+            {
+              "text": "What a way to start the year!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            "tumble",
+            {
+              "who": "sporty",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "tumble",
+              "says": "Again next year?"
+            },
+            {
+              "who": "sporty",
+              "says": "Again right now!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
