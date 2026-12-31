@@ -207,6 +207,15 @@
         "8152"
       ],
       "port": 8152
+    },
+    {
+      "name": "stop-thief",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "stop-thief-3d/serve.py",
+        "8154"
+      ],
+      "port": 8154
     }
   ]
 }

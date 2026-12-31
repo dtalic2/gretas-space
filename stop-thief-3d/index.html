@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14264f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="A 3D police chase. Run, jump, slide and smash through the town to catch five cheeky crooks.">
+<title>Stop, Thief!</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud">
+  <div class="tl"><div id="donutBox"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#d9964f"/><path d="M16 3.5c6.6 0 12.3 5 12.3 12 0 2.7-1.6 4-3.3 3.4-1.800-.6-2.600 1-2.800 3-.2 2.500-2.700 3-4.200 1.700-1.300-1.100-2.700-.7-3.400 1-.9 2.300-4 2.200-5-.2-.7-1.700-1.900-2-3.300-1.900-2 .1-2.700-2.900-2.700-6C3.600 8.500 9.400 3.500 16 3.500z" fill="#ff7fb5"/><circle cx="16" cy="16" r="4.800" fill="#14264f"/><g stroke-width="1.800" stroke-linecap="round"><path stroke="#fff" d="M9 11l1.500 1.500M23 13l1.500-1"/><path stroke="#ffd23f" d="M14 7.500l2 .4M9 19l1.600-1"/><path stroke="#7ad7ff" d="M20 8.500l1.600 1M22 18l1 1.400"/></g></svg><b id="donuts">0</b></div><div id="cuffs"></div></div>
+  <div id="chaser">
+    <div class="track"><i class="zone"></i><span class="face" id="faceCop"></span><span class="face" id="faceCrook"><b id="gapText">31 m</b></span></div>
+    <div id="road"><i></i><svg viewBox="0 0 40 24"><path d="M2 18V6a2 2 0 0 1 2-2h20v14zM25 7h7l6 6v5H25z" fill="currentColor"/><circle cx="10" cy="19" r="4"/><circle cx="31" cy="19" r="4"/></svg></div>
+    <div id="van"></div>
+  </div>
+  <button id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <button id="action" tabindex="-1"><i class="ring"></i><span class="lamp"></span><b id="actText">SIREN</b></button>
+  <div id="pops"></div>
+  <div id="hint"></div>
+</div>
+<div id="floats"></div>
+<div id="say"></div>
+<div id="card"></div>
+<div id="stamp"></div>
+
+<section class="screen" id="title">
+  <div class="logo"><h1><span>Stop,</span><span>Thief!</span></h1><i class="check"></i></div>
+  <div class="menu">
+    <button class="btn main" data-go="play">Chase!<small id="playSub"></small></button>
+    <button class="btn" data-go="board">Case board</button>
+    <button class="btn" data-go="patrol" id="patrolBtn">Night patrol<small id="patrolSub"></small></button>
+    <button class="btn plain" data-go="options">Options</button>
+  </div>
+  <div id="rank"></div>
+</section>
+
+<section class="screen" id="board">
+  <header><button class="back" data-go="title">Back</button><h2>Case board</h2></header>
+  <div class="scroll"><div id="posters"></div><h3>Officer Bobby’s locker</h3><div id="gear"></div></div>
+</section>
+
+<section class="screen panel" id="options">
+  <div class="box">
+    <h2>Options</h2>
+    <label>How hard?</label><div class="seg" id="optLevel"></div><p id="levelNote"></p>
+    <label>Sounds</label><div class="seg" id="optSound"></div>
+    <label>Music</label><div class="seg" id="optMusic"></div>
+    <label>Picture</label><div class="seg" id="optQuality"></div>
+    <div class="keys"><p><b>Keyboard</b> <kbd>←</kbd> <kbd>→</kbd> steer, <kbd>↑</kbd> jump, <kbd>↓</kbd> slide, <kbd>Space</kbd> siren or grab</p><p><b>Touch</b> drag to steer, swipe up to jump, swipe down to slide, tap the big button</p></div>
+    <button class="btn main" data-go="back">Done</button>
+  </div>
+</section>
+
+<section class="screen panel" id="pause">
+  <div class="box small"><h2>Paused</h2><button class="btn main" data-go="resume">Keep chasing</button><button class="btn" data-go="again">Start again</button><button class="btn" data-go="options">Options</button><button class="btn plain" data-go="title">Quit</button></div>
+</section>
+
+<section class="screen panel" id="results"><div class="box"><div id="resBox"></div><div id="resGift"></div><div id="resBtns"></div></div></section>
+
+<div id="loading" class="on"><div class="lamps"><i></i><i></i></div><p id="loadText">Polishing the badge…</p><div class="bar"><i id="loadBar"></i></div></div>
+<script type="module" src="js/main.js"></script>
+<noscript>Stop, Thief! needs JavaScript to run.</noscript>
+</body>
+</html>

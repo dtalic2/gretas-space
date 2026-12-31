@@ -1,0 +1,15 @@
+{
+  "name": "Stop, Thief!",
+  "short_name": "Stop, Thief!",
+  "description": "A 3D police chase: run, jump, slide and smash through town to catch five cheeky crooks.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b1633",
+  "theme_color": "#14264f",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
