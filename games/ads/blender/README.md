@@ -65,9 +65,14 @@ a challenge line (`end_hook`) and a PLAY NOW button a finger taps. Use it with
 built with it.
 
 The 30 s story ads are in `story_*.py` (snakes and explore, maths, eggs,
-milbils A and B, more). `make_ad.py` loads every `scenes_*.py` first and then
+milbils A and B, recipes, more). `make_ad.py` loads every `scenes_*.py` first and then
 every `story_*.py`, and an `@ad` with the same game id replaces the earlier
 one, so each story ad replaces its game's 15 s ad. The 15 s ads stay in
 `scenes_*.py` because the story ads borrow their worlds and helpers from them
 (for example `import scenes_maths as M`): rename a helper there and check the
 story files still build.
+
+`story_recipes.py` shows the site itself: its photos come from
+`milbil-recipes/pics/`, and its milbils are drawn by the site's own
+`js/cast.js`, run by macOS (`osascript`) the first time and kept in
+`$ADS_BUILD/recipes-cast/`.
