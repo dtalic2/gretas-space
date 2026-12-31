@@ -281,7 +281,13 @@ class App {
     this.debris.smash(0, -12, [1, 1, 1], [0xffffff], { n: 2 });
     this.debris.update(0.001);
     this.sprites.update(0.001);
+    for (const m of [g.plane.root, g.drone.root, g.net, g.boatFor(g.crook.crookId).root]) {
+      m.visible = true;
+      m.position.set(0, 1, -14);
+    }
     this.draw();
+    g.stopRides();
+    g.boatFor(g.crook.crookId).root.visible = false;
     this.sprites.clear();
     this.debris.clear();
     this.debris.update(0.001);

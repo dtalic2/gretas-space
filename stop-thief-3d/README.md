@@ -37,6 +37,33 @@ address you can open on a phone.
 Pick-ups: **coffee** (a burst of speed), **a bone** (Biscuit the police dog runs
 ahead and slows the crook down) and **a badge** (one free bump).
 
+### The police plane, the drone and the boats
+
+Two bigger pick-ups float in a glowing ring:
+
+- **Police plane.** Bobby hops in and flies for six seconds, over everything low
+  and straight through everything else. Up does a barrel roll, down swoops, and
+  when the crook is close the big button dives on them from the air. It flies low
+  by itself through buildings and leaves a plane-shaped hole in walls.
+- **Police drone.** It flies ahead, shines a searchlight on the crook and drops a
+  net that halves their speed. If they are in a boat, it breaks the boat.
+
+Every crook has a **boat** for a quick getaway, usually twice in a chase. It is
+faster than running and ploughs through whatever is in the road. Captain Crook's
+goes in the real water beside the pier, where Bobby cannot grab him until he
+comes back ashore.
+
+| Crook | Boat |
+|---|---|
+| Sticky Stan | a rowing boat on pram wheels, with a doughnut on the sail |
+| Captain Crook | a little pirate ship |
+| Frosty Fingers | an ice boat on skis with a candy-cane mast |
+| Lady Lightfinger | a neon hover speedboat |
+| Professor Prank | a giant rubber duck |
+
+How long they last, how fast they are and how often they turn up are all in
+`RIDES` in `js/cases.js`.
+
 ### The cases
 
 | Case | Place | Crook | Their trick |
@@ -62,6 +89,7 @@ If a crook gets away, Bobby runs a little faster on the next try.
 | Jump | `↑` or `W` | swipe up | A |
 | Slide | `↓` or `S` | swipe down | B |
 | Siren / grab | `Space` or `Enter` | the big button | X or right trigger |
+| Barrel roll / swoop (in the plane) | `↑` / `↓` | swipe up / down | A / B |
 | Pause | `Esc` or `P` | pause button | |
 
 ## The files
@@ -70,6 +98,8 @@ If a crook gets away, Bobby runs a little faster on the next try.
 |---|---|
 | `js/cases.js` | **start here to tune it**: the cases, difficulty levels, ranks, speeds and distances |
 | `js/game.js` | one chase: running, obstacles, the crook's brain, grabbing, cutscenes, the camera |
+| `js/rides.js` | how the plane, the drone, the net and the boats behave |
+| `js/vehicles.js` | what they look like |
 | `js/main.js` | boot, the frame loop, picture quality, moving between screens |
 | `js/ui.js` | menus, wanted posters, the chase bar, prompts |
 | `js/town.js` | the five places: houses, shops, lighting, and the buildings you run through |

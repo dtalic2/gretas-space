@@ -86,6 +86,9 @@ export const WALL_W = 9.7, WALL_H = 4.0;
 const SHAPE = { // cartoon hole outlines: [cop, crook]
   cop:[[-0.30,0.02],[-0.10,0.02],[0,0.55],[0.10,0.02],[0.32,0.02],[0.30,0.75],[0.40,0.85],[0.75,0.62],[0.88,0.78],[0.44,1.22],[0.30,1.28],[0.40,1.50],[0.36,1.72],[0.56,1.78],[0.54,1.90],[0.30,2.04],[-0.30,2.04],[-0.54,1.90],[-0.56,1.78],[-0.36,1.72],[-0.40,1.50],[-0.30,1.28],[-0.44,1.22],[-0.88,1.62],[-1.0,1.45],[-0.42,0.82],[-0.32,0.75]],
   crook:[[-0.30,0.02],[-0.08,0.02],[0,0.45],[0.10,0.02],[0.32,0.02],[0.30,0.62],[0.62,0.62],[0.80,0.85],[0.80,1.15],[0.62,1.38],[0.42,1.38],[0.40,1.72],[0.22,1.96],[0,2.0],[-0.22,1.96],[-0.40,1.72],[-0.36,1.34],[-0.52,1.22],[-0.95,1.55],[-1.05,1.36],[-0.52,0.80],[-0.32,0.66]],
+  // the plane's hole is up in the air; the boat's is wide with a mast on top
+  plane:[[-1.85,2.00],[-0.55,1.88],[-0.36,1.62],[0.36,1.62],[0.55,1.88],[1.85,2.00],[1.85,2.18],[0.62,2.34],[0.52,2.62],[0.62,2.75],[0.62,2.95],[0.34,3.18],[-0.34,3.18],[-0.62,2.95],[-0.62,2.75],[-0.52,2.62],[-0.62,2.34],[-1.85,2.18]],
+  boat:[[-0.62,0.05],[0.62,0.05],[0.95,0.95],[0.85,1.12],[0.42,1.12],[0.42,1.45],[0.82,1.50],[0.70,3.05],[0.08,3.15],[-0.08,3.15],[-0.70,3.05],[-0.82,1.50],[-0.42,1.45],[-0.42,1.12],[-0.85,1.12],[-0.95,0.95]],
 };
 export const holeShape = (who, x, sc = 1.12) => SHAPE[who].map(([a, b]) => [+(a*sc+x).toFixed(3), +(Math.max(0.05, b*sc)).toFixed(3)]);
 export const WALLS = {
@@ -95,9 +98,13 @@ export const WALLS = {
   crates:{ c:0xb98550, l:L.shingle, chips:[0xb98550,0xd9a870,0x8a5a34], posts:0x5a3a24 },
   ice:{ c:0xbfe6ff, l:L.snow, chips:[0xe6f6ff,0xbfe6ff,0xffffff], posts:0xf2f8ff, r:0.08, thick:0.34 },
 };
+/** The part of an outline below (dir -1) or above (dir 1) a height, or null. */
+function clipY(poly, y, dir){ const inside = b => (b-y)*dir > 0, out = []; poly.forEach((p, i) => { const n = poly[(i+1)%poly.length]; if (inside(p[1])) out.push(p); if (inside(p[1]) !== inside(n[1])){ const t = (y-p[1])/(n[1]-p[1]); out.push([+(p[0]+(n[0]-p[0])*t).toFixed(3), y]); } }); return out.length > 2 ? out : null; }
 /** holes: list of outlines already punched. */
 export function wallGeometry(kind, holes){ const W = WALLS[kind], k = new Kit(), w = WALL_W/2; k.slab([[-w,0],[w,0],[w,WALL_H],[-w,WALL_H]], W.thick || 0.16, { c:W.c, l:W.l, r:W.r ?? 0.85, holes, world:0 });
-  if (W.poster) for (const d of [1,-1]) k.at(0,0,d*0.09,d > 0 ? 0 : PI,q => { const own = d > 0 ? holes : holes.map(h => h.map(([a, b]) => [-a, b]).reverse()); q.slab([[-w,0],[w,0],[w,2.55],[-w,2.55]], 0.012, { c:0xffd23f, r:0.8, holes:own }); q.box(WALL_W,1.45,0.014,{ c:0xe0503f, r:0.8, pos:[0,3.27,0] }); for (let i = -2; i < 3; i++) q.slab([[-0.5,-0.24],[0.05,-0.24],[0.05,-0.5],[0.6,0],[0.05,0.5],[0.05,0.24],[-0.5,0.24]],0.03,{ c:0xffffff, r:0.7, pos:[i*1.85,3.27,0.01], rot:[0,0,PI/2] }); });
+  if (W.poster) for (const d of [1,-1]) k.at(0,0,d*0.09,d > 0 ? 0 : PI,q => { const own = d > 0 ? holes : holes.map(h => h.map(([a, b]) => [-a, b]).reverse()), low = own.map(h => clipY(h,2.53,-1)).filter(Boolean), high = own.map(h => clipY(h,2.57,1)).filter(Boolean);
+    q.slab([[-w,0],[w,0],[w,2.55],[-w,2.55]], 0.012, { c:0xffd23f, r:0.8, holes:low }); q.slab([[-w,2.55],[w,2.55],[w,3.995],[-w,3.995]], 0.014, { c:0xe0503f, r:0.8, holes:high });
+    for (let i = -2; i < 3; i++) if (!high.some(h => h.some(([a]) => Math.abs(a-i*1.85) < 0.75))) q.slab([[-0.5,-0.24],[0.05,-0.24],[0.05,-0.5],[0.6,0],[0.05,0.5],[0.05,0.24],[-0.5,0.24]],0.03,{ c:0xffffff, r:0.7, pos:[i*1.85,3.27,0.01], rot:[0,0,PI/2] }); });
   if (kind === 'fence') for (const y of [0.7,3.2]) for (const s of [-1,1]) if (!holes.length) k.box(WALL_W,0.24,0.08,{ ...wood(0xa8703c), turn:1, pos:[0,y,s*0.12] }); 
   for (const x of [-w,w]) k.rbox(0.30,WALL_H+0.25,0.42,0.04,{ c:W.posts, r:0.7, pos:[x,(WALL_H+0.25)/2,0] }); k.rbox(WALL_W+0.3,0.26,0.42,0.04,{ c:W.posts, r:0.7, pos:[0,WALL_H+0.10,0] }); return k.build(); }
 

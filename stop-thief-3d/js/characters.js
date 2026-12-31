@@ -21,6 +21,8 @@ function decalMat(){
   const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; m.anisotropy = 8;
   return decal = new THREE.MeshStandardMaterial({ map:m, transparent:true, roughness:0.6, polygonOffset:true, polygonOffsetFactor:-2, depthWrite:false });
 }
+/** Flat lettering on a small rectangle, facing +z. */
+export function flatText(word, w, h){ const i = DECALS.indexOf(word), g = new THREE.PlaneGeometry(w, h), u = g.attributes.uv; for (let j = 0; j < u.count; j++) u.setY(j, 1-(i+1-u.getY(j))/8); const m = new THREE.Mesh(g, decalMat()); m.frustumCulled = false; return m; }
 /** Lettering wrapped round a barrel shape. mid = angle it faces (0 = front). */
 function wrapText(word, r, h, arc, mid, zs = 1){
   const i = DECALS.indexOf(word), n = 14; const p = [], nn = [], u = [], ix = [];
@@ -65,6 +67,8 @@ export class Toon {
       lLx:-s*A-0.18, lRx:s*A-0.18, kL:0.22+1.45*Math.max(0, c)*k, kR:0.22+1.45*Math.max(0, -c)*k,
       aLx:s*1.05*k+0.1, aRx:-s*1.05*k+0.1, aLz:0.24, aRz:0.24, eL:-1.5, eR:-1.5 }, 26);
   }
+  /** Holding on to a wheel or a joystick, knees bent. */
+  ride(lean = 0, sit = 0){ const b = Math.sin(this.time*9)*0.02; this.set({ y:b, tx:0.10, tz:lean, hx:-0.12, hz:-lean*0.6, aLx:-1.10+b, aRx:-1.10-b, aLz:0.02, aRz:0.02, eL:-0.55, eR:-0.55, lLx:-0.25-sit*1.2, lRx:-0.25-sit*1.2, kL:0.4+sit*0.9, kR:0.4+sit*0.9 }, 14); }
   idle(){ const b = Math.sin(this.time*2.1); this.set({ y:b*0.006, tx:0.02+b*0.012, aLz:0.18+b*0.015, aRz:0.18+b*0.015, eL:-0.3, eR:-0.3, hy:Math.sin(this.time*0.5)*0.25, hz:Math.sin(this.time*0.8)*0.04 }, 8); }
   jump(vy){ const u = clamp(vy/8, -1, 1); this.set({ bx:0.12-u*0.10, lLx:-1.25, kL:1.45, lRx:0.35-u*0.25, kR:0.9, aLx:-1.3-u*0.5, aRx:-0.4+u*0.4, aLz:0.75, aRz:0.95, eL:-0.55, eR:-0.75, hx:-0.12, sq:u*0.05 }, 18); }
   slide(){ this.set({ y:-this.legLen*0.70, bx:-0.98, tx:0.30, lLx:-0.52, kL:0.08, lRx:-0.95, kR:1.15, aLx:0.6, aLz:1.05, eL:-0.3, aRx:-0.7, aRz:0.95, eR:-0.5, hx:0.72 }, 22); }

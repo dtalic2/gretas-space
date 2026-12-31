@@ -31,8 +31,19 @@ const HINTS = {
   rollbarrel: ['Rolling barrel!', 'Jump it!', 'Swipe up to jump it!'],
   snowball: ['Giant snowball!', 'Get out of its way or jump it', 'Get out of its way or jump it'],
   bomb: ['Smoke bomb!', 'It’s hard to see in there – steer round it', 'It’s hard to see in there – steer round it'],
+  plane: ['You’re flying!', '<b>←</b> <b>→</b> to steer, <b>↑</b> for a barrel roll', '<b>Drag</b> to steer, <b>swipe up</b> for a barrel roll'],
+  drone: ['Drone away!', 'It will drop a net on him – catch up!', 'It will drop a net on him – catch up!'],
+  boat: ['He’s got a boat!', 'Fetch a plane or a drone to stop him', 'Fetch a plane or a drone to stop him'],
   jackbox: ['Jack-in-the-box!', 'Don’t run into the spring', 'Don’t run into the spring'],
 };
+
+/** Most crooks are "he"; Lady Lightfinger is "she". */
+const HER = { he: 'she', him: 'her', his: 'her' };
+const her = t =>
+  t.replace(/\b(he|him|his)\b/gi, w => {
+    const h = HER[w.toLowerCase()];
+    return w === w.toLowerCase() ? h : w === w.toUpperCase() ? h.toUpperCase() : h[0].toUpperCase() + h.slice(1);
+  });
 
 export class UI {
   constructor(app) {
@@ -274,10 +285,10 @@ export class UI {
       $('hud').classList.toggle('near', v);
     });
     this.put('don', o.donuts, v => ($('donuts').textContent = v));
-    this.put('meter', Math.round((o.dash > 0 ? o.dash : o.meter) * 100), v => $('action').style.setProperty('--m', v / 100));
-    this.put('mode', o.can ? 'grab' : o.dash > 0 ? 'dash' : o.meter >= 1 ? 'ready' : 'fill', v => {
+    this.put('meter', Math.round((o.dash > 0 ? o.dash : o.fly > 0 && o.meter < 1 ? o.fly : o.meter) * 100), v => $('action').style.setProperty('--m', v / 100));
+    this.put('mode', o.can ? 'grab' : o.dash > 0 ? 'dash' : o.meter >= 1 ? 'ready' : o.fly > 0 ? 'fly' : 'fill', v => {
       $('action').className = v;
-      $('actText').textContent = v === 'grab' ? 'GRAB!' : 'SIREN';
+      $('actText').textContent = v === 'grab' ? 'GRAB!' : v === 'fly' ? 'FLYING' : 'SIREN';
     });
     if (o.patrol) {
       this.put('time', Math.ceil(o.timer), v => {
@@ -301,7 +312,12 @@ export class UI {
     void d.offsetWidth;
     d.classList.add('hop');
   }
+  /** Say he or she to suit whoever is being chased. */
+  who(t) {
+    return this.app.game?.crook?.crookId === 'light' ? her(t) : t;
+  }
   pop(t, cls = '') {
+    t = this.who(t);
     const p = el('div', `pop ${cls}`, t);
     const box = $('pops');
     if (cls.includes('smash') || cls.includes('huge')) box.querySelectorAll('.smash,.huge').forEach(q => q.remove());
@@ -313,7 +329,7 @@ export class UI {
     const h = HINTS[id],
       b = $('hint');
     if (!h) return;
-    b.innerHTML = `<b class="t">${h[0]}</b><span>${this.touch ? h[2] : h[1]}</span>`;
+    b.innerHTML = `<b class="t">${this.who(h[0])}</b><span>${this.who(this.touch ? h[2] : h[1])}</span>`;
     b.classList.add('on');
     clearTimeout(this.ht);
     this.ht = setTimeout(() => b.classList.remove('on'), 3600);
@@ -331,6 +347,7 @@ export class UI {
     b.classList.add('on');
   }
   stamp(t, cls = '') {
+    if (t) t = this.who(t);
     const s = $('stamp');
     if (!t) {
       s.className = '';

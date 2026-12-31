@@ -27,3 +27,11 @@ export const RANKS = [
 export const rankFor = stars => [...RANKS].reverse().find(r => stars >= r.stars);
 
 export const PHYS = { jump:8.9, gravity:25, slideTime:0.68, half:4.25, side:10.5, grabRange:6.8, grabWidth:2.7, startGap:32, dashTime:2.8, dashSpeed:4.2, coffeeTime:3.0, coffeeSpeed:3.0 };
+
+// The plane and drone that Bobby picks up, and the crooks' boats (see rides.js).
+export const RIDES = {
+  flyTime:6.0, flySpeed:3.8, cruise:2.85, low:1.65, rollTime:0.62,   // plane: seconds, extra speed, how high, how low near buildings
+  netTime:2.4, netSlow:0.5,                                          // drone's net: seconds, how slow the crook goes
+  boatTime:5.4, boatSpeed:1.28, waterX:-7.95,                        // boats: seconds, how fast, and the lane in the harbour water
+  picks:['plane','drone','coffee','bone','plane','shield','drone'],  // the order things turn up along the road
+};

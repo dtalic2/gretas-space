@@ -98,6 +98,10 @@ function noise(dur, { vol = 0.3, f = 1200, to = 0, q = 0.8, type = 'lowpass', de
 const R = (a, b) => a + Math.random() * (b - a);
 
 let siren = null;
+const hums = {},
+  vol0 = v => Math.max(0.0001, v);
+// pitch, wave, wobble speed, wobble depth, muffle, loudness
+const HUMS = { plane: [92, 'sawtooth', 23, 14, 620, 0.075], drone: [310, 'square', 31, 16, 1500, 0.02], boat: [58, 'sawtooth', 13, 9, 420, 0.075] };
 export const sfx = {
   step(wet) {
     noise(0.05, { vol: 0.05, f: R(500, 800) });
@@ -231,6 +235,61 @@ export const sfx = {
   },
   thunder() {
     noise(1.8, { vol: 0.1, f: 180, to: 60, att: 0.05 });
+  },
+  whoosh() {
+    noise(0.45, { vol: 0.2, f: 500, to: 2600, type: 'bandpass', q: 1.2, att: 0.12 });
+  },
+  beep() {
+    for (const d of [0, 0.09]) tone(1500, 0.06, { type: 'square', vol: 0.05, delay: d, lp: 3500 });
+  },
+  net() {
+    noise(0.22, { vol: 0.22, f: 1800, to: 500, type: 'bandpass', q: 1 });
+    tone(210, 0.25, { type: 'triangle', vol: 0.22, to: 90 });
+  },
+  splash() {
+    noise(0.9, { vol: 0.32, f: 2400, to: 400, att: 0.02 });
+    noise(0.5, { vol: 0.14, f: 5000, type: 'highpass', delay: 0.08 });
+  },
+  horn(quack) {
+    if (quack) for (const d of [0, 0.2, 0.36]) tone(420, 0.13, { type: 'sawtooth', vol: 0.13, to: 260, delay: d, lp: 1500, vib: 40, vibF: 60 });
+    else for (const f of [174, 220]) tone(f, 0.55, { type: 'sawtooth', vol: 0.09, lp: 900 });
+  },
+  /** Engines that keep running until they are switched off: plane, drone or boat. */
+  hum(name, on) {
+    if (!ctx) return;
+    const h = hums[name];
+    if (on && !h) {
+      const [f, type, wob, depth, lp, vol] = HUMS[name];
+      const g = ctx.createGain(),
+        q = ctx.createBiquadFilter(),
+        l = ctx.createOscillator(),
+        lg = ctx.createGain();
+      q.type = 'lowpass';
+      q.frequency.value = lp;
+      l.frequency.value = wob;
+      lg.gain.value = depth;
+      l.connect(lg);
+      const os = [1, 1.507].map(m => {
+        const o = ctx.createOscillator();
+        o.type = type;
+        o.frequency.value = f * m;
+        lg.connect(o.frequency);
+        o.connect(q);
+        o.start();
+        return o;
+      });
+      g.gain.value = 0.0001;
+      g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.25);
+      q.connect(g).connect(sfxBus);
+      l.start();
+      hums[name] = { g, all: [...os, l] };
+    } else if (!on && h) {
+      delete hums[name];
+      h.g.gain.cancelScheduledValues(ctx.currentTime);
+      h.g.gain.setValueAtTime(vol0(h.g.gain.value), ctx.currentTime);
+      h.g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+      for (const o of h.all) o.stop(ctx.currentTime + 0.45);
+    }
   },
   siren(on) {
     if (!ctx) return;

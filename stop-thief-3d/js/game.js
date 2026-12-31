@@ -4,7 +4,7 @@
 // along with the crook's getaway, the opening scene and the arrest.
 
 import * as THREE from 'three';
-import { CASES, LEVELS, PHYS } from './cases.js';
+import { CASES, LEVELS, PHYS, RIDES } from './cases.js';
 import { makeCop, makeCrook, makeDog, folkGeometry, heroMat, lootItem } from './characters.js';
 import { PROPS, SETS, propGeometry, WALLS, wallGeometry, holeShape, donutGeometry, coffeeGeometry, boneGeometry, shieldGeometry } from './props.js';
 import { PLACES, CH } from './town.js';
@@ -14,6 +14,8 @@ import * as F from './furniture.js';
 import { SPR } from './fx.js';
 import { bendPoint } from './bend.js';
 import { sfx, playMusic, setHeat } from './audio.js';
+import { rides } from './rides.js';
+import { planePick, dronePick, rideMat } from './vehicles.js';
 
 const { clamp, damp, lerp, smoothstep } = THREE.MathUtils,
   PI = Math.PI;
@@ -59,10 +61,11 @@ export class Game {
       return m;
     };
     this.donutMesh = inst(donutGeometry(), 70);
-    this.pickMeshes = { coffee: inst(coffeeGeometry(), 6), bone: inst(boneGeometry(), 6), shield: inst(shieldGeometry(), 6) };
+    this.pickMeshes = { coffee: inst(coffeeGeometry(), 6), bone: inst(boneGeometry(), 6), shield: inst(shieldGeometry(), 6), plane: inst(planePick(), 6), drone: inst(dronePick(), 6) };
     this.makeVehicles();
     this.makeBirds();
     this.makeArrow();
+    this.makeRides();
     this.camP = new THREE.Vector3(0, 3, 8);
     this.camT = new THREE.Vector3();
     this.camMode = 'menu';
@@ -162,11 +165,12 @@ export class Game {
     });
     this.setAir();
     const env = this.world.env;
-    for (const m of [propMat, heroMat, ...this.debris.sets.map(s => s.m.material)]) m.envMapIntensity = env;
+    for (const m of [propMat, heroMat, rideMat, ...this.debris.sets.map(s => s.m.material)]) m.envMapIntensity = env;
     this.reset();
     if (this.crook) this.crook.root.visible = false;
     this.crook = this.crookFor(c.crook);
     this.crook.crookId = c.crook;
+    for (const id of patrol ? CASES.map(q => q.crook) : [c.crook]) this.boatFor(id); // built now, so nothing hitches mid-chase
   }
   setAir() {
     this.air.set(PLACES[this.case.place].air, this.quality.air);
@@ -198,8 +202,14 @@ export class Game {
       dive: 0,
       flat: 0,
       spin: 0,
+      fly: 0,
+      flyT: 0,
+      roll: 0,
+      swoop: 0,
+      from: 0,
     };
     this.k = { s: 6 + PHYS.startGap, x: 0, y: 0, vy: 0, tx: 0, v: 0, ground: true, slide: 0, boost: 0, bite: 0, look: 0, zig: 0, trick: 4, hop: 0 };
+    this.freshBoats(c.grabs, this.patrol ? 110 : this.length * (0.17 + Math.random() * 0.06));
     this.stats = { donuts: 0, smash: 0, bumps: 0, combo: 0, comboT: 0, grabs: 0, time: 0, near: 0, best: 0, caught: 0 };
     this.gap = PHYS.startGap;
     this.canGrab = false;
@@ -208,7 +218,7 @@ export class Game {
     this.genS = 62;
     this.lastKind = '';
     this.nextWall = 150;
-    this.nextPick = 120;
+    this.nextPick = 95;
     this.pickI = 0;
     this.timer = this.patrol ? 70 : 0;
     this.hints = {};
@@ -219,7 +229,12 @@ export class Game {
     this.dogT = 0;
     this.done = false;
   }
+  /** How many boat rides the crook has left, and where the first one starts. */
+  freshBoats(n, at) {
+    Object.assign(this.k, { boat: 0, boats: n, boatAt: at, boatNext: 0, boatSeen: false, boatT: 0, boatIn: 0, net: 0, water: null, climb: 0 });
+  }
   clear() {
+    this.stopRides();
     for (const i of this.items) this.drop(i);
     this.items.length = 0;
     for (const w of this.walls) {
@@ -305,12 +320,11 @@ export class Game {
         this.addItem(name, s + R.range(-0.6, 0.6), COLS[i] + R.range(-0.12, 0.12));
       });
       const [k, i] = R.pick(good);
-      if (R.chance(0.62)) this.addDonuts(s - 3.6, COLS[i], 5, k === 'jump' ? 1.35 : 0);
-      else if (s > this.nextPick) {
-        this.nextPick = s + R.range(200, 270);
-        const types = ['coffee', 'bone', 'shield'];
-        this.donuts.push({ s: s + 5.5, x: COLS[R.int(0, 2)], y: 0.95, type: types[this.pickI++ % 3] });
-      }
+      if (s > this.nextPick) {
+        this.nextPick = s + R.range(185, 235);
+        const type = RIDES.picks[this.pickI++ % RIDES.picks.length];
+        this.donuts.push({ s: s + 5.5, x: COLS[R.int(0, 2)], y: type === 'plane' || type === 'drone' ? 1.2 : 0.95, type });
+      } else if (R.chance(0.62)) this.addDonuts(s - 3.6, COLS[i], 5, k === 'jump' ? 1.35 : 0);
       this.genS += gap * R.range(0.92, 1.12);
     }
   }
@@ -473,6 +487,9 @@ export class Game {
     while (this.seq.length && this.seq[0][0] <= this.t) this.seq.shift()[1]();
     fx.uTime.value += dt;
     this[FRAME[this.state]](dt);
+    this.drawPlane(dt);
+    this.runDrone(dt);
+    this.runNet(dt);
     this.scenery(dt);
     this.cop.speedK = clamp(this.p.v / 16, 0, 1.3);
     this.cop.update(dt);
@@ -487,6 +504,7 @@ export class Game {
   }
   place(t, o, bank = 0) {
     t.root.position.set(o.x, o.y, -o.s);
+    t.root.rotation.x = 0;
     t.root.rotation.z = bank;
   }
 
@@ -575,7 +593,7 @@ export class Game {
     }
     // spinning doughnuts and pick-ups
     let n = 0;
-    const cnt = { coffee: 0, bone: 0, shield: 0 };
+    const cnt = { coffee: 0, bone: 0, shield: 0, plane: 0, drone: 0 };
     const spin = this.t * 2.6;
     for (let i = this.donuts.length - 1; i >= 0; i--) {
       const d = this.donuts[i];
@@ -719,13 +737,14 @@ export class Game {
     this.cool = Math.max(0, (this.cool || 0) - dt);
     // ---- steering
     const { steer, drag } = input.poll();
-    const busy = p.stumble > 0.25 || p.flat > 0 || p.dive > 0;
+    const busy = p.stumble > 0.25 || p.flat > 0 || p.dive > 0,
+      half = p.fly > 0 ? 3.05 : PHYS.half; // wings need room
     if (!busy) {
       if (steer) {
         p.vx = damp(p.vx, steer * PHYS.side, 14, dt);
         p.tx = p.x;
       } else if (drag || (Math.abs(p.tx - p.x) > 0.02 && input.touch)) {
-        p.tx = clamp((input.touch ? p.tx : p.x) + drag, -PHYS.half, PHYS.half);
+        p.tx = clamp((input.touch ? p.tx : p.x) + drag, -half, half);
         p.vx = clamp((p.tx - p.x) * 13, -17, 17);
       } else {
         p.vx = damp(p.vx, 0, 16, dt);
@@ -735,8 +754,8 @@ export class Game {
       p.vx = damp(p.vx, 0, 5, dt);
       p.tx = p.x;
     }
-    p.x = clamp(p.x + p.vx * dt, -PHYS.half, PHYS.half);
-    if (Math.abs(p.x) >= PHYS.half) p.vx = 0;
+    p.x = p.fly > 0 ? clamp(p.x + p.vx * dt, Math.min(-half, p.x + 4 * dt), Math.max(half, p.x - 4 * dt)) : clamp(p.x + p.vx * dt, -half, half);
+    if (Math.abs(p.x) >= half) p.vx = 0;
     if (!busy && p.ground && input.take('jump')) {
       p.vy = PHYS.jump;
       p.ground = false;
@@ -744,7 +763,7 @@ export class Game {
       sfx.jump();
       this.dust(p.x, 0.1, p.s, 4);
     }
-    if (!busy && input.take('slide', 260)) {
+    if (!busy && p.fly <= 0 && input.take('slide', 260)) {
       if (!p.ground) {
         p.vy = -15;
       }
@@ -752,7 +771,8 @@ export class Game {
       sfx.slide();
     }
     if (input.take('action', 350)) this.action();
-    if (!p.ground) {
+    if (p.fly > 0) this.flying(dt);
+    else if (!p.ground) {
       p.vy -= PHYS.gravity * dt;
       p.y += p.vy * dt;
       if (p.y <= 0) {
@@ -770,7 +790,8 @@ export class Game {
     }
     // ---- speed
     for (const q of ['stumble', 'safe', 'dash', 'coffee', 'flat', 'spin']) if (p[q] > 0) p[q] = Math.max(0, p[q] - dt);
-    let want = base * 1.0 + lv.close + this.help + (p.dash > 0 ? PHYS.dashSpeed : 0) + (p.coffee > 0 ? PHYS.coffeeSpeed : 0);
+    let want = base * 1.0 + lv.close + this.help + (p.dash > 0 ? PHYS.dashSpeed : 0) + (p.coffee > 0 ? PHYS.coffeeSpeed : 0) + (p.fly > 0 ? RIDES.flySpeed : 0);
+    if (this.gap < 3.6 && (p.fly > 0 || k.water)) want = Math.min(want, k.v * 0.97); // hang back until the grab
     if (p.stumble > 0) want *= 0.42;
     if (p.flat > 0) want = base * 0.12;
     p.v = damp(p.v, want, p.stumble > 0 || p.flat > 0 ? 12 : 3.4, dt);
@@ -790,14 +811,27 @@ export class Game {
     }
     // ---- the crook
     let gap = k.s - p.s;
-    for (const q of ['boost', 'bite', 'look']) if (k[q] > 0) k[q] = Math.max(0, k[q] - dt);
+    for (const q of ['boost', 'bite', 'look', 'net']) if (k[q] > 0) k[q] = Math.max(0, k[q] - dt);
     let kv = base;
     if (k.boost > 0) kv *= 1.55;
     if (k.bite > 0) kv *= 0.76;
+    if (k.boat) kv *= RIDES.boatSpeed;
+    if (k.net > 0) kv *= RIDES.netSlow;
     if (gap > 40) kv *= lerp(1, 0.8, clamp((gap - 40) / 14, 0, 1));
     if (gap < 13 && k.boost <= 0 && k.bite <= 0) kv += lv.close * 0.5;
     k.v = damp(k.v, kv, 5, dt);
     k.s += k.v * dt;
+    if (k.boatNext > 0) {
+      k.boatNext -= dt;
+      if (k.boatNext <= 0) this.canBoat() ? this.startBoat() : (k.boatNext = k.boats > 0 ? 0.1 : 0);
+    } else if (!k.boatSeen && k.s > k.boatAt && gap > 9 && gap < 36 && this.canBoat()) {
+      // at the harbour, wait for a stretch of open water if one is coming up
+      if (!this.world.P.water || this.waterAhead(k.s) || k.s > k.boatAt + 200) this.startBoat();
+    }
+    if (k.boat) {
+      k.boatSeen = true;
+      this.sail(dt);
+    }
     this.crookBrain(dt, gap);
     gap = k.s - p.s;
     this.gap = gap;
@@ -813,7 +847,8 @@ export class Game {
         p.s = damp(p.s, k.s - 0.3, 11, dt);
         p.x = damp(p.x, k.x, 12, dt);
       } else p.s += 6 * dt;
-      p.y = Math.max(0, Math.sin(clamp(1 - p.dive / 0.46, 0, 1) * PI) * 0.75);
+      const u = clamp(1 - p.dive / 0.46, 0, 1);
+      p.y = Math.max(0, p.from * (1 - u * u) + Math.sin(u * PI) * 0.75);
       if (p.dive <= 0) {
         p.y = 0;
         p.ground = true;
@@ -823,12 +858,13 @@ export class Game {
         }
         this.miss();
       }
-    } else if (gap < 1.7 && k.y < 1 && p.stumble <= 0 && p.flat <= 0) {
+    } else if (gap < 1.7 && k.y < 1 && !k.water && p.fly <= 0 && p.stumble <= 0 && p.flat <= 0) {
       this.target = true;
+      p.from = 0;
       p.dive = 0.12;
       sfx.dive();
     }
-    const can = gap < PHYS.grabRange && p.dive <= 0 && p.flat <= 0;
+    const can = gap < PHYS.grabRange && p.dive <= 0 && p.flat <= 0 && !k.water;
     if (can && !this.canGrab) {
       sfx.pop();
       this.hint('grab');
@@ -853,6 +889,7 @@ export class Game {
     // ---- pictures
     const bank = -p.vx * 0.018;
     if (p.dive > 0) cop.dive();
+    else if (p.fly > 0 && p.flyT > 0.3) cop.ride(-p.vx * 0.02, 1);
     else if (p.flat > 0) {
       cop.flat();
     } else if (p.stumble > 0) cop.stumble(p.stumble);
@@ -861,8 +898,9 @@ export class Game {
     else cop.run(dt, p.v);
     this.place(cop, p, bank);
     cop.root.rotation.y = PI - p.vx * 0.035 + (p.spin > 0 ? (p.spin / 0.7) * PI * 2 : 0);
-    cop.mouth(p.stumble > 0 || p.flat > 0 || p.dash > 0 ? 'open' : 'smile');
-    if (!k.ground) crook.jump(k.vy);
+    cop.mouth(p.stumble > 0 || p.flat > 0 || p.dash > 0 || p.fly > 0 ? 'open' : 'smile');
+    if (k.boat) crook.ride((k.vx || 0) * -0.015);
+    else if (!k.ground) crook.jump(k.vy);
     else if (k.slide > 0) crook.slide();
     else {
       crook.run(dt, k.v);
@@ -870,18 +908,19 @@ export class Game {
     }
     this.place(crook, k, -(k.vx || 0) * 0.018);
     crook.root.rotation.y = PI - (k.vx || 0) * 0.04;
-    crook.mouth(k.bite > 0 || gap < 9 ? 'open' : 'smile');
-    crook.wide = gap < 9;
+    crook.mouth(k.bite > 0 || k.net > 0 || gap < 9 ? 'open' : 'smile');
+    crook.wide = gap < 9 || k.net > 0;
     const far = clamp((gap - 9) / 18, 0, 1);
-    this.arrow.visible = far > 0;
+    this.arrow.visible = far > 0 && !(this.droneOn?.lock && !this.droneOn.away); // the searchlight points him out instead
     this.arrow.scale.setScalar(0.6 + far * 1.15);
     crook.root.scale.setScalar(crook.o.size * (1 + far * 0.25)); // a little bigger far off, so he stays easy to spot
-    this.arrow.position.set(k.x, 2.65 + far * 0.35 + k.y + Math.abs(Math.sin(this.t * 4.5)) * 0.28, -k.s);
+    this.drawBoat(dt, crook.root.scale.x);
+    this.arrow.position.set(k.x, (k.boat ? 4.1 : 2.65) + far * 0.35 + k.y + Math.abs(Math.sin(this.t * 4.5)) * 0.28, -k.s);
     this.arrow.rotation.y = Math.sin(this.t * 2.2) * 0.5;
     this.bubble.visible = p.shield > 0;
     if (p.shield > 0) this.bubble.position.set(p.x, p.y + 1.0, -p.s);
     setHeat(clamp(1 - (gap - 6) / 26, 0, 1));
-    this.speedFx = damp(this.speedFx, p.dash > 0 ? 1 : p.coffee > 0 ? 0.55 : 0, 6, dt);
+    this.speedFx = damp(this.speedFx, p.dash > 0 ? 1 : p.coffee > 0 || p.fly > 0 ? 0.55 : 0, 6, dt);
     if (p.dash > 0 && Math.random() < dt * 60)
       this.sprites.add({
         x: p.x + (Math.random() - 0.5) * 0.7,
@@ -902,6 +941,7 @@ export class Game {
       crook: k.s / this.length,
       meter: this.meter,
       dash: p.dash / PHYS.dashTime,
+      fly: p.fly / RIDES.flyTime,
       can,
       donuts: stats.donuts,
       left: c.grabs - stats.grabs,
@@ -918,7 +958,16 @@ export class Game {
   }
 
   crookBrain(dt, gap) {
-    const { k, p } = this;
+    const { k } = this;
+    if (k.water) {
+      for (const w of this.walls)
+        if (!w.crook && k.s > w.s) {
+          w.crook = true; // he sailed round it
+          w.hx = 99;
+        }
+      this.tricks(dt, gap);
+      return;
+    }
     k.think = (k.think || 0) - dt;
     if (k.think <= 0) {
       k.think = 0.16;
@@ -926,7 +975,7 @@ export class Game {
       const cost = COLS.map(cx => {
         let q = Math.abs(cx - k.x) * 0.35;
         for (const i of next)
-          if (Math.abs(i.x - cx) < i.w / 2 + 0.5) q += (i.kind === 'block' ? 60 : i.kind === 'soft' ? 14 : 3) * (1.4 - (i.s - k.s) / 15);
+          if (Math.abs(i.x - cx) < i.w / 2 + 0.5) q += (i.kind === 'block' ? 60 : k.boat ? 0.5 : i.kind === 'soft' ? 14 : 3) * (1.4 - (i.s - k.s) / 15);
         return q;
       });
       if (next.length) k.tx = COLS[cost.indexOf(Math.min(...cost))];
@@ -942,8 +991,12 @@ export class Game {
     k.vx = damp(k.vx || 0, vx, 12, dt);
     k.x += k.vx * dt;
     for (const i of this.items) {
-      if (i.dead || i.thrown || Math.abs(i.x - k.x) > i.w / 2 + 0.35) continue;
+      if (i.dead || i.thrown || Math.abs(i.x - k.x) > i.w / 2 + (k.boat ? 0.85 : 0.35)) continue;
       const d = i.s - k.s - i.dp / 2;
+      if (k.boat && i.kind !== 'block') {
+        if (d < 1.3 && d > -2) this.plough(i);
+        continue;
+      }
       if (d < -1 || d > k.v * 0.26) continue;
       if (i.kind === 'slide') {
         if (k.ground && k.slide <= 0) k.slide = 0.6;
@@ -965,7 +1018,7 @@ export class Game {
     for (const w of this.walls)
       if (!w.crook && k.s > w.s) {
         w.crook = true;
-        w.holes.push(holeShape('crook', k.x));
+        w.holes.push(k.boat ? holeShape('boat', clamp(k.x, -3.6, 3.6)) : holeShape('crook', k.x));
         w.hx = k.x;
         if (w.mesh) {
           w.mesh.geometry.dispose();
@@ -975,9 +1028,13 @@ export class Game {
         this.dust(k.x, 0.8, w.s, 6, 1.4);
         sfx.farWall();
       }
-    // tricks
+    this.tricks(dt, gap);
+  }
+  /** Banana skins, barrels and the rest, thrown back at Bobby. */
+  tricks(dt, gap) {
+    const { k, p } = this;
     k.trick -= dt;
-    if (k.trick <= 0 && gap > 11 && gap < 46 && k.ground && k.slide <= 0 && this.length - k.s > 60) {
+    if (k.trick <= 0 && k.net <= 0 && k.water !== 'off' && k.water !== 'on' && gap > 11 && gap < 46 && k.ground && k.slide <= 0 && this.length - k.s > 60) {
       const s = k.s - 1.5;
       if (this.items.some(i => Math.abs(i.s - s) < 5.5) || this.walls.some(w => Math.abs(w.s - s) < 8)) k.trick = 0.25;
       else {
@@ -1004,7 +1061,7 @@ export class Game {
       if (Math.abs(dz) > hz) {
         if (dz < -hz && !it.passed) {
           it.passed = true;
-          if (it.kind === 'block' && dx < hx + 0.55 && dx > hx && p.stumble <= 0) {
+          if (it.kind === 'block' && dx < hx + 0.55 && dx > hx && p.stumble <= 0 && p.fly <= 0) {
             stats.near++;
             this.gain(0.05);
             this.ui.pop('CLOSE ONE!', 'small');
@@ -1014,7 +1071,8 @@ export class Game {
         continue;
       }
       if (dx > hx) continue;
-      const strong = p.dash > 0 || p.dive > 0;
+      if (p.fly > 0 && it.h < p.y + 0.1) continue; // flew right over it
+      const strong = p.dash > 0 || p.dive > 0 || p.fly > 0;
       if (it.kind === 'soft') {
         this.smash(it);
         continue;
@@ -1055,8 +1113,9 @@ export class Game {
     for (const w of this.walls)
       if (!w.cop && p.s > w.s - 0.1) {
         w.cop = true;
-        const same = w.crook && Math.abs(w.hx - p.x) < 2.2;
-        if (!same) w.holes.push(holeShape('cop', clamp(p.x, -3.6, 3.6)));
+        const air = p.fly > 0 && p.flyT > 0.3,
+          same = w.crook && Math.abs(w.hx - p.x) < (air ? 3.4 : 2.4);
+        if (!same) w.holes.push(air ? holeShape('plane', clamp(p.x, -2.6, 2.6)) : holeShape('cop', clamp(p.x, -3.6, 3.6)));
         w.mesh.geometry.dispose();
         w.mesh.geometry = wallGeometry(w.kind, w.holes);
         w.fall = 0;
@@ -1155,9 +1214,11 @@ export class Game {
     for (let i = this.donuts.length - 1; i >= 0; i--) {
       const d = this.donuts[i],
         dz = d.s - p.s;
-      if (dz < -0.9 || dz > 1.0) continue;
-      const big = d.type !== 'donut';
-      if (Math.abs(d.x - p.x) > (big ? 1.35 : 1.05) || Math.abs(d.y - (p.y + (p.slide > 0 ? 0.4 : 0.9))) > 1.15) continue;
+      const wide = p.fly > 0 ? 0.6 : 0;
+      if (dz < -0.9 || dz > 1.0 + wide) continue;
+      const big = d.type !== 'donut',
+        ride = d.type === 'plane' || d.type === 'drone'; // too good to miss by a whisker
+      if (Math.abs(d.x - p.x) > (ride ? 2.4 : big ? 1.4 : 1.05) + wide || Math.abs(d.y - (p.y + (p.slide > 0 ? 0.4 : 0.9))) > 1.15 + wide) continue;
       this.donuts.splice(i, 1);
       const s = this.stats;
       if (!big) {
@@ -1179,6 +1240,8 @@ export class Game {
           { x: d.x, y: d.y, z: -d.s, vz: -p.v * 0.8, color: [0xffe14a, 0xffffff], spr: SPR.star, size: 0.36, life: 0.6, glow: 0.6 },
           4,
         );
+        if (d.type === 'plane') this.startFly();
+        if (d.type === 'drone') this.startDrone();
         if (d.type === 'coffee') {
           p.coffee = PHYS.coffeeTime;
           this.ui.pop('COFFEE BOOST!', 'small');
@@ -1202,10 +1265,11 @@ export class Game {
   runDog(dt, gap) {
     const { k, p, dog } = this;
     this.dogT -= dt;
+    if (k.water && !this.dogBit) this.dogS = Math.min(this.dogS, k.s - 2); // dogs wait for dry land
     const near = this.dogS > k.s - 1.1;
     if (!near && !this.dogBit) {
       this.dogS += (Math.max(p.v, k.v) + 11) * dt;
-      this.dogX = damp(this.dogX, k.x, 3, dt);
+      this.dogX = damp(this.dogX, Math.max(k.x, -4), 3, dt);
     } else {
       if (!this.dogBit) {
         this.dogBit = true;
@@ -1232,11 +1296,13 @@ export class Game {
   action() {
     const { p } = this;
     if (p.dive > 0 || p.flat > 0 || p.stumble > 0.2) return;
-    if (this.gap < PHYS.grabRange) {
-      this.target = Math.abs(this.k.x - p.x) < PHYS.grabWidth + (this.lv === LEVELS.easy ? 1.5 : 0);
+    if (this.gap < PHYS.grabRange && !this.k.water) {
+      this.target = Math.abs(this.k.x - p.x) < PHYS.grabWidth + (this.lv === LEVELS.easy ? 1.5 : 0) + (p.fly > 0 ? 0.8 : 0);
       p.dive = 0.46;
       p.slide = 0;
-      p.y = 0;
+      p.from = p.fly > 0 ? p.y : 0; // out of the plane, or off the ground
+      if (p.fly > 0) this.endFly(true);
+      p.y = p.from;
       p.ground = false;
       sfx.dive();
       if (this.target) this.slow = 0.45;
@@ -1269,7 +1335,9 @@ export class Game {
     const { p, k, stats, case: c } = this;
     stats.grabs++;
     sfx.siren(false);
-    p.dash = 0;
+    p.dash = p.from = 0;
+    k.net = k.bite = 0;
+    if (k.boat) this.endBoat();
     this.dogT = 0;
     this.dog.root.visible = false;
     if (this.patrol) {
@@ -1284,7 +1352,10 @@ export class Game {
     this.slow = 1;
     p.flat = 0.45;
     p.safe = 1.8;
-    k.boost = 2.8;
+    // off he goes: into another boat if he has one left, or else as fast as his legs will carry him
+    const boat = k.boats > 0 && this.length - k.s > 200;
+    k.boost = boat ? 1.0 : 2.8;
+    k.boatNext = boat ? 0.95 : 0;
     k.trick = 3.5;
     k.s = Math.max(k.s, p.s + 3.5);
     const left = c.grabs - stats.grabs;
@@ -1319,6 +1390,7 @@ export class Game {
     this.canGrab = false;
     this.bubble.visible = this.arrow.visible = false;
     this.done = true;
+    this.sendRidesHome();
     k.v = 0;
     p.v = 0;
     p.y = k.y = 0;
@@ -1478,7 +1550,8 @@ export class Game {
       slide: 0,
     };
     p.v = 6;
-    p.dive = p.flat = p.stumble = 0;
+    this.freshBoats(1, p.s + PHYS.startGap + 60 + Math.random() * 60);
+    p.dive = p.flat = p.stumble = p.from = 0;
     p.safe = 1;
     p.ground = true;
     this.done = false;
@@ -1500,6 +1573,7 @@ export class Game {
     sfx.siren(false);
     this.fails[this.case.id] = (this.fails[this.case.id] || 0) + 1;
     this.camMode = 'orbitVan';
+    this.stopRides();
     k.jumpS = k.s;
     k.jx = k.x;
     for (const i of this.items) if (i.s > p.s) i.dead = true;
@@ -1582,6 +1656,7 @@ export class Game {
     this.ui.hud(false);
     sfx.siren(false);
     this.camMode = 'front';
+    this.stopRides();
     this.dog.root.visible = this.bubble.visible = this.arrow.visible = false;
     this.ui.stamp('SHIFT OVER!');
     sfx.win();
@@ -1715,7 +1790,7 @@ export class Game {
   lightsUp(dt) {
     const on = this.p.dash > 0 || (this.car.visible && this.carT < 9),
       a = Math.sin(performance.now() * 0.012) > 0 ? 1 : 0;
-    this.sir = damp(this.sir || 0, on ? 1 : 0, 8, dt);
+    this.sir = damp(this.sir || 0, on ? 1 : this.state === 'run' && this.p.fly > 0 ? 0.3 : 0, 8, dt);
     const k = this.sir;
     this.lights.forEach((m, i) => m.material.color.copy(m.userData.c).multiplyScalar(i === a ? 9 : 0.5));
     fx.uSiren.value.setRGB(a ? 0.02 : 0.42, 0.03, a ? 0.55 : 0.05).multiplyScalar(k * 0.8);
@@ -1738,9 +1813,12 @@ export class Game {
       const hall = this.world.inHall;
       const k = p.dash > 0 ? 1 : 0;
       this.camX = damp(this.camX ?? p.x, p.x * 0.72, 7, raw);
-      const back = (6.5 + k * 0.7) * far,
-        up = (hall ? 3.05 : 3.35) * (portrait ? 1.22 : 1);
-      camP.set(this.camX, damp(camP.y, up + p.y * 0.25, 6, raw), -p.s + back);
+      this.air01 = damp(this.air01 || 0, p.fly > 0 ? 1 : 0, 3, raw);
+      const a = this.air01,
+        back = (6.5 + k * 0.7 + a * 1.5) * far,
+        low = a > 0.02 && (this.tight(p.s) || this.tight(p.s - 10)), // keep under the door frames
+        up = (hall || low ? 3.05 : 3.35 + a * 1.15) * (portrait ? 1.22 : 1);
+      camP.set(this.camX, damp(camP.y, up + (low ? 0 : p.y * 0.25), 6, raw), -p.s + back);
       camT.set(this.camX * 0.82 + p.x * 0.1, 1.35 + p.y * 0.22 + this.world.slope * 5, -p.s - 7.5);
       fov += k * 12 + (p.coffee > 0 ? 6 : 0) + this.gapZoom();
     } else if (this.camMode === 'orbit') {
@@ -1804,3 +1882,4 @@ export class Game {
     return { x: (V.x * 0.5 + 0.5) * innerWidth, y: (-V.y * 0.5 + 0.5) * innerHeight, ok: V.z < 1 };
   }
 }
+Object.assign(Game.prototype, rides);
