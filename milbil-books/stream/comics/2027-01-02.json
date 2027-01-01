@@ -1,0 +1,275 @@
+{
+  "title": "Chomp's Rumbly Tummy Show",
+  "color": "#ff8a3c",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": [
+      "giggle",
+      "chomp",
+      "bowtie"
+    ],
+    "line": {
+      "who": "chomp",
+      "shouts": "Let the show begin!"
+    }
+  },
+  "pages": [
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One Saturday, Chomp wanted to put on a show.",
+          "cast": [
+            "chomp",
+            {
+              "who": "bowtie",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "I'm going to sing a song!"
+            },
+            {
+              "who": "bowtie",
+              "says": "How splendid!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            {
+              "who": "doodle",
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "doodle",
+              "says": "I'll draw the poster!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [
+            {
+              "who": "giggle",
+              "flip": true,
+              "size": 0.75
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "And I'll watch! Hee hee!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "lilac",
+          "caption": "Everybody sat down. Chomp took a big breath.",
+          "cast": [
+            "doodle",
+            "giggle",
+            {
+              "who": "bowtie",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "bowtie",
+              "says": "Here he is... Chomp!"
+            }
+          ]
+        },
+        {
+          "bg": "lilac",
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 0.9
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "La la laaa..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "lilac",
+          "caption": [
+            "But then Chomp's tummy joined in.",
+            {
+              "text": "It was louder than the song!",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            {
+              "who": "chomp",
+              "size": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "RUMBLE!",
+              "size": "max",
+              "font": "blocky"
+            },
+            {
+              "who": "chomp",
+              "thinks": "Oh no! My tummy!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "lilac",
+          "cast": [
+            {
+              "who": "giggle",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "giggle",
+              "says": "Hee hee! A tummy drum!"
+            }
+          ]
+        },
+        {
+          "bg": "lilac",
+          "cast": [
+            {
+              "who": "doodle",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "doodle",
+              "says": "Let's play along!"
+            }
+          ]
+        },
+        {
+          "bg": "lilac",
+          "caption": "Tap, tap, tap went everybody's feet.",
+          "cast": [
+            {
+              "who": "bowtie",
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "bowtie",
+              "says": "Tap along, if you please!"
+            }
+          ]
+        },
+        {
+          "bg": "lilac",
+          "cast": [
+            {
+              "who": "chomp",
+              "flip": true,
+              "size": 0.85
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "says": "A rumbly song!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "lilac",
+          "caption": "So Chomp sang, his tummy drummed, and everybody clapped.",
+          "cast": [
+            {
+              "who": "doodle",
+              "size": 0.8
+            },
+            {
+              "who": "chomp",
+              "size": 0.85
+            },
+            {
+              "who": "giggle",
+              "flip": true,
+              "size": 0.8
+            }
+          ],
+          "lines": [
+            {
+              "who": "chomp",
+              "shouts": "La la RUMBLE!"
+            },
+            {
+              "who": "giggle",
+              "says": "Again! Again!"
+            }
+          ]
+        },
+        {
+          "bg": "room",
+          "caption": [
+            "After the show, Chef Bil brought snacks.",
+            {
+              "text": "And Chomp's tummy was quiet at last.",
+              "at": "bottom"
+            }
+          ],
+          "cast": [
+            "chef",
+            {
+              "who": "chomp",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "who": "chef",
+              "says": "For the star of the show!"
+            },
+            {
+              "who": "chomp",
+              "says": "Yum! Thank you!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
