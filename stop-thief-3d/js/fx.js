@@ -179,7 +179,7 @@ export class Debris {
     for (let i = 0; i < n; i++) {
       const s = o.round ? 0.18 + Math.random() * 0.16 : 0.1 + Math.random() * 0.22;
       const px = x + (Math.random() - 0.5) * size[0],
-        py = 0.2 + Math.random() * size[1] * 0.9;
+        py = (o.y || 0) + 0.2 + Math.random() * size[1] * 0.9;
       C.set(chips[i % chips.length]);
       this.add(o.round, {
         x: px,

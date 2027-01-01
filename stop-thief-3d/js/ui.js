@@ -5,6 +5,7 @@ import { CASES, LEVELS, RANKS, rankFor } from './cases.js';
 import { totalStars } from './save.js';
 import { sfx, setSound, setMusic } from './audio.js';
 import { PLACES } from './town.js';
+import { OFFICERS, officer } from './characters.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, html) => {
@@ -34,6 +35,12 @@ const HINTS = {
   plane: ['You’re flying!', '<b>←</b> <b>→</b> to steer, <b>↑</b> for a barrel roll', '<b>Drag</b> to steer, <b>swipe up</b> for a barrel roll'],
   drone: ['Drone away!', 'It will drop a net on him – catch up!', 'It will drop a net on him – catch up!'],
   boat: ['He’s got a boat!', 'Fetch a plane or a drone to stop him', 'Fetch a plane or a drone to stop him'],
+  // when the plane and drone are always there
+  pilot: ['You’re the pilot!', '<b>←</b> <b>→</b> steer, <b>↑</b> barrel roll, <b>↓</b> swoop down', '<b>Drag</b> to steer, <b>swipe up</b> to roll, <b>swipe down</b> to swoop'],
+  dodge: ['Mind the sky!', 'Steer round things, or press <b>↑</b> to roll right through', 'Steer round things, or <b>swipe up</b> to roll right through'],
+  lifted: ['Trick in the air!', 'Steer round it, or press <b>↑</b> to roll right through', 'Steer round it, or <b>swipe up</b> to roll right through'],
+  cuffs: ['Good drone!', 'Handcuffs slow him down. Catch up!', 'Handcuffs slow him down. Catch up!'],
+  sink: ['He’s got a boat!', 'Two pairs of handcuffs will stop it', 'Two pairs of handcuffs will stop it'],
   jackbox: ['Jack-in-the-box!', 'Don’t run into the spring', 'Don’t run into the spring'],
 };
 
@@ -63,6 +70,42 @@ export class UI {
       app.input.press('action');
     });
     $('pauseBtn').addEventListener('click', () => app.go('pause'));
+    // choosing an officer: arrows, arrow keys, or drag to turn them round
+    $('offPrev').addEventListener('click', () => this.step(-1));
+    $('offNext').addEventListener('click', () => this.step(1));
+    addEventListener('keydown', e => {
+      if (document.body.dataset.screen !== 'officers' || e.repeat) return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') this.step(-1);
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') this.step(1);
+      else if (e.code === 'Escape') app.go('title');
+    });
+    const turn = $('turn');
+    let at = null;
+    turn.addEventListener('pointerdown', e => {
+      if (e.target !== turn) return;
+      at = e.clientX;
+      app.game.held = true;
+      turn.setPointerCapture?.(e.pointerId);
+    });
+    turn.addEventListener('pointermove', e => {
+      if (at === null) return;
+      const d = e.clientX - at;
+      at = e.clientX;
+      app.game.turn += d * 0.011;
+      app.game.spin = Math.max(-5, Math.min(5, d * 0.35));
+    });
+    for (const t of ['pointerup', 'pointercancel'])
+      turn.addEventListener(t, () => {
+        at = null;
+        app.game.held = false;
+      });
+  }
+  /** The next officer along. */
+  step(d) {
+    const ids = Object.keys(OFFICERS),
+      i = ids.indexOf(this.app.save.officer);
+    this.app.pick(ids[(Math.max(0, i) + d + ids.length) % ids.length]);
+    this.officers();
   }
   get touch() {
     return this.app.input.touch;
@@ -75,6 +118,7 @@ export class UI {
     if (name === 'board') this.board();
     if (name === 'title') this.title();
     if (name === 'options') this.options();
+    if (name === 'officers') this.officers();
     const s = $(name || 'x');
     s?.querySelector('.scroll')?.scrollTo(0, 0);
     if (!this.touch) s?.querySelector('[autofocus],.btn.main')?.focus({ preventScroll: true });
@@ -94,7 +138,8 @@ export class UI {
       r = rankFor(n),
       next = RANKS.find(q => q.stars > n);
     $('rank').innerHTML =
-      `<b>${r.name} Bobby</b><span>${stars(1, 1)} ${n} / 15${next ? ` · ${next.stars - n} more for ${next.name}` : ' · top of the force!'}</span><div class="bar"><i style="transform:scaleX(${next ? Math.max(0.03, (n - r.stars) / (next.stars - r.stars)) : 1})"></i></div>`;
+      `<b>${r.name} ${officer(sv.officer).name}</b><span>${stars(1, 1)} ${n} / 15${next ? ` · ${next.stars - n} more for ${next.name}` : ' · top of the force!'}</span><div class="bar"><i style="transform:scaleX(${next ? Math.max(0.03, (n - r.stars) / (next.stars - r.stars)) : 1})"></i></div>`;
+    $('offSub').textContent = `You are ${officer(sv.officer).name}`;
     const i = this.app.nextCase(),
       c = CASES[i];
     $('playSub').textContent = n >= 15 || sv.stars[c.id] ? `Again: ${c.name}` : `Case ${i + 1}: ${c.name}`;
@@ -102,7 +147,38 @@ export class UI {
     $('patrolSub').textContent = sv.stars.stan ? (sv.best ? `Best: ${sv.best} caught` : 'How many can you catch?') : 'Catch Sticky Stan first';
   }
 
+  officers() {
+    const sv = this.app.save,
+      o = officer(sv.officer),
+      row = $('offRow');
+    $('offName').textContent = `Officer ${o.name}`;
+    $('offLine').textContent = o.line;
+    $('offTake').textContent = `Go, ${o.name}!`;
+    if (row.children.length !== Object.keys(OFFICERS).length) {
+      row.innerHTML = '';
+      for (const [id, q] of Object.entries(OFFICERS)) {
+        const b = el('button', 'chip', `<i></i><span>${q.name}</span>`);
+        b.dataset.id = id;
+        b.addEventListener('click', () => {
+          this.app.pick(id);
+          this.officers();
+        });
+        row.append(b);
+      }
+    }
+    const dress = () => {
+      for (const b of row.children) {
+        b.classList.toggle('on', b.dataset.id === this.app.save.officer);
+        const m = this.mug[`cop:${b.dataset.id}`];
+        if (m) b.firstChild.style.backgroundImage = `url(${m})`;
+      }
+    };
+    dress();
+    this.app.photos(Object.keys(OFFICERS)).then(dress);
+  }
+
   board() {
+    $('locker').textContent = `Officer ${officer(this.app.save.officer).name}’s locker`;
     const sv = this.app.save,
       box = $('posters');
     box.innerHTML = '';
@@ -170,6 +246,17 @@ export class UI {
       'level',
     );
     seg(
+      'optRides',
+      [
+        ['always', 'All the time'],
+        ['rings', 'From rings'],
+      ],
+      'rides',
+    );
+    $('ridesNote').textContent =
+      (s.rides === 'rings' ? 'You run, and fetch them from glowing rings on the way.' : 'You fly the whole chase, and the drone keeps dropping handcuffs.') +
+      (this.app.paused ? ' Changes at your next chase.' : '');
+    seg(
       'optSound',
       [
         [true, 'On'],
@@ -216,9 +303,9 @@ export class UI {
     if (o.patrol)
       box.innerHTML = `<h2>${o.record && s.caught ? 'New record!' : 'Shift over!'}</h2><p class="big">${s.caught} ${s.caught === 1 ? 'crook' : 'crooks'} caught</p><ul>${line('Best ever', this.app.save.best)}${line('Things smashed', s.smash)}${line('Doughnuts', s.donuts)}</ul>`;
     else if (o.won)
-      box.innerHTML = `<h2>${o.c.name} is caught!</h2><div class="bigstars">${stars(o.stars)}</div><ul>${line('Caught the crook', 'Yes!', true)}${line(`Smash ${o.c.stars.smash} things`, s.smash, s.smash >= o.c.stars.smash)}${line(`No more than ${o.c.stars.bumps} bumps`, s.bumps, s.bumps <= o.c.stars.bumps)}${line('Doughnuts', s.donuts)}</ul>`;
+      box.innerHTML = `<h2>${o.c.name} is caught!</h2><div class="bigstars">${stars(o.stars)}</div><ul>${line('Caught the crook', 'Yes!', true)}${line(`Smash ${o.c.stars.smash} things`, s.smash, s.smash >= o.c.stars.smash)}${line(`No more than ${o.c.stars.bumps} bumps`, s.bumps, s.bumps <= o.c.stars.bumps)}${s.cuffed ? line('Handcuffs on target', s.cuffed) : ''}${line('Doughnuts', s.donuts)}</ul>`;
     else
-      box.innerHTML = `<h2>${o.c.name} got away!</h2><p>${s.bumps > 4 ? 'Jump, slide and steer round things so you don’t slow down.' : 'Collect doughnuts and smash things to fill up your siren, then use it to catch up.'}</p><p class="help">Next time you’ll run a little faster.</p>`;
+      box.innerHTML = `<h2>${o.c.name} got away!</h2><p>${s.bumps > 4 ? this.app.game.wings ? 'Steer round the clouds and balloons, or roll through them, so you don’t slow down.' : 'Jump, slide and steer round things so you don’t slow down.' : 'Collect doughnuts and smash things to fill up your siren, then use it to catch up.'}</p><p class="help">Next time you’ll be a little faster.</p>`;
     const gift = o.won && !o.patrol && before && now.name !== before.name ? now : null;
     const g = $('resGift');
     g.classList.toggle('on', !!gift);
@@ -268,7 +355,7 @@ export class UI {
   }
   face(id) {
     $('faceCrook').style.backgroundImage = `url(${this.mug[id] || ''})`;
-    $('faceCop').style.backgroundImage = `url(${this.mug.cop || ''})`;
+    $('faceCop').style.backgroundImage = `url(${this.mug[`cop:${this.app.save.officer}`] || ''})`;
   }
   put(key, v, fn) {
     if (this.last[key] !== v) {
@@ -385,12 +472,13 @@ export class UI {
   /** Keep bubbles pinned to things in the 3D world. */
   track() {
     const g = this.app.game;
-    const put = (e, at) => {
+    const put = (e, at, top = -1e4) => {
       const q = g.project(at);
+      q.y = Math.max(q.y, top);
       e.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;
       e.style.visibility = q.ok ? 'visible' : 'hidden';
     };
-    if (this.sayAt) put($('say'), this.sayAt);
+    if (this.sayAt) put($('say'), this.sayAt, $('say').offsetHeight * 1.5 + 10); // never off the top
     for (const o of this.floats) put(o.f, o.at);
   }
 }

@@ -196,6 +196,17 @@ export const sfx = {
       noise(0.05, { vol: 0.16, f: 4200, type: 'bandpass', delay: d });
     }
   },
+  /** A pair of handcuffs landing on something hard. */
+  clink(v = 1) {
+    for (const d of [0, 0.07]) tone(R(2300, 3600), 0.09, { type: 'triangle', vol: 0.055 * v, delay: d });
+  },
+  drop() {
+    tone(900, 0.14, { type: 'sine', vol: 0.022, to: 420 });
+  },
+  zap() {
+    for (let i = 0; i < 5; i++) tone(R(500, 2400), 0.05, { type: 'sawtooth', vol: 0.1, delay: i * 0.045, to: R(90, 300) });
+    noise(0.3, { vol: 0.3, f: 3800, to: 600 });
+  },
   click() {
     tone(720, 0.05, { type: 'triangle', vol: 0.12 });
   },
@@ -255,7 +266,7 @@ export const sfx = {
     else for (const f of [174, 220]) tone(f, 0.55, { type: 'sawtooth', vol: 0.09, lp: 900 });
   },
   /** Engines that keep running until they are switched off: plane, drone or boat. */
-  hum(name, on) {
+  hum(name, on, soft = 1) {
     if (!ctx) return;
     const h = hums[name];
     if (on && !h) {
@@ -279,7 +290,7 @@ export const sfx = {
         return o;
       });
       g.gain.value = 0.0001;
-      g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.25);
+      g.gain.exponentialRampToValueAtTime(vol * soft, ctx.currentTime + 0.25);
       q.connect(g).connect(sfxBus);
       l.start();
       hums[name] = { g, all: [...os, l] };

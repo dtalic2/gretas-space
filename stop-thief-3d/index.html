@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14264f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="A 3D police chase. Run, jump, slide and smash through the town to catch five cheeky crooks.">
+<meta name="description" content="A 3D police chase. Choose your officer, hop in the police plane and catch five cheeky crooks.">
 <title>Stop, Thief!</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -38,6 +38,7 @@
   <div class="logo"><h1><span>Stop,</span><span>Thief!</span></h1><i class="check"></i></div>
   <div class="menu">
     <button class="btn main" data-go="play">Chase!<small id="playSub"></small></button>
+    <button class="btn" data-go="officers">Choose your officer<small id="offSub"></small></button>
     <button class="btn" data-go="board">Case board</button>
     <button class="btn" data-go="patrol" id="patrolBtn">Night patrol<small id="patrolSub"></small></button>
     <button class="btn plain" data-go="options">Options</button>
@@ -45,19 +46,26 @@
   <div id="rank"></div>
 </section>
 
+<section class="screen" id="officers">
+  <header><button class="back" data-go="title">Back</button><h2>Choose your officer</h2></header>
+  <div id="turn"><button class="arr" id="offPrev" aria-label="Officer before"><svg viewBox="0 0 24 24"><path d="M15.500 4L7.500 12l8 8"/></svg></button><button class="arr" id="offNext" aria-label="Next officer"><svg viewBox="0 0 24 24"><path d="M8.500 4l8 8-8 8"/></svg></button></div>
+  <footer><div class="tag"><h3 id="offName"></h3><p id="offLine"></p></div><div id="offRow"></div><button class="btn main" id="offTake" data-go="title"></button></footer>
+</section>
+
 <section class="screen" id="board">
   <header><button class="back" data-go="title">Back</button><h2>Case board</h2></header>
-  <div class="scroll"><div id="posters"></div><h3>Officer Bobby’s locker</h3><div id="gear"></div></div>
+  <div class="scroll"><div id="posters"></div><h3 id="locker"></h3><div id="gear"></div></div>
 </section>
 
 <section class="screen panel" id="options">
   <div class="box">
     <h2>Options</h2>
     <label>How hard?</label><div class="seg" id="optLevel"></div><p id="levelNote"></p>
+    <label>Plane and drone</label><div class="seg" id="optRides"></div><p id="ridesNote"></p>
     <label>Sounds</label><div class="seg" id="optSound"></div>
     <label>Music</label><div class="seg" id="optMusic"></div>
     <label>Picture</label><div class="seg" id="optQuality"></div>
-    <div class="keys"><p><b>Keyboard</b> <kbd>←</kbd> <kbd>→</kbd> steer, <kbd>↑</kbd> jump, <kbd>↓</kbd> slide, <kbd>Space</kbd> siren or grab</p><p><b>Touch</b> drag to steer, swipe up to jump, swipe down to slide, tap the big button</p></div>
+    <div class="keys"><p><b>Keyboard</b> <kbd>←</kbd> <kbd>→</kbd> steer, <kbd>↑</kbd> roll or jump, <kbd>↓</kbd> swoop or slide, <kbd>Space</kbd> siren or grab</p><p><b>Touch</b> drag to steer, swipe up to roll or jump, swipe down to swoop or slide, tap the big button</p></div>
     <button class="btn main" data-go="back">Done</button>
   </div>
 </section>

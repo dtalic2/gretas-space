@@ -1,9 +1,9 @@
 // ---------- Planes, drones and boats ----------
-// Bobby's police plane, his drone (with its net) and one getaway boat for every crook.
+// The police plane, the drone (with its net) and one getaway boat for every crook.
 // Like everything else they are built from the kit and face +z.
 
 import * as THREE from 'three';
-import { Kit } from './kit.js';
+import { Kit, shade } from './kit.js';
 import { L } from './textures.js';
 import { uber } from './materials.js';
 import { wood, metal, paint, matte, present } from './furniture.js';
@@ -41,8 +41,8 @@ const star = (r, n = 0.42) =>
   });
 
 // ---------- the police plane ----------
-function planeBody(k) {
-  const belly = { ...paint(WHITE, { r: 0.2 }), n: 28 };
+function planeBody(k, [BODY, NAVY, YELLOW] = [WHITE, 0x2350a8, 0xffd21f]) {
+  const belly = { ...paint(BODY, { r: 0.2 }), n: 28 };
   // body, nose and tail cone, spun round the z axis
   k.lathe(
     [[0.001, -1.72], [0.09, -1.7], [0.17, -1.35], [0.3, -0.85], [0.45, -0.3], [0.53, 0.25], [0.53, 0.75], [0.5, 0.95]],
@@ -66,7 +66,7 @@ k.box(0.172, 0.02, 0.13, { ...matte((i + r) % 2 ? NAVY : 0xffffff, { r: 0.4 }), 
   const W = [[-1.85, -0.18], [-1.72, 0.3], [-0.4, 0.46], [0.4, 0.46], [1.72, 0.3], [1.85, -0.18], [1.75, -0.36], [-1.75, -0.36]];
   k.slab(W, 0.11, { ...paint(NAVY, { r: 0.22 }), bevel: 0.035, pos: [0, 0.3, 0.3], rot: [PI / 2, 0, 0] });
   for (const s of [-1, 1])
-    for (let i = 0; i < 4; i++) k.box(0.3, 0.124, 0.2, { ...matte(i % 2 ? 0x1f7be0 : YELLOW, { r: 0.35 }), pos: [s * (0.68 + i * 0.3), 0.3, 0.05] });
+    for (let i = 0; i < 4; i++) k.box(0.3, 0.124, 0.2, { ...matte(i % 2 ? shade(NAVY, 1.35) : YELLOW, { r: 0.35 }), pos: [s * (0.68 + i * 0.3), 0.3, 0.05] });
   for (const s of [-1, 1]) k.cap(0.07, 0.42, { ...paint(YELLOW), n: 10, pos: [s * 1.83, 0.3, 0.24], rot: [PI / 2, 0, 0] });
   // tail
   k.slab([[-0.72, -0.12], [-0.62, 0.2], [0.62, 0.2], [0.72, -0.12], [0.6, -0.24], [-0.6, -0.24]], 0.08, { ...paint(YELLOW), bevel: 0.025, pos: [0, 0.55, -1.48], rot: [PI / 2, 0, 0] });
@@ -90,7 +90,7 @@ function propeller(k) {
     }, 0, (i * PI * 2) / 3);
   k.sph(0.16, { ...paint(0xe8323f, { r: 0.15 }), n: 16, sc: [1, 1, 1.25] });
 }
-export function makePlane() {
+export function makePlane(colours) {
   const root = new THREE.Group(),
     prop = new THREE.Group(),
     blades = mesh(propeller),
@@ -98,7 +98,7 @@ export function makePlane() {
   blur.frustumCulled = false;
   prop.position.set(0, 0.45, 1.42);
   prop.add(blades, blur);
-  root.add(mesh(planeBody), prop);
+  root.add(mesh(k => planeBody(k, colours)), prop);
   for (const s of [-1, 1]) {
     const t = flatText('POLICE', 0.95, 0.3);
     // lies on the wing and reads from behind

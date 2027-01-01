@@ -7,8 +7,9 @@ const fresh = () => ({
   donuts: 0,
   caught: 0,
   gear: {},
+  officer: 'bobby',
   seen: {},
-  settings: { sound: true, music: true, level: 'normal', quality: 'auto' },
+  settings: { sound: true, music: true, level: 'normal', quality: 'auto', rides: 'always' },
 });
 export function load() {
   try {

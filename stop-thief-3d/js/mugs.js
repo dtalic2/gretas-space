@@ -1,5 +1,6 @@
 // ---------- Wanted-poster photographs ----------
-// Each crook is posed in front of a height chart and photographed once at start-up.
+// Each crook is posed in front of a height chart and photographed once at start-up. The
+// officers ('cop:' and a name) have theirs taken when they are needed.
 
 import * as THREE from 'three';
 import { makeCrook, makeCop, CROOKS } from './characters.js';
@@ -9,7 +10,7 @@ import { setBendOrigin } from './bend.js';
 
 const W = 300,
   H = 300;
-export async function takeMugshots(renderer, post, env, gear, onStep = async () => {}, who = [...Object.keys(CROOKS), 'cop']) {
+export async function takeMugshots(renderer, post, env, gear, onStep = async () => {}, who = [...Object.keys(CROOKS), 'cop:bobby']) {
   const scene = new THREE.Scene();
   scene.environment = env;
   setBendOrigin(0);
@@ -46,7 +47,8 @@ export async function takeMugshots(renderer, post, env, gear, onStep = async () 
   const c2 = cv.getContext('2d');
   const out = {};
   for (const id of who) {
-    const t = id === 'cop' ? makeCop(gear) : makeCrook(id, true);
+    const cop = id.startsWith('cop:'),
+      t = cop ? makeCop(gear, id.slice(4)) : makeCrook(id, true);
     scene.add(t.root);
     t.idle();
     t.snap();
@@ -54,8 +56,8 @@ export async function takeMugshots(renderer, post, env, gear, onStep = async () 
     t.blink = 9;
     t.update(0.001);
     t.eyes.scale.y = 1;
-    t.mouth(id === 'cop' ? 'smile' : 'smile');
-    t.root.rotation.y = id === 'cop' ? 0.1 : 0.26;
+    t.mouth('smile');
+    t.root.rotation.y = cop ? 0.1 : 0.26;
     if (t.cuffs) t.cuffs.visible = false;
     t.root.updateMatrixWorld(true);
     const y = 1.4 * (t.o.size || 1) + (t.legLen - 0.56);

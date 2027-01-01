@@ -96,7 +96,7 @@ const haze = (hex, sky, t) => mixc(hex, sky, t);
 export const PLACES = {
   // =============================================================== MARKET STREET
   market:{
-    name:'Market Street', dusk:0, sunDir:[-0.52,0.62,-0.62], sun:0xffe0b0, sunI:4.6, hemi:[0xc8e2ff,0xe6b27e,1.05], bounce:0xcaa077, env:0.85, fill:0.10,
+    name:'Market Street', arch:22, dusk:0, sunDir:[-0.52,0.62,-0.62], sun:0xffe0b0, sunI:4.6, hemi:[0xc8e2ff,0xe6b27e,1.05], bounce:0xcaa077, env:0.85, fill:0.10,
     sky:{ top:0x2a7de0, mid:0x8cc8ff, hor:0xffe8c6, sun:0xffdca0, cloud:0.55, cloudLit:0xffffff, cloudDark:0xb9c9dd, disc:14 }, fog:[0xcfe3f2,45,215], fogSun:0xffe0ad, fogSunK:0.75,
     grade:{ expo:0.98, sat:1.14, con:0.24, bloom:0.40, shaft:0.30, shaftC:0xffd99a, lift:0x201828, gain:0xfff6ea, vig:0.34 }, rim:0xffe0b0, glow:1, air:'petals', walls:['fence','paper','brick'],
     signs:[['BAKERY','#7a2e1d','#ffe9c4'],['FRUIT & VEG','#1f5c3a','#fff4cf'],['CAFÉ','#263f6b','#ffe9c4'],['TOY SHOP','#c22f3d','#fff7e0'],['BOOKS','#3a2a5e','#ffeccb'],['FLOWERS','#c2447a','#fff0f6'],['HATS & CAPS','#1d5e66','#fff4d8'],['CHEESE','#d99a14','#fffbe6'],['ICE CREAM','#e46a92','#ffffff'],['PIZZA','#b32d1c','#fff1cf'],['TEA HOUSE','#4d6b2d','#fdf6da'],['SOCKS','#2f6fb0','#ffffff'],['THE DAILY LOAF','#7a2e1d','#ffe9c4']],
@@ -152,7 +152,7 @@ export const PLACES = {
   },
   // =============================================================== SNOWY VILLAGE
   snow:{
-    name:'Snowflake Village', dusk:0.8, sunDir:[0.50,0.50,-0.68], sun:0xc4d0ff, sunI:2.2, hemi:[0x8aa4f0,0xb09ab8,1.05], bounce:0x9aa2c8, env:0.85, fill:0.16, rimK:0.4,
+    name:'Snowflake Village', arch:23, dusk:0.8, sunDir:[0.50,0.50,-0.68], sun:0xc4d0ff, sunI:2.2, hemi:[0x8aa4f0,0xb09ab8,1.05], bounce:0x9aa2c8, env:0.85, fill:0.16, rimK:0.4,
     sky:{ top:0x0b1c50, mid:0x3a5cae, hor:0xf2b0a8, sun:0xffd0c0, cloud:0.4, cloudLit:0xe0b8d0, cloudDark:0x4a5a9a, stars:0.9, aurora:0.55, disc:3, glow:0.6 }, fog:[0x8c98cc,35,195], fogSun:0xf0b4b0, fogSunK:0.6, snow:1, flat:0,
     grade:{ expo:1.02, sat:1.16, con:0.28, bloom:0.62, shaft:0.12, shaftC:0xffc0b0, lift:0x18204a, gain:0xf6f6ff, vig:0.42 }, rim:0xbcd4ff, glow:1.1, air:'snow', walls:['fence','ice','paper'],
     signs:[['TOYS','#c22f3d','#fff7e0'],['HOT COCOA','#5a3220','#ffe9c4'],['WOOLLY HATS','#2f6fb0','#ffffff'],['GINGERBREAD','#a85a24','#fff3dc'],['SKI SHOP','#1f7a86','#ffffff'],['CANDLES','#7a2e4a','#ffe6b8'],['POST OFFICE','#c22f3d','#ffd98a'],['THE COSY INN','#2a4a34','#ffe0a0'],['TOY WORKSHOP','#a82a36','#ffe9b0']],

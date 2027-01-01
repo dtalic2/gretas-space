@@ -126,6 +126,13 @@ export class World {
     const n = this.set.chunks.length;
     return this.set.chunks[(((i * 7 + (this.seed || 0) * 3 + Math.floor(i / n)) % n) + n) % n];
   }
+  /** Is there a stone archway over the road between here and `to`? They are in the third stretch of a street. */
+  archAhead(from, to) {
+    const z = this.P.arch;
+    if (!z) return false;
+    for (let i = Math.floor(from / CH); i <= Math.floor(to / CH); i++) if (this.variant(i) === this.set.chunks[2] && i * CH + z > from && i * CH + z < to) return true;
+    return false;
+  }
   chunk(i) {
     const v = this.variant(i),
       g = new THREE.Group();

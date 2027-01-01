@@ -1,7 +1,7 @@
 {
   "name": "Stop, Thief!",
   "short_name": "Stop, Thief!",
-  "description": "A 3D police chase: run, jump, slide and smash through town to catch five cheeky crooks.",
+  "description": "A 3D police chase: choose your officer, hop in the police plane and catch five cheeky crooks.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

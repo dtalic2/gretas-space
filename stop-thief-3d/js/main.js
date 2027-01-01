@@ -11,6 +11,7 @@ import { Game } from './game.js';
 import { UI } from './ui.js';
 import { Input } from './input.js';
 import { takeMugshots } from './mugs.js';
+import { CROOKS } from './characters.js';
 import { CASES, rankFor } from './cases.js';
 import { load, store, totalStars } from './save.js';
 import { initAudio, setSound, setMusic, playMusic, pauseAudio, sfx } from './audio.js';
@@ -67,10 +68,11 @@ class App {
     this.ui.loading(0.8, 'Printing the wanted posters…');
     await frame();
     let n = 0;
-    this.ui.mug = await takeMugshots(r, this.post, this.scene.environment, this.save.gear, async () => {
+    const shown = async () => {
       this.ui.loading(0.8 + 0.2 * (++n / 6));
       await frame();
-    });
+    };
+    this.ui.mug = await takeMugshots(r, this.post, this.scene.environment, this.save.gear, shown, [...Object.keys(CROOKS), `cop:${this.save.officer}`]);
     this.resize();
     addEventListener('resize', () => this.resize());
     this.toMenu();
@@ -213,14 +215,45 @@ class App {
   persist() {
     store(this.save);
   }
-  /** New clothes: rebuild Bobby and retake just his photograph. */
+  /** New clothes: rebuild the officer and throw away the old photographs. */
   async regear() {
     this.game.regear();
     this.persist();
+    for (const id in this.ui.mug) if (id.startsWith('cop:')) delete this.ui.mug[id];
+    await this.photos([this.save.officer]);
+  }
+  /** Photograph any officers who haven't been yet. */
+  async photos(ids) {
+    const need = ids.map(i => `cop:${i}`).filter(i => !this.ui.mug[i]);
+    if (!need.length || this.hold) return;
     this.hold = true;
-    Object.assign(this.ui.mug, await takeMugshots(this.renderer, this.post, this.scene.environment, this.save.gear, undefined, ['cop']));
+    Object.assign(this.ui.mug, await takeMugshots(this.renderer, this.post, this.scene.environment, this.save.gear, undefined, need));
     this.resize();
+    this.last = performance.now();
     this.hold = false;
+  }
+  /** Play as somebody else. */
+  pick(id) {
+    if (this.hold || id === this.save.officer) return;
+    this.save.officer = id;
+    this.persist();
+    this.game.swapOfficer();
+    sfx.pop();
+  }
+  /** Step up to the officer to choose one, or back again. The plane and drone wait beside them. */
+  look(on) {
+    const g = this.game;
+    if (g.state !== 'menu') return;
+    if (on && !g.looking) {
+      g.turn = g.cop.root.rotation.y;
+      g.spin = 0;
+    }
+    if (!on && g.looking) g.cop.root.rotation.y = Math.atan2(Math.sin(g.turn), Math.cos(g.turn));
+    g.looking = on;
+    g.held = false;
+    const up = innerHeight > innerWidth;
+    if (on || this.save.settings.rides !== 'rings') g.park({ x: 2.15, s: g.p.s + 2.6, turn: 0.75, dx: up ? -1.15 : -1.9, dy: up ? 2.45 : 2.0, ds: g.p.s + 1.6 });
+    else g.stopRides();
   }
   toMenu() {
     const g = this.game;
@@ -239,6 +272,7 @@ class App {
     this.ui.card(null);
     this.ui.stamp(null);
     this.ui.say(null);
+    this.look(false);
     this.fadeK = 0;
     if (this.woke) playMusic(g.case.place, true);
     this.ui.show('title');
@@ -281,11 +315,15 @@ class App {
     this.debris.smash(0, -12, [1, 1, 1], [0xffffff], { n: 2 });
     this.debris.update(0.001);
     this.sprites.update(0.001);
+    g.cuffMesh.count = 1;
+    g.cuffMesh.setMatrixAt(0, new THREE.Matrix4().makeTranslation(0, 1, -14));
+    g.cuffMesh.instanceMatrix.needsUpdate = true;
     for (const m of [g.plane.root, g.drone.root, g.net, g.boatFor(g.crook.crookId).root]) {
       m.visible = true;
       m.position.set(0, 1, -14);
     }
     this.draw();
+    g.cuffMesh.count = 0;
     g.stopRides();
     g.boatFor(g.crook.crookId).root.visible = false;
     this.sprites.clear();
@@ -294,6 +332,7 @@ class App {
   }
   go(where, arg) {
     const g = this.game;
+    if (g.looking && where !== 'officers') this.look(false);
     switch (where) {
       case 'play':
         this.start(this.nextCase());
@@ -326,11 +365,17 @@ class App {
         if (g.state !== 'menu') this.toMenu();
         this.ui.show('board');
         break;
+      case 'officers':
+        if (g.state !== 'menu') this.toMenu();
+        this.look(true);
+        this.ui.show('officers');
+        break;
       case 'options':
         this.back = this.paused ? 'pause' : 'title';
         this.ui.show('options');
         break;
       case 'back':
+        if (!this.paused) this.look(false);
         this.ui.show(this.back || 'title');
         break;
       case 'pause':

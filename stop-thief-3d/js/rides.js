@@ -1,6 +1,6 @@
 // ---------- Plane, drone and boats: how they behave ----------
 // These methods are mixed into Game. The numbers to tune are in RIDES (cases.js).
-//   Plane: Bobby hops in and flies over the obstacles, then dives on the crook or jumps down.
+//   Plane: the officer flies over the obstacles, then dives on the crook or jumps down.
 //   Drone: flies ahead, lights the crook up, drops a net on them and wrecks their boat.
 //   Boats: every crook has one. At the harbour it goes in the real water beside the pier.
 
@@ -9,6 +9,7 @@ import { RIDES } from './cases.js';
 import { CH } from './town.js';
 import { makePlane, makeDrone, makeNet, makeBoat } from './vehicles.js';
 import { SPR } from './fx.js';
+import { officer } from './characters.js';
 import { sfx } from './audio.js';
 
 const { clamp, damp, lerp, smoothstep } = THREE.MathUtils,
@@ -21,10 +22,45 @@ export const rides = {
     this.net = makeNet();
     this.boats = {};
     this.scene.add(this.plane.root, this.drone.root, this.net);
+    this.paintPlane();
+  },
+  /** Every officer's plane has its own colours. */
+  paintPlane() {
+    const old = this.plane,
+      p = (this.plane = makePlane(officer(this.save.officer).plane));
+    this.scene.remove(old.root);
+    old.root.traverse(m => m.geometry?.dispose());
+    p.root.visible = old.root.visible;
+    p.root.position.copy(old.root.position);
+    p.root.rotation.copy(old.root.rotation);
+    this.scene.add(p.root);
+  },
+  /** Parked beside the officer, in the menu and before a chase. */
+  park(at) {
+    this.parked = at;
+    this.plane.root.visible = true;
+    const { beam, pool, root } = this.drone;
+    root.visible = true;
+    beam.visible = pool.visible = false;
+  },
+  drawParked(dt) {
+    const { x, s, turn, dx, dy, ds } = this.parked,
+      { root, prop } = this.plane,
+      t = (this.parkT = (this.parkT || 0) + dt),
+      d = this.drone;
+    root.rotation.order = 'YXZ';
+    root.position.set(x, 0.36 + Math.abs(Math.sin(t * 17)) * 0.008, -s);
+    root.rotation.set(-0.05, turn, 0);
+    prop.rotation.z += dt * 9;
+    d.root.position.set(dx + Math.sin(t * 0.8) * 0.12, dy + Math.sin(t * 1.7) * 0.07, -ds);
+    d.body.scale.setScalar(1);
+    d.body.position.y = 0;
+    d.body.rotation.set(0.04, turn * 0.4, Math.sin(t * 0.8 + 1.2) * 0.1, 'YXZ');
+    for (const r of d.rotors) r.rotation.y += dt * 43;
   },
   /** Put everything away, at the start and end of a chase. */
   stopRides() {
-    this.planeMode = null;
+    this.planeMode = this.parked = null;
     this.droneOn = null;
     this.netT = -1;
     this.plane.root.visible = this.drone.root.visible = this.net.visible = false;
@@ -42,7 +78,7 @@ export const rides = {
       sfx.hum('drone', false);
     }
     this.netT = -1;
-    k.net = k.boatNext = 0;
+    k.net = k.boatNext = k.cuff = 0;
     this.net.visible = false;
   },
   /** True when a building or an unbroken wall is close, so the plane has to fly low. */
@@ -64,8 +100,9 @@ export const rides = {
     this.planeMode = 'in';
     this.planeT = 0;
     this.plane.root.visible = true;
-    sfx.hum('plane', true);
+    sfx.hum('plane', true, this.wings ? 0.55 : 1);
     sfx.whoosh();
+    if (this.wings) return;
     this.ui.pop('POLICE PLANE!', 'big');
     this.hint('plane');
     // a trail of doughnuts in the sky to follow
@@ -77,10 +114,10 @@ export const rides = {
       this.donuts.push({ s, x: clamp(lerp(x0, Math.sin(i * 0.42 + ph) * 2.7, clamp(i / 5, 0, 1)), -3, 3), y: this.tight(s - 6) ? 2.7 : 3.7, type: 'donut' });
     }
   },
-  /** Called instead of gravity while Bobby is in the air. */
+  /** Called instead of gravity while the officer is in the air. */
   flying(dt) {
     const { p, input } = this;
-    p.fly -= dt;
+    if (!this.wings) p.fly -= dt;
     p.flyT += dt;
     p.roll = Math.max(0, p.roll - dt);
     p.swoop = Math.max(0, p.swoop - dt);
@@ -91,11 +128,12 @@ export const rides = {
       this.ui.pop('BARREL ROLL!', 'small blue');
       this.gain(0.04);
     }
-    if (input.take('slide', 260)) {
+    if (p.flyT > 0.4 && input.take('slide', 260)) {
       p.swoop = 0.7;
       sfx.whoosh();
     }
-    const y = p.swoop > 0 ? 0.9 : this.tight(p.s) ? RIDES.low : RIDES.cruise + Math.sin(this.t * 2.3) * 0.12;
+    const A = this.wings ? RIDES.always : { swoop: 0.9, cruise: RIDES.cruise },
+      y = p.swoop > 0 ? A.swoop : this.tight(p.s) ? RIDES.low : A.cruise + Math.sin(this.t * 2.3) * 0.12;
     const was = p.y;
     p.y = damp(p.y, y, p.swoop > 0 ? 8 : 4.4, dt);
     p.climb = damp(p.climb || 0, (p.y - was) / Math.max(dt, 1e-4), 9, dt);
@@ -121,6 +159,7 @@ export const rides = {
     sfx.jump();
   },
   drawPlane(dt) {
+    if (this.parked) return this.drawParked(dt);
     if (!this.planeMode) return;
     const { p, cop } = this,
       { root, prop, lights } = this.plane;
@@ -146,9 +185,11 @@ export const rides = {
       return;
     }
     const spin = p.roll > 0 ? smoothstep(1 - p.roll / RIDES.rollTime, 0, 1) * PI * 2 * p.rollDir : 0,
-      bank = -p.vx * 0.055 - spin,
+      shaky = p.stumble > 0 ? Math.sin(this.t * 24) * 0.3 * Math.min(1, p.stumble * 2) : 0,
+      whirl = p.spin > 0 ? (p.spin / 0.7) * PI * 2 : 0,
+      bank = -p.vx * 0.055 - spin + shaky,
       pitch = clamp(-(p.climb || 0) * 0.055, -0.35, 0.35);
-    root.rotation.set(pitch, PI, bank);
+    root.rotation.set(pitch, PI + whirl, bank);
     // turn about the middle of the plane, not its wheels
     const mid = 0.45,
       px = -Math.sin(bank) * mid * -1,
@@ -160,10 +201,11 @@ export const rides = {
       if (u >= 1) this.planeMode = 'on';
     } else root.position.set(p.x - px, p.y + py, -p.s);
     if (p.flyT > 0.3) {
-      const h = 0.42; // Bobby's feet are this far below the middle
+      const h = 0.42; // the officer's feet are this far below the middle
       cop.root.position.set(p.x - Math.sin(bank) * h, p.y + mid - Math.cos(bank) * h, -p.s + 0.12);
-      cop.root.rotation.set(pitch, PI, bank, 'YXZ');
+      cop.root.rotation.set(pitch, PI + whirl, bank, 'YXZ');
     }
+    if (p.stumble > 0 && Math.random() < dt * 40) this.sprites.add({ x: p.x + (Math.random() - 0.5) * 1.2, y: p.y - 0.1, z: -p.s - 0.6, vz: 2, vy: -0.4, color: 0x5a6070, spr: SPR.puff, size: 0.36, grow: 0.9, life: 0.5, alpha: 0.5 });
     if (Math.random() < dt * 46)
       for (const s of [-1, 1])
         this.sprites.add({ x: p.x + s * 1.8 * Math.cos(bank), y: p.y + 0.35 + s * 1.8 * Math.sin(-bank), z: -p.s + 0.3, vz: 2, color: 0xffffff, spr: SPR.puff, size: 0.16, grow: 0.5, life: 0.5, alpha: 0.55 });
@@ -175,10 +217,10 @@ export const rides = {
     this.droneOn = { t: 0, s: p.s - 0.5, x: p.x + 0.9, y: 1.4, lock: 0, done: false, away: 0 };
     this.netT = -1;
     this.drone.root.visible = true;
-    sfx.hum('drone', true);
+    sfx.hum('drone', true, this.wings ? 0.45 : 1);
     sfx.beep();
     this.ui.pop('DRONE, GO!', 'small blue');
-    this.hint('drone');
+    if (!this.wings) this.hint('drone');
   },
   runDrone(dt) {
     const d = this.droneOn;
@@ -186,7 +228,7 @@ export const rides = {
     const { p, k, drone } = this,
       chasing = this.state === 'run';
     d.t += dt;
-    const high = this.tight(d.s) ? 3.6 : 4.7,
+    const high = this.tight(d.s) ? 3.6 : this.wings ? RIDES.always.drone : 4.7,
       roof = k.y * 0.6 + high;
     if (d.away) {
       d.away += dt;
@@ -210,13 +252,13 @@ export const rides = {
       d.s = damp(d.s, k.s + (chasing ? 0.1 : 0), 16, dt);
       d.x = damp(d.x, k.x, 11, dt);
       d.y = damp(d.y, roof, 5, dt);
-      if (chasing && k.water === 'sea') k.boatT = 0; // chase them out of the water first
-      if (chasing && !d.done && d.lock > 0.55 && !k.water) {
+      if (!this.wings && chasing && k.water === 'sea') k.boatT = 0; // chase them out of the water first
+      if (!this.wings && chasing && !d.done && d.lock > 0.55 && !k.water) {
         d.done = true;
         this.netT = 0;
         sfx.throwIt();
       }
-      if ((d.done && this.netT < 0 && k.net <= 0) || d.t > 13) {
+      if (!this.wings && ((d.done && this.netT < 0 && k.net <= 0) || d.t > 13)) {
         d.away = 0.001;
         sfx.hum('drone', false);
       }
@@ -228,7 +270,8 @@ export const rides = {
     body.rotation.set(d.lock ? 0.05 : 0.38, PI, clamp(vx * 0.05, -0.4, 0.4), 'YXZ');
     const far = clamp((d.s - p.s - 9) / 18, 0, 1); // bigger far off, like the crook, so it is easy to see
     body.scale.setScalar(1.25 + far * 1.1);
-    body.position.y = Math.sin(this.t * 7) * 0.05;
+    d.kick = Math.max(0, (d.kick || 0) - dt * 5); // a little hop each time it lets go of something
+    body.position.y = Math.sin(this.t * 7) * 0.05 + d.kick * 0.18;
     for (const r of rotors) r.rotation.y += dt * 43;
     const lit = d.lock && !d.away;
     beam.visible = pool.visible = !!lit;
@@ -290,7 +333,7 @@ export const rides = {
   },
   canBoat() {
     const { k } = this;
-    return k.boats > 0 && !k.boat && k.ground && k.slide <= 0 && k.net <= 0 && k.bite <= 0 && this.netT < 0 && (this.patrol || this.length - k.s > 190);
+    return k.boats > 0 && !k.boat && k.ground && k.slide <= 0 && k.net <= 0 && k.cuff <= 0 && k.bite <= 0 && this.netT < 0 && (this.patrol || this.length - k.s > 190);
   },
   startBoat() {
     const { k } = this;
@@ -299,7 +342,7 @@ export const rides = {
     k.boatIn = 0;
     k.boatT = RIDES.boatTime;
     k.boost = 0;
-    k.boatNext = 0;
+    k.boatNext = k.dents = 0;
     k.water = null;
     this.boat = this.boatFor(this.crook.crookId);
     this.boat.root.visible = true;
@@ -313,7 +356,7 @@ export const rides = {
       k.hx = k.x;
     }
     this.ui.pop('HE’S GOT A BOAT!', 'warn');
-    this.hint('boat');
+    this.hint(this.wings ? 'sink' : 'boat');
   },
   /** Steering while afloat. On the road the ordinary crook brain drives. */
   sail(dt) {
