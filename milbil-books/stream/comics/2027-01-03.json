@@ -1,0 +1,128 @@
+{
+  "title": "Bobbin's Mixed-Up Mending",
+  "color": "#ffc531",
+  "titleFont": "bubbly",
+  "cover": {
+    "cast": ["hattie", "bobbin", { "who": "cosy", "flip": true }],
+    "line": { "who": "bobbin", "says": "Mending time!" }
+  },
+  "pages": [
+    {
+      "layout": "big2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "One windy Sunday, Bobbin opened her mending shop.",
+          "cast": ["bobbin"],
+          "lines": [
+            { "who": "bobbin", "says": "Bring me anything torn!" }
+          ]
+        },
+        {
+          "bg": "room",
+          "cast": [{ "who": "hattie", "size": 0.75 }],
+          "lines": [{ "who": "hattie", "says": "My hat has a hole!" }]
+        },
+        {
+          "bg": "room",
+          "cast": [{ "who": "cosy", "flip": true, "size": 0.75 }],
+          "lines": [{ "who": "cosy", "says": "My scarf is too short!" }]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "Then Puddle came in, dripping.",
+          "cast": ["puddle", { "who": "bobbin", "flip": true }],
+          "lines": [
+            { "who": "puddle", "says": "My raincoat pocket ripped!" },
+            { "who": "bobbin", "says": "I'll fix them all!" }
+          ]
+        },
+        {
+          "bg": "lilac",
+          "caption": "Snip, stitch, sew! Bobbin worked all afternoon.",
+          "cast": [{ "who": "bobbin", "size": 0.9 }],
+          "lines": [
+            { "who": "bobbin", "thinks": "Hat, scarf, coat..." }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "four",
+      "panels": [
+        {
+          "bg": "room",
+          "caption": "But the parcels got all mixed up!",
+          "cast": [{ "who": "hattie", "size": 0.8 }],
+          "lines": [{ "who": "hattie", "says": "A scarf? Hmm..." }]
+        },
+        {
+          "bg": "room",
+          "cast": [{ "who": "cosy", "flip": true, "size": 0.8 }],
+          "lines": [{ "who": "cosy", "says": "A raincoat?" }]
+        },
+        {
+          "bg": "room",
+          "cast": [{ "who": "puddle", "size": 0.8 }],
+          "lines": [{ "who": "puddle", "says": "A hat for me?" }]
+        },
+        {
+          "bg": "room",
+          "cast": [{ "who": "bobbin", "flip": true, "size": 0.8 }],
+          "lines": [{ "who": "bobbin", "thinks": "Oops! I mixed them up!" }]
+        }
+      ]
+    },
+    {
+      "layout": "one",
+      "panels": [
+        {
+          "bg": "sun",
+          "caption": [
+            "Then Hattie wrapped the scarf round her head.",
+            { "text": "A scarf hat! Hattie loved it.", "at": "bottom" }
+          ],
+          "cast": [{ "who": "hattie", "size": 1.1 }],
+          "lines": [
+            { "who": "hattie", "shouts": "TA-DA!", "size": "max", "font": "blocky" }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "rows2",
+      "panels": [
+        {
+          "bg": "grass",
+          "caption": "Cosy and Puddle tried theirs on too.",
+          "cast": ["cosy", { "who": "puddle", "flip": true }],
+          "lines": [
+            { "who": "cosy", "says": "So snug!" },
+            { "who": "puddle", "says": "Two hats! Even better!" }
+          ]
+        },
+        {
+          "bg": "grass",
+          "caption": [
+            "Everybody kept their mixed-up mending.",
+            { "text": "Next time, Bobbin might mix them up on purpose!", "at": "bottom" }
+          ],
+          "cast": [
+            { "who": "hattie", "size": 0.7 },
+            { "who": "bobbin", "size": 0.85 },
+            { "who": "cosy", "flip": true, "size": 0.8 }
+          ],
+          "lines": [
+            { "who": "hattie", "says": "Thank you, Bobbin!" },
+            { "who": "bobbin", "shouts": "Best mix-up ever!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -25,5 +25,6 @@
 {"date":"2026-12-30","title":"Who Nibbled Sprouty's Lettuce?","color":"#2fc4a0","titleFont":"marker","cover":{"cast":["sprouty","freckles"],"line":{"who":"freckles","says":"A mystery!"}},"pages":5},
 {"date":"2026-12-31","title":"Sunny's Countdown Party","color":"#2b2a5e","titleFont":"bubbly","cover":{"cast":["sunny","party","chomp"],"line":{"who":"sunny","shouts":"Five, four, three..."}},"pages":5},
 {"date":"2027-01-01","title":"Sporty's Roly-Poly Race","color":"#4cbb4a","titleFont":"bubbly","cover":{"cast":["sporty","tumble"],"line":{"who":"sporty","shouts":"Ready, set, go!"}},"pages":5},
-{"date":"2027-01-02","title":"Chomp's Rumbly Tummy Show","color":"#ff8a3c","titleFont":"bubbly","cover":{"cast":["giggle","chomp","bowtie"],"line":{"who":"chomp","shouts":"Let the show begin!"}},"pages":5}
+{"date":"2027-01-02","title":"Chomp's Rumbly Tummy Show","color":"#ff8a3c","titleFont":"bubbly","cover":{"cast":["giggle","chomp","bowtie"],"line":{"who":"chomp","shouts":"Let the show begin!"}},"pages":5},
+{"date":"2027-01-03","title":"Bobbin's Mixed-Up Mending","color":"#ffc531","titleFont":"bubbly","cover":{"cast":["hattie","bobbin",{"who":"cosy","flip":true}],"line":{"who":"bobbin","says":"Mending time!"}},"pages":5}
 ]}
