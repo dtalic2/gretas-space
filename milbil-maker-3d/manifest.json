@@ -1,0 +1,15 @@
+{
+  "name": "Milbil Maker 3D",
+  "short_name": "Milbil Maker",
+  "description": "Make a milbil in your own colours, give it a hat, and 3D-print it.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ec",
+  "theme_color": "#ffe0f0",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

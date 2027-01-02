@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe0f0">
+  <meta name="description" content="Make a milbil in your own colours, give it a hat, and 3D-print it.">
+  <title>Milbil Maker 3D</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="back" href="../games/">← Greta's Space</a>
+    <h1>Milbil Maker <em>3D</em></h1>
+  </header>
+
+  <main>
+    <div class="left">
+      <div class="stage" tabindex="0" role="img" aria-label="Your milbil in 3D. Drag it, or use the arrow keys, to turn it round.">
+        <canvas id="canvas"></canvas>
+        <p id="busy" role="status" hidden>Shaping your milbil…</p>
+      </div>
+      <button type="button" class="surprise" id="surprise" aria-label="Surprise me" title="Surprise me">🎲<span>Surprise me</span></button>
+    </div>
+
+    <div class="right">
+      <section>
+        <h2>Start with somebody</h2>
+        <div class="cast" id="cast"></div>
+      </section>
+
+      <section>
+        <h2>Colours</h2>
+        <div class="chips" id="paints"></div>
+        <div class="swatches" id="swatches"></div>
+      </section>
+
+      <section id="parts" aria-label="Features"></section>
+
+      <section>
+        <h2>Print it</h2>
+        <div class="row"><h3>Size</h3><div class="chips" id="sizes"></div></div>
+        <div class="row"><h3>Filament colours</h3><div class="chips" id="spools"></div></div>
+        <label class="tick" id="throughRow"><input type="checkbox" id="through"><span>Colour it all the way to the back <small>Takes longer and uses more filament</small></span></label>
+        <label class="tick"><input type="checkbox" id="keyring"><span>Add a ring to hang it from</span></label>
+
+        <div class="card">
+          <p id="dims"></p>
+          <ul id="filaments"></ul>
+          <p id="squeezed"></p>
+          <button type="button" class="get main" id="get3mf" disabled>Download in colour (3MF)</button>
+          <button type="button" class="get" id="getstl" disabled>Download in one colour (STL)</button>
+        </div>
+      </section>
+
+      <section class="tips">
+        <h2>How to print it</h2>
+        <ol>
+          <li>Open the file in the app that came with your printer, such as Bambu Studio. You'll need a computer for that.</li>
+          <li>For a colour print, match each colour to a filament if the app asks. If it says the file is not from Bambu Lab, that's fine: press OK.</li>
+          <li>Leave it lying on its back. It doesn't need supports.</li>
+          <li>Use 0.2 mm layers and 15% infill.</li>
+          <li>Peel it off and stand it on its feet.</li>
+        </ol>
+        <p>Small milbils have small parts, so keep them away from babies and toddlers.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
